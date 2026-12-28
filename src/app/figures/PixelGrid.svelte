@@ -66,6 +66,7 @@
     {/each}
   {/each}
   {#each mark as [r, c] (`${r},${c}`)}
+    <rect class="edge" x={c * CELL} y={r * CELL} width={CELL} height={CELL} />
     <rect class="mark" x={c * CELL} y={r * CELL} width={CELL} height={CELL} />
   {/each}
 {/snippet}
@@ -83,6 +84,8 @@
 <style>
   svg { display: block; width: 100%; height: auto; }
   text { font: 600 5.6px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+  /* Un liseré sombre sous le cadre : il reste lisible sur un pixel blanc. */
+  .edge { fill: none; stroke: var(--encre); stroke-width: 2.8; }
   .mark { fill: none; stroke: var(--ciel); stroke-width: 1.6; }
   .cursor { fill: none; stroke: var(--or); stroke-width: 1.2; }
   .paint { cursor: crosshair; touch-action: none; user-select: none; }

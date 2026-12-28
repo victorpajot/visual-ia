@@ -71,7 +71,7 @@
   strong { color: var(--text); }
   .k { font-weight: 600; }
   /* Le mot que la leçon introduit : surligné, puisque les couleurs désignent les notions. */
-  .term { font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--or) 18%, transparent); border-radius: 4px; padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .term { font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--or) 18%, transparent); border-radius: 4px; padding: 0 3px; margin: 0 -1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .k.or { color: var(--or); }
   .k.ciel { color: var(--ciel); }
   .k.turquoise { color: var(--turquoise); }
@@ -81,7 +81,7 @@
   .k.rose { color: var(--rose); }
   .k.rouge { color: var(--rouge); }
   .k.lime { color: var(--lime); }
-  code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--text); overflow-wrap: anywhere; }
+  code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--text); overflow-wrap: anywhere; font-variant-ligatures: none; }
   .note-mark { display: inline; padding: 0 2px 0 1px; cursor: pointer; user-select: none; color: var(--or); font: 700 1.05em/1 var(--font-display); vertical-align: super; }
   .note-mark:hover, .note-mark[aria-expanded='true'] { color: var(--text); }
   .note-text { color: var(--text-dim); font-size: 0.92em; font-style: italic; margin-left: 2px; }

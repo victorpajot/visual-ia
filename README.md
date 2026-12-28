@@ -43,14 +43,14 @@ pytest -q          # scripts des leçons, parité avec le moteur TypeScript, con
 - `src/quiz/` : le moteur du quiz (tirage, rappels, séances, sauvegarde), sans dépendance à l'interface.
 - `python/lecons/` : le script Python de chaque leçon, affiché dans l'app. En anglais, identique sur les pages françaises et anglaises.
 - `python/quiz/` : les questions du quiz, écrites en Python, et l'audit des QCM (voir « Le quiz »).
-- `fixtures/lecons.json` : ce que le moteur TypeScript trouve pour chaque leçon et chaque combinaison de réglages.
+- `fixtures/lecons.json` : ce que le moteur TypeScript trouve pour chaque leçon, avec ses réglages par défaut.
 
 ## Parité entre Python et TypeScript
 
 Le lecteur lit du Python, mais les schémas et les démos tournent dans le navigateur, en TypeScript. Pour
 qu'ils montrent la même chose, chaque leçon expose ses résultats des deux côtés : `results()` dans son
 module, `results` dans son script. `npm run fixtures` écrit les premiers dans `fixtures/lecons.json`, et
-`python/tests/test_lecons.py` lance le script avec chaque combinaison de réglages, puis compare.
+`python/tests/test_lecons.py` lance le script, puis compare.
 
 Les scripts utilisent NumPy, puis PyTorch à partir des réseaux profonds.
 
@@ -62,6 +62,7 @@ légende, la partie 3 les génère.
 
 | Leçon | Ce qu'elle ajoute |
 | --- | --- |
+| 1. Des règles écrites à la main | les images `ball` et `crate`, les faits lus sur deux pixels, trois règles et le moteur qui les enchaîne ; trois images que les règles ratent |
 
 ## La page d'accueil
 
