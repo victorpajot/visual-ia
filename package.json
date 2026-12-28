@@ -1,0 +1,28 @@
+{
+  "name": "visual-ia",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "license": "CC0-1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run",
+    "test:quiz": "vitest run tests/quiz",
+    "quiz": "cd python && python -m quiz.build && python -m quiz.audit",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "fixtures": "UPDATE_FIXTURES=1 vitest run tests/fixtures.test.ts"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^22.20.8",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4"
+  }
+}
