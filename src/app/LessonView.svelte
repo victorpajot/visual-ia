@@ -1,0 +1,199 @@
+<script lang="ts">
+  /**
+   * Une leçon : un onglet à la fois (Idée, Formule, Cas pratiques, Python, Démo, Coulisses, Quiz), choisi
+   * dans le menu « Étape » de l'en-tête. Le panneau Réglages reste collé en bas des onglets où il agit.
+   */
+  import { defaultValues, type LessonModule, type Locale, type Tab } from '../lessons/types';
+  import { findEntry } from '../lessons/lexicon';
+  import { uiText, type UiKey } from './i18n.svelte';
+  import { navigate, routeUrl, LEXICON } from './router.svelte';
+  import { lessonUi } from './ui.svelte';
+  import { tabsOf, TAB_KEYS } from './tabs';
+  import { typo } from './typo';
+  import { figureOf, type FigureDef } from './figures';
+  import { DEMOS } from './demos';
+  import Prose from './Prose.svelte';
+  import CodeView from './CodeView.svelte';
+  import HistoryList from './HistoryList.svelte';
+  import SettingsDrawer, { visibleParams } from './SettingsDrawer.svelte';
+  import QuizTab from './quiz/QuizTab.svelte';
+  import { noteTab } from './quiz/progress.svelte';
+
+  let { lesson, locale, onNext, onPrev, onTab }: { lesson: LessonModule; locale: Locale; onNext?: () => void; onPrev?: () => void; onTab: (tab: Tab) => void } = $props();
+  const t = (k: UiKey) => uiText(locale, k);
+  const tx = $derived(lesson.texts[locale]);
+  const tabs = $derived(tabsOf(lesson));
+  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : 'concept');
+  const prevTab = $derived(tabs[tabs.indexOf(tab) - 1]);
+  const nextTab = $derived(tabs[tabs.indexOf(tab) + 1]);
+  const Demo = $derived(DEMOS[lesson.id]);
+  // Le quiz retient les onglets ouverts : Idée et Cas pratiques font de la leçon une leçon lue.
+  $effect(() => noteTab(lesson.id, tab));
+
+  // svelte-ignore state_referenced_locally -- la leçon ne change pas pendant la vie du composant ({#key} dans App).
+  let values = $state(defaultValues(lesson));
+
+  /** Une puce de l'idée : la phrase clé (premier paragraphe), puis le reste. */
+  const ideas = $derived(tx.ideas.map((idea) => {
+    const [head, ...rest] = idea.split(/\n\s*\n/);
+    return { head, body: rest.join('\n\n') };
+  }));
+  const ideaFigs = $derived(lesson.ideaFigures.map((id) => figureOf(lesson, id)));
+  const caseFigs = $derived(tx.cases.map((c) => figureOf(lesson, c.worked)));
+  const formulaFig = $derived(figureOf(lesson, lesson.formulaFigure));
+  const backstageFig = $derived(figureOf(lesson, lesson.backstageFigure));
+  const words = $derived(lesson.lexicon.map(findEntry).filter((e) => !!e));
+  function openLexicon(ev: MouseEvent, id: string) {
+    ev.preventDefault();
+    navigate({ lessonId: LEXICON }, `lex-${id}`);
+  }
+</script>
+
+{#snippet figure(fig: FigureDef, idea: boolean)}
+  <!-- Un schéma de l'idée illustre le texte : il garde les réglages par défaut. Un cas pratique les suit. -->
+  {#if idea}
+    <div class="idea-fig"><fig.is {locale} values={defaultValues(lesson)} {...fig.props} /></div>
+  {:else}
+    <fig.is {locale} {values} {...fig.props} />
+  {/if}
+{/snippet}
+
+<article class="lesson" data-tab={tab}>
+  <div class="panel">
+    {#if tab === 'concept'}
+      <ul class="ideas">
+        {#each ideas as idea, n (n)}
+          <li>
+            <div class="idea-title"><Prose text={idea.head} /></div>
+            {#if idea.body}<div class="idea-body"><Prose text={idea.body} /></div>{/if}
+            {#if ideaFigs[n]}{@render figure(ideaFigs[n], true)}{/if}
+          </li>
+        {/each}
+      </ul>
+      {#if words.length}
+        <p class="words">
+          <span>{t('lexWords')}{t('colon')}</span>
+          {#each words as w (w.id)}
+            <a class="word {w.color ?? ''}" href={`${routeUrl(locale, LEXICON)}#lex-${w.id}`} onclick={(e) => openLexicon(e, w.id)}>{w.texts[locale].term}</a>
+          {/each}
+        </p>
+      {/if}
+    {:else if tab === 'formula' && tx.formulaSection}
+      <section class="formula">
+        <div class="expr"><Prose text={tx.formulaSection.expr} /></div>
+        {#if tx.formulaSection.read}<div class="prose"><Prose text={tx.formulaSection.read} /></div>{/if}
+        {#if formulaFig}{@render figure(formulaFig, true)}{/if}
+        <dl>
+          {#each tx.formulaSection.terms as term (term.sym)}
+            <div class="term"><dt><span class="sym"><Prose text={term.sym} inline /></span><span class="tname">{term.name}</span></dt><dd><Prose text={term.text} /></dd></div>
+          {/each}
+        </dl>
+      </section>
+    {:else if tab === 'practice'}
+      {#each tx.cases as c, n (n)}
+        <section class="case">
+          <h3><span class="num">{n + 1}</span>{typo(c.title)}</h3>
+          {#if c.text}<div class="prose"><Prose text={c.text} /></div>{/if}
+          {#if caseFigs[n]}{@render figure(caseFigs[n], false)}{/if}
+        </section>
+      {/each}
+    {:else if tab === 'code'}
+      <div class="prose calls"><Prose text={tx.code} /></div>
+      <CodeView source={lesson.python.source} file={lesson.python.file} {locale} />
+    {:else if tab === 'demo'}
+      <div class="prose"><Prose text={tx.demo} /></div>
+      {#if Demo}<Demo {locale} {values} />{/if}
+    {:else if tab === 'backstage'}
+      <div class="prose"><Prose text={tx.backstage} /></div>
+      {#if backstageFig}{@render figure(backstageFig, true)}{/if}
+      <HistoryList entries={lesson.history} {locale} />
+    {:else if tab === 'quiz'}
+      <QuizTab lessonId={lesson.id} {locale} />
+    {/if}
+
+    <!-- Pied de page, rangé par nature de lien : 1. les onglets de la leçon, 2. les leçons voisines. -->
+    <nav class="nav">
+      {#if prevTab || nextTab}
+        <div class="row tabs">
+          {#if prevTab}<button class="nav-btn left" onclick={() => onTab(prevTab)}>←&nbsp;<span class="pfx">{t('prev')}{t('colon')}&nbsp;</span>{t(TAB_KEYS[prevTab])}</button>{/if}
+          {#if nextTab}<button class="nav-btn right" onclick={() => onTab(nextTab)}><span class="pfx">{t('next')}{t('colon')}&nbsp;</span>{t(TAB_KEYS[nextTab])}&nbsp;→</button>{/if}
+        </div>
+      {/if}
+      {#if onPrev || onNext}
+        <div class="row lessons">
+          {#if onPrev}<button class="lesson-link left" onclick={onPrev}>←&nbsp;{t('prevLesson')}</button>{/if}
+          {#if onNext}<button class="lesson-link right" onclick={onNext}>{t('nextLesson')}&nbsp;→</button>{/if}
+        </div>
+      {/if}
+    </nav>
+  </div>
+
+  {#if visibleParams(lesson, tab).length}<SettingsDrawer {lesson} {locale} {tab} bind:values />{/if}
+</article>
+
+<style>
+  .lesson { width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; flex: 1; }
+  .panel { display: flex; flex-direction: column; gap: 22px; flex: 1; padding-bottom: 32px; }
+  .prose { max-width: 68ch; }
+  .prose :global(p:last-child) { margin-bottom: 0; }
+
+  /* L'idée : une puce par info, la phrase clé en titre, deux phrases au plus dessous, puis son schéma. */
+  .ideas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 40px; max-width: 72ch; }
+  .ideas li { border-left: 3px solid var(--or); padding: 2px 0 2px 16px; }
+  .ideas :global(p) { margin: 0; }
+  .idea-title :global(p) { font: 700 1.18rem/1.3 var(--font-display); }
+  .idea-body { margin-top: 6px; color: var(--sourd); font-size: 1.02rem; }
+  .idea-fig { margin-top: 14px; max-width: 480px; }
+  .words { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--text-dim); font-size: 0.88rem; }
+  .word { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; }
+  .word:hover { border-color: currentColor; }
+  .word.or { color: var(--or); }
+  .word.ciel { color: var(--ciel); }
+  .word.turquoise { color: var(--turquoise); }
+  .word.vert { color: var(--vert); }
+  .word.violet { color: var(--violet); }
+  .word.orange { color: var(--orange); }
+  .word.rose { color: var(--rose); }
+  .word.rouge { color: var(--rouge); }
+  .word.lime { color: var(--lime); }
+
+  .case { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+  .case h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.1rem; }
+  .num { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; border: 1px solid var(--ciel); color: var(--ciel); font: 700 0.85rem var(--font-mono); flex: none; }
+
+  .calls :global(p) { margin-bottom: 0.9em; }
+
+  .formula { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; }
+  .expr { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; }
+  .expr :global(p) { margin: 0; font: 600 1.3rem/1.4 var(--font-mono); }
+  .formula dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .term { display: grid; grid-template-columns: 11rem 1fr; gap: 4px 14px; align-items: baseline; }
+  dt { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+  .sym { padding: 2px 9px; background: var(--surface-2); border-radius: 6px; font: 600 1rem var(--font-mono); }
+  .tname { font-size: 0.8rem; color: var(--text-dim); }
+  dd { margin: 0; color: var(--sourd); }
+  dd :global(p) { margin: 0; }
+
+  .nav { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--trait); }
+  .nav .row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
+  .nav .left { grid-column: 1; justify-self: start; text-align: left; }
+  .nav .right { grid-column: 2; justify-self: end; text-align: right; }
+  /* L'onglet suivant est centré : c'est la suite immédiate de la lecture. */
+  .nav .row.tabs { grid-template-columns: 1fr auto 1fr; }
+  .nav .row.tabs .right { grid-column: 2; justify-self: center; text-align: center; }
+  .nav-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 14px; cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; }
+  .nav-btn:hover { border-color: var(--accent); }
+  .lesson-link { background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--text-dim); font: inherit; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--trait); }
+  .lesson-link:hover { color: var(--accent); }
+
+  @media (max-width: 800px) {
+    .lesson { padding: 16px 12px 0; }
+    .panel { gap: 18px; padding-bottom: 24px; }
+    .ideas { gap: 32px; }
+    .ideas li { padding-left: 12px; }
+    .case { padding: 12px; }
+    .term { grid-template-columns: 1fr; }
+    .pfx { display: none; }
+    .nav-btn { padding: 8px 12px; font-size: 0.95rem; }
+  }
+</style>

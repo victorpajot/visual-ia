@@ -1,0 +1,108 @@
+/**
+ * Contrat d'un module de leçon. Une leçon ne contient que du contenu : ses réglages, ses textes, ses
+ * schémas déclarés (blocks.ts), ses repères historiques. Le cœur (src/app) ne connaît aucune leçon : il
+ * les découvre via le registre (registry.ts).
+ *
+ * Ajouter une leçon = ajouter un dossier src/lessons/<nn>-<id>/index.ts qui exporte `lesson`.
+ */
+import type { Block, Env, Line } from './blocks';
+
+export type Locale = 'fr' | 'en';
+export const LOCALES: Locale[] = ['fr', 'en'];
+
+/** Les onglets d'une leçon : Idée, Formule (si utile), Cas pratiques, Python, Démo, Coulisses, puis Quiz (optionnel). */
+export type Tab = 'concept' | 'formula' | 'practice' | 'code' | 'demo' | 'backstage' | 'quiz';
+
+interface ParamBase {
+  id: string;
+  /** Onglets où le réglage est proposé (par défaut : cas pratiques et démo). */
+  tabs?: Tab[];
+}
+export interface RangeParam extends ParamBase {
+  kind: 'range';
+  min: number;
+  max: number;
+  step: number;
+  default: number;
+}
+export interface ToggleParam extends ParamBase {
+  kind: 'toggle';
+  default: boolean;
+}
+export interface ChoiceParam extends ParamBase {
+  kind: 'choice';
+  options: string[];
+  default: string;
+}
+export type ParamDef = RangeParam | ToggleParam | ChoiceParam;
+export type ParamValues = Record<string, number | boolean | string>;
+
+export interface PracticeCase {
+  /** Titre court. */
+  title: string;
+  /** Une phrase, au plus deux. */
+  text?: string;
+  /** Le pas à pas chiffré : une entrée de `worked`. */
+  worked: string;
+}
+
+export interface FormulaSection {
+  expr: string;
+  read?: string;
+  terms: { sym: string; name: string; text: string }[];
+}
+
+export interface LessonTexts {
+  title: string;
+  /** L'idée : une info par puce. Premier paragraphe en **gras** (la phrase clé), puis deux phrases au plus, sans chiffre. */
+  ideas: string[];
+  cases: PracticeCase[];
+  formulaSection?: FormulaSection;
+  /** Comment le script Python traduit l'idée : un court paragraphe par étape du script. */
+  code: string;
+  demo: string;
+  backstage: string;
+  /** Libellés des réglages, par id ; `<id>.<option>` pour le libellé d'une option. */
+  params: Record<string, string>;
+}
+
+/** Un repère historique, montré dans les Coulisses. Chaque fait est vérifié dans la source citée. */
+export interface HistoryEntry {
+  /** L'année ou la date, telle qu'elle s'affiche. */
+  date: string;
+  source: { label: string; url: string };
+  texts: Record<Locale, { title: string; text: string }>;
+}
+
+export interface LessonModule {
+  /** Identifiant stable, utilisé dans l'URL. */
+  id: string;
+  /** Numéro de la leçon dans le parcours (voir plan.ts). */
+  order: number;
+  params: ParamDef[];
+  /** Le schéma de chaque puce de l'idée, dans le même ordre (ids de `figures`). */
+  ideaFigures: string[];
+  /** Le schéma de l'onglet Formule, sous sa lecture. */
+  formulaFigure?: string;
+  /** Les schémas de la leçon, par id. */
+  figures: Record<string, (env: Env) => Block[]>;
+  /** Les lignes des cas pratiques, par id (`cases[].worked`). */
+  worked: Record<string, (env: Env) => Line[]>;
+  /** Les réglages que le lecteur change sur place dans ces schémas, avec leur valeur de départ. */
+  controls?: Record<string, number | string>;
+  /** Le schéma des Coulisses, au-dessus des repères historiques. */
+  backstageFigure?: string;
+  /** Les repères historiques, du plus ancien au plus récent. */
+  history: HistoryEntry[];
+  /** Le script Python affiché (python/lecons/*.py, exécuté en CI). Il correspond aux réglages par défaut. */
+  python: { source: string; file: string };
+  /** Ce que le script range dans sa variable `results`, calculé par le moteur TypeScript : la CI compare les deux. */
+  results: () => unknown;
+  /** Les entrées du lexique que la leçon introduit ou emploie (ids de lexicon.ts). */
+  lexicon: string[];
+  texts: Record<Locale, LessonTexts>;
+}
+
+export function defaultValues(lesson: LessonModule): ParamValues {
+  return Object.fromEntries(lesson.params.map((p) => [p.id, p.default]));
+}

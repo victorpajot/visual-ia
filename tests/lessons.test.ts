@@ -1,0 +1,64 @@
+/** Ce que toute leçon doit respecter : les règles du gabarit que l'on peut vérifier sans la lire. */
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, test } from 'vitest';
+import { DEMOS } from '../src/app/demos';
+import { plainText } from '../src/app/proseText';
+import { envOf } from '../src/lessons/blocks';
+import { findEntry, lexicon } from '../src/lessons/lexicon';
+import { planEntries } from '../src/lessons/plan';
+import { lessons } from '../src/lessons/registry';
+import { defaultValues, LOCALES } from '../src/lessons/types';
+
+test('le sommaire compte 32 leçons, et chaque leçon prête y a sa place', () => {
+  expect(planEntries).toHaveLength(32);
+  for (const lesson of lessons) expect(planEntries[lesson.order - 1].lesson).toBe(lesson);
+});
+
+test('le titre d’une leçon est celui du sommaire', () => {
+  for (const { lesson, title } of planEntries) for (const locale of LOCALES) if (lesson) expect(lesson.texts[locale].title).toBe(title[locale]);
+});
+
+test('le lexique n’a pas deux entrées de même id', () => {
+  expect(new Set(lexicon.map((e) => e.id)).size).toBe(lexicon.length);
+});
+
+describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
+  test.each(LOCALES)('%s : l’Idée a de deux à quatre puces, sans chiffre, avec un schéma par puce', (locale) => {
+    const { ideas } = lesson.texts[locale];
+    expect(ideas.length).toBeGreaterThanOrEqual(2);
+    expect(ideas.length).toBeLessThanOrEqual(4);
+    expect(lesson.ideaFigures).toHaveLength(ideas.length);
+    for (const idea of ideas) {
+      expect(idea).toMatch(/^\*\*/);
+      expect(plainText(idea)).not.toMatch(/\d/);
+      const body = plainText(idea.split(/\n\s*\n/).slice(1).join(' '));
+      expect(body.split(/[.?!](?:\s|$)/).filter((s) => s.trim()).length, body).toBeLessThanOrEqual(2);
+    }
+  });
+
+  test.each(LOCALES)('%s : chaque schéma cité existe et se dessine', (locale) => {
+    const env = envOf(locale, { ...(lesson.controls ?? {}) }, defaultValues(lesson));
+    const figures = [...lesson.ideaFigures, lesson.formulaFigure, lesson.backstageFigure].filter((id) => id !== undefined);
+    for (const id of figures) expect(lesson.figures[id](env).length, id).toBeGreaterThan(0);
+    for (const c of lesson.texts[locale].cases) expect(lesson.worked[c.worked](env).length, c.worked).toBeGreaterThan(0);
+  });
+
+  test('une démo, des mots au lexique, des repères sourcés', () => {
+    expect(DEMOS[lesson.id]).toBeDefined();
+    for (const id of lesson.lexicon) expect(findEntry(id), id).toBeDefined();
+    expect(lesson.history.length).toBeGreaterThan(0);
+    for (const h of lesson.history) expect(h.source.url).toMatch(/^https:\/\//);
+  });
+
+  test('chaque réglage a son libellé', () => {
+    for (const locale of LOCALES) for (const p of lesson.params) expect(lesson.texts[locale].params[p.id], p.id).toBeTruthy();
+  });
+
+  test('le script Python est en ASCII, donc en anglais sans accent', () => {
+    const file = resolve(import.meta.dirname, '..', lesson.python.file);
+    expect(existsSync(file)).toBe(true);
+    // eslint-disable-next-line no-control-regex
+    expect(readFileSync(file, 'utf8')).toMatch(/^[\x00-\x7f]*$/);
+  });
+});
