@@ -44,3 +44,8 @@ export function shift(image: Image, right: number, down: number): Image {
 export function invert(image: Image): Image {
   return image.map((row) => row.map((v) => WHITE - v));
 }
+
+/** L'image avec un stop de moins : chaque valeur est divisée par deux, arrondie en dessous. */
+export function darken(image: Image): Image {
+  return image.map((row) => row.map((v) => Math.floor(v / 2)));
+}
