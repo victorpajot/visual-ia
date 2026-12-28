@@ -9,7 +9,7 @@
 </script>
 
 <section>
-  <h3>{uiText(locale, 'history')}</h3>
+  <h3>{uiText(locale, 'historyFacts')}</h3>
   <ol>
     {#each entries as e (e.source.url)}
       <li>

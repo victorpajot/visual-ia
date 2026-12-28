@@ -417,7 +417,7 @@ QUESTIONS = [
     question(
         id="rules-ajouter",
         level=3,
-        source="backstage",
+        source="history",
         figure="unforeseen",
         fr=statements(
             context="Une équipe veut reconnaître Ball et Crate sur de vraies photos avec des règles écrites à la main. À chaque photo ratée, quelqu'un ajoute une règle.",

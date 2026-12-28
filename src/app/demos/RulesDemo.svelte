@@ -1,7 +1,10 @@
 <script lang="ts">
-  /** Leçon 1 : une image à peindre, les deux faits que le programme y lit, les règles qui s'appliquent, la réponse. */
+  /**
+   * Leçon 1 : une image à modifier ou à peindre, les deux faits que le programme y lit, les règles qui
+   * s'appliquent, la réponse. Tant que l'image vient d'un exemple, la réponse attendue est connue.
+   */
   import { BALL, BLACK, CRATE, darken, EMPTY, invert, shift, WHITE, type Image } from '../../engine/images';
-  import { CENTER, CORNER, infer, readFacts, recognize, RULES } from '../../engine/rules';
+  import { CENTER, CORNER, infer, readFacts, recognize, RULES, type Answer } from '../../engine/rules';
   import { envOf } from '../../lessons/blocks';
   import { answerName, conditionsText, factName } from '../../lessons/01-rules/names';
   import type { Locale, ParamValues } from '../../lessons/types';
@@ -12,20 +15,26 @@
   const t = $derived(envOf(locale, {}, {}).t);
   const threshold = $derived(Number(values.threshold));
 
-  let image = $state<Image>(BALL.map((row) => [...row]));
+  let image = $state<Image>(CRATE.map((row) => [...row]));
   const facts = $derived(readFacts(image, threshold));
   const all = $derived(infer(facts));
   const answer = $derived(recognize(image, threshold));
 
-  const examples = $derived<{ label: string; make: () => Image }[]>([
-    { label: 'Ball', make: () => BALL },
-    { label: 'Crate', make: () => CRATE },
-    { label: t('Vide', 'Empty'), make: () => EMPTY },
+  /** La réponse attendue ; inconnue dès que le lecteur peint. */
+  let expected = $state<Answer | undefined>('crate');
+  /** Ce que vient de faire le dernier bouton « Modifier ». */
+  let done = $state('');
+
+  interface Action { label: string; make: () => Image; expected?: Answer; note?: string }
+  const examples = $derived<Action[]>([
+    { label: 'Ball', make: () => BALL, expected: 'ball' },
+    { label: 'Crate', make: () => CRATE, expected: 'crate' },
+    { label: t('Vide', 'Empty'), make: () => EMPTY, expected: 'no answer' },
   ]);
-  const changes = $derived<{ label: string; make: () => Image }[]>([
-    { label: t('Décaler', 'Shift'), make: () => shift(image, 1, 1) },
-    { label: t('Inverser', 'Invert'), make: () => invert(image) },
-    { label: t('Assombrir', 'Darken'), make: () => darken(image) },
+  const changes = $derived<Action[]>([
+    { label: t('Décaler', 'Shift'), make: () => shift(image, 1, 1), note: t("L'image avance d'un pixel vers la droite et vers le bas.", 'The image moves one pixel right and down.') },
+    { label: t('Inverser', 'Invert'), make: () => invert(image), note: t('Chaque pixel devient 9 − sa valeur, comme avec le node Invert de Nuke.', 'Each pixel becomes 9 − its value, as with the Invert node in Nuke.') },
+    { label: t('Assombrir', 'Darken'), make: () => darken(image), note: t("Un stop de moins : chaque valeur est divisée par 2, arrondie à l'entier inférieur.", 'One stop down: each value is divided by 2, rounded down.') },
   ]);
 
   // Le premier pixel d'un trait choisit la couleur : blanc s'il était sombre, noir s'il était clair.
@@ -33,23 +42,32 @@
   function paint(row: number, column: number, start: boolean) {
     if (start) brush = image[row][column] > WHITE / 2 ? BLACK : WHITE;
     image[row][column] = brush;
+    expected = undefined;
+    done = '';
   }
-  const load = (next: Image) => (image = next.map((row) => [...row]));
+  function run(action: Action) {
+    image = action.make().map((row) => [...row]);
+    if (action.expected) expected = action.expected;
+    done = action.note ?? '';
+  }
 </script>
 
-{#snippet buttons(label: string, list: typeof examples)}
+{#snippet buttons(label: string, list: Action[])}
   <div class="group" role="group" aria-label={label}>
     <span>{label}</span>
-    {#each list as b (b.label)}<button onclick={() => load(b.make())}>{b.label}</button>{/each}
+    {#each list as b (b.label)}<button onclick={() => run(b)}>{b.label}</button>{/each}
   </div>
 {/snippet}
 
 <div class="demo">
   <div class="left">
     <div class="grid"><PixelGrid {image} alt={t('Image à peindre, huit pixels sur huit', 'Image to paint, eight pixels by eight')} mark={[CORNER, CENTER]} numbers="marked" onpaint={paint} /></div>
-    <p class="answer" aria-live="polite">{typo(t('Réponse :', 'Answer:'))} <strong class={{ none: answer === 'no answer' }}>{answerName(t, answer)}</strong></p>
+    <p class="answer" aria-live="polite">{typo(t('Réponse :', 'Answer:'))} <strong class={{ wrong: expected && answer !== expected, none: !expected && answer === 'no answer' }}>{answerName(t, answer)}</strong>
+      {#if expected}<span class="expected">{typo(t('attendue :', 'expected:'))} <b>{answerName(t, expected)}</b></span>{/if}
+    </p>
     {@render buttons(t('Exemples', 'Examples'), examples)}
     {@render buttons(t('Modifier', 'Change'), changes)}
+    {#if done}<p class="done">{typo(done)}</p>{/if}
   </div>
 
   <div class="right">
@@ -99,6 +117,10 @@
   .state { margin-left: auto; color: var(--sourd); font-size: 0.8rem; }
   .answer { margin: 0; padding: 12px 14px; border-radius: var(--radius); background: var(--surface-2); font-size: 1.1rem; }
   .answer strong { color: var(--vert); font-size: 1.25rem; }
+  .answer strong.wrong { color: var(--rouge); }
+  .expected { float: right; padding-top: 4px; color: var(--sourd); font-size: 0.92rem; }
+  .expected b { color: var(--rose); }
+  .done { margin: 0; color: var(--sourd); font-size: 0.88rem; }
   .answer strong.none { color: var(--sourd); }
   @media (max-width: 800px) {
     .demo { grid-template-columns: 1fr; gap: 18px; }

@@ -39,7 +39,7 @@ describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
 
   test.each(LOCALES)('%s : chaque schéma cité existe et se dessine', (locale) => {
     const env = envOf(locale, { ...(lesson.controls ?? {}) }, defaultValues(lesson));
-    const figures = [...lesson.ideaFigures, lesson.formulaFigure, lesson.backstageFigure].filter((id) => id !== undefined);
+    const figures = [...lesson.ideaFigures, lesson.formulaFigure].filter((id) => id !== undefined);
     expect(Object.keys(lesson.worked).filter((id) => id in lesson.figures), 'un id sert à la fois à un schéma et à un cas pratique').toEqual([]);
     for (const id of figures) expect(lesson.figures[id](env).length, id).toBeGreaterThan(0);
     for (const c of lesson.texts[locale].cases) expect(lesson.worked[c.worked](env).length, c.worked).toBeGreaterThan(0);

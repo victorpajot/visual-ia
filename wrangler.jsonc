@@ -9,6 +9,8 @@
   "routes": [{ "pattern": "ia.victorpajot.com", "custom_domain": true }],
   // Dès qu'une route est déclarée, l'adresse *.workers.dev est coupée par défaut : on la garde.
   "workers_dev": true,
+  // Aperçu de chaque PR : `npx wrangler preview` exige ce bloc, même vide.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // Une URL par leçon (/fr/<leçon>) : toute route inconnue renvoie index.html.

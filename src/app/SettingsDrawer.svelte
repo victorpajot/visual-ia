@@ -1,8 +1,8 @@
 <script lang="ts" module>
   import type { LessonModule, ParamDef, Tab } from '../lessons/types';
-  /** Les réglages proposés sur un onglet. Par défaut : là où ils agissent (cas pratiques, démo). */
+  /** Les réglages proposés sur un onglet. Par défaut : là où ils agissent (cas pratiques). */
   export function visibleParams(lesson: LessonModule, tab: Tab): ParamDef[] {
-    return lesson.params.filter((p) => (p.tabs ?? ['practice', 'demo']).includes(tab));
+    return lesson.params.filter((p) => (p.tabs ?? ['practice']).includes(tab));
   }
 </script>
 

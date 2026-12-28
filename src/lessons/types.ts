@@ -10,12 +10,12 @@ import type { Block, Env, Line } from './blocks';
 export type Locale = 'fr' | 'en';
 export const LOCALES: Locale[] = ['fr', 'en'];
 
-/** Les onglets d'une leçon : Idée, Formule (si utile), Cas pratiques, Python, Démo, Coulisses, puis Quiz (optionnel). */
-export type Tab = 'concept' | 'formula' | 'practice' | 'code' | 'demo' | 'backstage' | 'quiz';
+/** Les onglets d'une leçon : Idée, Formule (si utile), Cas pratiques, Python, Histoire, puis Quiz (optionnel). */
+export type Tab = 'concept' | 'formula' | 'practice' | 'code' | 'history' | 'quiz';
 
 interface ParamBase {
   id: string;
-  /** Onglets où le réglage est proposé (par défaut : cas pratiques et démo). */
+  /** Onglets où le réglage est proposé (par défaut : cas pratiques). */
   tabs?: Tab[];
 }
 export interface RangeParam extends ParamBase {
@@ -60,13 +60,15 @@ export interface LessonTexts {
   formulaSection?: FormulaSection;
   /** Comment le script Python traduit l'idée : un court paragraphe par étape du script. */
   code: string;
-  demo: string;
-  backstage: string;
+  /** La démo, dernier des cas pratiques : le lecteur modifie l'exemple librement. */
+  demo: { title: string; text: string };
+  /** L'onglet Histoire, autour des repères : le problème que l'on cherchait à résoudre, puis ce qui restait bloqué. */
+  history: { problem: string; open: string };
   /** Libellés des réglages, par id ; `<id>.<option>` pour le libellé d'une option. */
   params: Record<string, string>;
 }
 
-/** Un repère historique, montré dans les Coulisses. Chaque fait est vérifié dans la source citée. */
+/** Un repère historique, montré dans l'onglet Histoire. Chaque fait est vérifié dans la source citée. */
 export interface HistoryEntry {
   /** L'année ou la date, telle qu'elle s'affiche. */
   date: string;
@@ -90,8 +92,6 @@ export interface LessonModule {
   worked: Record<string, (env: Env) => Line[]>;
   /** Les réglages que le lecteur change sur place dans ces schémas, avec leur valeur de départ. */
   controls?: Record<string, number | string>;
-  /** Le schéma des Coulisses, au-dessus des repères historiques. */
-  backstageFigure?: string;
   /** Les repères historiques, du plus ancien au plus récent. */
   history: HistoryEntry[];
   /** Le script Python affiché (python/lecons/*.py, exécuté en CI). Il correspond aux réglages par défaut. */
