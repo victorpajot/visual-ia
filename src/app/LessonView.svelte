@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * Une leçon : un onglet à la fois (Idée, Formule, Cas pratiques, Python, Démo, Coulisses, Quiz), choisi
+   * Une leçon : un onglet à la fois (Idée, Formule, Cas pratiques, Python, Histoire, Quiz), choisi
    * dans le menu « Étape » de l'en-tête. Le panneau Réglages reste collé en bas des onglets où il agit.
    */
   import { defaultValues, type LessonModule, type Locale, type Tab } from '../lessons/types';
@@ -41,7 +41,6 @@
   const ideaFigs = $derived(lesson.ideaFigures.map((id) => figureOf(lesson, id)));
   const caseFigs = $derived(tx.cases.map((c) => figureOf(lesson, c.worked)));
   const formulaFig = $derived(figureOf(lesson, lesson.formulaFigure));
-  const backstageFig = $derived(figureOf(lesson, lesson.backstageFigure));
   const words = $derived(lesson.lexicon.map(findEntry).filter((e) => !!e));
   function openLexicon(ev: MouseEvent, id: string) {
     ev.preventDefault();
@@ -97,16 +96,20 @@
           {#if caseFigs[n]}{@render figure(caseFigs[n], false)}{/if}
         </section>
       {/each}
+      {#if Demo}
+        <section class="case">
+          <h3><span class="num">{tx.cases.length + 1}</span>{typo(tx.demo.title)}</h3>
+          <div class="prose"><Prose text={tx.demo.text} /></div>
+          <Demo {locale} {values} />
+        </section>
+      {/if}
     {:else if tab === 'code'}
       <div class="prose calls"><Prose text={tx.code} /></div>
       <CodeView source={lesson.python.source} file={lesson.python.file} {locale} />
-    {:else if tab === 'demo'}
-      <div class="prose"><Prose text={tx.demo} /></div>
-      {#if Demo}<Demo {locale} {values} />{/if}
-    {:else if tab === 'backstage'}
-      <div class="prose"><Prose text={tx.backstage} /></div>
-      {#if backstageFig}{@render figure(backstageFig, true)}{/if}
+    {:else if tab === 'history'}
+      <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} /></section>
       <HistoryList entries={lesson.history} {locale} />
+      <section class="story"><h3>{t('historyOpen')}</h3><Prose text={tx.history.open} /></section>
     {:else if tab === 'quiz'}
       <QuizTab lessonId={lesson.id} {locale} />
     {/if}
@@ -160,6 +163,10 @@
   .case { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--surface) 55%, transparent); }
   .case h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.1rem; }
   .num { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; border: 1px solid var(--ciel); color: var(--ciel); font: 700 0.85rem var(--font-mono); flex: none; }
+
+  .story { max-width: 68ch; }
+  .story h3 { margin: 0 0 8px; font-size: 1.1rem; }
+  .story :global(p:last-child) { margin-bottom: 0; }
 
   .calls :global(p) { margin-bottom: 0.9em; }
 

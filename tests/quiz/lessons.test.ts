@@ -19,7 +19,7 @@ const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
 const quizzes = files.map((f) => JSON.parse(readFileSync(resolve(dir, f), 'utf8')) as LessonQuiz);
 
 /** Les onglets qu'une question peut citer comme source : ceux d'une leçon, hors quiz. */
-const SOURCES = ['concept', 'formula', 'practice', 'code', 'demo', 'backstage'];
+const SOURCES = ['concept', 'formula', 'practice', 'code', 'history'];
 
 describe('questions des leçons', () => {
   test('chaque leçon en ligne a son quiz', () => {

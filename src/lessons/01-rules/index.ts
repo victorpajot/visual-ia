@@ -25,7 +25,6 @@ function altOf(t: T, name: string): string {
     empty: t('Une image toute noire', 'An all-black image'),
     shifted: t("Le carré blanc, décalé d'un pixel à droite et en bas", 'The white square, shifted one pixel right and down'),
     inverted: t('Un carré noir sur fond blanc', 'A black square on white'),
-    darker: t('Un carré gris sur fond noir', 'A gray square on black'),
   };
   return texts[name];
 }
@@ -59,7 +58,7 @@ export const lesson: LessonModule = {
   id: 'rules',
   order: 1,
   params: [{ id: 'threshold', kind: 'range', min: 0, max: 8, step: 1, default: DEFAULT_THRESHOLD }],
-  controls: { read: 'ball', chain: 'ball', change: 'shifted' },
+  controls: { read: 'ball', chain: 'ball' },
 
   ideaFigures: ['symbolic', 'rule', 'chain', 'unforeseen'],
   figures: {
@@ -110,7 +109,6 @@ export const lesson: LessonModule = {
         }),
       },
     ],
-    numbers: ({ t }) => [{ kind: 'pictures', large: true, items: [{ image: BALL, alt: t('Ball, avec la valeur de chaque pixel', 'Ball, with the value of every pixel'), numbers: 'all', mark: [CORNER, CENTER] }] }],
   },
 
   worked: {
@@ -174,61 +172,8 @@ export const lesson: LessonModule = {
       ];
     },
 
-    change: (env) => {
-      const { t, ui } = env;
-      const name = String(ui.change);
-      const image = CHANGES[name];
-      const threshold = thresholdOf(env);
-      const answer = recognize(image, threshold);
-      const right = answer === 'crate';
-      const labels: Record<string, string> = { none: t("d'origine", 'original'), shifted: t('décalée', 'shifted'), inverted: t('inversée', 'inverted'), darker: t('plus sombre', 'darker') };
-      const notes: Record<string, string> = {
-        none: t("L'image prévue par l'auteur des règles.", 'The image the author of the rules foresaw.'),
-        shifted: t("D'un pixel vers la droite et vers le bas.", 'By one pixel, right and down.'),
-        inverted: t('Chaque pixel devient 9 − sa valeur, comme avec le node Invert de Nuke.', 'Each pixel becomes 9 − its value, as with the Invert node in Nuke.'),
-        darker: t("Un stop de moins : chaque valeur est divisée par 2, arrondie à l'entier inférieur.", 'One stop down: each value is divided by 2, rounded down.'),
-      };
-      return [
-        {
-          name: t("L'image", 'The image'),
-          value: `Crate, ${labels[name]}`,
-          note: notes[name],
-          blocks: [
-            { kind: 'choice', id: 'change', label: 'Crate', options: Object.entries(labels).map(([value, label]) => ({ value, label })) },
-            {
-              kind: 'pictures',
-              items: [
-                { image: CRATE, alt: altOf(t, 'none'), caption: t('avant', 'before') },
-                { image, alt: altOf(t, name), caption: t('après', 'after') },
-              ],
-            },
-          ],
-        },
-        {
-          name: t('Les faits lus', 'The facts read'),
-          value: readFacts(image, threshold).map((f) => factName(t, f)).join(', '),
-          note: t(`Avec un {{or:seuil}} de ${threshold}.`, `With a {{or:threshold}} of ${threshold}.`),
-          blocks: [picture(image, altOf(t, name), { mark: [CORNER, CENTER], numbers: 'marked' })],
-        },
-        {
-          name: t('La réponse', 'The answer'),
-          value: `{{${right ? 'vert' : 'rouge'}:${answerName(t, answer)}}}`,
-          note: right ? t('Les règles couvrent ce cas.', 'The rules cover this case.') : answer === 'no answer' ? t('Aucune règle ne conclut Ball ou Crate.', 'No rule concludes Ball or Crate.') : t('Une règle conclut, mais elle se trompe.', 'A rule concludes, but it is wrong.'),
-          blocks: [
-            {
-              kind: 'rows',
-              rows: [
-                { left: t('réponse du programme', 'answer of the program'), right: answerName(t, answer), tag: right ? t('juste', 'right') : t('faux', 'wrong'), tone: right ? 'vert' : 'rouge' },
-                { left: t('réponse attendue', 'expected answer'), right: '{{rose:Crate}}' },
-              ],
-            },
-          ],
-        },
-      ];
-    },
   },
 
-  backstageFigure: 'numbers',
   history: [
     {
       date: '1955',
@@ -281,13 +226,15 @@ export const lesson: LessonModule = {
         "**Les règles ne couvrent que les cas prévus par leur auteur.**\n\nSur une image imprévue, le programme {{rouge:se trompe}} ou ne répond rien. Un humain doit alors écrire une règle de plus.",
       ],
       cases: [
-        { title: "Lire des faits dans l'image", text: 'Chaque {{ciel:pixel}} va de 0 (noir) à 9 (blanc). Au-dessus du {{or:seuil}}, il est clair ; sinon, il est sombre.', worked: 'read' },
+        { title: "Lire des faits dans l'image", text: 'Chaque {{ciel:pixel}} va de 0 (noir) à 9 (blanc). Le programme ne voit ni disque ni carré : il compare deux de ces nombres au {{or:seuil}}.', worked: 'read' },
         { title: 'Enchaîner les règles', text: "Une règle s'applique quand toutes ses conditions sont des faits connus.", worked: 'chaining' },
-        { title: 'Sortir des cas prévus', text: "L'objet est toujours Crate, seule l'image change. Avec « plus sombre », essaie un {{or:seuil}} de 3 dans les réglages.", worked: 'change' },
       ],
       code: '`read_facts` lit deux {{ciel:pixels}}, `RULES` contient les règles, `infer` les enchaîne.\n\nLes règles sont des données, séparées du code qui les applique : en ajouter une ne change pas `infer`. `conditions <= facts` est vrai quand toutes les conditions sont des faits connus.',
-      demo: "Peins l'image, ou pars d'un exemple. Les deux {{ciel:pixels}} entourés sont les seuls que lisent les règles.",
-      backstage: "Le programme ne voit ni disque ni carré : il lit deux nombres dans une grille. Le mot « Ball » n'a de sens que pour l'humain qui a écrit la règle.\n\nChaque réponse s'explique : il suffit de relire les règles appliquées. En contrepartie, quelqu'un doit savoir formuler ces règles, ce qui devient très difficile pour une vraie photo.",
+      demo: { title: 'À toi : sortir des cas prévus', text: "Décale, inverse ou assombris Crate, ou peins l'image. Une fois l'image assombrie, essaie un {{or:seuil}} de 3 dans les réglages." },
+      history: {
+        problem: "Dans les années 1950, les ordinateurs servent surtout à calculer. Des chercheurs se demandent si une machine peut aussi raisonner, en appliquant des règles à des symboles.",
+        open: "Chaque réponse s'explique : il suffit de relire les règles appliquées. Mais quelqu'un doit savoir formuler chaque règle, ce qui devient très difficile pour une vraie photo.\n\n**Il manquait un programme qui trouve lui-même quoi regarder dans l'image.**",
+      },
       params: { threshold: 'Seuil entre sombre et clair' },
     },
     en: {
@@ -299,13 +246,15 @@ export const lesson: LessonModule = {
         '**Rules only cover the cases their author foresaw.**\n\nOn an unforeseen image, the program {{rouge:is wrong}} or gives no answer. A human then has to write one more rule.',
       ],
       cases: [
-        { title: 'Read facts in the image', text: 'Each {{ciel:pixel}} goes from 0 (black) to 9 (white). Above the {{or:threshold}}, it is light; otherwise, it is dark.', worked: 'read' },
+        { title: 'Read facts in the image', text: 'Each {{ciel:pixel}} goes from 0 (black) to 9 (white). The program sees neither a disc nor a square: it compares two of these numbers with the {{or:threshold}}.', worked: 'read' },
         { title: 'Chain the rules', text: 'A rule applies when all its conditions are known facts.', worked: 'chaining' },
-        { title: 'Leave the foreseen cases', text: 'The object is still Crate, only the image changes. With “darker”, try a {{or:threshold}} of 3 in the settings.', worked: 'change' },
       ],
       code: '`read_facts` reads two {{ciel:pixels}}, `RULES` holds the rules, `infer` chains them.\n\nThe rules are data, separate from the code that applies them: adding one does not change `infer`. `conditions <= facts` is true when all the conditions are known facts.',
-      demo: 'Paint the image, or start from an example. The two circled {{ciel:pixels}} are the only ones the rules read.',
-      backstage: 'The program sees neither a disc nor a square: it reads two numbers in a grid. The word “Ball” only means something to the human who wrote the rule.\n\nEvery answer can be explained: just read the applied rules again. In return, someone has to be able to state these rules, which becomes very hard for a real photo.',
+      demo: { title: 'Your turn: leave the foreseen cases', text: 'Shift, invert or darken Crate, or paint the image. Once the image is darkened, try a {{or:threshold}} of 3 in the settings.' },
+      history: {
+        problem: 'In the 1950s, computers are mostly used to calculate. Researchers wonder whether a machine can also reason, by applying rules to symbols.',
+        open: 'Every answer can be explained: just read the applied rules again. But someone has to be able to state each rule, which becomes very hard for a real photo.\n\n**What was missing was a program that finds by itself what to look at in the image.**',
+      },
       params: { threshold: 'Threshold between dark and light' },
     },
   },
