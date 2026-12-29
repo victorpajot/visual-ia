@@ -79,6 +79,20 @@ export const lexicon: LexiconEntry[] = [
     },
   },
   {
+    id: 'iq',
+    texts: {
+      fr: { term: "QI", what: "Quotient intellectuel : le résultat d'un test, situé par rapport à la population. La moyenne est fixée à 100, et environ 95 % des gens se trouvent entre 70 et 130.", prod: "Comparer le temps de rendu d'un plan à la moyenne de la séquence, au lieu de le lire seul." },
+      en: { term: "IQ", what: "Intelligence quotient: the result of a test, placed relative to the population. The average is set at 100, and about 95% of people are between 70 and 130.", prod: "Comparing the render time of a shot with the average of the sequence, instead of reading it alone." },
+    },
+  },
+  {
+    id: 'benchmark',
+    texts: {
+      fr: { term: "benchmark", what: "Un même jeu d'épreuves, passé par plusieurs systèmes pour comparer leurs scores.", prod: "Une scène de référence, rendue sur plusieurs machines pour comparer les temps." },
+      en: { term: "benchmark", what: "The same set of tests, taken by several systems to compare their scores.", prod: "A reference scene, rendered on several machines to compare the times." },
+    },
+  },
+  {
     id: 'pixel',
     color: 'ciel',
     api: 'image[row, column]',

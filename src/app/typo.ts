@@ -9,7 +9,7 @@
  * espace insécable s'y verrait au copier-coller.
  *
  * Deux espaces, comme l'usage : insécable avant « : », fine insécable avant « ; ! ? » et autour
- * des guillemets français.
+ * des guillemets français, avant « % » et entre les milliers (27 %, 1 207).
  */
 const NBSP = ' ';
 const NNBSP = ' ';
@@ -18,6 +18,7 @@ export function typo(s: string): string {
   return s
     .replace(/ +:/g, NBSP + ':')
     .replace(/ +([;!?])/g, NNBSP + '$1')
+    .replace(/(\d) +(?=%|\d{3}\b)/g, '$1' + NNBSP)
     .replace(/« +/g, '«' + NNBSP)
     .replace(/ +»/g, NNBSP + '»');
 }

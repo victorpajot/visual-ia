@@ -32,25 +32,23 @@ test('le lexique n’a pas deux entrées de même id', () => {
 });
 
 describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
-  // La leçon 0 est un tour d'horizon : sept questions et une carte finale, trois phrases au plus (Victor, 2026-12-29).
-  const [maxIdeas, maxSentences] = lesson.order === 0 ? [8, 3] : [4, 2];
-  test.each(LOCALES)('%s : l’Idée a son compte de puces, sans chiffre, avec un schéma par puce', (locale) => {
+  test.each(LOCALES)('%s : l’Idée a de deux à quatre puces, sans chiffre (sauf une année), avec un schéma par puce', (locale) => {
     const { ideas } = lesson.texts[locale];
     expect(ideas.length).toBeGreaterThanOrEqual(2);
-    expect(ideas.length).toBeLessThanOrEqual(maxIdeas);
+    expect(ideas.length).toBeLessThanOrEqual(4);
     expect(lesson.ideaFigures).toHaveLength(ideas.length);
     if (lesson.ideaSources) expect(lesson.ideaSources).toHaveLength(ideas.length);
     for (const idea of ideas) {
       expect(idea).toMatch(/^\*\*/);
-      expect(plainText(idea)).not.toMatch(/\d/);
+      expect(plainText(idea).replace(/\b20\d\d\b/g, '')).not.toMatch(/\d/);
       const body = plainText(idea.split(/\n\s*\n/).slice(1).join(' '));
-      expect(body.split(/[.?!](?:\s|$)/).filter((s) => s.trim()).length, body).toBeLessThanOrEqual(maxSentences);
+      expect(body.split(/[.?!](?:\s|$)/).filter((s) => s.trim()).length, body).toBeLessThanOrEqual(2);
     }
   });
 
   test.each(LOCALES)('%s : chaque schéma cité existe et se dessine', (locale) => {
     const env = envOf(locale, { ...(lesson.controls ?? {}) }, defaultValues(lesson));
-    const figures = [...lesson.ideaFigures, lesson.formulaFigure].filter((id) => id !== undefined);
+    const figures = [...lesson.ideaFigures, lesson.formulaFigure, lesson.historyFigure, ...lesson.history.map((h) => h.figure)].filter((id) => id !== undefined);
     expect(Object.keys(lesson.worked).filter((id) => id in lesson.figures), 'un id sert à la fois à un schéma et à un cas pratique').toEqual([]);
     for (const id of figures) expect(lesson.figures[id](env).length, id).toBeGreaterThan(0);
     for (const id of Object.keys(lesson.figures)) for (const b of lesson.figures[id](env)) if (b.kind === 'drawing') expect(DRAWINGS[b.name], b.name).toBeDefined();

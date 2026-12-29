@@ -73,6 +73,8 @@ export interface HistoryEntry {
   /** L'année ou la date, telle qu'elle s'affiche. */
   date: string;
   source: { label: string; url: string };
+  /** Un dessin sous le texte : une entrée de `figures`. */
+  figure?: string;
   /** La période qui commence à ce repère : un intertitre dans la frise. */
   period?: Record<Locale, string>;
   texts: Record<Locale, { title: string; text: string }>;
@@ -96,6 +98,8 @@ export interface LessonModule {
   worked: Record<string, (env: Env) => Line[]>;
   /** Les réglages que le lecteur change sur place dans ces schémas, avec leur valeur de départ. */
   controls?: Record<string, number | string>;
+  /** Le dessin sous le problème de départ, dans l'Histoire. */
+  historyFigure?: string;
   /** Les repères historiques, du plus ancien au plus récent, dans chaque période s'il y en a. */
   history: HistoryEntry[];
   /** Le script Python affiché (python/lecons/*.py, exécuté en CI). Il correspond aux réglages par défaut. Sans lui, pas d'onglet Python. */

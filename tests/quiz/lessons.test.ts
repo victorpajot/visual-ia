@@ -38,7 +38,7 @@ describe('questions des leçons', () => {
     expect(checkQuiz(quiz)).toEqual([]);
     const lesson = lessons.find((l) => l.id === id)!;
     for (const question of quiz.questions) {
-      expect(lesson.ideaFigures, question.id).toContain(question.figure);
+      expect(Object.keys(lesson.figures), question.id).toContain(question.figure);
       expect(SOURCES, question.id).toContain(question.source);
     }
   });
