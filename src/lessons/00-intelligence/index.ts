@@ -29,7 +29,9 @@ export const lesson: LessonModule = {
       },
     ],
     word: ({ t }) => [{ kind: 'drawing', name: 'word', alt: t("Des éléments alignés ; l'un d'eux est choisi parmi les autres", "A row of items; one of them is chosen among the others") }],
-    measure: ({ t }) => [{ kind: 'drawing', name: 'measure', alt: t("Un disque pour Spearman, deux pour Cattell, sept pour Gardner", "One disc for Spearman, two for Cattell, seven for Gardner") }],
+    gfactor: ({ t }) => [{ kind: 'drawing', name: 'gfactor', alt: t("Quatre matières scolaires reliées à un seul disque, g, la capacité générale", "Four school subjects linked to a single disc, g, the general ability") }],
+    fluid: ({ t }) => [{ kind: 'drawing', name: 'fluid', alt: t("Deux disques : l'intelligence fluide, l'intelligence cristallisée", "Two discs: fluid intelligence, crystallized intelligence") }],
+    multiple: ({ t }) => [{ kind: 'drawing', name: 'multiple', alt: t("Sept disques, un par intelligence selon Gardner", "Seven discs, one per intelligence according to Gardner") }],
     animals: ({ t }) => [{ kind: 'drawing', name: 'animals', alt: t("Un arbre : grands singes et humains, éléphants, baleines et dauphins chez les vertébrés, poulpes chez les mollusques", "A tree: great apes and humans, elephants, whales and dolphins among vertebrates, octopuses among molluscs") }],
     group: ({ t }) => [{ kind: 'drawing', name: 'group', alt: t("Des réponses dispersées de part et d'autre de la vraie valeur ; la médiane en est tout près", "Answers scattered on both sides of the true value; the median is very close to it") }],
     learn: ({ t }) => [{ kind: 'drawing', name: 'learn', alt: t("Deux courbes atteignent le même niveau : l'une avec peu d'exemples, l'autre avec beaucoup", "Two curves reach the same level: one with few examples, the other with many") }],
@@ -90,6 +92,7 @@ export const lesson: LessonModule = {
     {
       date: '1904',
       source: S.spearman,
+      figure: 'gfactor',
       period: { fr: "Chez l'humain", en: "In humans" },
       texts: {
         fr: { title: "Une capacité commune : le facteur g", text: "Le psychologue Charles Spearman compare les résultats d'écoliers dans plusieurs matières. Ils varient ensemble : il en déduit une capacité générale, que les tests de QI cherchent à estimer." },
@@ -107,6 +110,7 @@ export const lesson: LessonModule = {
     {
       date: '1943',
       source: S.cattell,
+      figure: 'fluid',
       texts: {
         fr: { title: "Fluide ou cristallisée", text: "Raymond Cattell sépare deux intelligences. L'{{terme:intelligence fluide}} saisit des relations nouvelles, l'{{terme:intelligence cristallisée}} s'appuie sur des habitudes acquises dans un domaine." },
         en: { title: "Fluid or crystallized", text: "Raymond Cattell separates two kinds of intelligence. {{terme:Fluid intelligence}} perceives new relations, {{terme:crystallized intelligence}} relies on habits acquired in a field." },
@@ -115,10 +119,10 @@ export const lesson: LessonModule = {
     {
       date: '1983',
       source: S.gardner,
-      figure: 'measure',
+      figure: 'multiple',
       texts: {
-        fr: { title: "Les intelligences multiples", text: "Howard Gardner en propose sept, séparées : musicale, corporelle, sociale… L'idée est populaire, mais les tests la confirment peu : ces capacités varient souvent ensemble." },
-        en: { title: "Multiple intelligences", text: "Howard Gardner proposes seven separate ones: musical, bodily, social… The idea is popular, but tests give it little support: these abilities often vary together." },
+        fr: { title: "Les intelligences multiples", text: "Howard Gardner en propose sept, séparées les unes des autres. L'idée est populaire, mais les tests la confirment peu : ces capacités varient souvent ensemble." },
+        en: { title: "Multiple intelligences", text: "Howard Gardner proposes seven, separate from one another. The idea is popular, but tests give it little support: these abilities often vary together." },
       },
     },
     {
