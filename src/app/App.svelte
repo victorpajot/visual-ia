@@ -4,7 +4,7 @@
   import { parts, plan } from '../lessons/plan';
   import { route, navigate, routeUrl, HOME, LEXICON, METHOD, PART_PAGES, QUIZ } from './router.svelte';
   import { uiText } from './i18n.svelte';
-  import { tabsOf, TAB_KEYS } from './tabs';
+  import { FIRST_TAB, tabsOf, TAB_KEYS } from './tabs';
   import { lessonUi } from './ui.svelte';
   import { swipe } from './swipe';
   import Menu, { type MenuItem } from './Menu.svelte';
@@ -27,7 +27,7 @@
   let mainEl: HTMLElement;
 
   /** Change de leçon ; on arrive sur l'onglet demandé (le premier par défaut). */
-  function goLesson(lessonId: string, tab: Tab = 'concept') {
+  function goLesson(lessonId: string, tab: Tab = FIRST_TAB) {
     navigate({ lessonId });
     lessonUi.tab = tab;
   }
@@ -42,7 +42,7 @@
 
   // Les deux menus de l'en-tête : le chapitre (la leçon) et l'étape (l'onglet). Le menu Chapitre finit par le lexique.
   const tabs = $derived(lesson ? tabsOf(lesson) : []);
-  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : 'concept');
+  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : FIRST_TAB);
   const chapterItems = $derived<MenuItem[]>([
     { id: HOME, label: `⌂ ${t('home')}` },
     ...plan.flatMap((c) => [

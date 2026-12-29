@@ -5,10 +5,13 @@
 import type { LessonModule, Tab } from '../lessons/types';
 import { quizOf } from './quiz/content';
 
+/** L'onglet sur lequel s'ouvre une leçon : l'Histoire, avant l'Idée (Victor, 2026-12-29). */
+export const FIRST_TAB: Tab = 'history';
+
 export const TAB_KEYS = { concept: 'tabConcept', formula: 'tabFormula', practice: 'tabPractice', code: 'tabCode', history: 'tabHistory', quiz: 'tabQuiz' } as const;
 
 export function tabsOf(lesson: LessonModule): Tab[] {
-  return (['concept', 'formula', 'practice', 'code', 'history', 'quiz'] as Tab[]).filter((k) => (k === 'formula' ? !!lesson.texts.fr.formulaSection : k === 'code' ? !!lesson.python : k === 'quiz' ? !!quizOf(lesson.id) : true));
+  return (['history', 'concept', 'formula', 'practice', 'code', 'quiz'] as Tab[]).filter((k) => (k === 'formula' ? !!lesson.texts.fr.formulaSection : k === 'code' ? !!lesson.python : k === 'quiz' ? !!quizOf(lesson.id) : true));
 }
 
 /** L'onglet nommé par l'ancre de l'adresse (`#tab-practice`) : le bilan du quiz y renvoie comme source. */

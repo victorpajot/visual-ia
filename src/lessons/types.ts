@@ -10,7 +10,7 @@ import type { Block, Env, Line } from './blocks';
 export type Locale = 'fr' | 'en';
 export const LOCALES: Locale[] = ['fr', 'en'];
 
-/** Les onglets d'une leçon : Idée, Formule (si utile), Cas pratiques, Python, Histoire, puis Quiz (optionnel). */
+/** Les onglets d'une leçon : Histoire, Idée, Formule (si utile), Cas pratiques, Python, puis Quiz (optionnel). */
 export type Tab = 'concept' | 'formula' | 'practice' | 'code' | 'history' | 'quiz';
 
 interface ParamBase {
@@ -62,7 +62,7 @@ export interface LessonTexts {
   code?: string;
   /** La démo, dernier des cas pratiques : le lecteur modifie l'exemple librement. */
   demo: { title: string; text: string };
-  /** L'onglet Histoire, autour des repères : le problème que l'on cherchait à résoudre, puis ce qui restait bloqué. */
+  /** L'onglet Histoire, le premier : il se comprend sans avoir lu l'Idée. Autour des repères : le problème que l'on cherchait à résoudre, puis ce qui restait bloqué. */
   history: { problem: string; open: string };
   /** Libellés des réglages, par id ; `<id>.<option>` pour le libellé d'une option. */
   params: Record<string, string>;

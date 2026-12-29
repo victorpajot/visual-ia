@@ -7,6 +7,7 @@
    * {{note:…}} : une précision cachée derrière un astérisque cliquable, pour alléger la lecture.
    * `inline` : des <span> au lieu de <p>, pour un texte d'un seul paragraphe (légende, étiquette).
    */
+  import { FIRST_TAB } from './tabs';
   import { typo } from './typo';
   import { COLORS } from './proseText';
   import { lessonUi } from './ui.svelte';
@@ -30,7 +31,7 @@
   function follow(event: MouseEvent, href: string) {
     event.preventDefault();
     history.pushState(null, '', href);
-    lessonUi.tab = 'concept';
+    lessonUi.tab = FIRST_TAB;
     dispatchEvent(new PopStateEvent('popstate'));
     scrollTo(0, 0);
   }
