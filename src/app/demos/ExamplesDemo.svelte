@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * Leçon 0 : une image à peindre, que deux programmes regardent. Celui à règles (leçon 1) ne change jamais ;
+   * Leçon 1 : une image à peindre, que deux programmes regardent. Celui à règles ne change jamais ;
    * celui à exemples apprend deux objets, A et B, que le lecteur lui montre.
    */
   import { differences, nearest, type Example } from '../../engine/examples';

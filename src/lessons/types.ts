@@ -43,7 +43,9 @@ export interface PracticeCase {
   /** Une phrase, au plus deux. */
   text?: string;
   /** Le pas à pas chiffré : une entrée de `worked`, ou un schéma de `figures`. */
-  worked: string;
+  worked?: string;
+  /** À la place du pas à pas : une démo de `CASE_DEMOS` (src/app/demos), quand le lecteur doit manipuler avant le cas suivant. */
+  demo?: string;
 }
 
 export interface FormulaSection {
@@ -58,6 +60,8 @@ export interface LessonTexts {
   ideaIntro?: string;
   /** L'idée : une info par puce. Premier paragraphe en **gras** (la phrase clé), puis deux phrases au plus, sans chiffre. */
   ideas: string[];
+  /** Sous les puces de l'idée : ce que la leçon change pour la suite du parcours. */
+  ideaOutro?: string;
   cases: PracticeCase[];
   formulaSection?: FormulaSection;
   /** Comment le script Python traduit l'idée : un court paragraphe par étape du script. Absent si la leçon n'a pas de script. */

@@ -468,43 +468,6 @@ QUESTIONS = [
         "An IQ places a person relative to the population: 100 is the average.",
         "IQ is not a number of right answers: it is a position in the population, whose average is set at 100. About 95% of people are between 70 and 130. The test is the most widely used measure in humans, but it leaves out creativity, wisdom and practical sense.",
     )),
-    ask("exemples", 2, "practice", "learn", (
-        "Le programme à exemples garde une image de Croix et une de Cadre. Une nouvelle image diffère de Croix par 12 pixels, et de Cadre par 28.",
-        [
-            "Il donne le nom Croix à cette image.",
-            "Croix est l'exemple le plus proche.",
-            "Il répond sans que l'image soit identique à un exemple.",
-            "Avec 12 pixels des deux côtés, il hésiterait.",
-        ],
-        [
-            "Il donne le nom Cadre à cette image.",
-            "Cadre est l'exemple le plus proche.",
-            "Il attend une image identique à un exemple pour répondre.",
-            "Avec 12 pixels des deux côtés, il répondrait Croix.",
-            "Il donne le nom Ball à cette image.",
-            "Il additionne les 12 et les 28 pixels avant de choisir un nom.",
-        ],
-        "Le programme à exemples donne le nom de l'exemple qui a le moins de pixels différents.",
-        "Ce programme compte les pixels qui diffèrent de chaque exemple, puis prend le nom du plus proche. Ici, 12 est plus petit que 28 : il répond Croix, même si l'image n'est identique à aucun exemple. À égalité entre deux noms, rien ne les départage et il hésite.",
-    ), (
-        "The program with examples keeps one image of Cross and one of Frame. A new image differs from Cross by 12 pixels, and from Frame by 28.",
-        [
-            "It gives the name Cross to this image.",
-            "Cross is the closest example.",
-            "It answers although the image matches no example.",
-            "With 12 pixels on both sides, it would hesitate.",
-        ],
-        [
-            "It gives the name Frame to this image.",
-            "Frame is the closest example.",
-            "It waits for an image that matches an example.",
-            "With 12 pixels on both sides, it would answer Cross.",
-            "It gives the name Ball to this image.",
-            "It adds up the 12 and the 28 pixels before it picks a name.",
-        ],
-        "The program with examples gives the name of the example with the fewest different pixels.",
-        "This program counts the pixels that differ from each example, then takes the name of the closest one. Here, 12 is smaller than 28: it answers Cross, even though the image is identical to no example. When two names are tied, nothing separates them and it hesitates.",
-    )),
     ask("comparer", 3, "concept", "learn", (
         "Deux programmes partent sans rien savoir et apprennent la même tâche nouvelle. Au même score, le premier a eu besoin de 10 exemples, le second de 10 000.",
         [

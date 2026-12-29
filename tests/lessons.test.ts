@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, test, vi } from 'vitest';
 // Les dessins lisent l'adresse de la page pour connaître l'onglet : il n'y en a pas ici.
 vi.hoisted(() => { (globalThis as { location?: unknown }).location ??= { hash: '', pathname: '/' }; });
-import { DEMOS } from '../src/app/demos';
+import { CASE_DEMOS, DEMOS } from '../src/app/demos';
 import { DRAWINGS } from '../src/app/figures/drawings';
 import { plainText } from '../src/app/proseText';
 import { FIRST_TAB, tabsOf } from '../src/app/tabs';
@@ -52,7 +52,10 @@ describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
     expect(Object.keys(lesson.worked).filter((id) => id in lesson.figures), 'un id sert à la fois à un schéma et à un cas pratique').toEqual([]);
     for (const id of figures) expect(lesson.figures[id](env).length, id).toBeGreaterThan(0);
     for (const id of Object.keys(lesson.figures)) for (const b of lesson.figures[id](env)) if (b.kind === 'drawing') expect(DRAWINGS[b.name], b.name).toBeDefined();
-    for (const c of lesson.texts[locale].cases) expect((lesson.worked[c.worked] ?? lesson.figures[c.worked])(env).length, c.worked).toBeGreaterThan(0);
+    for (const c of lesson.texts[locale].cases) {
+      if (c.demo) expect(CASE_DEMOS[c.demo], c.demo).toBeDefined();
+      else expect((lesson.worked[c.worked!] ?? lesson.figures[c.worked!])(env).length, c.worked).toBeGreaterThan(0);
+    }
   });
 
   test('une démo, des mots au lexique, des repères sourcés', () => {
