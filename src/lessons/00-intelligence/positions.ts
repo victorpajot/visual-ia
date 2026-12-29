@@ -11,7 +11,7 @@ export const SOURCES = {
   etymology: { label: 'Online Etymology Dictionary', url: 'https://www.etymonline.com/word/intelligence' },
   spearman: { label: 'Spearman, 1904', url: 'https://psychclassics.yorku.ca/Spearman/chap5.htm' },
   binet: { label: 'Binet, 1905', url: 'https://psychclassics.yorku.ca/Binet/binet1.htm' },
-  cattell: { label: 'Brown, 2016, on Cattell and Hebb', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5156710/' },
+  cattell: { label: 'Brown, 2016', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5156710/' },
   gardner: { label: 'Wikipedia, Theory of multiple intelligences', url: 'https://en.wikipedia.org/wiki/Theory_of_multiple_intelligences' },
   neisser: { label: 'Neisser et al., 1996', url: 'https://webspace.ship.edu/cgboer/iku.html' },
   goodall: { label: 'History, Jane Goodall observes a chimpanzee making and using tools', url: 'https://www.history.com/this-day-in-history/november-4/jane-goodall-observes-a-chimpanzee-making-and-using-tools' },

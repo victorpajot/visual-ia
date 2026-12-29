@@ -110,6 +110,8 @@
       <div class="prose calls"><Prose text={tx.code ?? ''} /></div>
       <CodeView source={lesson.python.source} file={lesson.python.file} {locale} />
     {:else if tab === 'history'}
+      <!-- Le titre entier : l'en-tête le coupe sur un téléphone. -->
+      <h1>{typo(tx.title)}</h1>
       <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} /></section>
       <HistoryList entries={lesson.history} {locale} />
       <section class="story"><h3>{t('historyOpen')}</h3><Prose text={tx.history.open} /></section>
@@ -168,6 +170,7 @@
   .case h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.1rem; }
   .num { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; border: 1px solid var(--ciel); color: var(--ciel); font: 700 0.85rem var(--font-mono); flex: none; }
 
+  h1 { margin: 0; font-size: 1.7rem; line-height: 1.2; text-wrap: balance; }
   .story { max-width: 68ch; }
   .story h3 { margin: 0 0 8px; font-size: 1.1rem; }
   .story :global(p:last-child) { margin-bottom: 0; }
