@@ -97,7 +97,7 @@
     {
       "id": "intelligence-mesure",
       "level": 1,
-      "source": "concept",
+      "source": "history",
       "figure": "measure",
       "texts": {
         "fr": {
@@ -189,7 +189,7 @@
     {
       "id": "intelligence-fluide",
       "level": 1,
-      "source": "concept",
+      "source": "history",
       "figure": "measure",
       "texts": {
         "fr": {
@@ -281,7 +281,7 @@
     {
       "id": "intelligence-animaux",
       "level": 2,
-      "source": "concept",
+      "source": "history",
       "figure": "animals",
       "texts": {
         "fr": {
@@ -373,7 +373,7 @@
     {
       "id": "intelligence-groupe",
       "level": 2,
-      "source": "concept",
+      "source": "history",
       "figure": "group",
       "texts": {
         "fr": {
@@ -465,7 +465,7 @@
     {
       "id": "intelligence-reussir",
       "level": 2,
-      "source": "concept",
+      "source": "history",
       "figure": "learn",
       "texts": {
         "fr": {
@@ -557,7 +557,7 @@
     {
       "id": "intelligence-chollet",
       "level": 1,
-      "source": "concept",
+      "source": "history",
       "figure": "learn",
       "texts": {
         "fr": {
@@ -741,7 +741,7 @@
     {
       "id": "intelligence-searle",
       "level": 2,
-      "source": "concept",
+      "source": "history",
       "figure": "room",
       "texts": {
         "fr": {
@@ -833,7 +833,7 @@
     {
       "id": "intelligence-agi",
       "level": 1,
-      "source": "concept",
+      "source": "history",
       "figure": "agi",
       "texts": {
         "fr": {
@@ -1015,94 +1015,94 @@
       }
     },
     {
-      "id": "intelligence-regles",
+      "id": "intelligence-qi",
       "level": 2,
-      "source": "practice",
-      "figure": "learn",
+      "source": "concept",
+      "figure": "iq",
       "texts": {
         "fr": {
-          "context": "Le programme à règles reconnaît Ball et Crate. On lui donne maintenant des images de Croix et de Cadre.",
+          "context": "Une personne obtient un QI de 100 à un test récent.",
           "prompts": [
             "Laquelle de ces affirmations est vraie ?",
             "Une seule de ces affirmations est juste. Laquelle ?"
           ],
           "answers": [
-            "Il peut répondre Ball devant une croix.",
-            "Lui montrer dix croix ne change pas ses réponses.",
-            "Un humain devrait lui écrire de nouvelles règles.",
-            "Il reste capable de reconnaître Ball et Crate."
+            "Son résultat est dans la moyenne.",
+            "Le score la situe par rapport à la population.",
+            "Le test ne dit rien de sa créativité.",
+            "La plupart des gens ont un score entre 70 et 130."
           ],
           "decoys": [
-            "Il répond Croix après avoir vu un exemple.",
-            "Lui montrer dix croix finit par changer ses règles.",
-            "Il écrit lui-même la règle qui lui manquait pour répondre.",
-            "Il oublie Ball et Crate aussitôt.",
-            "Il remarque tout seul que la tâche demandée a changé.",
-            "Il compare chaque croix à une image de Ball."
+            "Elle a répondu juste à toutes les questions du test.",
+            "Le score compte ses bonnes réponses.",
+            "Le test mesure aussi sa sagesse et sa créativité.",
+            "La moitié des gens ont un score au-dessus de 130.",
+            "Le score se compare à celui d'un poulpe.",
+            "Le test prédit le métier qu'elle fera plus tard."
           ],
           "reverse": {
             "prompts": [
               "Laquelle de ces affirmations est fausse ?"
             ],
             "truths": [
-              "Il peut répondre Ball devant une croix.",
-              "Lui montrer dix croix ne change pas ses réponses.",
-              "Un humain devrait lui écrire de nouvelles règles.",
-              "Il reste capable de reconnaître Ball et Crate."
+              "Son résultat est dans la moyenne.",
+              "Le score la situe par rapport à la population.",
+              "Le test ne dit rien de sa créativité.",
+              "La plupart des gens ont un score entre 70 et 130."
             ],
             "falsehoods": [
-              "Il répond Croix après avoir vu un exemple.",
-              "Lui montrer dix croix finit par changer ses règles.",
-              "Il écrit lui-même la règle qui lui manquait pour répondre.",
-              "Il oublie Ball et Crate aussitôt.",
-              "Il remarque tout seul que la tâche demandée a changé.",
-              "Il compare chaque croix à une image de Ball."
+              "Elle a répondu juste à toutes les questions du test.",
+              "Le score compte ses bonnes réponses.",
+              "Le test mesure aussi sa sagesse et sa créativité.",
+              "La moitié des gens ont un score au-dessus de 130.",
+              "Le score se compare à celui d'un poulpe.",
+              "Le test prédit le métier qu'elle fera plus tard."
             ]
           },
-          "card": "Un programme aux règles fixes ne change pas quand on lui montre des exemples.",
-          "explanation": "Les règles de ce programme ne parlent que de Ball et Crate. Devant une croix, il les applique telles quelles : le centre est clair et le coin sombre, donc il répond Ball. Aucun exemple ne modifie ses règles ; pour la tâche nouvelle, un humain devrait en écrire d'autres."
+          "card": "Un QI situe une personne par rapport à la population : 100 est la moyenne.",
+          "explanation": "Le QI n'est pas un nombre de bonnes réponses : c'est une position dans la population, dont la moyenne est fixée à 100. Environ 95 % des gens se trouvent entre 70 et 130. Le test est la mesure la plus employée chez l'humain, mais il laisse de côté la créativité, la sagesse et le sens pratique."
         },
         "en": {
-          "context": "The program with rules recognizes Ball and Crate. We now give it images of Cross and Frame.",
+          "context": "Someone gets an IQ of 100 on a recent test.",
           "prompts": [
             "Which of these statements is true?",
             "Only one of these statements is right. Which one?"
           ],
           "answers": [
-            "It can answer Ball when it gets a cross.",
-            "Showing it ten crosses does not change its answers.",
-            "A human would have to write new rules for it.",
-            "It can still recognize Ball and Crate."
+            "Their result is the average one.",
+            "The score places them relative to the population.",
+            "The test says nothing about their creativity.",
+            "Most people have a score between 70 and 130."
           ],
           "decoys": [
-            "It answers Cross after seeing one example.",
-            "Showing it ten crosses ends up changing its rules.",
-            "It writes by itself the rule that was missing to answer.",
-            "It forgets Ball and Crate when it sees the crosses.",
-            "It notices that the task changed.",
-            "It refuses to answer for a cross."
+            "They gave the right answer to every question of the test.",
+            "The score is the number of their right answers to the test.",
+            "The test also measures their wisdom.",
+            "Half of all people have a score above 130.",
+            "The score can be compared with that of an octopus.",
+            "The test predicts the job they will have."
           ],
           "reverse": {
             "prompts": [
               "Which of these statements is false?"
             ],
             "truths": [
-              "It can answer Ball when it gets a cross.",
-              "Showing it ten crosses does not change its answers.",
-              "A human would have to write new rules for it.",
-              "It can still recognize Ball and Crate."
+              "Their result is the average one.",
+              "The score places them relative to the population.",
+              "The test says nothing about their creativity.",
+              "Most people have a score between 70 and 130."
             ],
             "falsehoods": [
-              "It answers Cross after seeing one example.",
-              "Showing it ten crosses ends up changing its rules.",
-              "It writes by itself the rule that was missing to answer.",
-              "It forgets Ball and Crate when it sees the crosses.",
-              "It notices that the task changed.",
-              "It refuses to answer for a cross."
+              "They gave the right answer to every question of the test.",
+              "The score is the number of their right answers to the test.",
+              "The test also measures their wisdom.",
+              "Half of all people have a score above 130.",
+              "The score can be compared with that of an octopus.",
+              "The test predicts the job they will have."
             ]
           },
-          "card": "A program with fixed rules does not change when it is shown examples.",
-          "explanation": "The rules of this program only speak of Ball and Crate. Facing a cross, it applies them as they are: the center is light and the corner dark, so it answers Ball. No example changes its rules; for the new task, a human would have to write others."
+          "card": "An IQ places a person relative to the population: 100 is the average.",
+          "explanation": "IQ is not a number of right answers: it is a position in the population, whose average is set at 100. About 95% of people are between 70 and 130. The test is the most widely used measure in humans, but it leaves out creativity, wisdom and practical sense."
         }
       }
     },
@@ -1294,7 +1294,7 @@
       "id": "intelligence-annonce",
       "level": 3,
       "source": "concept",
-      "figure": "agi",
+      "figure": "benchmark",
       "texts": {
         "fr": {
           "context": "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",

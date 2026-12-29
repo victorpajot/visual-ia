@@ -61,7 +61,7 @@ QUESTIONS = [
         "No definition is accepted by everyone: they look at success, at learning, or at understanding.",
         "There are dozens of definitions of intelligence, and none is accepted by everyone. Some look at what is achieved, others at how something new is learned, others at understanding. Facing “this program is intelligent”, the right question is therefore: according to which definition?",
     )),
-    ask("mesure", 1, "concept", "measure", (
+    ask("mesure", 1, "history", "measure", (
         "Spearman, Cattell et Gardner décrivent l'intelligence humaine chacun à sa façon.",
         [
             "Spearman trouve une capacité générale.",
@@ -98,7 +98,7 @@ QUESTIONS = [
         "One general ability for Spearman, two for Cattell, seven for Gardner.",
         "Spearman notices that results vary together and deduces a general ability. Cattell separates the fluid one from the crystallized one. Gardner proposes seven, but tests give little support to this separation. These tests leave out creativity, wisdom and practical sense.",
     )),
-    ask("fluide", 1, "concept", "measure", (
+    ask("fluide", 1, "history", "measure", (
         "Raymond Cattell distingue l'intelligence fluide et l'intelligence cristallisée.",
         [
             "La fluide sert devant l'inédit.",
@@ -135,7 +135,7 @@ QUESTIONS = [
         "Crystallized: what has been built up. Fluid: reasoning about a new problem.",
         "Crystallized intelligence gathers the knowledge and habits acquired with experience. Fluid intelligence is used to reason about a new problem, which this knowledge is not enough to solve. The two complete each other, and having one does not ensure having the other.",
     )),
-    ask("animaux", 2, "concept", "animals", (
+    ask("animaux", 2, "history", "animals", (
         "Un insecte répond toujours de la même façon à un signal. Un poulpe essaie plusieurs gestes, puis ouvre un bocal qu'il n'avait jamais vu.",
         [
             "Le poulpe montre une forme d'adaptation.",
@@ -172,7 +172,7 @@ QUESTIONS = [
         "A reflex gives the same response again; adaptation looks for another one when the situation changes.",
         "The insect in this example gives a fixed response: it is enough as long as the situation does not change. The octopus meets a new object and looks for a response it did not have: this is a form of adaptation, without a language or a human brain.",
     )),
-    ask("groupe", 2, "concept", "group", (
+    ask("groupe", 2, "history", "group", (
         "Vingt personnes estiment le nombre de billes d'un bocal.",
         [
             "La médiane des estimations est souvent proche.",
@@ -209,7 +209,7 @@ QUESTIONS = [
         "The median of answers given separately is often a good estimate.",
         "Errors go both ways: the median, with as many answers above as below, often falls close to the true value, as with the ox of Galton. This requires answers given separately. When everyone sees those of the others, the answers become more alike without becoming more accurate.",
     )),
-    ask("reussir", 2, "concept", "learn", (
+    ask("reussir", 2, "history", "learn", (
         "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu.",
         [
             "Il répond à la définition de Minsky.",
@@ -246,7 +246,7 @@ QUESTIONS = [
         "Succeeding at a hard task does not say whether one could learn another.",
         "Beating a champion requires intelligence from a human: in the sense of Minsky, the task is done. Legg and Hutter ask for goals reached in many situations, and Chollet looks at learning something new: for them, a program limited to chess does not fit.",
     )),
-    ask("chollet", 1, "concept", "learn", (
+    ask("chollet", 1, "history", "learn", (
         "Chollet propose de juger un programme sur sa façon d'apprendre.",
         [
             "Sa mesure propose au programme une tâche nouvelle.",
@@ -320,7 +320,7 @@ QUESTIONS = [
         "Turing replaces “can machines think?” with a test that can be observed.",
         "Turing finds the question “can machines think?” too vague, and replaces it with a test. The interrogator only sees written answers, without knowing how the machine produces them or how it learned. The result counts, with the human as the reference.",
     )),
-    ask("searle", 2, "concept", "room", (
+    ask("searle", 2, "history", "room", (
         "Dans la chambre chinoise, une personne répond en chinois grâce à un livre de règles.",
         [
             "Vues du dehors, ses réponses sont justes.",
@@ -357,7 +357,7 @@ QUESTIONS = [
         "Searle: following rules and answering well does not prove understanding.",
         "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything. Others reply that the understanding would be that of the whole system.",
     )),
-    ask("agi", 1, "concept", "agi", (
+    ask("agi", 1, "history", "agi", (
         "Une entreprise annonce qu'elle est proche de l'AGI.",
         [
             "Il faut demander sa définition du mot.",
@@ -431,42 +431,42 @@ QUESTIONS = [
         "Knowing a lot, reasoning soundly and choosing a good goal are three things that differ from intelligence.",
         "Knowing every setting is erudition: it helps, without ensuring that the cause of a new case is found. Rationality means trusting the facts, for example by running a test. Wisdom is about the goal itself: is this shot worth these hours of computing?",
     )),
-    ask("regles", 2, "practice", "learn", (
-        "Le programme à règles reconnaît Ball et Crate. On lui donne maintenant des images de Croix et de Cadre.",
+    ask("qi", 2, "concept", "iq", (
+        "Une personne obtient un QI de 100 à un test récent.",
         [
-            "Il peut répondre Ball devant une croix.",
-            "Lui montrer dix croix ne change pas ses réponses.",
-            "Un humain devrait lui écrire de nouvelles règles.",
-            "Il reste capable de reconnaître Ball et Crate.",
+            "Son résultat est dans la moyenne.",
+            "Le score la situe par rapport à la population.",
+            "Le test ne dit rien de sa créativité.",
+            "La plupart des gens ont un score entre 70 et 130.",
         ],
         [
-            "Il répond Croix après avoir vu un exemple.",
-            "Lui montrer dix croix finit par changer ses règles.",
-            "Il écrit lui-même la règle qui lui manquait pour répondre.",
-            "Il oublie Ball et Crate aussitôt.",
-            "Il remarque tout seul que la tâche demandée a changé.",
-            "Il compare chaque croix à une image de Ball.",
+            "Elle a répondu juste à toutes les questions du test.",
+            "Le score compte ses bonnes réponses.",
+            "Le test mesure aussi sa sagesse et sa créativité.",
+            "La moitié des gens ont un score au-dessus de 130.",
+            "Le score se compare à celui d'un poulpe.",
+            "Le test prédit le métier qu'elle fera plus tard.",
         ],
-        "Un programme aux règles fixes ne change pas quand on lui montre des exemples.",
-        "Les règles de ce programme ne parlent que de Ball et Crate. Devant une croix, il les applique telles quelles : le centre est clair et le coin sombre, donc il répond Ball. Aucun exemple ne modifie ses règles ; pour la tâche nouvelle, un humain devrait en écrire d'autres.",
+        "Un QI situe une personne par rapport à la population : 100 est la moyenne.",
+        "Le QI n'est pas un nombre de bonnes réponses : c'est une position dans la population, dont la moyenne est fixée à 100. Environ 95 % des gens se trouvent entre 70 et 130. Le test est la mesure la plus employée chez l'humain, mais il laisse de côté la créativité, la sagesse et le sens pratique.",
     ), (
-        "The program with rules recognizes Ball and Crate. We now give it images of Cross and Frame.",
+        "Someone gets an IQ of 100 on a recent test.",
         [
-            "It can answer Ball when it gets a cross.",
-            "Showing it ten crosses does not change its answers.",
-            "A human would have to write new rules for it.",
-            "It can still recognize Ball and Crate.",
+            "Their result is the average one.",
+            "The score places them relative to the population.",
+            "The test says nothing about their creativity.",
+            "Most people have a score between 70 and 130.",
         ],
         [
-            "It answers Cross after seeing one example.",
-            "Showing it ten crosses ends up changing its rules.",
-            "It writes by itself the rule that was missing to answer.",
-            "It forgets Ball and Crate when it sees the crosses.",
-            "It notices that the task changed.",
-            "It refuses to answer for a cross.",
+            "They gave the right answer to every question of the test.",
+            "The score is the number of their right answers to the test.",
+            "The test also measures their wisdom.",
+            "Half of all people have a score above 130.",
+            "The score can be compared with that of an octopus.",
+            "The test predicts the job they will have.",
         ],
-        "A program with fixed rules does not change when it is shown examples.",
-        "The rules of this program only speak of Ball and Crate. Facing a cross, it applies them as they are: the center is light and the corner dark, so it answers Ball. No example changes its rules; for the new task, a human would have to write others.",
+        "An IQ places a person relative to the population: 100 is the average.",
+        "IQ is not a number of right answers: it is a position in the population, whose average is set at 100. About 95% of people are between 70 and 130. The test is the most widely used measure in humans, but it leaves out creativity, wisdom and practical sense.",
     )),
     ask("exemples", 2, "practice", "learn", (
         "Le programme à exemples garde une image de Croix et une de Cadre. Une nouvelle image diffère de Croix par 12 pixels, et de Cadre par 28.",
@@ -542,7 +542,7 @@ QUESTIONS = [
         "With the same score and the same starting knowledge, the one that needed fewer examples adapts better.",
         "Both programs succeed equally well: Minsky, who looks at the task that is done, does not separate them. Chollet takes into account the examples needed. As they both start without knowing anything, the one that needed 10 examples adapted better than the other.",
     )),
-    ask("annonce", 3, "concept", "agi", (
+    ask("annonce", 3, "concept", "benchmark", (
         "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",
         [
             "L'annonce juge le programme sur une tâche.",

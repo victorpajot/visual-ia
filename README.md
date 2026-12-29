@@ -75,8 +75,8 @@ Les images (`public/home/*.webp`) sont dessinées par `tools/home-images/draw.py
 
 Onglets : Histoire, Idée, Formule (si utile), Cas pratiques, Python, puis le quiz.
 
-- Histoire : lue en premier, elle se comprend sans l'Idée. Elle donne le problème de départ, les repères (qui, quand, chaque date avec sa source), puis ce qui restait bloqué, que la leçon suivante reprend.
-- Idée : 2 à 4 puces, une phrase clé en gras puis deux phrases au plus, aucun chiffre, un schéma sous chaque puce. La leçon 0 fait exception : sept questions et une carte finale, trois phrases au plus, avec leurs sources (`ideaSources`).
+- Histoire : lue en premier, elle se comprend sans l'Idée. Elle donne le problème de départ, les repères (qui, quand, chaque date avec sa source), puis ce qui restait bloqué, que la leçon suivante reprend. Un repère peut porter un dessin (`figure`). L'Idée ne raconte pas de nouveau l'Histoire : elle donne ce qu'il faut retenir aujourd'hui.
+- Idée : 2 à 4 puces, une phrase clé en gras puis deux phrases au plus, aucun chiffre, un schéma sous chaque puce.
 - Cas pratiques : pas à pas, une ligne nommée par valeur, un dessin par ligne, petites valeurs entières. Le dernier cas est la démo : le lecteur modifie l'exemple librement, sans refaire un cas précédent.
 - Python : absent si la leçon n'a rien à calculer (leçon 0). Sinon, le code le plus proche du concept, des noms explicites, tout en anglais.
 - Une couleur par notion, la même dans les textes et les schémas (`src/app/theme.css`), jamais dans le code.

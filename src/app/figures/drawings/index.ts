@@ -3,7 +3,10 @@ import type { Component } from 'svelte';
 import type { Locale } from '../../../lessons/types';
 import Agi from './Agi.svelte';
 import Animals from './Animals.svelte';
+import Benchmark from './Benchmark.svelte';
+import Cylinder from './Cylinder.svelte';
 import Group from './Group.svelte';
+import Iq from './Iq.svelte';
 import Jury from './Jury.svelte';
 import Learn from './Learn.svelte';
 import Measure from './Measure.svelte';
@@ -13,4 +16,4 @@ import Word from './Word.svelte';
 
 export type Drawing = Component<{ locale: Locale; ui: Record<string, number | string>; alt: string }>;
 
-export const DRAWINGS: Record<string, Drawing> = { word: Word, measure: Measure, animals: Animals, group: Group, learn: Learn, room: Room, agi: Agi, map: PositionMap, jury: Jury };
+export const DRAWINGS: Record<string, Drawing> = { word: Word, measure: Measure, animals: Animals, group: Group, learn: Learn, room: Room, agi: Agi, map: PositionMap, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury };

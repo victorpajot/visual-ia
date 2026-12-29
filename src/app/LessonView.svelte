@@ -41,6 +41,7 @@
   const ideaFigs = $derived(lesson.ideaFigures.map((id) => figureOf(lesson, id)));
   const caseFigs = $derived(tx.cases.map((c) => figureOf(lesson, c.worked)));
   const formulaFig = $derived(figureOf(lesson, lesson.formulaFigure));
+  const historyFig = $derived(figureOf(lesson, lesson.historyFigure));
   const words = $derived(lesson.lexicon.map(findEntry).filter((e) => !!e));
   function openLexicon(ev: MouseEvent, id: string) {
     ev.preventDefault();
@@ -112,8 +113,8 @@
     {:else if tab === 'history'}
       <!-- Le titre entier : l'en-tête le coupe sur un téléphone. -->
       <h1>{typo(tx.title)}</h1>
-      <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} /></section>
-      <HistoryList entries={lesson.history} {locale} />
+      <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} />{#if historyFig}{@render figure(historyFig, true)}{/if}</section>
+      <HistoryList {lesson} {locale} />
       <section class="story"><h3>{t('historyOpen')}</h3><Prose text={tx.history.open} /></section>
     {:else if tab === 'quiz'}
       <QuizTab lessonId={lesson.id} {locale} />
