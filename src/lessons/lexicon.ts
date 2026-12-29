@@ -16,6 +16,27 @@ export interface LexiconEntry {
 
 export const lexicon: LexiconEntry[] = [
   {
+    id: 'intelligence',
+    texts: {
+      fr: { term: 'intelligence', what: "Aucune définition n'est admise par tous. En IA, deux visions reviennent : réussir une tâche qui demanderait de l'intelligence à un humain, ou apprendre vite à réussir une tâche nouvelle.", prod: "Deux façons de juger un candidat : sa bande démo, ou le temps qu'il met à être autonome sur un logiciel qu'il ne connaît pas." },
+      en: { term: 'intelligence', what: 'No definition is accepted by everyone. In AI, two visions keep coming back: succeeding at a task that would require intelligence from a human, or quickly learning to succeed at a new task.', prod: 'Two ways to judge a candidate: their demo reel, or the time they need to work on their own in software they do not know.' },
+    },
+  },
+  {
+    id: 'skill',
+    texts: {
+      fr: { term: 'compétence', what: "Ce qu'un système réussit sur une tâche donnée, quelle que soit la façon dont il y est arrivé.", prod: 'Savoir éclairer un plan dans Maya.' },
+      en: { term: 'skill', what: 'What a system succeeds at on a given task, however it got there.', prod: 'Knowing how to light a shot in Maya.' },
+    },
+  },
+  {
+    id: 'adaptation',
+    texts: {
+      fr: { term: 'adaptation', what: "Réussir une tâche que l'on n'a pas préparée. Elle se juge au nombre d'exemples nécessaires, et à ce que le système savait déjà.", prod: "Passer de Maya à Houdini : ce qui compte est le temps qu'il faut pour être autonome, et l'expérience déjà acquise." },
+      en: { term: 'adaptation', what: 'Succeeding at a task one has not prepared for. It is judged by the number of examples needed, and by what the system already knew.', prod: 'Moving from Maya to Houdini: what matters is the time needed to work on your own, and the experience you already had.' },
+    },
+  },
+  {
     id: 'pixel',
     color: 'ciel',
     api: 'image[row, column]',

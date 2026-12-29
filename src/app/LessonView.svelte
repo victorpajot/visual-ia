@@ -103,8 +103,8 @@
           <Demo {locale} {values} />
         </section>
       {/if}
-    {:else if tab === 'code'}
-      <div class="prose calls"><Prose text={tx.code} /></div>
+    {:else if tab === 'code' && lesson.python}
+      <div class="prose calls"><Prose text={tx.code ?? ''} /></div>
       <CodeView source={lesson.python.source} file={lesson.python.file} {locale} />
     {:else if tab === 'history'}
       <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} /></section>

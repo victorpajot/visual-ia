@@ -1,6 +1,6 @@
 /**
- * Les onglets d'une leçon, dans l'ordre pédagogique. « Formule » n'existe que pour les leçons qui en ont
- * une, « Quiz » que pour celles dont les questions sont écrites (src/quiz/content).
+ * Les onglets d'une leçon, dans l'ordre pédagogique. « Formule » et « Python » n'existent que pour les leçons qui en ont
+ * un, « Quiz » que pour celles dont les questions sont écrites (src/quiz/content).
  */
 import type { LessonModule, Tab } from '../lessons/types';
 import { quizOf } from './quiz/content';
@@ -8,7 +8,7 @@ import { quizOf } from './quiz/content';
 export const TAB_KEYS = { concept: 'tabConcept', formula: 'tabFormula', practice: 'tabPractice', code: 'tabCode', history: 'tabHistory', quiz: 'tabQuiz' } as const;
 
 export function tabsOf(lesson: LessonModule): Tab[] {
-  return (['concept', 'formula', 'practice', 'code', 'history', 'quiz'] as Tab[]).filter((k) => (k === 'formula' ? !!lesson.texts.fr.formulaSection : k === 'quiz' ? !!quizOf(lesson.id) : true));
+  return (['concept', 'formula', 'practice', 'code', 'history', 'quiz'] as Tab[]).filter((k) => (k === 'formula' ? !!lesson.texts.fr.formulaSection : k === 'code' ? !!lesson.python : k === 'quiz' ? !!quizOf(lesson.id) : true));
 }
 
 /** L'onglet nommé par l'ancre de l'adresse (`#tab-practice`) : le bilan du quiz y renvoie comme source. */

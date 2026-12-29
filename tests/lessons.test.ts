@@ -10,9 +10,9 @@ import { planEntries } from '../src/lessons/plan';
 import { lessons } from '../src/lessons/registry';
 import { defaultValues, LOCALES } from '../src/lessons/types';
 
-test('le sommaire compte 32 leçons, et chaque leçon prête y a sa place', () => {
-  expect(planEntries).toHaveLength(32);
-  for (const lesson of lessons) expect(planEntries[lesson.order - 1].lesson).toBe(lesson);
+test('le sommaire compte 33 leçons, de 0 à 32, et chaque leçon prête y a sa place', () => {
+  expect(planEntries).toHaveLength(33);
+  for (const lesson of lessons) expect(planEntries[lesson.order].lesson).toBe(lesson);
 });
 
 test('le titre d’une leçon est celui du sommaire', () => {
@@ -50,14 +50,21 @@ describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
     for (const id of lesson.lexicon) expect(findEntry(id), id).toBeDefined();
     expect(lesson.history.length).toBeGreaterThan(0);
     for (const h of lesson.history) expect(h.source.url).toMatch(/^https:\/\//);
+    // La clé d'un repère dans HistoryList.svelte : une source peut servir à deux dates.
+    expect(new Set(lesson.history.map((h) => h.date + h.source.url)).size).toBe(lesson.history.length);
   });
 
   test('chaque réglage a son libellé', () => {
     for (const locale of LOCALES) for (const p of lesson.params) expect(lesson.texts[locale].params[p.id], p.id).toBeTruthy();
   });
 
-  test('le script Python est en ASCII, donc en anglais sans accent', () => {
-    const file = resolve(import.meta.dirname, '..', lesson.python.file);
+  test('un script Python va avec son texte et ses résultats', () => {
+    for (const locale of LOCALES) expect(!!lesson.texts[locale].code).toBe(!!lesson.python);
+    expect(!!lesson.results).toBe(!!lesson.python);
+  });
+
+  test.runIf(lesson.python)('le script Python est en ASCII, donc en anglais sans accent', () => {
+    const file = resolve(import.meta.dirname, '..', lesson.python!.file);
     expect(existsSync(file)).toBe(true);
     // eslint-disable-next-line no-control-regex
     expect(readFileSync(file, 'utf8')).toMatch(/^[\x00-\x7f]*$/);
