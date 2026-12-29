@@ -18,8 +18,8 @@ export const lexicon: LexiconEntry[] = [
   {
     id: 'intelligence',
     texts: {
-      fr: { term: 'intelligence', what: "La capacité à comprendre, à apprendre, à s'adapter et à résoudre des problèmes. Aucune définition n'est admise par tous ; en IA, on juge soit la tâche réussie, soit l'adaptation à une tâche nouvelle.", prod: "Trouver pourquoi un plan est trop long à rendre, alors qu'aucun cas connu ne lui ressemble." },
-      en: { term: 'intelligence', what: 'The ability to understand, to learn, to adapt and to solve problems. No definition is accepted by everyone; in AI, we judge either the task that is done, or the adaptation to a new task.', prod: 'Finding why a shot takes too long to render, when it looks like no known case.' },
+      fr: { term: 'intelligence', what: "La capacité à comprendre, à apprendre, à s'adapter et à résoudre des problèmes. Aucune définition n'est admise par tous : les unes regardent ce qui est réussi, d'autres la façon d'apprendre, d'autres la compréhension.", prod: "Trouver pourquoi un plan est trop long à rendre, alors qu'aucun cas connu ne lui ressemble." },
+      en: { term: 'intelligence', what: 'The ability to understand, to learn, to adapt and to solve problems. No definition is accepted by everyone: some look at what is achieved, others at how one learns, others at understanding.', prod: 'Finding why a shot takes too long to render, when it looks like no known case.' },
     },
   },
   {
@@ -37,6 +37,13 @@ export const lexicon: LexiconEntry[] = [
     },
   },
   {
+    id: 'collective-intelligence',
+    texts: {
+      fr: { term: "intelligence collective", what: "La capacité d'un groupe à résoudre des problèmes. Elle dépend de la façon dont ses membres travaillent ensemble, et pas seulement du talent de chacun.", prod: "Un plan fini : modeling, lookdev, lighting et compositing y apportent chacun un savoir que les autres n'ont pas." },
+      en: { term: "collective intelligence", what: "The ability of a group to solve problems. It depends on how its members work together, and not only on the talent of each one.", prod: "A finished shot: modeling, lookdev, lighting and compositing each bring knowledge that the others do not have." },
+    },
+  },
+  {
     id: 'skill',
     texts: {
       fr: { term: 'compétence', what: "Ce qu'un système réussit sur une tâche donnée, quelle que soit la façon dont il y est arrivé.", prod: 'Savoir éclairer un plan dans Maya.' },
@@ -48,6 +55,27 @@ export const lexicon: LexiconEntry[] = [
     texts: {
       fr: { term: 'adaptation', what: "Réussir une tâche que l'on n'a pas préparée. Elle se juge au nombre d'exemples nécessaires, et à ce que le système savait déjà.", prod: "Passer de Maya à Houdini : ce qui compte est le temps qu'il faut pour être autonome, et l'expérience déjà acquise." },
       en: { term: 'adaptation', what: 'Succeeding at a task one has not prepared for. It is judged by the number of examples needed, and by what the system already knew.', prod: 'Moving from Maya to Houdini: what matters is the time needed to work on your own, and the experience you already had.' },
+    },
+  },
+  {
+    id: 'turing-test',
+    texts: {
+      fr: { term: "test de Turing", what: "Un jeu proposé par Alan Turing : par écrit, un interrogateur doit distinguer une machine d'un humain. Il juge les réponses, sans regarder comment elles sont produites.", prod: "Un comparatif à l'aveugle entre un rendu et une photo : on juge l'image, sans savoir comment elle a été faite." },
+      en: { term: "Turing test", what: "A game proposed by Alan Turing: in writing, an interrogator has to tell a machine from a human. It judges the answers, without looking at how they are produced.", prod: "A blind comparison between a render and a photo: we judge the image, without knowing how it was made." },
+    },
+  },
+  {
+    id: 'chinese-room',
+    texts: {
+      fr: { term: "chambre chinoise", what: "L'objection de John Searle : une personne enfermée peut répondre juste en chinois grâce à un livre de règles, sans comprendre un mot. Suivre un programme ne suffirait donc pas pour comprendre.", prod: "Appliquer un preset à la lettre : le réglage est bon, sans que l'on sache ce que fait chaque paramètre." },
+      en: { term: "Chinese room", what: "The objection of John Searle: a person locked in a room can answer right in Chinese thanks to a rule book, without understanding a word. Following a program would therefore not be enough to understand.", prod: "Applying a preset to the letter: the setting is right, without knowing what each parameter does." },
+    },
+  },
+  {
+    id: 'agi',
+    texts: {
+      fr: { term: "AGI", what: "« Artificial general intelligence », intelligence artificielle générale : une IA à l'aise dans un très large éventail de tâches. Les définitions diffèrent sur le niveau exigé et sur les tâches qui comptent.", prod: "Un seul système qui saurait tenir chaque poste d'une production, et en apprendre un nouveau." },
+      en: { term: "AGI", what: "Artificial general intelligence: an AI at ease with a very wide range of tasks. Definitions differ on the level required and on the tasks that count.", prod: "A single system that could hold every position in a production, and learn a new one." },
     },
   },
   {

@@ -14,7 +14,7 @@ const CHAPTERS: { title: T; lessons: { title: T; teaser: T }[] }[] = [
   {
     title: t('Des règles aux exemples', 'From rules to examples'),
     lessons: [
-      l(t("Définir l'intelligence", 'Defining intelligence'), t("Ce qu'en disent la psychologie et la biologie, puis comment on la juge en IA.", 'What psychology and biology say about it, then how it is judged in AI.')),
+      l(t("Qu'est-ce que l'intelligence ?", 'What is intelligence?'), t("Sept questions, de l'origine du mot à l'AGI, et des chercheurs qui ne sont pas d'accord.", 'Seven questions, from the origin of the word to AGI, and researchers who disagree.')),
       l(t('Des règles écrites à la main', 'Rules written by hand'), t("L'IA symbolique : un humain écrit chaque règle, la machine les applique.", 'Symbolic AI: a human writes every rule, the machine applies them.')),
       l(t('Le neurone artificiel', 'The artificial neuron'), t('Pondérer des entrées, les additionner, comparer à un seuil.', 'Weighting inputs, adding them up, comparing with a threshold.')),
       l(t('Le perceptron', 'The perceptron'), t("Les poids se corrigent à chaque erreur : personne ne les écrit.", 'The weights are corrected at each error: nobody writes them.')),

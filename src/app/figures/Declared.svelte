@@ -17,11 +17,11 @@
 </script>
 
 {#if blocks}
-  <Blocks {blocks} {ui} />
+  <Blocks {blocks} {ui} {locale} />
 {:else if lines}
   <div class="worked">
     {#each lines as line, n (n)}
-      <WorkedLine name={line.name} value={line.value} note={line.note}><Blocks blocks={line.blocks} {ui} /></WorkedLine>
+      <WorkedLine name={line.name} value={line.value} note={line.note}><Blocks blocks={line.blocks} {ui} {locale} /></WorkedLine>
     {/each}
   </div>
 {/if}
