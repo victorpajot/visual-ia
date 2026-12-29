@@ -60,7 +60,7 @@ export const lesson: LessonModule = {
   params: [{ id: 'threshold', kind: 'range', min: 0, max: 8, step: 1, default: DEFAULT_THRESHOLD }],
   controls: { read: 'ball', chain: 'ball' },
 
-  ideaFigures: ['symbolic', 'rule', 'chain', 'unforeseen'],
+  ideaFigures: ['symbolic', 'rule', 'software', 'unforeseen'],
   figures: {
     symbolic: ({ t }) => [
       {
@@ -81,21 +81,30 @@ export const lesson: LessonModule = {
         ],
       },
       {
-        kind: 'rows',
-        rows: [
-          { left: t('SI coin sombre', 'IF corner is dark'), right: t('ALORS {{vert:Ball}}', 'THEN {{vert:Ball}}') },
-          { left: t('SI coin clair', 'IF corner is light'), right: t('ALORS {{vert:Crate}}', 'THEN {{vert:Crate}}') },
-        ],
-      },
-    ],
-    chain: ({ t }) => [
-      {
         kind: 'flow',
         vertical: true,
         steps: [
           { label: t('centre clair', 'center is light'), sub: t("fait lu dans l'image", 'fact read in the image'), arrow: t('première règle', 'first rule') },
           { label: t('objet', 'object'), sub: t('fait déduit', 'deduced fact'), arrow: t('+ coin sombre : deuxième règle', '+ corner is dark: second rule') },
           { label: 'Ball', sub: t('réponse', 'answer'), tone: 'vert' },
+        ],
+      },
+    ],
+    software: ({ t }) => [
+      {
+        kind: 'rows',
+        title: t('Logiciel classique : un contrôle de nommage avant un publish', 'Ordinary software: a naming check before a publish'),
+        rows: [
+          { left: t('la tâche', 'the task'), right: t('vérifier un nom de fichier', 'check a file name') },
+          { left: t('les règles', 'the rules'), right: t('dans le code, ordre fixé', 'in the code, fixed order') },
+        ],
+      },
+      {
+        kind: 'rows',
+        title: t('IA symbolique : un système expert', 'Symbolic AI: an expert system'),
+        rows: [
+          { left: t('la tâche', 'the task'), right: t('poser un diagnostic', 'make a diagnosis') },
+          { left: t('les règles', 'the rules'), right: t('à part, avec un moteur', 'apart, with an engine') },
         ],
       },
     ],
@@ -200,6 +209,14 @@ export const lesson: LessonModule = {
       },
     },
     {
+      date: '1979',
+      source: { label: 'Quote Investigator, As Soon As It Works, No One Calls It AI Anymore', url: 'https://quoteinvestigator.com/2024/06/20/not-ai/' },
+      texts: {
+        fr: { title: 'Une frontière qui bouge', text: "Dans « Gödel, Escher, Bach », Douglas Hofstadter rapporte une idée de Larry Tesler : on appelle IA ce que les machines ne savent pas encore faire. Une fois la tâche programmée, elle passe pour un logiciel ordinaire." },
+        en: { title: 'A moving boundary', text: 'In “Gödel, Escher, Bach”, Douglas Hofstadter reports an idea of Larry Tesler: we call AI what machines cannot do yet. Once the task is programmed, it passes for ordinary software.' },
+      },
+    },
+    {
       date: '1980',
       source: { label: 'McDermott, R1: An Expert in the Computer Systems Domain, AAAI-80', url: 'https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf' },
       texts: {
@@ -220,9 +237,9 @@ export const lesson: LessonModule = {
     fr: {
       title: 'Des règles écrites à la main',
       ideas: [
-        "**Dans l'{{terme:IA symbolique}}, un humain écrit les règles et la machine les applique.**\n\nC'est l'une des premières formes d'intelligence artificielle. Les contrôles automatiques avant un publish fonctionnent ainsi : un TD a écrit chaque vérification.",
-        "**Une {{terme:règle}} associe des conditions à une conclusion.**\n\nIci, l'auteur a remarqué qu'un seul {{ciel:pixel}} sépare les deux objets. Il en tire une règle pour chacun.",
-        "**Les règles s'enchaînent : la conclusion de l'une sert de condition à la suivante.**\n\nCe que le programme sait à un moment donné s'appelle un {{terme:fait}}. Un programme qui applique ainsi les règles d'un spécialiste est un {{terme:système expert}}.",
+        "**Dans l'{{terme:IA symbolique}}, un humain écrit les règles et la machine les applique.**\n\nC'est l'une des premières formes d'intelligence artificielle. Elle manipule des symboles : ici, des mots comme « coin clair » ou « objet ».",
+        "**Une {{terme:règle}} associe des conditions à une conclusion, qui peut servir de condition à la règle suivante.**\n\nIci, l'auteur a remarqué qu'un seul {{ciel:pixel}} sépare Ball de Crate. Chaque conclusion devient un {{terme:fait}} : ce que le programme tient pour vrai.",
+        "**Appliquer des règles ne suffit pas pour parler d'IA.**\n\nPresque tous les logiciels appliquent des règles ; on parle d'IA quand la tâche semble demander l'intelligence d'un humain, comme poser un diagnostic. La forme change aussi : un {{terme:système expert}} range ses règles à part, et un {{terme:moteur d'inférence}} choisit lesquelles appliquer.",
         "**Les règles ne couvrent que les cas prévus par leur auteur.**\n\nSur une image imprévue, le programme {{rouge:se trompe}} ou ne répond rien. Un humain doit alors écrire une règle de plus.",
       ],
       cases: [
@@ -240,9 +257,9 @@ export const lesson: LessonModule = {
     en: {
       title: 'Rules written by hand',
       ideas: [
-        '**In {{terme:symbolic AI}}, a human writes the rules and the machine applies them.**\n\nIt is one of the first forms of artificial intelligence. The automatic checks before a publish work this way: a TD wrote each of them.',
-        '**A {{terme:rule}} links conditions to a conclusion.**\n\nHere, the author noticed that a single {{ciel:pixel}} separates the two objects. They wrote one rule for each.',
-        '**Rules chain: the conclusion of one is a condition of the next.**\n\nWhat the program knows at a given moment is called a {{terme:fact}}. A program that applies the rules of a specialist this way is an {{terme:expert system}}.',
+        '**In {{terme:symbolic AI}}, a human writes the rules and the machine applies them.**\n\nIt is one of the first forms of artificial intelligence. It handles symbols: here, words such as “corner is light” or “object”.',
+        '**A {{terme:rule}} links conditions to a conclusion, which can be a condition of the next rule.**\n\nHere, the author noticed that a single {{ciel:pixel}} separates Ball from Crate. Each conclusion becomes a {{terme:fact}}: something the program holds as true.',
+        '**Applying rules is not enough to speak of AI.**\n\nAlmost all software applies rules; we speak of AI when the task seems to require human intelligence, like making a diagnosis. The form changes too: an {{terme:expert system}} keeps its rules apart, and an {{terme:inference engine}} picks which ones to apply.',
         '**Rules only cover the cases their author foresaw.**\n\nOn an unforeseen image, the program {{rouge:is wrong}} or gives no answer. A human then has to write one more rule.',
       ],
       cases: [

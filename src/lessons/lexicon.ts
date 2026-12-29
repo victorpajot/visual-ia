@@ -36,8 +36,8 @@ export const lexicon: LexiconEntry[] = [
   {
     id: 'symbolic-ai',
     texts: {
-      fr: { term: "IA symbolique", what: "Une intelligence artificielle faite de règles écrites par des humains, qui portent sur des symboles (des mots, des faits).", prod: "Les contrôles automatiques avant un publish : un TD écrit chaque vérification, la machine les lance." },
-      en: { term: "symbolic AI", what: "Artificial intelligence made of rules written by humans, about symbols (words, facts).", prod: "The automatic checks before a publish: a TD writes each of them, the machine runs them." },
+      fr: { term: "IA symbolique", what: "Une intelligence artificielle faite de règles écrites par des humains, sur des symboles (des mots, des faits). Elle vise des tâches qui semblent demander l'intelligence d'un humain.", prod: "Un outil qui diagnostique un rendu bruité avec les règles d'un superviseur. Un contrôle de nommage, lui, reste un logiciel classique." },
+      en: { term: "symbolic AI", what: "Artificial intelligence made of rules written by humans, about symbols (words, facts). It aims at tasks that seem to require human intelligence.", prod: "A tool that diagnoses a noisy render with the rules of a supervisor. A naming check remains ordinary software." },
     },
   },
   {

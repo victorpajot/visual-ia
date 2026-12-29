@@ -206,7 +206,7 @@
       "id": "rules-fait",
       "level": 1,
       "source": "concept",
-      "figure": "chain",
+      "figure": "rule",
       "texts": {
         "fr": {
           "prompts": [
@@ -313,6 +313,98 @@
       }
     },
     {
+      "id": "rules-logiciel",
+      "level": 1,
+      "source": "concept",
+      "figure": "software",
+      "texts": {
+        "fr": {
+          "context": "Un contrôle de nommage avant un publish et un système expert médical appliquent tous les deux des règles écrites par des humains.",
+          "prompts": [
+            "Laquelle de ces affirmations sur les deux programmes est vraie ?",
+            "Une seule de ces affirmations les compare correctement. Laquelle ?"
+          ],
+          "answers": [
+            "Le système expert vise une tâche de spécialiste.",
+            "Le système expert range ses règles à part du moteur.",
+            "Le contrôle de nommage reste un logiciel classique.",
+            "Un programme à règles n'est pas forcément une IA."
+          ],
+          "decoys": [
+            "Le contrôle de nommage est une IA puisqu'il a des règles.",
+            "Le système expert est une IA puisqu'il écrit ses règles.",
+            "Le contrôle de nommage apprend les noms déjà publiés.",
+            "Le système expert fonctionne sans aucune règle.",
+            "Un logiciel devient une IA à partir de cent règles.",
+            "Le moteur d'inférence invente les règles qui manquent."
+          ],
+          "reverse": {
+            "prompts": [
+              "Laquelle de ces affirmations sur les deux programmes est fausse ?"
+            ],
+            "truths": [
+              "Le système expert vise une tâche de spécialiste.",
+              "Le système expert range ses règles à part du moteur.",
+              "Le contrôle de nommage reste un logiciel classique.",
+              "Un programme à règles n'est pas forcément une IA."
+            ],
+            "falsehoods": [
+              "Le contrôle de nommage est une IA puisqu'il a des règles.",
+              "Le système expert est une IA puisqu'il écrit ses règles.",
+              "Le contrôle de nommage apprend les noms déjà publiés.",
+              "Le système expert fonctionne sans aucune règle.",
+              "Un logiciel devient une IA à partir de cent règles.",
+              "Le moteur d'inférence invente les règles qui manquent."
+            ]
+          },
+          "card": "Le mot IA désigne surtout la tâche visée : elle semble demander l'intelligence d'un humain.",
+          "explanation": "Presque tous les logiciels appliquent des règles. On parle d'IA symbolique quand la tâche semble demander l'intelligence d'un humain, comme un diagnostic. La forme aide aussi à la reconnaître : les règles sont rangées à part, et un moteur d'inférence choisit lesquelles appliquer d'après les faits connus."
+        },
+        "en": {
+          "context": "A naming check before a publish and a medical expert system both apply rules written by humans.",
+          "prompts": [
+            "Which of these statements about the two programs is true?",
+            "Only one of these statements compares them correctly. Which one?"
+          ],
+          "answers": [
+            "The expert system aims at the task of a specialist.",
+            "The expert system keeps its rules apart from the engine.",
+            "The naming check remains ordinary software.",
+            "A program can apply rules without being AI."
+          ],
+          "decoys": [
+            "The naming check is AI because it has rules.",
+            "The expert system is AI because it writes its own rules.",
+            "The naming check learns the names already published.",
+            "The expert system works without any rule.",
+            "Software becomes AI once it has one hundred rules.",
+            "The inference engine makes up the rules that are missing."
+          ],
+          "reverse": {
+            "prompts": [
+              "Which of these statements about the two programs is false?"
+            ],
+            "truths": [
+              "The expert system aims at the task of a specialist.",
+              "The expert system keeps its rules apart from the engine.",
+              "The naming check remains ordinary software.",
+              "A program can apply rules without being AI."
+            ],
+            "falsehoods": [
+              "The naming check is AI because it has rules.",
+              "The expert system is AI because it writes its own rules.",
+              "The naming check learns the names already published.",
+              "The expert system works without any rule.",
+              "Software becomes AI once it has one hundred rules.",
+              "The inference engine makes up the rules that are missing."
+            ]
+          },
+          "card": "The word AI is mostly about the task: it seems to require human intelligence.",
+          "explanation": "Almost all software applies rules. We speak of symbolic AI when the task seems to require human intelligence, like a diagnosis. The form also helps to recognize it: the rules are kept apart, and an inference engine picks which ones to apply from the known facts."
+        }
+      }
+    },
+    {
       "id": "rules-stop",
       "level": 2,
       "code": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\ndarker = crate // 2\nprint(darker[1, 1])",
@@ -399,7 +491,7 @@
       "code": "RULES = [\n    ({\"center is light\"}, \"object\"),\n    ({\"object\", \"corner is dark\"}, \"ball\"),\n    ({\"object\", \"corner is light\"}, \"crate\"),\n]\nfacts = [\"corner is dark\", \"center is light\"]\nfor conditions, conclusion in RULES:\n    if conditions <= set(facts):\n        facts.append(conclusion)\nprint(facts[2:])",
       "explanationCode": "RULES = [\n    ({\"center is light\"}, \"object\"),\n    ({\"object\", \"corner is dark\"}, \"ball\"),\n    ({\"object\", \"corner is light\"}, \"crate\"),\n]\nfacts = [\"corner is dark\", \"center is light\"]\nfor conditions, conclusion in RULES:\n    if conditions <= set(facts):\n        facts.append(conclusion)\nprint(facts[2:])  # ['object', 'ball']",
       "source": "code",
-      "figure": "chain",
+      "figure": "rule",
       "texts": {
         "fr": {
           "prompts": [
@@ -668,7 +760,7 @@
       "numeric": true,
       "explanationCode": "RULES = [\n    ({\"object\", \"corner is dark\"}, \"ball\"),\n    ({\"center is light\"}, \"object\"),\n]\nfacts = [\"corner is dark\", \"center is light\"]\nfor conditions, conclusion in RULES:\n    if conditions <= set(facts):\n        facts.append(conclusion)\nprint(len(facts))  # 3",
       "source": "code",
-      "figure": "chain",
+      "figure": "rule",
       "texts": {
         "fr": {
           "context": "Les règles sont lues une seule fois, dans l'ordre de la liste.",
