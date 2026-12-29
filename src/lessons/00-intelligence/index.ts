@@ -1,7 +1,7 @@
 /**
  * Leçon 0 : un tour d'horizon de la question « qu'est-ce que l'intelligence ? » (refonte validée par Victor,
- * 2026-12-29). L'Histoire porte les débats et leurs dessins ; l'Idée ne garde que la définition en 2026 et les
- * mesures admises. Chaque position est attribuée à son auteur ; la leçon ne tranche pas. Les positions et la grille des candidats sont dans positions.ts. Ni formule ni script Python.
+ * 2026-12-29). L'Histoire porte les débats et leurs dessins ; l'Idée part d'une définition de travail et décrit ses
+ * quatre capacités ; les mesures admises sont le premier cas pratique. Chaque position est attribuée à son auteur ; la leçon ne tranche pas. Les positions et la grille des candidats sont dans positions.ts. Ni formule ni script Python.
  */
 import { differences, nearest, type Example } from '../../engine/examples';
 import { CROSS, FRAME, shift, type Image } from '../../engine/images';
@@ -34,9 +34,21 @@ export const lesson: LessonModule = {
   controls: { test: 'cross', map: 'searle', jury: 'deepblue-chollet' },
 
   historyFigure: 'word',
-  ideaFigures: ['map', 'iq', 'cylinder', 'benchmark'],
-  ideaSources: [[], [S.neisser, S.chc], [S.maclean, S.oneCognition], [S.safety, S.aiIndex]],
+  ideaFigures: ['comprehend', 'improve', 'reason', 'adapt'],
   figures: {
+    comprehend: ({ t }) => [{ kind: 'drawing', name: 'comprehend', alt: t("Parmi les éléments d'une scène, un seul est relié au rendu trop long : la cause", "Among the elements of a scene, a single one is linked to the slow render: the cause") }],
+    improve: ({ t }) => [{ kind: 'drawing', name: 'improve', alt: t("Des barres de plus en plus courtes : plan après plan, on trouve la cause plus vite", "Bars getting shorter: shot after shot, the cause is found faster") }],
+    adapt: ({ t }) => [{ kind: 'drawing', name: 'adapt', alt: t("Situation connue : un chemin direct vers le but. Situation nouvelle : un obstacle, et un détour qui mène au but", "Known situation: a direct path to the goal. New situation: an obstacle, and a detour that leads to the goal") }],
+    reason: ({ t }) => [
+      {
+        kind: 'flow',
+        vertical: true,
+        steps: [
+          { label: t('ce que l’on sait', 'what we know'), sub: t('sans la fourrure, le rendu est rapide', 'without the fur, the render is fast'), arrow: t('donc', 'so') },
+          { label: t('ce que l’on en déduit', 'what we deduce'), sub: t('la fourrure est la cause', 'the fur is the cause') },
+        ],
+      },
+    ],
     word: ({ t }) => [{ kind: 'drawing', name: 'word', alt: t("Des éléments alignés ; l'un d'eux est choisi parmi les autres", "A row of items; one of them is chosen among the others") }],
     measure: ({ t }) => [{ kind: 'drawing', name: 'measure', alt: t("Un disque pour Spearman, deux pour Cattell, sept pour Gardner", "One disc for Spearman, two for Cattell, seven for Gardner") }],
     animals: ({ t }) => [{ kind: 'drawing', name: 'animals', alt: t("Un arbre : grands singes et humains, éléphants, baleines et dauphins chez les vertébrés, poulpes chez les mollusques", "A tree: great apes and humans, elephants, whales and dolphins among vertebrates, octopuses among molluscs") }],
@@ -52,6 +64,27 @@ export const lesson: LessonModule = {
   },
 
   worked: {
+    measures: ({ t }) => [
+      {
+        name: t("Chez l'humain", 'In humans'),
+        value: t('le QI', 'IQ'),
+        note: t("Le test situe une personne par rapport à la population : raisonnement, connaissances, mémoire, vitesse. C'est la mesure [la plus employée](https://webspace.ship.edu/cgboer/iku.html) ; elle laisse de côté la créativité, la sagesse et le sens pratique.", 'The test places a person relative to the population: reasoning, knowledge, memory, speed. It is the [most widely used](https://webspace.ship.edu/cgboer/iku.html) measure; it leaves out creativity, wisdom and practical sense.'),
+        blocks: [{ kind: 'drawing', name: 'iq', alt: t("Une courbe en cloche centrée sur 100 : environ 95 % des gens se trouvent entre 70 et 130", 'A bell curve centred on 100: about 95% of people are between 70 and 130') }],
+      },
+      {
+        name: t("Chez l'animal", 'In animals'),
+        value: t('une capacité à la fois', 'one ability at a time'),
+        note: t("Exemple : faire le tour d'un cylindre transparent pour atteindre la nourriture, au lieu d'aller droit dessus. Ce test a comparé [36 espèces](https://pmc.ncbi.nlm.nih.gov/articles/PMC4034204) sur ce point précis ; il n'existe pas de [QI animal](https://pubmed.ncbi.nlm.nih.gov/32630788/).", 'Example: going round a transparent cylinder to reach the food, instead of heading straight for it. This test compared [36 species](https://pmc.ncbi.nlm.nih.gov/articles/PMC4034204) on this precise point; there is no [animal IQ](https://pubmed.ncbi.nlm.nih.gov/32630788/).'),
+        blocks: [{ kind: 'drawing', name: 'cylinder', alt: t("Un cylindre transparent avec de la nourriture dedans : aller tout droit échoue, passer par le côté ouvert réussit", 'A transparent cylinder with food inside: going straight fails, going round to the open side succeeds') }],
+      },
+      {
+        name: t('Pour une machine', 'For a machine'),
+        value: t('des benchmarks', 'benchmarks'),
+        note: t("Un {{terme:benchmark}} fait passer le même examen à toutes les IA, souvent avec un score humain pour repère. Aucun ne fait l'unanimité : ils sont [vite dépassés](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf), et un bon score [ne garantit pas](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026) la réussite dans le monde réel.", 'A {{terme:benchmark}} gives the same exam to all AIs, often with a human score as the reference. None has everyone’s agreement: they are [soon outgrown](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf), and a good score [does not ensure](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026) success in the real world.'),
+        blocks: [{ kind: 'drawing', name: 'benchmark', alt: t("Lire l'heure sur un cadran : 90,1 % pour les humains, 50,6 % pour le meilleur modèle", 'Reading an analog clock: 90.1% for humans, 50.6% for the best model') }],
+      },
+    ],
+
     words: ({ t }) =>
       (
         [
@@ -297,13 +330,15 @@ export const lesson: LessonModule = {
   texts: {
     fr: {
       title: "Qu'est-ce que l'intelligence ?",
+      ideaIntro: "**L'{{terme:intelligence}} est la capacité générale à comprendre, apprendre, raisonner et s'adapter à des situations nouvelles ou complexes, pour résoudre des problèmes.**\n\nAucune définition n'est admise par tous : celle-ci réunit les capacités que les psychologues [citent le plus souvent](https://webspace.ship.edu/cgboer/iku.html).",
       ideas: [
-        "**En 2026, aucune définition de l'{{terme:intelligence}} n'est admise par tous.**\n\nTrois lectures coexistent : réussir, apprendre ou comprendre. Touche un nom pour lire sa position.",
-        "**Chez l'humain, la mesure la plus admise est le {{terme:QI}}.**\n\nLe test situe une personne par rapport à la population : raisonnement, connaissances, mémoire, vitesse. Il laisse de côté la créativité, la sagesse et le sens pratique.",
-        "**Chez l'animal, on mesure une capacité à la fois.**\n\nExemple : faire le tour d'un cylindre transparent pour atteindre la nourriture, au lieu d'aller droit dessus. Le même test compare des dizaines d'espèces sur ce point précis ; il n'existe pas de QI animal.",
-        "**Pour une machine, aucune mesure ne fait l'unanimité.**\n\nUn {{terme:benchmark}} fait passer le même examen à toutes les IA, souvent avec un score humain pour repère. Il est vite dépassé, et un bon score ne garantit pas la réussite dans le monde réel.",
+        "**Comprendre : relier ce que l'on observe à ce qui l'explique.**\n\nUn plan est trop long à rendre. Comprendre, c'est voir quel élément de la scène en est la cause, parmi tout ce qu'elle contient.",
+        "**Apprendre : faire mieux grâce à l'expérience.**\n\nAprès quelques plans du même genre, on repère la cause plus vite. Ce qui est appris reste disponible la fois suivante.",
+        "**Raisonner : tirer une conclusion de ce que l'on sait déjà.**\n\nPas besoin de tout essayer : des faits connus suffisent pour en déduire un nouveau.",
+        "**S'adapter : trouver une réponse quand la situation change.**\n\nLe studio change de moteur de rendu, et les réglages habituels ne valent plus. L'{{terme:adaptation}} consiste à retrouver un bon résultat sans tout reprendre au début.",
       ],
       cases: [
+        { title: "Comment on la mesure", text: "Une seule mesure est largement admise, et seulement chez l'humain.", worked: 'measures' },
         { title: "Qui est intelligent ?", text: "Quatre candidats, cinq définitions. Touche une case pour lire la raison.", worked: 'jury' },
         { title: "Réussir ou apprendre", text: "Deux programmes face à une tâche nouvelle : reconnaître Croix et Cadre, décalés d'un pixel. Le premier suit les règles écrites pour Ball et Crate, le second répond d'après des exemples.", worked: 'fresh' },
         { title: "Ce que l'intelligence n'est pas", text: "Quatre mots que l'on confond, devant un même problème : un plan trop long à rendre.", worked: 'words' },
@@ -317,13 +352,15 @@ export const lesson: LessonModule = {
     },
     en: {
       title: "What is intelligence?",
+      ideaIntro: "**{{terme:Intelligence}} is the general ability to understand, learn, reason and adapt to new or complex situations, in order to solve problems.**\n\nNo definition is accepted by everyone: this one gathers the abilities that psychologists [mention most often](https://webspace.ship.edu/cgboer/iku.html).",
       ideas: [
-        "**In 2026, no definition of {{terme:intelligence}} is accepted by everyone.**\n\nThree readings coexist: succeeding, learning or understanding. Tap a name to read its position.",
-        "**In humans, the most accepted measure is {{terme:IQ}}.**\n\nThe test places a person relative to the population: reasoning, knowledge, memory, speed. It leaves out creativity, wisdom and practical sense.",
-        "**In animals, one ability is measured at a time.**\n\nExample: going round a transparent cylinder to reach the food, instead of heading straight for it. The same test compares dozens of species on this precise point; there is no animal IQ.",
-        "**For a machine, no measure has everyone’s agreement.**\n\nA {{terme:benchmark}} gives the same exam to all AIs, often with a human score as the reference. It is soon outgrown, and a good score does not ensure success in the real world.",
+        "**Understanding: linking what we observe to what explains it.**\n\nA shot takes too long to render. Understanding means seeing which element of the scene is the cause, among everything it contains.",
+        "**Learning: doing better thanks to experience.**\n\nAfter a few shots of the same kind, we spot the cause faster. What is learned stays available the next time.",
+        "**Reasoning: drawing a conclusion from what we already know.**\n\nNo need to try everything: known facts are enough to deduce a new one.",
+        "**Adapting: finding a response when the situation changes.**\n\nThe studio switches to another renderer, and the usual settings no longer hold. {{terme:Adaptation}} means getting a good result again without starting all over.",
       ],
       cases: [
+        { title: "How it is measured", text: "A single measure is widely accepted, and only in humans.", worked: 'measures' },
         { title: "Who is intelligent?", text: "Four candidates, five definitions. Tap a cell to read the reason.", worked: 'jury' },
         { title: "Succeeding or learning", text: "Two programs face a new task: recognizing Cross and Frame, shifted by one pixel. The first follows the rules written for Ball and Crate, the second answers from examples.", worked: 'fresh' },
         { title: "What intelligence is not", text: "Four words that get mixed up, in front of the same problem: a shot that takes too long to render.", worked: 'words' },
