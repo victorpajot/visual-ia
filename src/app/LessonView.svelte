@@ -11,7 +11,7 @@
   import { FIRST_TAB, tabsOf, TAB_KEYS } from './tabs';
   import { typo } from './typo';
   import { figureOf, type FigureDef } from './figures';
-  import { DEMOS } from './demos';
+  import { CASE_DEMOS, DEMOS } from './demos';
   import Prose from './Prose.svelte';
   import CodeView from './CodeView.svelte';
   import HistoryList from './HistoryList.svelte';
@@ -74,6 +74,7 @@
           </li>
         {/each}
       </ul>
+      {#if tx.ideaOutro}<div class="idea-outro"><Prose text={tx.ideaOutro} /></div>{/if}
       {#if words.length}
         <p class="words">
           <span>{t('lexWords')}{t('colon')}</span>
@@ -98,7 +99,10 @@
         <section class="case">
           <h3><span class="num">{n + 1}</span>{typo(c.title)}</h3>
           {#if c.text}<div class="prose"><Prose text={c.text} /></div>{/if}
-          {#if caseFigs[n]}{@render figure(caseFigs[n], false)}{/if}
+          {#if c.demo}
+            {const CaseDemo = $derived(CASE_DEMOS[c.demo])}
+            <CaseDemo {locale} {values} />
+          {:else if caseFigs[n]}{@render figure(caseFigs[n], false)}{/if}
         </section>
       {/each}
       {#if Demo}
@@ -151,6 +155,9 @@
   .idea-intro { max-width: 72ch; color: var(--sourd); }
   .idea-intro :global(p:last-child) { margin-bottom: 0; }
   .idea-intro :global(p:first-child) { color: var(--text); font: 700 1.3rem/1.35 var(--font-display); text-wrap: pretty; }
+  .idea-outro { max-width: 72ch; margin: 22px 0 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--sourd); }
+  .idea-outro :global(p) { margin: 0; }
+  .idea-outro :global(strong) { color: var(--or); }
   .ideas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 40px; max-width: 72ch; }
   .ideas li { border-left: 3px solid var(--or); padding: 2px 0 2px 16px; }
   .ideas :global(p) { margin: 0; }

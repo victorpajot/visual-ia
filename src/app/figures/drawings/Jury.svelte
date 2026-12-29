@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Quatre candidats devant cinq tests : une case touchée donne la raison, un nom de test touché l'explique. */
+  /** Quatre candidats devant cinq façons de juger : une case touchée donne la raison, un nom touché à gauche l'explique. */
   import { CANDIDATES, JURY, type Basis, type Verdict } from '../../../lessons/00-intelligence/positions';
   import type { Locale } from '../../../lessons/types';
   import { uiText } from '../../i18n.svelte';
@@ -38,6 +38,7 @@
       <p class="who"><span class={judge.tone}>{judge.test[locale]}</span></p>
       <p class="from">{judge.by[locale]}</p>
       <div class="reason"><Prose text={judge.about[locale]} inline /></div>
+      <p class="ask">{t('Ce qui est jugé', 'What is judged')}{uiText(locale, 'colon')} {typo(judge.looks[locale])}</p>
       <p class="ask">{t('La question posée', 'The question asked')}{uiText(locale, 'colon')} {typo(judge.question[locale])}</p>
       <p class="from">{t('Source', 'Source')}{uiText(locale, 'colon')} <a href={judge.source.url} target="_blank" rel="noopener">{typo(judge.source.label)}</a></p>
     {:else}

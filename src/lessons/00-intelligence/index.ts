@@ -1,37 +1,16 @@
 /**
  * Leçon 0 : un tour d'horizon de la question « qu'est-ce que l'intelligence ? » (refonte validée par Victor,
  * 2026-12-29). L'Histoire porte les débats et leurs dessins ; l'Idée part d'une définition de travail et décrit ses
- * quatre capacités ; les mesures admises sont le premier cas pratique. Chaque position est attribuée à son auteur ; la leçon ne tranche pas. Les positions et la grille des candidats sont dans positions.ts. Ni formule ni script Python.
+ * quatre capacités ; les mesures admises sont le premier cas pratique, la grille des candidats est la démo. Chaque position est attribuée à son auteur ; la leçon ne tranche pas. Les positions et la grille des candidats sont dans positions.ts. Ni formule ni script Python.
  */
-import { differences, nearest, type Example } from '../../engine/examples';
-import { CROSS, FRAME, shift, type Image } from '../../engine/images';
-import { DEFAULT_THRESHOLD, recognize } from '../../engine/rules';
-import type { Env, Picture } from '../blocks';
 import type { LessonModule } from '../types';
-import { answerName } from '../01-rules/names';
 import { SOURCES as S } from './positions';
-
-type T = Env['t'];
-type Shape = 'cross' | 'frame';
-
-const EXAMPLES: Example<Shape>[] = [{ name: 'cross', image: CROSS }, { name: 'frame', image: FRAME }];
-/** Les images à reconnaître : les mêmes objets, décalés d'un pixel, donc jamais vus tels quels. */
-const TESTS: Record<Shape, Image> = { cross: shift(CROSS, 1, 0), frame: shift(FRAME, 1, 0) };
-const SHAPES: Shape[] = ['cross', 'frame'];
-
-const shapeName = (t: T, shape: Shape) => (shape === 'cross' ? t('Croix', 'Cross') : t('Cadre', 'Frame'));
-const shapeAlt = (t: T, shape: Shape) => (shape === 'cross' ? t('Une croix blanche sur fond noir', 'A white cross on black') : t('Le contour blanc d’un carré, sur fond noir', 'The white outline of a square, on black'));
-const examplePictures = (t: T): Picture[] => EXAMPLES.map((e) => ({ image: e.image, alt: shapeAlt(t, e.name), caption: `{{rose:${shapeName(t, e.name)}}}` }));
-const testPicture = (t: T, shape: Shape, caption?: string): Picture => ({ image: TESTS[shape], alt: `${shapeAlt(t, shape)}, ${t("décalé d'un pixel vers la droite", 'shifted one pixel to the right')}`, caption });
-
-const ruleScore = () => SHAPES.filter((s) => String(recognize(TESTS[s], DEFAULT_THRESHOLD)) === s).length;
-const exampleScore = () => SHAPES.filter((s) => nearest(EXAMPLES, TESTS[s]) === s).length;
 
 export const lesson: LessonModule = {
   id: 'intelligence',
   order: 0,
   params: [],
-  controls: { test: 'cross', map: 'searle', jury: 'deepblue-chollet' },
+  controls: { map: 'searle', jury: 'deepblue-chollet' },
 
   historyFigure: 'word',
   ideaFigures: ['comprehend', 'improve', 'reason', 'adapt'],
@@ -60,7 +39,7 @@ export const lesson: LessonModule = {
     iq: ({ t }) => [{ kind: 'drawing', name: 'iq', alt: t("Une courbe en cloche centrée sur 100 : environ 95 % des gens se trouvent entre 70 et 130", "A bell curve centred on 100: about 95% of people are between 70 and 130") }],
     cylinder: ({ t }) => [{ kind: 'drawing', name: 'cylinder', alt: t("Un cylindre transparent avec de la nourriture dedans : aller tout droit échoue, passer par le côté ouvert réussit", "A transparent cylinder with food inside: going straight fails, going round to the open side succeeds") }],
     benchmark: ({ t }) => [{ kind: 'drawing', name: 'benchmark', alt: t("Lire l'heure sur un cadran : 90,1 % pour les humains, 50,6 % pour le meilleur modèle", "Reading an analog clock: 90.1% for humans, 50.6% for the best model") }],
-    jury: ({ t }) => [{ kind: 'drawing', name: 'jury', alt: t("Une grille : cinq tests, quatre candidats", "A grid: five tests, four candidates") }],
+    jury: ({ t }) => [{ kind: 'drawing', name: 'jury', alt: t("Une grille : cinq façons de juger, quatre candidats", "A grid: five ways of judging, four candidates") }],
   },
 
   worked: {
@@ -99,60 +78,12 @@ export const lesson: LessonModule = {
     words: ({ t }) =>
       (
         [
-          [t("L'intelligence", 'Intelligence'), t('Sait-on atteindre le but ?', 'Can we reach the goal?'), t('trouver ce qui ralentit ce plan', 'finding what slows this shot down')],
-          [t("L'érudition", 'Erudition'), t('Que sait-on déjà ?', 'What do we already know?'), t('connaître chaque réglage du moteur', 'knowing every setting of the renderer')],
-          [t('La rationalité', 'Rationality'), t('Se fie-t-on aux faits ?', 'Do we trust the facts?'), t('faire un test, même si on croit savoir', 'running a test, even if we think we know'), t('[Keith Stanovich](https://www.scientificamerican.com/article/rational-and-irrational-thought/) ne trouve qu’un lien modeste avec le QI : des corrélations de 0,20 à 0,35.', '[Keith Stanovich](https://www.scientificamerican.com/article/rational-and-irrational-thought/) finds only a modest link with IQ: correlations of 0.20 to 0.35.')],
-          [t('La sagesse', 'Wisdom'), t('Le but est-il le bon ?', 'Is it the right goal?'), t('se demander si ce plan vaut ces heures', 'asking whether this shot is worth these hours')],
+          [t("L'intelligence", 'Intelligence'), t('Sait-on atteindre le but ?', 'Can we reach the goal?'), t('trouver pourquoi la lampe ne s’allume plus', 'finding why the lamp no longer lights up')],
+          [t("L'érudition", 'Erudition'), t('Que sait-on déjà ?', 'What do we already know?'), t('connaître tous les modèles d’ampoules', 'knowing every model of bulb')],
+          [t('La rationalité', 'Rationality'), t('Se fie-t-on aux faits ?', 'Do we trust the facts?'), t('essayer l’ampoule sur une autre lampe, même si on croit savoir', 'trying the bulb in another lamp, even if we think we know'), t('[Keith Stanovich](https://www.scientificamerican.com/article/rational-and-irrational-thought/) ne trouve qu’un lien modeste avec le QI : des corrélations de 0,20 à 0,35.', '[Keith Stanovich](https://www.scientificamerican.com/article/rational-and-irrational-thought/) finds only a modest link with IQ: correlations of 0.20 to 0.35.')],
+          [t('La sagesse', 'Wisdom'), t('Le but est-il le bon ?', 'Is it the right goal?'), t('se demander s’il faut de la lumière à cet endroit', 'asking whether light is needed there')],
         ] as [string, string, string, string?][]
       ).map(([name, value, example, note]) => ({ name, value, note, blocks: [{ kind: 'text' as const, text: `**${example}**` }] })),
-
-    fresh: ({ t, ui }) => {
-      const shape = String(ui.test) as Shape;
-      const found = nearest(EXAMPLES, TESTS[shape]);
-      return [
-        {
-          name: t('Le programme à règles', 'The program with rules'),
-          value: `${ruleScore()} / 2`,
-          note: t('Ses règles ne parlent que de Ball et Crate. Lui montrer des exemples ne change rien.', 'Its rules only speak of Ball and Crate. Showing it examples changes nothing.'),
-          blocks: [{ kind: 'pictures', items: SHAPES.map((s) => testPicture(t, s, `→ {{rouge:${answerName(t, recognize(TESTS[s], DEFAULT_THRESHOLD))}}}`)) }],
-        },
-        {
-          name: t('Le programme à exemples', 'The program with examples'),
-          value: t('2 exemples', '2 examples'),
-          note: t('Il garde chaque image avec son {{rose:nom}}.', 'It keeps each image with its {{rose:name}}.'),
-          blocks: [{ kind: 'pictures', items: examplePictures(t) }],
-        },
-        {
-          name: t('Une image jamais vue', 'An image never seen before'),
-          value: `${t('réponse :', 'answer:')} {{${found === shape ? 'vert' : 'rouge'}:${found ? shapeName(t, found) : '?'}}}`,
-          note: t("Il compte les pixels qui diffèrent de chaque exemple, et prend le nom de l'exemple le plus proche.", 'It counts the pixels that differ from each example, and takes the name of the closest one.'),
-          blocks: [
-            { kind: 'choice', id: 'test', label: 'Image', options: SHAPES.map((value) => ({ value, label: shapeName(t, value) })) },
-            { kind: 'pictures', items: [testPicture(t, shape)] },
-            {
-              kind: 'rows',
-              title: t('Pixels différents', 'Different pixels'),
-              rows: EXAMPLES.map((e) => ({ left: shapeName(t, e.name), right: String(differences(e.image, TESTS[shape])), ...(e.name === found ? { tag: t('le plus proche', 'closest'), tone: 'vert' as const } : {}) })),
-            },
-          ],
-        },
-        {
-          name: t('Le bilan', 'The outcome'),
-          value: t('2 exemples ont suffi', '2 examples were enough'),
-          note: t("Au sens de Chollet, seul le programme à exemples s'est adapté.", 'In the sense of Chollet, only the program with examples adapted.'),
-          blocks: [
-            {
-              kind: 'rows',
-              title: t('Images reconnues dans la tâche nouvelle', 'Images recognized in the new task'),
-              rows: [
-                { left: t('à règles', 'with rules'), right: `${ruleScore()} / 2`, tag: t('non', 'no'), tone: 'rouge' },
-                { left: t('à exemples', 'with examples'), right: `${exampleScore()} / 2`, tag: t('oui', 'yes'), tone: 'vert' },
-              ],
-            },
-          ],
-        },
-      ];
-    },
   },
 
   history: [
@@ -277,14 +208,6 @@ export const lesson: LessonModule = {
       },
     },
     {
-      date: '1997',
-      source: S.morris,
-      texts: {
-        fr: { title: "Le mot AGI", text: "Mark Gubrud écrit « artificial general intelligence » ({{terme:AGI}}) dans un article sur les technologies militaires. Shane Legg et Ben Goertzel font connaître le terme en informatique au début des années 2000." },
-        en: { title: "The word AGI", text: "Mark Gubrud writes “artificial general intelligence” ({{terme:AGI}}) in an article on military technologies. Shane Legg and Ben Goertzel make the term known in computer science in the early 2000s." },
-      },
-    },
-    {
       date: '2007',
       source: S.leggHutter,
       texts: {
@@ -306,8 +229,8 @@ export const lesson: LessonModule = {
       source: S.morris,
       figure: 'agi',
       texts: {
-        fr: { title: "Des niveaux plutôt qu'une ligne d'arrivée", text: "Meredith Morris et ses collègues comparent neuf définitions de l'AGI, puis croisent deux mesures : le niveau atteint, et l'éventail des tâches. ChatGPT y reçoit alors le premier niveau, « émergent »." },
-        en: { title: "Levels rather than a finish line", text: "Meredith Morris and her colleagues compare nine definitions of AGI, then combine two measures: the level reached, and the range of tasks. ChatGPT then gets the first level, “emerging”." },
+        fr: { title: "L'AGI : des niveaux plutôt qu'une ligne d'arrivée", text: "Le mot {{terme:AGI}}, « artificial general intelligence », désigne une IA capable d'un très large éventail de tâches ; il se répand au début des années 2000. Meredith Morris et ses collègues en comparent neuf définitions, puis croisent deux mesures : le niveau atteint, et l'éventail des tâches. ChatGPT, un programme qui écrit du texte, y reçoit alors le premier niveau, « émergent »." },
+        en: { title: "AGI: levels rather than a finish line", text: "The word {{terme:AGI}}, “artificial general intelligence”, refers to an AI capable of a very wide range of tasks; it spreads in the early 2000s. Meredith Morris and her colleagues compare nine definitions of it, then combine two measures: the level reached, and the range of tasks. ChatGPT, a program that writes text, then gets the first level, “emerging”." },
       },
     },
     {
@@ -319,19 +242,11 @@ export const lesson: LessonModule = {
       },
     },
     {
-      date: '2025',
-      source: S.hendrycks,
-      texts: {
-        fr: { title: "Noter l'IA comme un adulte instruit", text: "Dan Hendrycks et ses collègues reprennent dix domaines de la psychologie humaine. GPT-4 obtient 27 %, GPT-5 57 % : très bons en connaissances, presque zéro pour retenir du nouveau." },
-        en: { title: "Grading AI like an educated adult", text: "Dan Hendrycks and his colleagues take ten domains from human psychology. GPT-4 gets 27%, GPT-5 57%: very good at knowledge, almost zero at retaining something new." },
-      },
-    },
-    {
       date: '2026',
       source: S.arc,
       texts: {
-        fr: { title: "Un test réussi, la question reste", text: "ARC-AGI-3, un test fait de jeux sans mode d'emploi, sort [en mars](https://arcprize.org/blog/arc-agi-3-launch) : 100 % pour les humains, 0,51 % pour les meilleures IA. En septembre, un modèle atteint 62,7 % dans les conditions standard, et jusqu'à 99,9 % avec les outils de son éditeur. Les auteurs du test précisent que ce n'est pas une AGI." },
-        en: { title: "A test passed, the question remains", text: "ARC-AGI-3, a test made of games without instructions, comes out [in March](https://arcprize.org/blog/arc-agi-3-launch): 100% for humans, 0.51% for the best AIs. In September, a model reaches 62.7% under standard conditions, and up to 99.9% with the tools of its maker. The authors of the test state that this is not an AGI." },
+        fr: { title: "Un test réussi, la question reste", text: "ARC-AGI-3, un test fait de jeux sans mode d'emploi, sort [en mars](https://arcprize.org/blog/arc-agi-3-launch) : les humains le réussissent en entier, les meilleures IA obtiennent moins de 1 %. En septembre, un modèle dépasse 60 %. Les auteurs du test précisent que ce n'est pas une AGI." },
+        en: { title: "A test passed, the question remains", text: "ARC-AGI-3, a test made of games without instructions, comes out [in March](https://arcprize.org/blog/arc-agi-3-launch): humans pass all of it, the best AIs get less than 1%. In September, a model goes above 60%. The authors of the test state that this is not an AGI." },
       },
     },
   ],
@@ -348,13 +263,12 @@ export const lesson: LessonModule = {
         "**Raisonner : tirer une conclusion de ce que l'on sait déjà.**\n\nPas besoin de tout essayer : des faits connus suffisent pour en déduire un nouveau.",
         "**S'adapter : trouver une réponse quand la situation change.**\n\nIl ne reste aucune ampoule de rechange : la réponse habituelle ne vaut plus. L'{{terme:adaptation}} consiste à atteindre le même but par un autre chemin, par exemple en prenant l'ampoule d'une lampe dont on ne se sert pas.",
       ],
+      ideaOutro: "**Pour la suite du parcours.** « Intelligence artificielle » y désigne un programme qui réussit une tâche demandant de l'intelligence à un humain. Devant chaque technique, on se demandera ce qu'elle fait de ces quatre capacités : comprendre, apprendre, raisonner, s'adapter.",
       cases: [
         { title: "Comment on la mesure", text: "Une seule mesure est largement admise, et seulement chez l'humain.", worked: 'measures' },
-        { title: "Qui est intelligent ?", text: "Quatre candidats, cinq tests. Touche une case pour lire la raison, ou le nom d'un test pour lire en quoi il consiste.", worked: 'jury' },
-        { title: "Réussir ou apprendre", text: "Deux programmes face à une tâche nouvelle : reconnaître Croix et Cadre, décalés d'un pixel. Le premier suit les règles écrites pour Ball et Crate, le second répond d'après des exemples.", worked: 'fresh' },
-        { title: "Ce que l'intelligence n'est pas", text: "Quatre mots que l'on confond, devant un même problème : un plan trop long à rendre.", worked: 'words' },
+        { title: "Ce que l'intelligence n'est pas", text: "Quatre mots que l'on confond, devant un même problème : une lampe qui ne s'allume plus.", worked: 'words' },
       ],
-      demo: { title: 'À toi : inventer une tâche', text: "A est une croix, B un cadre. L'image de départ est une croix décalée de deux pixels, et le programme à exemples hésite : donne-la en exemple de A, puis décale ou repeins l'image. Tu peux aussi tout oublier et inventer deux objets." },
+      demo: { title: "À toi : qui est intelligent ?", text: "Quatre candidats, cinq façons de juger : deux tests, une définition, une formule et une expérience de pensée. Touche une case pour lire la raison, ou un nom à gauche pour lire ce qu'il recouvre." },
       history: {
         problem: "On dit d'une personne, d'un animal, d'une équipe ou d'un logiciel qu'ils sont intelligents. Mais les spécialistes ne s'accordent pas sur ce que désigne le mot « intelligence ».\n\nEn 1986, on a demandé une définition à deux douzaines de spécialistes. Ils en ont donné [deux douzaines, un peu différentes](https://webspace.ship.edu/cgboer/iku.html).\n\nLe mot vient [du latin](https://www.etymonline.com/word/intelligence) « intelligere », comprendre. On y retrouve « inter » (entre) et « legere » (choisir) : l'intelligence, c'est d'abord savoir discerner.",
         open: "Peut-on mesurer l'intelligence sans prendre l'humain pour repère ? Faut-il un corps, des besoins, une vie avec les autres ? Comment savoir qu'une machine comprend ? Ces questions restent ouvertes.\n\n**Les premiers programmes d'IA prennent un chemin plus simple : réussir une seule tâche, avec des règles écrites par un humain.**",
@@ -370,13 +284,12 @@ export const lesson: LessonModule = {
         "**Reasoning: drawing a conclusion from what we already know.**\n\nNo need to try everything: known facts are enough to deduce a new one.",
         "**Adapting: finding a response when the situation changes.**\n\nThere is no spare bulb left: the usual response no longer holds. {{terme:Adaptation}} means reaching the same goal by another path, for example by taking the bulb from a lamp that is not in use.",
       ],
+      ideaOutro: "**For the rest of the course.** “Artificial intelligence” here means a program that succeeds at a task requiring intelligence from a human. For each technique, we will ask what it does with these four abilities: understanding, learning, reasoning, adapting.",
       cases: [
         { title: "How it is measured", text: "A single measure is widely accepted, and only in humans.", worked: 'measures' },
-        { title: "Who is intelligent?", text: "Four candidates, five tests. Tap a cell to read the reason, or the name of a test to read what it consists of.", worked: 'jury' },
-        { title: "Succeeding or learning", text: "Two programs face a new task: recognizing Cross and Frame, shifted by one pixel. The first follows the rules written for Ball and Crate, the second answers from examples.", worked: 'fresh' },
-        { title: "What intelligence is not", text: "Four words that get mixed up, in front of the same problem: a shot that takes too long to render.", worked: 'words' },
+        { title: "What intelligence is not", text: "Four words that get mixed up, in front of the same problem: a lamp that no longer lights up.", worked: 'words' },
       ],
-      demo: { title: 'Your turn: invent a task', text: 'A is a cross, B a frame. The starting image is a cross shifted by two pixels, and the program with examples hesitates: give it as an example of A, then shift or repaint the image. You can also forget everything and invent two objects.' },
+      demo: { title: "Your turn: who is intelligent?", text: "Four candidates, five ways of judging: two tests, a definition, a formula and a thought experiment. Tap a cell to read the reason, or a name on the left to read what it covers." },
       history: {
         problem: "We say that a person, an animal, a team or a piece of software is intelligent. But experts do not agree on what the word “intelligence” means.\n\nIn 1986, two dozen experts were asked for a definition. They gave [two dozen, somewhat different ones](https://webspace.ship.edu/cgboer/iku.html).\n\nThe word comes [from the Latin](https://www.etymonline.com/word/intelligence) “intelligere”, to understand. It contains “inter” (between) and “legere” (to choose): intelligence is first about being able to discern.",
         open: "Can intelligence be measured without taking humans as the reference? Does it take a body, needs, a life with others? How can we know that a machine understands? These questions remain open.\n\n**The first AI programs take a simpler path: succeeding at a single task, with rules written by a human.**",

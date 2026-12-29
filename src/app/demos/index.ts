@@ -1,12 +1,21 @@
-/** La démo de chaque leçon, par id de leçon : un composant qui reçoit la langue et les réglages du panneau. */
+/**
+ * Les démos, des composants qui reçoivent la langue et les réglages du panneau.
+ * `DEMOS` : la démo qui clôt les cas pratiques, par id de leçon. `CASE_DEMOS` : une démo placée plus tôt,
+ * à la place du pas à pas d'un cas (`cases[].demo`).
+ */
 import type { Component } from 'svelte';
 import type { Locale, ParamValues } from '../../lessons/types';
-import IntelligenceDemo from './IntelligenceDemo.svelte';
+import ExamplesDemo from './ExamplesDemo.svelte';
+import JuryDemo from './JuryDemo.svelte';
 import RulesDemo from './RulesDemo.svelte';
 
 export type Demo = Component<{ locale: Locale; values: ParamValues }>;
 
 export const DEMOS: Record<string, Demo> = {
-  intelligence: IntelligenceDemo,
+  intelligence: JuryDemo,
+  rules: ExamplesDemo,
+};
+
+export const CASE_DEMOS: Record<string, Demo> = {
   rules: RulesDemo,
 };

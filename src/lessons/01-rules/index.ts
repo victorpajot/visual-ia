@@ -2,15 +2,31 @@
  * Leçon 1 : l'IA symbolique. Un humain écrit les règles, la machine les enchaîne. Les règles lisent deux
  * pixels, reconnaissent Ball et Crate, puis échouent sur les images que leur auteur n'a pas prévues :
  * c'est le problème que les leçons suivantes résolvent, en réglant des poids au lieu d'écrire des règles.
+ * Le dernier cas et la démo opposent ce programme à un programme qui répond d'après des exemples.
  */
 import source from '../../../python/lecons/01_rules.py?raw';
-import { BALL, CRATE, darken, EMPTY, invert, shift, type Image } from '../../engine/images';
+import { differences, nearest, type Example } from '../../engine/examples';
+import { BALL, CRATE, CROSS, darken, EMPTY, FRAME, invert, shift, type Image } from '../../engine/images';
 import { CENTER, CORNER, DEFAULT_THRESHOLD, infer, readFacts, recognize, RULES } from '../../engine/rules';
 import type { Block, Env, Line, Picture } from '../blocks';
 import type { LessonModule } from '../types';
 import { answerName, conditionsText, factName, objectName } from './names';
 
 type T = Env['t'];
+type Shape = 'cross' | 'frame';
+
+const EXAMPLES: Example<Shape>[] = [{ name: 'cross', image: CROSS }, { name: 'frame', image: FRAME }];
+/** Les images à reconnaître : les mêmes objets, décalés d'un pixel, donc jamais vus tels quels. */
+const TESTS: Record<Shape, Image> = { cross: shift(CROSS, 1, 0), frame: shift(FRAME, 1, 0) };
+const SHAPES: Shape[] = ['cross', 'frame'];
+
+const shapeName = (t: T, shape: Shape) => (shape === 'cross' ? t('Croix', 'Cross') : t('Cadre', 'Frame'));
+const shapeAlt = (t: T, shape: Shape) => (shape === 'cross' ? t('Une croix blanche sur fond noir', 'A white cross on black') : t('Le contour blanc d’un carré, sur fond noir', 'The white outline of a square, on black'));
+const examplePictures = (t: T): Picture[] => EXAMPLES.map((e) => ({ image: e.image, alt: shapeAlt(t, e.name), caption: `{{rose:${shapeName(t, e.name)}}}` }));
+const testPicture = (t: T, shape: Shape, caption?: string): Picture => ({ image: TESTS[shape], alt: `${shapeAlt(t, shape)}, ${t("décalé d'un pixel vers la droite", 'shifted one pixel to the right')}`, caption });
+
+const ruleScore = () => SHAPES.filter((s) => String(recognize(TESTS[s], DEFAULT_THRESHOLD)) === s).length;
+const exampleScore = () => SHAPES.filter((s) => nearest(EXAMPLES, TESTS[s]) === s).length;
 
 const IMAGES: Record<string, Image> = { ball: BALL, crate: CRATE, empty: EMPTY };
 /** Crate telle que l'auteur des règles l'a prévue, puis trois changements qu'il n'a pas prévus. */
@@ -58,7 +74,7 @@ export const lesson: LessonModule = {
   id: 'rules',
   order: 1,
   params: [{ id: 'threshold', kind: 'range', min: 0, max: 8, step: 1, default: DEFAULT_THRESHOLD }],
-  controls: { read: 'ball', chain: 'ball' },
+  controls: { read: 'ball', chain: 'ball', test: 'cross' },
 
   ideaFigures: ['symbolic', 'rule', 'software', 'unforeseen'],
   figures: {
@@ -68,7 +84,7 @@ export const lesson: LessonModule = {
         steps: [
           { label: 'image', sub: t('des pixels', 'pixels'), tone: 'ciel' },
           { label: t('règles', 'rules'), sub: t('écrites par un humain', 'written by a human') },
-          { label: t('réponse', 'answer'), sub: t('Ball ou Crate', 'Ball or Crate'), tone: 'vert' },
+          { label: t('réponse', 'answer'), sub: t('le nom de l’objet', 'the name of the object'), tone: 'vert' },
         ],
       },
     ],
@@ -108,6 +124,7 @@ export const lesson: LessonModule = {
         ],
       },
     ],
+    examples: ({ t }) => [{ kind: 'pictures', items: examplePictures(t) }],
     unforeseen: ({ t }) => [
       {
         kind: 'pictures',
@@ -181,6 +198,53 @@ export const lesson: LessonModule = {
       ];
     },
 
+    fresh: ({ t, ui }) => {
+      const shape = String(ui.test) as Shape;
+      const found = nearest(EXAMPLES, TESTS[shape]);
+      return [
+        {
+          name: t('Le programme à règles', 'The program with rules'),
+          value: `${ruleScore()} / 2`,
+          note: t('Ses règles ne parlent que de Ball et Crate. Pour reconnaître Croix et Cadre, un humain devrait en écrire de nouvelles.', 'Its rules only speak of Ball and Crate. To recognize Cross and Frame, a human would have to write new ones.'),
+          blocks: [{ kind: 'pictures', items: SHAPES.map((s) => testPicture(t, s, `→ {{rouge:${answerName(t, recognize(TESTS[s], DEFAULT_THRESHOLD))}}}`)) }],
+        },
+        {
+          name: t('Le programme à exemples', 'The program with examples'),
+          value: t('2 exemples', '2 examples'),
+          note: t('Il garde chaque image avec son {{rose:nom}}.', 'It keeps each image with its {{rose:name}}.'),
+          blocks: [{ kind: 'pictures', items: examplePictures(t) }],
+        },
+        {
+          name: t('Une image jamais vue', 'An image never seen before'),
+          value: `${t('réponse :', 'answer:')} {{${found === shape ? 'vert' : 'rouge'}:${found ? shapeName(t, found) : '?'}}}`,
+          note: t("Il compte les pixels qui diffèrent de chaque exemple, et prend le nom de l'exemple le plus proche.", 'It counts the pixels that differ from each example, and takes the name of the closest one.'),
+          blocks: [
+            { kind: 'choice', id: 'test', label: 'Image', options: SHAPES.map((value) => ({ value, label: shapeName(t, value) })) },
+            { kind: 'pictures', items: [testPicture(t, shape)] },
+            {
+              kind: 'rows',
+              title: t('Pixels différents', 'Different pixels'),
+              rows: EXAMPLES.map((e) => ({ left: shapeName(t, e.name), right: String(differences(e.image, TESTS[shape])), ...(e.name === found ? { tag: t('le plus proche', 'closest'), tone: 'vert' as const } : {}) })),
+            },
+          ],
+        },
+        {
+          name: t('Le bilan', 'The outcome'),
+          value: t('2 exemples ont suffi', '2 examples were enough'),
+          note: t("Seul le programme à exemples s'est adapté : c'est ce que mesure François Chollet, dans la leçon précédente.", 'Only the program with examples adapted: this is what François Chollet measures, in the previous lesson.'),
+          blocks: [
+            {
+              kind: 'rows',
+              title: t('Images reconnues dans la tâche nouvelle', 'Images recognized in the new task'),
+              rows: [
+                { left: t('à règles', 'with rules'), right: `${ruleScore()} / 2`, tag: t('non', 'no'), tone: 'rouge' },
+                { left: t('à exemples', 'with examples'), right: `${exampleScore()} / 2`, tag: t('oui', 'yes'), tone: 'vert' },
+              ],
+            },
+          ],
+        },
+      ];
+    },
   },
 
   history: [
@@ -201,11 +265,11 @@ export const lesson: LessonModule = {
       },
     },
     {
-      date: '1973',
-      source: { label: 'Buchanan, Shortliffe, Rule-Based Expert Systems, 1984', url: 'https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-01.pdf' },
+      date: '1979',
+      source: { label: 'Wikipedia, Mycin', url: 'https://en.wikipedia.org/wiki/Mycin' },
       texts: {
-        fr: { title: 'MYCIN, à Stanford', text: 'Première demande de financement, en octobre 1973, pour ce programme qui conseille les médecins sur le choix des antibiotiques. Le savoir des spécialistes y est écrit en règles SI… ALORS.' },
-        en: { title: 'MYCIN, at Stanford', text: 'First grant application, in October 1973, for this program that advises physicians on the choice of antibiotics. The knowledge of the specialists is written as IF… THEN rules.' },
+        fr: { title: 'MYCIN conseille aussi bien que les médecins', text: "Écrit à [Stanford](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-01.pdf) dans les années 1970, ce programme interroge le médecin sur une infection grave, puis propose les bactéries probables et un antibiotique. Son savoir tient en 600 règles SI… ALORS environ, écrites avec des spécialistes. Des experts jugent ses prescriptions acceptables dans 65 % des cas, contre 42,5 à 62,5 % pour cinq médecins de la faculté ; il n'a pourtant jamais servi à l'hôpital." },
+        en: { title: 'MYCIN advises as well as physicians', text: "Written at [Stanford](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-01.pdf) in the 1970s, this program questions the physician about a severe infection, then proposes the likely bacteria and an antibiotic. Its knowledge fits in about 600 IF… THEN rules, written with specialists. Experts rate its prescriptions acceptable in 65% of cases, against 42.5 to 62.5% for five faculty physicians; yet it was never used in a hospital." },
       },
     },
     {
@@ -220,8 +284,24 @@ export const lesson: LessonModule = {
       date: '1980',
       source: { label: 'McDermott, R1: An Expert in the Computer Systems Domain, AAAI-80', url: 'https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf' },
       texts: {
-        fr: { title: 'R1 et ses 772 règles', text: 'John McDermott présente un programme qui configure les ordinateurs VAX-11/780 de DEC. Il compte 772 règles.' },
-        en: { title: 'R1 and its 772 rules', text: 'John McDermott presents a program that configures the VAX-11/780 computers of DEC. It has 772 rules.' },
+        fr: { title: 'R1 et ses 772 règles', text: "John McDermott présente R1, qui configure les ordinateurs VAX de DEC à partir d'une commande, avec 772 règles. Rebaptisé XCON, il en est à 80 000 commandes traitées en 1986, et [fait économiser](https://en.wikipedia.org/wiki/Xcon) à DEC des dizaines de millions de dollars par an." },
+        en: { title: 'R1 and its 772 rules', text: "John McDermott presents R1, which configures the VAX computers of DEC from an order, with 772 rules. Renamed XCON, it has processed 80,000 orders by 1986 and [saves](https://en.wikipedia.org/wiki/Xcon) DEC tens of millions of dollars a year." },
+      },
+    },
+    {
+      date: '1987',
+      source: { label: 'Wikipedia, AI winter', url: 'https://en.wikipedia.org/wiki/AI_winter' },
+      texts: {
+        fr: { title: 'Trop de règles à entretenir', text: "XCON compte alors [6 200 règles](https://en.wikipedia.org/wiki/Xcon), dont la moitié change chaque année. Les systèmes experts se révèlent coûteux à tenir à jour, incapables d'apprendre, et fragiles devant un cas inhabituel. Les financements reculent : c'est un « hiver de l'IA », qui dure à peu près jusqu'en 2000." },
+        en: { title: 'Too many rules to maintain', text: "XCON then has [6,200 rules](https://en.wikipedia.org/wiki/Xcon), half of which change every year. Expert systems prove costly to keep up to date, unable to learn, and brittle when faced with an unusual case. Funding recedes: it is an “AI winter”, which lasts roughly until 2000." },
+      },
+    },
+    {
+      date: '1997',
+      source: { label: 'Wikipedia, Deep Blue (chess computer)', url: 'https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)' },
+      texts: {
+        fr: { title: 'Deep Blue bat Kasparov', text: "L'ordinateur d'IBM bat le champion du monde d'échecs, 3,5 à 2,5. Il explore jusqu'à 200 millions de positions par seconde, et les note avec une fonction conçue par ses auteurs. Explorer les coups possibles est l'autre grande méthode de l'IA symbolique, à côté des règles SI… ALORS." },
+        en: { title: 'Deep Blue beats Kasparov', text: "The IBM computer beats the world chess champion, 3.5 to 2.5. It explores up to 200 million positions per second, and scores them with a function designed by its authors. Exploring the possible moves is the other main method of symbolic AI, next to IF… THEN rules." },
       },
     },
   ],
@@ -238,19 +318,21 @@ export const lesson: LessonModule = {
       title: 'Des règles écrites à la main',
       ideas: [
         "**Dans l'{{terme:IA symbolique}}, un humain écrit les règles et la machine les applique.**\n\nC'est l'une des premières formes d'intelligence artificielle. Elle manipule des symboles : ici, des mots comme « coin clair » ou « objet ».",
-        "**Une {{terme:règle}} associe des conditions à une conclusion, qui peut servir de condition à la règle suivante.**\n\nIci, l'auteur a remarqué qu'un seul {{ciel:pixel}} sépare Ball de Crate. Chaque conclusion devient un {{terme:fait}} : ce que le programme tient pour vrai.",
+        "**Une {{terme:règle}} associe des conditions à une conclusion, qui peut servir de condition à la règle suivante.**\n\nBall est un disque, Crate un carré : l'auteur des règles a remarqué qu'un seul {{ciel:pixel}} les sépare. Chaque conclusion devient un {{terme:fait}} : ce que le programme tient pour vrai.",
         "**Appliquer des règles ne suffit pas pour parler d'IA.**\n\nPresque tous les logiciels appliquent des règles ; on parle d'IA quand la tâche semble demander l'intelligence d'un humain, comme poser un diagnostic. La forme change aussi : un {{terme:système expert}} range ses règles à part, et un {{terme:moteur d'inférence}} choisit lesquelles appliquer.",
         "**Les règles ne couvrent que les cas prévus par leur auteur.**\n\nSur une image imprévue, le programme {{rouge:se trompe}} ou ne répond rien. Un humain doit alors écrire une règle de plus.",
       ],
       cases: [
         { title: "Lire des faits dans l'image", text: 'Chaque {{ciel:pixel}} va de 0 (noir) à 9 (blanc). Le programme ne voit ni disque ni carré : il compare deux de ces nombres au {{or:seuil}}.', worked: 'read' },
         { title: 'Enchaîner les règles', text: "Une règle s'applique quand toutes ses conditions sont des faits connus.", worked: 'chaining' },
+        { title: 'À toi : sortir des cas prévus', text: "Décale, inverse ou assombris Crate, ou peins l'image. Une fois l'image assombrie, essaie un {{or:seuil}} de 3 dans les réglages.", demo: 'rules' },
+        { title: 'Face à une tâche nouvelle', text: "Deux objets que l'auteur des règles n'avait pas prévus : Croix et Cadre, décalés d'un pixel. Un second programme n'a aucune règle : il répond d'après des exemples.", worked: 'fresh' },
       ],
       code: '`read_facts` lit deux {{ciel:pixels}}, `RULES` contient les règles, `infer` les enchaîne.\n\nLes règles sont des données, séparées du code qui les applique : en ajouter une ne change pas `infer`. `conditions <= facts` est vrai quand toutes les conditions sont des faits connus.',
-      demo: { title: 'À toi : sortir des cas prévus', text: "Décale, inverse ou assombris Crate, ou peins l'image. Une fois l'image assombrie, essaie un {{or:seuil}} de 3 dans les réglages." },
+      demo: { title: 'À toi : inventer une tâche', text: "A est une croix, B un cadre. L'image de départ est une croix décalée de deux pixels, et le programme à exemples hésite : donne-la en exemple de A, puis décale ou repeins l'image. Tu peux aussi tout oublier et inventer deux objets." },
       history: {
-        problem: "Dans les années 1950, les ordinateurs servent surtout à calculer. Des chercheurs se demandent si une machine peut aussi raisonner, en appliquant des règles à des symboles.",
-        open: "Chaque réponse s'explique : il suffit de relire les règles appliquées. Mais quelqu'un doit savoir formuler chaque règle, ce qui devient très difficile pour une vraie photo.\n\n**Il manquait un programme qui trouve lui-même quoi regarder dans l'image.**",
+        problem: "Dans les années 1950, les ordinateurs servent surtout à calculer. Des chercheurs se demandent si une machine peut aussi raisonner, en appliquant des règles à des symboles : des mots, des formules de logique, les pièces d'un jeu d'échecs.",
+        open: "Chaque réponse s'explique : il suffit de relire les règles appliquées. Mais quelqu'un doit formuler chaque règle, puis la tenir à jour. Et personne ne sait écrire les règles qui reconnaissent un chat dans une photo.\n\n**Il manquait un programme qui apprend à partir d'exemples. Une autre piste, ouverte dès 1943, y mène : imiter le neurone.**",
       },
       params: { threshold: 'Seuil entre sombre et clair' },
     },
@@ -258,19 +340,21 @@ export const lesson: LessonModule = {
       title: 'Rules written by hand',
       ideas: [
         '**In {{terme:symbolic AI}}, a human writes the rules and the machine applies them.**\n\nIt is one of the first forms of artificial intelligence. It handles symbols: here, words such as “corner is light” or “object”.',
-        '**A {{terme:rule}} links conditions to a conclusion, which can be a condition of the next rule.**\n\nHere, the author noticed that a single {{ciel:pixel}} separates Ball from Crate. Each conclusion becomes a {{terme:fact}}: something the program holds as true.',
+        '**A {{terme:rule}} links conditions to a conclusion, which can be a condition of the next rule.**\n\nBall is a disc, Crate a square: the author of the rules noticed that a single {{ciel:pixel}} separates them. Each conclusion becomes a {{terme:fact}}: something the program holds as true.',
         '**Applying rules is not enough to speak of AI.**\n\nAlmost all software applies rules; we speak of AI when the task seems to require human intelligence, like making a diagnosis. The form changes too: an {{terme:expert system}} keeps its rules apart, and an {{terme:inference engine}} picks which ones to apply.',
         '**Rules only cover the cases their author foresaw.**\n\nOn an unforeseen image, the program {{rouge:is wrong}} or gives no answer. A human then has to write one more rule.',
       ],
       cases: [
         { title: 'Read facts in the image', text: 'Each {{ciel:pixel}} goes from 0 (black) to 9 (white). The program sees neither a disc nor a square: it compares two of these numbers with the {{or:threshold}}.', worked: 'read' },
         { title: 'Chain the rules', text: 'A rule applies when all its conditions are known facts.', worked: 'chaining' },
+        { title: 'Your turn: leave the foreseen cases', text: 'Shift, invert or darken Crate, or paint the image. Once the image is darkened, try a {{or:threshold}} of 3 in the settings.', demo: 'rules' },
+        { title: 'Facing a new task', text: 'Two objects the author of the rules had not foreseen: Cross and Frame, shifted by one pixel. A second program has no rule at all: it answers from examples.', worked: 'fresh' },
       ],
       code: '`read_facts` reads two {{ciel:pixels}}, `RULES` holds the rules, `infer` chains them.\n\nThe rules are data, separate from the code that applies them: adding one does not change `infer`. `conditions <= facts` is true when all the conditions are known facts.',
-      demo: { title: 'Your turn: leave the foreseen cases', text: 'Shift, invert or darken Crate, or paint the image. Once the image is darkened, try a {{or:threshold}} of 3 in the settings.' },
+      demo: { title: 'Your turn: invent a task', text: 'A is a cross, B a frame. The starting image is a cross shifted by two pixels, and the program with examples hesitates: give it as an example of A, then shift or repaint the image. You can also forget everything and invent two objects.' },
       history: {
-        problem: 'In the 1950s, computers are mostly used to calculate. Researchers wonder whether a machine can also reason, by applying rules to symbols.',
-        open: 'Every answer can be explained: just read the applied rules again. But someone has to be able to state each rule, which becomes very hard for a real photo.\n\n**What was missing was a program that finds by itself what to look at in the image.**',
+        problem: 'In the 1950s, computers are mostly used to calculate. Researchers wonder whether a machine can also reason, by applying rules to symbols: words, logic formulas, the pieces of a chess game.',
+        open: 'Every answer can be explained: just read the applied rules again. But someone has to state each rule, then keep it up to date. And nobody knows how to write the rules that recognize a cat in a photo.\n\n**What was missing was a program that learns from examples. Another path, opened as early as 1943, leads there: imitating the neuron.**',
       },
       params: { threshold: 'Threshold between dark and light' },
     },
