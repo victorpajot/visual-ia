@@ -190,7 +190,7 @@
       "id": "intelligence-mesure",
       "level": 1,
       "source": "history",
-      "figure": "measure",
+      "figure": "multiple",
       "texts": {
         "fr": {
           "context": "Spearman, Cattell et Gardner décrivent l'intelligence humaine chacun à sa façon.",
@@ -282,7 +282,7 @@
       "id": "intelligence-fluide",
       "level": 1,
       "source": "history",
-      "figure": "measure",
+      "figure": "fluid",
       "texts": {
         "fr": {
           "context": "Raymond Cattell distingue l'intelligence fluide et l'intelligence cristallisée.",

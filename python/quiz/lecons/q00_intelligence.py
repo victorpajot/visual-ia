@@ -98,7 +98,7 @@ QUESTIONS = [
         "Understanding, learning, reasoning, adapting: four abilities, in order to solve problems.",
         "In front of a lamp that stays off: understanding means finding the cause; learning means finding it faster the next time; reasoning means deducing a fact from those we know; adapting means finding another response when the usual one no longer holds. This working definition is not accepted by everyone.",
     )),
-    ask("mesure", 1, "history", "measure", (
+    ask("mesure", 1, "history", "multiple", (
         "Spearman, Cattell et Gardner décrivent l'intelligence humaine chacun à sa façon.",
         [
             "Spearman trouve une capacité générale.",
@@ -135,7 +135,7 @@ QUESTIONS = [
         "One general ability for Spearman, two for Cattell, seven for Gardner.",
         "Spearman notices that results vary together and deduces a general ability. Cattell separates the fluid one from the crystallized one. Gardner proposes seven, but tests give little support to this separation. These tests leave out creativity, wisdom and practical sense.",
     )),
-    ask("fluide", 1, "history", "measure", (
+    ask("fluide", 1, "history", "fluid", (
         "Raymond Cattell distingue l'intelligence fluide et l'intelligence cristallisée.",
         [
             "La fluide sert devant l'inédit.",
