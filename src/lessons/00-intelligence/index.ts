@@ -60,7 +60,7 @@ export const lesson: LessonModule = {
     iq: ({ t }) => [{ kind: 'drawing', name: 'iq', alt: t("Une courbe en cloche centrée sur 100 : environ 95 % des gens se trouvent entre 70 et 130", "A bell curve centred on 100: about 95% of people are between 70 and 130") }],
     cylinder: ({ t }) => [{ kind: 'drawing', name: 'cylinder', alt: t("Un cylindre transparent avec de la nourriture dedans : aller tout droit échoue, passer par le côté ouvert réussit", "A transparent cylinder with food inside: going straight fails, going round to the open side succeeds") }],
     benchmark: ({ t }) => [{ kind: 'drawing', name: 'benchmark', alt: t("Lire l'heure sur un cadran : 90,1 % pour les humains, 50,6 % pour le meilleur modèle", "Reading an analog clock: 90.1% for humans, 50.6% for the best model") }],
-    jury: ({ t }) => [{ kind: 'drawing', name: 'jury', alt: t("Une grille : cinq définitions, quatre candidats", "A grid: five definitions, four candidates") }],
+    jury: ({ t }) => [{ kind: 'drawing', name: 'jury', alt: t("Une grille : cinq tests, quatre candidats", "A grid: five tests, four candidates") }],
   },
 
   worked: {
@@ -339,7 +339,7 @@ export const lesson: LessonModule = {
       ],
       cases: [
         { title: "Comment on la mesure", text: "Une seule mesure est largement admise, et seulement chez l'humain.", worked: 'measures' },
-        { title: "Qui est intelligent ?", text: "Quatre candidats, cinq définitions. Touche une case pour lire la raison.", worked: 'jury' },
+        { title: "Qui est intelligent ?", text: "Quatre candidats, cinq tests. Touche une case pour lire la raison, ou le nom d'un test pour lire en quoi il consiste.", worked: 'jury' },
         { title: "Réussir ou apprendre", text: "Deux programmes face à une tâche nouvelle : reconnaître Croix et Cadre, décalés d'un pixel. Le premier suit les règles écrites pour Ball et Crate, le second répond d'après des exemples.", worked: 'fresh' },
         { title: "Ce que l'intelligence n'est pas", text: "Quatre mots que l'on confond, devant un même problème : un plan trop long à rendre.", worked: 'words' },
       ],
@@ -361,7 +361,7 @@ export const lesson: LessonModule = {
       ],
       cases: [
         { title: "How it is measured", text: "A single measure is widely accepted, and only in humans.", worked: 'measures' },
-        { title: "Who is intelligent?", text: "Four candidates, five definitions. Tap a cell to read the reason.", worked: 'jury' },
+        { title: "Who is intelligent?", text: "Four candidates, five tests. Tap a cell to read the reason, or the name of a test to read what it consists of.", worked: 'jury' },
         { title: "Succeeding or learning", text: "Two programs face a new task: recognizing Cross and Frame, shifted by one pixel. The first follows the rules written for Ball and Crate, the second answers from examples.", worked: 'fresh' },
         { title: "What intelligence is not", text: "Four words that get mixed up, in front of the same problem: a shot that takes too long to render.", worked: 'words' },
       ],
