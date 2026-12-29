@@ -1,6 +1,6 @@
 /**
  * Le sommaire du parcours : trois parties, sept chapitres, une ligne par leçon (PRD validé par Victor,
- * 2026-12-28). Une leçon est « prête » dès qu'un module du registre porte son numéro ; les autres
+ * 2026-12-28), précédées de la leçon 0 (Victor, 2026-12-29). Une leçon est « prête » dès qu'un module du registre porte son numéro ; les autres
  * s'affichent grisées (« bientôt »).
  */
 import { lessons } from './registry';
@@ -14,6 +14,7 @@ const CHAPTERS: { title: T; lessons: { title: T; teaser: T }[] }[] = [
   {
     title: t('Des règles aux exemples', 'From rules to examples'),
     lessons: [
+      l(t("Définir l'intelligence", 'Defining intelligence'), t('Deux visions : réussir une tâche, ou apprendre vite une tâche nouvelle.', 'Two visions: succeeding at a task, or quickly learning a new one.')),
       l(t('Des règles écrites à la main', 'Rules written by hand'), t("L'IA symbolique : un humain écrit chaque règle, la machine les applique.", 'Symbolic AI: a human writes every rule, the machine applies them.')),
       l(t('Le neurone artificiel', 'The artificial neuron'), t('Pondérer des entrées, les additionner, comparer à un seuil.', 'Weighting inputs, adding them up, comparing with a threshold.')),
       l(t('Le perceptron', 'The perceptron'), t("Les poids se corrigent à chaque erreur : personne ne les écrit.", 'The weights are corrected at each error: nobody writes them.')),
@@ -81,7 +82,7 @@ const CHAPTERS: { title: T; lessons: { title: T; teaser: T }[] }[] = [
 ];
 
 export interface PlanEntry {
-  /** Numéro de la leçon dans le parcours. */
+  /** Numéro de la leçon dans le parcours, à partir de 0. */
   n: number;
   title: T;
   teaser: T;
@@ -99,8 +100,7 @@ export const plan: PlanChapter[] = CHAPTERS.map((c, k) => ({
   n: k + 1,
   title: c.title,
   entries: c.lessons.map((entry) => {
-    n++;
-    const order = n;
+    const order = n++;
     return { n: order, ...entry, lesson: lessons.find((m) => m.order === order) };
   }),
 }));

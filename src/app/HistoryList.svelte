@@ -11,7 +11,7 @@
 <section>
   <h3>{uiText(locale, 'historyFacts')}</h3>
   <ol>
-    {#each entries as e (e.source.url)}
+    {#each entries as e (e.date + e.source.url)}
       <li>
         <span class="date">{e.date}</span>
         <div>

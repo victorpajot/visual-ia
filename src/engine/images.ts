@@ -33,6 +33,29 @@ export const CRATE: Image = [
   [0, 0, 0, 0, 0, 0, 0, 0],
 ];
 
+/** Croix et Cadre : la tâche nouvelle de la leçon 0, que les règles de la leçon 1 n'ont pas prévue. */
+export const CROSS: Image = [
+  [0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 9, 9, 0, 0, 0],
+  [0, 0, 0, 9, 9, 0, 0, 0],
+  [0, 9, 9, 9, 9, 9, 9, 0],
+  [0, 9, 9, 9, 9, 9, 9, 0],
+  [0, 0, 0, 9, 9, 0, 0, 0],
+  [0, 0, 0, 9, 9, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0],
+];
+
+export const FRAME: Image = [
+  [0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 9, 9, 9, 9, 9, 9, 0],
+  [0, 9, 0, 0, 0, 0, 9, 0],
+  [0, 9, 0, 0, 0, 0, 9, 0],
+  [0, 9, 0, 0, 0, 0, 9, 0],
+  [0, 9, 0, 0, 0, 0, 9, 0],
+  [0, 9, 9, 9, 9, 9, 9, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0],
+];
+
 export const EMPTY: Image = Array.from({ length: SIZE }, () => Array<number>(SIZE).fill(BLACK));
 
 /** L'image décalée vers la droite et vers le bas ; ce qui entre par les bords est noir. */

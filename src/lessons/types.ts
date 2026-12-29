@@ -58,8 +58,8 @@ export interface LessonTexts {
   ideas: string[];
   cases: PracticeCase[];
   formulaSection?: FormulaSection;
-  /** Comment le script Python traduit l'idée : un court paragraphe par étape du script. */
-  code: string;
+  /** Comment le script Python traduit l'idée : un court paragraphe par étape du script. Absent si la leçon n'a pas de script. */
+  code?: string;
   /** La démo, dernier des cas pratiques : le lecteur modifie l'exemple librement. */
   demo: { title: string; text: string };
   /** L'onglet Histoire, autour des repères : le problème que l'on cherchait à résoudre, puis ce qui restait bloqué. */
@@ -94,10 +94,10 @@ export interface LessonModule {
   controls?: Record<string, number | string>;
   /** Les repères historiques, du plus ancien au plus récent. */
   history: HistoryEntry[];
-  /** Le script Python affiché (python/lecons/*.py, exécuté en CI). Il correspond aux réglages par défaut. */
-  python: { source: string; file: string };
+  /** Le script Python affiché (python/lecons/*.py, exécuté en CI). Il correspond aux réglages par défaut. Sans lui, pas d'onglet Python. */
+  python?: { source: string; file: string };
   /** Ce que le script range dans sa variable `results`, calculé par le moteur TypeScript : la CI compare les deux. */
-  results: () => unknown;
+  results?: () => unknown;
   /** Les entrées du lexique que la leçon introduit ou emploie (ids de lexicon.ts). */
   lexicon: string[];
   texts: Record<Locale, LessonTexts>;

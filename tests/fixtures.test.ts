@@ -13,7 +13,7 @@ const file = resolve(import.meta.dirname, '../fixtures/lecons.json');
 const plain = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
 
 test('fixtures/lecons.json est à jour (sinon : npm run fixtures)', () => {
-  const found = { images: { ball: BALL, crate: CRATE }, lessons: Object.fromEntries(lessons.map((l) => [l.id, { file: l.python.file, results: plain(l.results()) }])) };
+  const found = { images: { ball: BALL, crate: CRATE }, lessons: Object.fromEntries(lessons.flatMap((l) => (l.python && l.results ? [[l.id, { file: l.python.file, results: plain(l.results()) }]] : []))) };
   if (process.env.UPDATE_FIXTURES) writeFileSync(file, JSON.stringify(found) + '\n');
   expect(existsSync(file)).toBe(true);
   expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(found);
