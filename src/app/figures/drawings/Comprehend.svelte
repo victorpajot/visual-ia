@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Comprendre : parmi les éléments de la scène, celui qui explique le rendu trop long. */
+  /** Comprendre : parmi les causes possibles, celle qui explique la lampe éteinte. */
   import type { Locale } from '../../../lessons/types';
   import Sketch from './Sketch.svelte';
   let { locale, alt }: { locale: Locale; ui: Record<string, number | string>; alt: string } = $props();
@@ -12,7 +12,7 @@
   <path class="line" d="M104 78 H214" />
   <circle cx="92" cy="78" r="12" fill="var(--or)" />
   <rect x="214" y="56" width="132" height="44" rx="8" fill="var(--encre-3)" stroke="var(--pale)" stroke-width="1.5" />
-  <text x="280" y="83" class="mid strong">{t('rendu trop long', 'render too slow')}</text>
-  <text x="84" y="182" class="mid">{t('les éléments de la scène', 'the elements of the scene')}</text>
+  <text x="280" y="83" class="mid strong">{t('lampe éteinte', 'the lamp stays off')}</text>
+  <text x="84" y="182" class="mid">{t('les causes possibles', 'the possible causes')}</text>
   <circle cx="222" cy="130" r="6" fill="var(--or)" /><text x="234" y="134.5">{t('la cause', 'the cause')}</text>
 </Sketch>
