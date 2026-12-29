@@ -80,9 +80,11 @@ export const CANDIDATES: { id: Candidate; name: L; short: L }[] = [
 ];
 
 type Cell = [Verdict, Basis, string, string];
-export const JURY: { id: string; name: string; tone: Tone; question: L; source: Source; cells: Record<Candidate, Cell> }[] = [
+export const JURY: { id: string; name: string; test: L; by: L; about: L; tone: Tone; question: L; source: Source; cells: Record<Candidate, Cell> }[] = [
   {
-    id: 'turing', name: 'Turing', tone: 'turquoise', source: SOURCES.turing, question: { fr: 'Le prend-on pour un humain, par écrit ?', en: 'Is it taken for a human, in writing?' },
+    id: 'turing', test: { fr: "Test de Turing", en: "Turing test" }, by: { fr: "Turing, 1950", en: "Turing, 1950" },
+    about: { fr: "Un juge discute par écrit avec un humain et avec une machine, sans les voir. Si le juge ne sait pas dire lequel des deux est la machine, elle réussit le test.", en: "A judge chats in writing with a human and with a machine, without seeing them. If the judge cannot tell which of the two is the machine, it passes the test." },
+    name: 'Turing', tone: 'turquoise', source: SOURCES.turing, question: { fr: 'Le prend-on pour un humain, par écrit ?', en: 'Is it taken for a human, in writing?' },
     cells: {
       deepblue: ['none', 'deduced', "Il ne converse pas. Et Turing admet qu'une machine pourrait penser autrement que nous : rater le jeu ne trancherait pas.", 'It does not converse. And Turing admits that a machine could think differently from us: failing the game would not settle it.'],
       octopus: ['none', 'deduced', "Le jeu se joue par écrit : il n'est pas fait pour un animal.", 'The game is played in writing: it is not made for an animal.'],
@@ -91,7 +93,9 @@ export const JURY: { id: string; name: string; tone: Tone; question: L; source: 
     },
   },
   {
-    id: 'minsky', name: 'Minsky', tone: 'turquoise', source: SOURCES.minsky, question: { fr: "Réussit-il une tâche qui demande de l'intelligence à un humain ?", en: 'Does it succeed at a task that requires intelligence from a human?' },
+    id: 'minsky', test: { fr: "Tâche réussie", en: "Task done" }, by: { fr: "Minsky, 1968", en: "Minsky, 1968" },
+    about: { fr: "Ce n'est pas un test, c'est une définition : est intelligente une machine qui fait ce qui demanderait de l'intelligence à un humain. Seul le résultat compte, pas la façon de l'obtenir.", en: "This is a definition, not a test: a machine is intelligent if it does what would require intelligence from a human. Only the result counts, not the way it is obtained." },
+    name: 'Minsky', tone: 'turquoise', source: SOURCES.minsky, question: { fr: "Réussit-il une tâche qui demande de l'intelligence à un humain ?", en: 'Does it succeed at a task that requires intelligence from a human?' },
     cells: {
       deepblue: ['yes', 'deduced', "Battre un champion d'échecs demande de l'intelligence à un humain.", 'Beating a chess champion requires intelligence from a human.'],
       octopus: ['none', 'deduced', 'Sa définition ne parle que des machines.', 'His definition only speaks of machines.'],
@@ -100,7 +104,9 @@ export const JURY: { id: string; name: string; tone: Tone; question: L; source: 
     },
   },
   {
-    id: 'legg', name: 'Legg, Hutter', tone: 'turquoise', source: SOURCES.universal, question: { fr: 'Atteint-il ses buts dans des situations très variées ?', en: 'Does it reach its goals in very different situations?' },
+    id: 'legg', test: { fr: "Intelligence universelle", en: "Universal intelligence" }, by: { fr: "Legg et Hutter, 2007", en: "Legg and Hutter, 2007" },
+    about: { fr: "Une formule qui note un agent sur sa capacité à atteindre ses buts dans un très grand nombre d'environnements différents. Elle est théorique : on ne peut pas la calculer en pratique.", en: "A formula that scores an agent on its ability to reach its goals in a very large number of different environments. It is theoretical: it cannot be computed in practice." },
+    name: 'Legg, Hutter', tone: 'turquoise', source: SOURCES.universal, question: { fr: 'Atteint-il ses buts dans des situations très variées ?', en: 'Does it reach its goals in very different situations?' },
     cells: {
       deepblue: ['no', 'author', "Ils le citent en exemple : si les règles des échecs changent, un humain doit l'adapter.", 'They cite it as an example: if the rules of chess change, a human has to adapt it.'],
       octopus: ['part', 'deduced', "Il ouvre un bocal, s'oriente dans un labyrinthe simple. L'éventail existe, plus étroit que le nôtre.", 'It opens a jar, finds its way in a simple maze. The range is there, narrower than ours.'],
@@ -109,7 +115,9 @@ export const JURY: { id: string; name: string; tone: Tone; question: L; source: 
     },
   },
   {
-    id: 'chollet', name: 'Chollet', tone: 'orange', source: SOURCES.chollet, question: { fr: "Apprend-il du nouveau avec peu d'expérience ?", en: 'Does it learn something new with little experience?' },
+    id: 'chollet', test: { fr: "ARC", en: "ARC" }, by: { fr: "Chollet, 2019", en: "Chollet, 2019" },
+    about: { fr: "Des puzzles de grilles colorées, tous inédits. Quelques exemples montrent une règle, qu'il faut trouver puis appliquer à une nouvelle grille. Le test mesure l'apprentissage du nouveau, pas ce qui a été appris par cœur.", en: "Puzzles made of coloured grids, all brand new. A few examples show a rule, which has to be found and then applied to a new grid. The test measures learning something new, not what was learned by heart." },
+    name: 'Chollet', tone: 'orange', source: SOURCES.chollet, question: { fr: "Apprend-il du nouveau avec peu d'expérience ?", en: 'Does it learn something new with little experience?' },
     cells: {
       deepblue: ['no', 'author', "Il ne sait rien faire en dehors de jeux de plateau proches des échecs. Des règles et du calcul ont acheté sa compétence.", 'It can do nothing outside board games close to chess. Rules and computing bought its skill.'],
       octopus: ['none', 'deduced', "Sa mesure prend l'humain pour repère. Elle ne dit pas comment comparer d'autres espèces.", 'His measure takes humans as the reference. It does not say how to compare other species.'],
@@ -118,7 +126,9 @@ export const JURY: { id: string; name: string; tone: Tone; question: L; source: 
     },
   },
   {
-    id: 'searle', name: 'Searle', tone: 'violet', source: SOURCES.searle, question: { fr: "Comprend-il ce qu'il fait ?", en: 'Does it understand what it does?' },
+    id: 'searle', test: { fr: "Chambre chinoise", en: "Chinese room" }, by: { fr: "Searle, 1980", en: "Searle, 1980" },
+    about: { fr: "Une expérience de pensée : une personne qui ne lit pas le chinois suit un manuel de règles pour répondre à des questions en chinois. Ses réponses sont justes et elle ne comprend rien. Pour Searle, exécuter un programme ne suffit donc pas pour comprendre.", en: "A thought experiment: a person who cannot read Chinese follows a rule book to answer questions in Chinese. The answers are right and the person understands nothing. For Searle, running a program is therefore not enough to understand." },
+    name: 'Searle', tone: 'violet', source: SOURCES.searle, question: { fr: "Comprend-il ce qu'il fait ?", en: 'Does it understand what it does?' },
     cells: {
       deepblue: ['no', 'deduced', 'Il exécute un programme, et cela ne suffit pas pour comprendre.', 'It runs a program, and that is not enough to understand.'],
       octopus: ['none', 'deduced', 'Il prête des états mentaux aux grands singes et aux chiens, faits de la même matière que nous. Il ne parle pas du poulpe.', 'He grants mental states to apes and dogs, made of similar stuff to us. He does not mention the octopus.'],
