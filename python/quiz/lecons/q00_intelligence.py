@@ -24,7 +24,7 @@ def ask(id, level, source, figure, fr, en):
 
 
 QUESTIONS = [
-    ask("definition", 1, "concept", "map", (
+    ask("definition", 1, "history", "map", (
         "On compare les définitions de l'intelligence données par les chercheurs.",
         [
             "Aucune d'elles n'est admise par tous.",
@@ -60,6 +60,43 @@ QUESTIONS = [
         ],
         "No definition is accepted by everyone: they look at success, at learning, or at understanding.",
         "There are dozens of definitions of intelligence, and none is accepted by everyone. Some look at what is achieved, others at how something new is learned, others at understanding. Facing “this program is intelligent”, the right question is therefore: according to which definition?",
+    )),
+    ask("capacites", 1, "concept", "comprehend", (
+        "L'Idée de la leçon définit l'intelligence par quatre capacités.",
+        [
+            "Comprendre, c'est relier ce que l'on observe à sa cause.",
+            "Apprendre, c'est faire mieux grâce à l'expérience.",
+            "Raisonner, c'est conclure d'après ce que l'on sait.",
+            "S'adapter, c'est trouver une réponse quand la situation change.",
+        ],
+        [
+            "Comprendre, c'est retenir ce que l'on voit.",
+            "Apprendre, c'est refaire le même geste sans rien changer.",
+            "Raisonner, c'est essayer les cas un par un.",
+            "S'adapter, c'est répéter la réponse habituelle, inchangée.",
+            "Cette définition fait l'unanimité chez les chercheurs.",
+            "Ces capacités servent à réciter, et non à résoudre.",
+        ],
+        "Comprendre, apprendre, raisonner, s'adapter : quatre capacités, pour résoudre des problèmes.",
+        "Devant une lampe éteinte : comprendre, c'est trouver la cause ; apprendre, c'est la trouver plus vite la fois suivante ; raisonner, c'est déduire un fait de ceux que l'on connaît ; s'adapter, c'est trouver une autre réponse quand l'habituelle ne vaut plus. Cette définition de travail n'est pas admise par tous.",
+    ), (
+        "The Idea of the lesson defines intelligence by four abilities.",
+        [
+            "Understanding means linking what we observe to its cause.",
+            "Learning means doing better thanks to experience.",
+            "Reasoning means concluding from what we know.",
+            "Adapting means finding a response when the situation changes.",
+        ],
+        [
+            "Understanding means memorising what we see.",
+            "Learning means repeating the same gesture without change.",
+            "Reasoning means trying cases one by one.",
+            "Adapting means repeating the usual response unchanged.",
+            "This definition is unanimous among researchers.",
+            "These abilities are for reciting and not for solving problems.",
+        ],
+        "Understanding, learning, reasoning, adapting: four abilities, in order to solve problems.",
+        "In front of a lamp that stays off: understanding means finding the cause; learning means finding it faster the next time; reasoning means deducing a fact from those we know; adapting means finding another response when the usual one no longer holds. This working definition is not accepted by everyone.",
     )),
     ask("mesure", 1, "history", "measure", (
         "Spearman, Cattell et Gardner décrivent l'intelligence humaine chacun à sa façon.",
@@ -246,43 +283,6 @@ QUESTIONS = [
         "Succeeding at a hard task does not say whether one could learn another.",
         "Beating a champion requires intelligence from a human: in the sense of Minsky, the task is done. Legg and Hutter ask for goals reached in many situations, and Chollet looks at learning something new: for them, a program limited to chess does not fit.",
     )),
-    ask("chollet", 1, "history", "learn", (
-        "Chollet propose de juger un programme sur sa façon d'apprendre.",
-        [
-            "Sa mesure propose au programme une tâche nouvelle.",
-            "Sa mesure regarde combien d'exemples ont été nécessaires.",
-            "Sa mesure tient compte de ce que le programme savait déjà.",
-            "Sa mesure préfère un programme qui apprend avec peu d'exemples.",
-        ],
-        [
-            "Sa mesure propose une tâche que le programme connaît par cœur.",
-            "Sa mesure préfère un programme qui a vu le plus d'exemples.",
-            "Sa mesure ignore ce que le programme savait au départ.",
-            "Sa mesure regarde combien de règles un humain a écrites.",
-            "Sa mesure s'arrête au score obtenu sur une tâche connue.",
-            "Sa mesure demande au programme de battre un humain.",
-        ],
-        "Pour Chollet : apprendre vite une tâche nouvelle, avec peu d'exemples, compte tenu de ce que l'on savait déjà.",
-        "Pour Chollet, l'intelligence se voit devant une tâche nouvelle. Un bon score ne suffit pas : on compte les exemples qu'il a fallu, et on tient compte de ce que le système savait déjà. À résultat égal, celui qui a eu besoin de moins s'adapte mieux.",
-    ), (
-        "Chollet proposes to judge a program by the way it learns.",
-        [
-            "His measure gives the program a new task.",
-            "His measure looks at how many examples were needed.",
-            "His measure takes into account what the program already knew.",
-            "His measure prefers a program that learns with few examples.",
-        ],
-        [
-            "His measure gives a task that the program knows by heart.",
-            "His measure prefers a program that has seen the most examples.",
-            "His measure leaves aside everything that the program knew before.",
-            "His measure looks at how many rules a human has written.",
-            "His measure stops at the score on a known task.",
-            "His measure asks for a win against a human.",
-        ],
-        "For Chollet: quickly learning a new task, with few examples, given what was already known.",
-        "For Chollet, intelligence shows when facing a new task. A good score is not enough: we count the examples it took, and take into account what the system already knew. For the same result, the one that needed less adapts better.",
-    )),
     ask("histoire", 3, "history", "room", (
         "En 1950, Alan Turing propose un jeu : par écrit, un interrogateur doit distinguer une machine d'un humain.",
         [
@@ -374,7 +374,7 @@ QUESTIONS = [
             "Le mot veut dire que la machine est devenue consciente d'elle-même.",
         ],
         "L'AGI n'a pas de définition commune : demande toujours laquelle est employée.",
-        "Égaler un adulte instruit, faire la plupart des métiers, tout pouvoir apprendre : le même mot recouvre des exigences différentes. Un test réussi ne tranche pas non plus : les auteurs d'ARC-AGI-3 précisent qu'un score presque parfait n'est pas une preuve d'AGI.",
+        "Égaler un adulte instruit, faire la plupart des métiers, tout pouvoir apprendre : le même mot recouvre des exigences différentes. Un test réussi ne tranche pas non plus : les auteurs d'ARC-AGI-3 précisent que réussir leur test n'est pas une preuve d'AGI.",
     ), (
         "A company announces that it is close to AGI.",
         [
@@ -392,44 +392,44 @@ QUESTIONS = [
             "The word means the machine is conscious.",
         ],
         "AGI has no shared definition: always ask which one is used.",
-        "Matching an educated adult, doing most jobs, being able to learn anything: the same word covers different requirements. Passing a test does not settle it either: the authors of ARC-AGI-3 state that a nearly perfect score is not a proof of AGI.",
+        "Matching an educated adult, doing most jobs, being able to learn anything: the same word covers different requirements. Passing a test does not settle it either: the authors of ARC-AGI-3 state that passing their test is not a proof of AGI.",
     )),
-    ask("mots", 2, "practice", "map", (
-        "Un plan est trop long à rendre. Une personne connaît chaque réglage du moteur de rendu, mais ne trouve pas ce qui ralentit ce plan.",
+    ask("mots", 2, "practice", "comprehend", (
+        "Une lampe ne s'allume plus. Une personne connaît tous les modèles d'ampoules, mais ne trouve pas la panne.",
         [
-            "Elle montre de l'érudition sur le moteur.",
+            "Elle montre de l'érudition sur les ampoules.",
             "Ses savoirs ne suffisent pas devant ce cas.",
             "Trouver la cause demanderait de relier ses savoirs.",
-            "Se demander si le plan vaut ce temps serait de la sagesse.",
+            "Se demander s'il faut de la lumière ici serait de la sagesse.",
         ],
         [
-            "Elle montre ainsi une grande sagesse.",
+            "Elle fait ainsi preuve d'une grande sagesse.",
             "Ses savoirs garantissent qu'elle trouvera la cause.",
-            "Apprendre un réglage de plus serait de la rationalité.",
-            "Elle s'adapte forcément vite.",
+            "Apprendre un modèle de plus serait de la rationalité.",
+            "Elle s'adaptera vite à toute autre panne.",
             "Garder son premier avis sans test serait rationnel.",
-            "Le temps de rendu mesure l'intelligence du moteur.",
+            "La durée de la panne mesure son intelligence.",
         ],
         "Savoir beaucoup, raisonner juste et choisir un bon but sont trois choses différentes de l'intelligence.",
-        "Connaître chaque réglage est de l'érudition : cela aide, sans garantir de trouver la cause d'un cas nouveau. La rationalité consiste à se fier aux faits, par exemple en faisant un test. La sagesse porte sur le but lui-même : ce plan mérite-t-il ces heures de calcul ?",
+        "Connaître tous les modèles est de l'érudition : cela aide, sans garantir de trouver la cause d'un cas nouveau. La rationalité consiste à se fier aux faits, par exemple en essayant l'ampoule sur une autre lampe. La sagesse porte sur le but lui-même : faut-il de la lumière à cet endroit ?",
     ), (
-        "A shot takes too long to render. Someone knows every setting of the renderer, but cannot find what slows this shot down.",
+        "A lamp no longer lights up. Someone knows every model of bulb, but cannot find the fault.",
         [
-            "They show erudition about the renderer.",
+            "They show erudition about bulbs.",
             "Their knowledge is not enough for this case.",
-            "Finding the cause would require linking what they know.",
-            "Asking whether the shot is worth it would be wisdom.",
+            "Finding the cause would mean linking what they know.",
+            "Asking whether light is needed here would be wisdom.",
         ],
         [
-            "They show great wisdom by doing so.",
+            "They show great wisdom this way.",
             "Their knowledge ensures they will find the cause.",
-            "Learning one more setting would be called rationality.",
-            "They surely adapt fast to new cases.",
-            "Keeping a first opinion without a test is rational.",
-            "The render time measures how intelligent it is.",
+            "Learning one more model would be rationality.",
+            "They will adapt fast to any kind of fault.",
+            "Keeping a first opinion without a test would be rational.",
+            "How long the fault lasts measures their intelligence.",
         ],
-        "Knowing a lot, reasoning soundly and choosing a good goal are three things that differ from intelligence.",
-        "Knowing every setting is erudition: it helps, without ensuring that the cause of a new case is found. Rationality means trusting the facts, for example by running a test. Wisdom is about the goal itself: is this shot worth these hours of computing?",
+        "Knowing a lot, reasoning soundly and choosing a good goal are three things different from intelligence.",
+        "Knowing every model is erudition: it helps, without ensuring that the cause of a new case is found. Rationality means trusting the facts, for example by trying the bulb in another lamp. Wisdom is about the goal itself: is light needed there?",
     )),
     ask("qi", 2, "practice", "iq", (
         "Une personne obtient un QI de 100 à un test récent.",
@@ -468,7 +468,44 @@ QUESTIONS = [
         "An IQ places a person relative to the population: 100 is the average.",
         "IQ is not a number of right answers: it is a position in the population, whose average is set at 100. About 95% of people are between 70 and 130. The test is the most widely used measure in humans, but it leaves out creativity, wisdom and practical sense.",
     )),
-    ask("comparer", 3, "concept", "learn", (
+    ask("tests", 1, "practice", "iq", (
+        "Plusieurs tests de QI sont très connus : le Stanford-Binet, le WISC, le WAIS et les matrices de Raven.",
+        [
+            "Le WAIS est l'échelle de Wechsler pour les adultes.",
+            "Le WISC est l'échelle de Wechsler pour les enfants.",
+            "Les matrices de Raven n'emploient pas de mots.",
+            "Le Stanford-Binet vient de l'échelle créée par Binet.",
+        ],
+        [
+            "Le WAIS est une échelle destinée aux jeunes enfants.",
+            "Le WISC est une échelle réservée aux adultes.",
+            "Les matrices de Raven testent surtout le vocabulaire.",
+            "Le Stanford-Binet a été créé pour noter les machines.",
+            "Les matrices de Raven sont un test très récent.",
+            "Ces quatre tests mesurent aussi la créativité.",
+        ],
+        "WAIS pour les adultes, WISC pour les enfants, Raven sans mots, Stanford-Binet issu de l'échelle de Binet.",
+        "David Wechsler a créé une échelle pour les enfants, le WISC, puis une pour les adultes, le WAIS, le test de QI le plus utilisé. Le Stanford-Binet adapte l'échelle de Binet aux États-Unis. Les matrices de Raven demandent de trouver la pièce qui manque à un motif, sans un mot : elles visent le raisonnement.",
+    ), (
+        "Several IQ tests are well known: the Stanford–Binet, the WISC, the WAIS and Raven's matrices.",
+        [
+            "The WAIS is the Wechsler scale meant for adults.",
+            "The WISC is the Wechsler scale meant for children.",
+            "Raven's matrices are taken without any words.",
+            "The Stanford–Binet is derived from Binet's scale.",
+        ],
+        [
+            "The WAIS is a scale meant for very young children.",
+            "The WISC is a scale that only adults can take.",
+            "Raven's matrices are mainly a test of vocabulary.",
+            "The Stanford–Binet was made to grade machines.",
+            "Raven's matrices are a very recent kind of test.",
+            "These four tests also measure a person's creativity.",
+        ],
+        "WAIS for adults, WISC for children, Raven without words, Stanford–Binet from Binet's scale.",
+        "David Wechsler created a scale for children, the WISC, then one for adults, the WAIS, the most widely used IQ test. The Stanford–Binet adapts Binet's scale in the United States. Raven's matrices ask for the piece missing from a pattern, without a word: they target reasoning.",
+    )),
+    ask("comparer", 3, "history", "learn", (
         "Deux programmes partent sans rien savoir et apprennent la même tâche nouvelle. Au même score, le premier a eu besoin de 10 exemples, le second de 10 000.",
         [
             "Au sens de Chollet, le premier s'adapte mieux.",
@@ -505,7 +542,7 @@ QUESTIONS = [
         "With the same score and the same starting knowledge, the one that needed fewer examples adapts better.",
         "Both programs succeed equally well: Minsky, who looks at the task that is done, does not separate them. Chollet takes into account the examples needed. As they both start without knowing anything, the one that needed 10 examples adapted better than the other.",
     )),
-    ask("annonce", 3, "concept", "benchmark", (
+    ask("annonce", 3, "practice", "benchmark", (
         "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",
         [
             "L'annonce juge le programme sur une tâche.",
