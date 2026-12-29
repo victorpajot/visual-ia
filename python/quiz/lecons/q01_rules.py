@@ -66,12 +66,12 @@ corner, center = inverted[1, 1], inverted[4, 4]
 INVERSEE_EXACT = INVERSEE + "print(corner > 4, center > 4)  # False False\n"
 
 
-def ask_examples(fr, en):
-    """La question sur le programme à exemples : une situation, puis des affirmations à trier."""
+def ask(id, level, source, figure, fr, en):
+    """Une situation, puis des affirmations à trier."""
     def texts(prompts, reverse, context, truths, falsehoods, card, explanation):
         return statements(context=context, prompts=prompts, reverse=reverse, truths=truths, falsehoods=falsehoods, card=card, explanation=explanation)
     return question(
-        id="rules-exemples", level=2, source="practice", figure="examples",
+        id=f"rules-{id}", level=level, source=source, figure=figure,
         fr=texts(["Laquelle de ces affirmations est vraie ?", "Une seule de ces affirmations est juste. Laquelle ?"], "Laquelle de ces affirmations est fausse ?", *fr),
         en=texts(["Which of these statements is true?", "Only one of these statements is right. Which one?"], "Which of these statements is false?", *en),
     )
@@ -522,7 +522,7 @@ QUESTIONS = [
             explanation="A rule-based program does not learn from its errors: a human has to understand what failed, state it, and check that the new rule does not contradict the older ones. In real photos, the situations are too varied to be all foreseen.",
         ),
     ),
-    ask_examples((
+    ask("exemples", 2, "practice", "examples", (
         "Le programme à exemples garde une image de Croix et une de Cadre. Une nouvelle image diffère de Croix par 12 pixels, et de Cadre par 28.",
         [
             "Il donne le nom Croix à cette image.",
@@ -558,5 +558,79 @@ QUESTIONS = [
         ],
         "The program with examples gives the name of the example with the fewest different pixels.",
         "This program counts the pixels that differ from each example, then takes the name of the closest one. Here, 12 is smaller than 28: it answers Cross, even though the image is identical to no example. When two names are tied, nothing separates them and it hesitates.",
+    )),
+    ask("hiver", 2, "history", "software", (
+        "En 1987, le système expert XCON compte 6 200 règles, dont la moitié change chaque année.",
+        [
+            "Tenir ses règles à jour coûte très cher.",
+            "Il ne sait pas apprendre par lui-même.",
+            "Un cas inhabituel peut le faire échouer.",
+            "Les financements de l'IA reculent ensuite.",
+        ],
+        [
+            "Ses règles se corrigent d'elles-mêmes.",
+            "Il apprend des commandes qu'il traite.",
+            "Plus il a de règles, plus il est simple à tenir.",
+            "Les financements de l'IA doublent ensuite.",
+            "Il est resté un essai de laboratoire.",
+            "Son moteur d'inférence écrit les règles.",
+        ],
+        "Les systèmes experts déclinent : coûteux à tenir à jour, incapables d'apprendre, fragiles devant l'imprévu.",
+        "XCON a fait économiser beaucoup d'argent à DEC, mais chaque règle est écrite et corrigée par un humain. À plusieurs milliers de règles, l'entretien devient très lourd, et le programme reste fragile devant un cas que personne n'a prévu. À la fin des années 1980, les financements reculent : c'est un « hiver de l'IA ».",
+    ), (
+        "In 1987, the expert system XCON has 6,200 rules, half of which change every year.",
+        [
+            "Keeping its rules up to date is costly.",
+            "It is unable to learn by itself.",
+            "An unusual case can make it fail.",
+            "AI funding recedes afterwards.",
+        ],
+        [
+            "Its rules get corrected all by themselves.",
+            "It learns from the orders that it processes.",
+            "More rules make it easier to maintain.",
+            "AI funding doubles afterwards.",
+            "It stayed a laboratory experiment.",
+            "Its inference engine writes the rules.",
+        ],
+        "Expert systems decline: costly to keep up to date, unable to learn, brittle when facing the unforeseen.",
+        "XCON saved DEC a lot of money, but every rule is written and corrected by a human. With several thousand rules, maintenance becomes very heavy, and the program stays brittle in front of a case nobody foresaw. In the late 1980s, funding recedes: it is an “AI winter”.",
+    )),
+    ask("nouvelle", 3, "practice", "examples", (
+        "Deux objets nouveaux, Croix et Cadre. Le programme à règles n'a que ses règles pour Ball et Crate ; le programme à exemples reçoit une image de chaque objet.",
+        [
+            "Le programme à règles ne reconnaît ni Croix ni Cadre.",
+            "Le programme à exemples s'est adapté à la tâche.",
+            "Deux exemples ont suffi au programme à exemples.",
+            "Le premier attend qu'un humain écrive d'autres règles.",
+        ],
+        [
+            "Le programme à règles apprend Croix en la voyant.",
+            "Le programme à exemples a reçu de nouvelles règles.",
+            "Les deux programmes reconnaissent Croix et Cadre.",
+            "Le programme à exemples échoue sans règle écrite.",
+            "Le programme à règles s'adapte après quelques essais.",
+            "Il a fallu des milliers d'exemples au second.",
+        ],
+        "Devant une tâche nouvelle, le programme à règles attend son auteur ; le programme à exemples s'adapte.",
+        "Les règles ne parlent que de Ball et Crate : montrer d'autres images au programme ne change rien, un humain doit écrire de nouvelles règles. Le programme à exemples n'a aucune règle : il garde une image de chaque objet et répond par le nom de la plus proche. Deux exemples lui suffisent ici.",
+    ), (
+        "Two new objects, Cross and Frame. The program with rules only has its rules for Ball and Crate; the program with examples gets one image of each object.",
+        [
+            "The program with rules recognizes neither of them.",
+            "The program with examples adapted to the task.",
+            "Two examples were enough for the second one.",
+            "The first one waits for a human to write new rules.",
+        ],
+        [
+            "The program with rules learns Cross by seeing it.",
+            "The program with examples was given new rules.",
+            "Both programs recognize Cross and Frame.",
+            "The program with examples fails without a rule.",
+            "The program with rules adapts after a few tries.",
+            "The second one needed thousands of examples.",
+        ],
+        "Facing a new task, the program with rules waits for its author; the program with examples adapts.",
+        "The rules only speak of Ball and Crate: showing the program other images changes nothing, a human has to write new rules. The program with examples has no rule: it keeps one image of each object and answers with the name of the closest one. Two examples are enough here.",
     )),
 ]
