@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Des estimations dispersées, dont le milieu tombe près de la vraie valeur (dessin de principe). */
+  /** Des estimations dispersées, dont la médiane tombe près de la vraie valeur (dessin de principe). */
   import type { Locale } from '../../../lessons/types';
   import Sketch from './Sketch.svelte';
   let { locale, alt }: { locale: Locale; ui: Record<string, number | string>; alt: string } = $props();
@@ -13,5 +13,5 @@
   <path d="M168 40 V122" stroke="var(--texte)" stroke-width="2" />
   <text x="168" y="30" class="mid strong">{t('la vraie valeur', 'the true value')}</text>
   <circle cx="22" cy="143" r="6" fill="var(--ciel)" opacity="0.65" /><text x="34" y="147.5">{t('chaque réponse', 'each answer')}</text>
-  <circle cx="186" cy="143" r="6" fill="var(--or)" /><text x="198" y="147.5">{t('celle du milieu', 'the middle one')}</text>
+  <circle cx="186" cy="143" r="6" fill="var(--or)" /><text x="198" y="147.5">{t('la médiane', 'the median')}</text>
 </Sketch>
