@@ -36,16 +36,16 @@ export const lesson: LessonModule = {
   historyFigure: 'word',
   ideaFigures: ['comprehend', 'improve', 'reason', 'adapt'],
   figures: {
-    comprehend: ({ t }) => [{ kind: 'drawing', name: 'comprehend', alt: t("Parmi les éléments d'une scène, un seul est relié au rendu trop long : la cause", "Among the elements of a scene, a single one is linked to the slow render: the cause") }],
-    improve: ({ t }) => [{ kind: 'drawing', name: 'improve', alt: t("Des barres de plus en plus courtes : plan après plan, on trouve la cause plus vite", "Bars getting shorter: shot after shot, the cause is found faster") }],
+    comprehend: ({ t }) => [{ kind: 'drawing', name: 'comprehend', alt: t("Parmi les causes possibles, une seule est reliée à la lampe qui reste éteinte : la cause", "Among the possible causes, a single one is linked to the lamp that stays off: the cause") }],
+    improve: ({ t }) => [{ kind: 'drawing', name: 'improve', alt: t("Des barres de plus en plus courtes : panne après panne, on trouve la cause plus vite", "Bars getting shorter: failure after failure, the cause is found faster") }],
     adapt: ({ t }) => [{ kind: 'drawing', name: 'adapt', alt: t("Situation connue : un chemin direct vers le but. Situation nouvelle : un obstacle, et un détour qui mène au but", "Known situation: a direct path to the goal. New situation: an obstacle, and a detour that leads to the goal") }],
     reason: ({ t }) => [
       {
         kind: 'flow',
         vertical: true,
         steps: [
-          { label: t('ce que l’on sait', 'what we know'), sub: t('sans la fourrure, le rendu est rapide', 'without the fur, the render is fast'), arrow: t('donc', 'so') },
-          { label: t('ce que l’on en déduit', 'what we deduce'), sub: t('la fourrure est la cause', 'the fur is the cause') },
+          { label: t('ce que l’on sait', 'what we know'), sub: t('les autres lampes de la pièce s’allument', 'the other lamps in the room light up'), arrow: t('donc', 'so') },
+          { label: t('ce que l’on en déduit', 'what we deduce'), sub: t('le courant arrive : la panne vient de cette lampe', 'the power is on: the fault is in this lamp') },
         ],
       },
     ],
@@ -332,10 +332,10 @@ export const lesson: LessonModule = {
       title: "Qu'est-ce que l'intelligence ?",
       ideaIntro: "**L'{{terme:intelligence}} est la capacité générale à comprendre, apprendre, raisonner et s'adapter à des situations nouvelles ou complexes, pour résoudre des problèmes.**\n\nAucune définition n'est admise par tous : celle-ci réunit les capacités que les psychologues [citent le plus souvent](https://webspace.ship.edu/cgboer/iku.html).",
       ideas: [
-        "**Comprendre : relier ce que l'on observe à ce qui l'explique.**\n\nUn plan est trop long à rendre. Comprendre, c'est voir quel élément de la scène en est la cause, parmi tout ce qu'elle contient.",
-        "**Apprendre : faire mieux grâce à l'expérience.**\n\nAprès quelques plans du même genre, on repère la cause plus vite. Ce qui est appris reste disponible la fois suivante.",
+        "**Comprendre : relier ce que l'on observe à ce qui l'explique.**\n\nUne lampe ne s'allume plus. Comprendre, c'est voir ce qui en est la cause, parmi toutes les causes possibles : ici, l'ampoule est grillée.",
+        "**Apprendre : faire mieux grâce à l'expérience.**\n\nÀ la panne suivante, on regarde d'abord l'ampoule, et on trouve la cause plus vite. Ce qui est appris reste disponible la fois d'après.",
         "**Raisonner : tirer une conclusion de ce que l'on sait déjà.**\n\nPas besoin de tout essayer : des faits connus suffisent pour en déduire un nouveau.",
-        "**S'adapter : trouver une réponse quand la situation change.**\n\nLe studio change de moteur de rendu, et les réglages habituels ne valent plus. L'{{terme:adaptation}} consiste à retrouver un bon résultat sans tout reprendre au début.",
+        "**S'adapter : trouver une réponse quand la situation change.**\n\nIl ne reste aucune ampoule de rechange : la réponse habituelle ne vaut plus. L'{{terme:adaptation}} consiste à atteindre le même but par un autre chemin, par exemple en prenant l'ampoule d'une lampe dont on ne se sert pas.",
       ],
       cases: [
         { title: "Comment on la mesure", text: "Une seule mesure est largement admise, et seulement chez l'humain.", worked: 'measures' },
@@ -354,10 +354,10 @@ export const lesson: LessonModule = {
       title: "What is intelligence?",
       ideaIntro: "**{{terme:Intelligence}} is the general ability to understand, learn, reason and adapt to new or complex situations, in order to solve problems.**\n\nNo definition is accepted by everyone: this one gathers the abilities that psychologists [mention most often](https://webspace.ship.edu/cgboer/iku.html).",
       ideas: [
-        "**Understanding: linking what we observe to what explains it.**\n\nA shot takes too long to render. Understanding means seeing which element of the scene is the cause, among everything it contains.",
-        "**Learning: doing better thanks to experience.**\n\nAfter a few shots of the same kind, we spot the cause faster. What is learned stays available the next time.",
+        "**Understanding: linking what we observe to what explains it.**\n\nA lamp no longer lights up. Understanding means seeing what the cause is, among all the possible causes: here, the bulb has blown.",
+        "**Learning: doing better thanks to experience.**\n\nAt the next failure, we look at the bulb first, and find the cause faster. What is learned stays available the time after.",
         "**Reasoning: drawing a conclusion from what we already know.**\n\nNo need to try everything: known facts are enough to deduce a new one.",
-        "**Adapting: finding a response when the situation changes.**\n\nThe studio switches to another renderer, and the usual settings no longer hold. {{terme:Adaptation}} means getting a good result again without starting all over.",
+        "**Adapting: finding a response when the situation changes.**\n\nThere is no spare bulb left: the usual response no longer holds. {{terme:Adaptation}} means reaching the same goal by another path, for example by taking the bulb from a lamp that is not in use.",
       ],
       cases: [
         { title: "How it is measured", text: "A single measure is widely accepted, and only in humans.", worked: 'measures' },
