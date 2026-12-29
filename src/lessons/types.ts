@@ -54,6 +54,8 @@ export interface FormulaSection {
 
 export interface LessonTexts {
   title: string;
+  /** Une ouverture au-dessus des puces de l'idée : la phrase clé en **gras**, puis une précision. */
+  ideaIntro?: string;
   /** L'idée : une info par puce. Premier paragraphe en **gras** (la phrase clé), puis deux phrases au plus, sans chiffre. */
   ideas: string[];
   cases: PracticeCase[];

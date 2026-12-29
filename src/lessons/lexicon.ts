@@ -18,8 +18,8 @@ export const lexicon: LexiconEntry[] = [
   {
     id: 'intelligence',
     texts: {
-      fr: { term: 'intelligence', what: "La capacité à comprendre, à apprendre, à s'adapter et à résoudre des problèmes. Aucune définition n'est admise par tous : les unes regardent ce qui est réussi, d'autres la façon d'apprendre, d'autres la compréhension.", prod: "Trouver pourquoi un plan est trop long à rendre, alors qu'aucun cas connu ne lui ressemble." },
-      en: { term: 'intelligence', what: 'The ability to understand, to learn, to adapt and to solve problems. No definition is accepted by everyone: some look at what is achieved, others at how one learns, others at understanding.', prod: 'Finding why a shot takes too long to render, when it looks like no known case.' },
+      fr: { term: 'intelligence', what: "La capacité générale à comprendre, apprendre, raisonner et s'adapter à des situations nouvelles ou complexes, pour résoudre des problèmes. Aucune définition n'est admise par tous.", prod: "Trouver pourquoi un plan est trop long à rendre, alors qu'aucun cas connu ne lui ressemble." },
+      en: { term: 'intelligence', what: "The general ability to understand, learn, reason and adapt to new or complex situations, in order to solve problems. No definition is accepted by everyone.", prod: 'Finding why a shot takes too long to render, when it looks like no known case.' },
     },
   },
   {

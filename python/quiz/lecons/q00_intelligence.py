@@ -431,7 +431,7 @@ QUESTIONS = [
         "Knowing a lot, reasoning soundly and choosing a good goal are three things that differ from intelligence.",
         "Knowing every setting is erudition: it helps, without ensuring that the cause of a new case is found. Rationality means trusting the facts, for example by running a test. Wisdom is about the goal itself: is this shot worth these hours of computing?",
     )),
-    ask("qi", 2, "concept", "iq", (
+    ask("qi", 2, "practice", "iq", (
         "Une personne obtient un QI de 100 à un test récent.",
         [
             "Son résultat est dans la moyenne.",

@@ -61,6 +61,7 @@
 <article class="lesson" data-tab={tab}>
   <div class="panel">
     {#if tab === 'concept'}
+      {#if tx.ideaIntro}<div class="idea-intro"><Prose text={tx.ideaIntro} /></div>{/if}
       <ul class="ideas">
         {#each ideas as idea, n (n)}
           <li>
@@ -147,6 +148,9 @@
   .prose :global(p:last-child) { margin-bottom: 0; }
 
   /* L'idée : une puce par info, la phrase clé en titre, deux phrases au plus dessous, puis son schéma. */
+  .idea-intro { max-width: 72ch; color: var(--sourd); }
+  .idea-intro :global(p:last-child) { margin-bottom: 0; }
+  .idea-intro :global(p:first-child) { color: var(--text); font: 700 1.3rem/1.35 var(--font-display); text-wrap: pretty; }
   .ideas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 40px; max-width: 72ch; }
   .ideas li { border-left: 3px solid var(--or); padding: 2px 0 2px 16px; }
   .ideas :global(p) { margin: 0; }
