@@ -6,7 +6,7 @@
       "id": "intelligence-definition",
       "level": 1,
       "source": "concept",
-      "figure": "visions",
+      "figure": "broad",
       "texts": {
         "fr": {
           "context": "On cherche une définition de l'intelligence qui serve en IA.",
@@ -95,10 +95,286 @@
       }
     },
     {
+      "id": "intelligence-fluide",
+      "level": 1,
+      "source": "concept",
+      "figure": "known",
+      "texts": {
+        "fr": {
+          "context": "Les psychologues distinguent l'intelligence fluide et l'intelligence cristallisée.",
+          "prompts": [
+            "Laquelle de ces affirmations est vraie ?",
+            "Une seule de ces affirmations est juste. Laquelle ?"
+          ],
+          "answers": [
+            "La fluide sert devant l'inédit.",
+            "La cristallisée s'appuie sur l'expérience.",
+            "Connaître un logiciel par cœur est cristallisé.",
+            "Savoir beaucoup ne suffit pas toujours devant l'inédit."
+          ],
+          "decoys": [
+            "La fluide regroupe tous les savoirs accumulés avec l'âge.",
+            "La cristallisée est là dès la naissance.",
+            "La fluide concerne les animaux, la cristallisée l'humain.",
+            "La fluide s'apprend dans un manuel.",
+            "Les deux mots désignent une seule et même capacité.",
+            "Réciter un manuel montre une intelligence fluide."
+          ],
+          "reverse": {
+            "prompts": [
+              "Laquelle de ces affirmations est fausse ?"
+            ],
+            "truths": [
+              "La fluide sert devant l'inédit.",
+              "La cristallisée s'appuie sur l'expérience.",
+              "Connaître un logiciel par cœur est cristallisé.",
+              "Savoir beaucoup ne suffit pas toujours devant l'inédit."
+            ],
+            "falsehoods": [
+              "La fluide regroupe tous les savoirs accumulés avec l'âge.",
+              "La cristallisée est là dès la naissance.",
+              "La fluide concerne les animaux, la cristallisée l'humain.",
+              "La fluide s'apprend dans un manuel.",
+              "Les deux mots désignent une seule et même capacité.",
+              "Réciter un manuel montre une intelligence fluide."
+            ]
+          },
+          "card": "Cristallisée : ce que l'on a accumulé. Fluide : raisonner devant un problème nouveau.",
+          "explanation": "L'intelligence cristallisée réunit les savoirs et les habitudes acquis avec l'expérience. L'intelligence fluide sert à raisonner devant un problème nouveau, que ces savoirs ne suffisent pas à résoudre. Les deux se complètent, et avoir l'une ne garantit pas d'avoir l'autre."
+        },
+        "en": {
+          "context": "Psychologists distinguish fluid intelligence from crystallized intelligence.",
+          "prompts": [
+            "Which of these statements is true?",
+            "Only one of these statements is right. Which one?"
+          ],
+          "answers": [
+            "The fluid one is for new cases.",
+            "The crystallized one relies on experience.",
+            "Knowing software by heart is crystallized.",
+            "Knowing a lot may not be enough on a new problem."
+          ],
+          "decoys": [
+            "The fluid one gathers all the knowledge that was built up.",
+            "The crystallized one is mostly for the unknown.",
+            "The fluid one is for animals, the other one for humans.",
+            "The crystallized one fades as we learn.",
+            "Both words refer to one and the same ability.",
+            "Reciting a manual is fluid."
+          ],
+          "reverse": {
+            "prompts": [
+              "Which of these statements is false?"
+            ],
+            "truths": [
+              "The fluid one is for new cases.",
+              "The crystallized one relies on experience.",
+              "Knowing software by heart is crystallized.",
+              "Knowing a lot may not be enough on a new problem."
+            ],
+            "falsehoods": [
+              "The fluid one gathers all the knowledge that was built up.",
+              "The crystallized one is mostly for the unknown.",
+              "The fluid one is for animals, the other one for humans.",
+              "The crystallized one fades as we learn.",
+              "Both words refer to one and the same ability.",
+              "Reciting a manual is fluid."
+            ]
+          },
+          "card": "Crystallized: what has been built up. Fluid: reasoning about a new problem.",
+          "explanation": "Crystallized intelligence gathers the knowledge and habits acquired with experience. Fluid intelligence is used to reason about a new problem, which this knowledge is not enough to solve. The two complete each other, and having one does not ensure having the other."
+        }
+      }
+    },
+    {
+      "id": "intelligence-mots",
+      "level": 2,
+      "source": "practice",
+      "figure": "known",
+      "texts": {
+        "fr": {
+          "context": "Un plan est trop long à rendre. Une personne connaît chaque réglage du moteur de rendu, mais ne trouve pas ce qui ralentit ce plan.",
+          "prompts": [
+            "Laquelle de ces affirmations est vraie ?",
+            "Une seule de ces affirmations est juste. Laquelle ?"
+          ],
+          "answers": [
+            "Elle montre de l'érudition sur le moteur.",
+            "Ses savoirs ne suffisent pas devant ce cas.",
+            "Trouver la cause demanderait de relier ses savoirs.",
+            "Se demander si le plan vaut ce temps serait de la sagesse."
+          ],
+          "decoys": [
+            "Elle montre ainsi une grande sagesse.",
+            "Ses savoirs garantissent qu'elle trouvera la cause.",
+            "Apprendre un réglage de plus serait de la rationalité.",
+            "Elle s'adapte forcément vite.",
+            "Garder son premier avis sans test serait rationnel.",
+            "Le temps de rendu mesure l'intelligence du moteur."
+          ],
+          "reverse": {
+            "prompts": [
+              "Laquelle de ces affirmations est fausse ?"
+            ],
+            "truths": [
+              "Elle montre de l'érudition sur le moteur.",
+              "Ses savoirs ne suffisent pas devant ce cas.",
+              "Trouver la cause demanderait de relier ses savoirs.",
+              "Se demander si le plan vaut ce temps serait de la sagesse."
+            ],
+            "falsehoods": [
+              "Elle montre ainsi une grande sagesse.",
+              "Ses savoirs garantissent qu'elle trouvera la cause.",
+              "Apprendre un réglage de plus serait de la rationalité.",
+              "Elle s'adapte forcément vite.",
+              "Garder son premier avis sans test serait rationnel.",
+              "Le temps de rendu mesure l'intelligence du moteur."
+            ]
+          },
+          "card": "Savoir beaucoup, raisonner juste et choisir un bon but sont trois choses différentes de l'intelligence.",
+          "explanation": "Connaître chaque réglage est de l'érudition : cela aide, sans garantir de trouver la cause d'un cas nouveau. La rationalité consiste à se fier aux faits, par exemple en faisant un test. La sagesse porte sur le but lui-même : ce plan mérite-t-il ces heures de calcul ?"
+        },
+        "en": {
+          "context": "A shot takes too long to render. Someone knows every setting of the renderer, but cannot find what slows this shot down.",
+          "prompts": [
+            "Which of these statements is true?",
+            "Only one of these statements is right. Which one?"
+          ],
+          "answers": [
+            "They show erudition about the renderer.",
+            "Their knowledge is not enough for this case.",
+            "Finding the cause would require linking what they know.",
+            "Asking whether the shot is worth it would be wisdom."
+          ],
+          "decoys": [
+            "They show great wisdom by doing so.",
+            "Their knowledge ensures they will find the cause.",
+            "Learning one more setting would be called rationality.",
+            "They surely adapt fast to new cases.",
+            "Keeping a first opinion without a test is rational.",
+            "The render time measures how intelligent it is."
+          ],
+          "reverse": {
+            "prompts": [
+              "Which of these statements is false?"
+            ],
+            "truths": [
+              "They show erudition about the renderer.",
+              "Their knowledge is not enough for this case.",
+              "Finding the cause would require linking what they know.",
+              "Asking whether the shot is worth it would be wisdom."
+            ],
+            "falsehoods": [
+              "They show great wisdom by doing so.",
+              "Their knowledge ensures they will find the cause.",
+              "Learning one more setting would be called rationality.",
+              "They surely adapt fast to new cases.",
+              "Keeping a first opinion without a test is rational.",
+              "The render time measures how intelligent it is."
+            ]
+          },
+          "card": "Knowing a lot, reasoning soundly and choosing a good goal are three things that differ from intelligence.",
+          "explanation": "Knowing every setting is erudition: it helps, without ensuring that the cause of a new case is found. Rationality means trusting the facts, for example by running a test. Wisdom is about the goal itself: is this shot worth these hours of computing?"
+        }
+      }
+    },
+    {
+      "id": "intelligence-animaux",
+      "level": 2,
+      "source": "concept",
+      "figure": "living",
+      "texts": {
+        "fr": {
+          "context": "Un insecte répond toujours de la même façon à un signal. Un poulpe essaie plusieurs gestes, puis ouvre un bocal qu'il n'avait jamais vu.",
+          "prompts": [
+            "Laquelle de ces affirmations est vraie ?",
+            "Une seule de ces affirmations est juste. Laquelle ?"
+          ],
+          "answers": [
+            "Le poulpe montre une forme d'adaptation.",
+            "La réponse de l'insecte ressemble à un réflexe.",
+            "Le poulpe cherche une réponse à un cas nouveau.",
+            "Un réflexe peut suffire quand rien ne change."
+          ],
+          "decoys": [
+            "Le poulpe suit un réflexe prévu pour les bocaux.",
+            "La réponse de l'insecte montre une adaptation.",
+            "Il faut un langage pour résoudre un problème.",
+            "Un réflexe change sans cesse.",
+            "Il faut un cerveau humain pour cela.",
+            "Un geste réussi du premier coup prouve plus."
+          ],
+          "reverse": {
+            "prompts": [
+              "Laquelle de ces affirmations est fausse ?"
+            ],
+            "truths": [
+              "Le poulpe montre une forme d'adaptation.",
+              "La réponse de l'insecte ressemble à un réflexe.",
+              "Le poulpe cherche une réponse à un cas nouveau.",
+              "Un réflexe peut suffire quand rien ne change."
+            ],
+            "falsehoods": [
+              "Le poulpe suit un réflexe prévu pour les bocaux.",
+              "La réponse de l'insecte montre une adaptation.",
+              "Il faut un langage pour résoudre un problème.",
+              "Un réflexe change sans cesse.",
+              "Il faut un cerveau humain pour cela.",
+              "Un geste réussi du premier coup prouve plus."
+            ]
+          },
+          "card": "Un réflexe redonne la même réponse ; l'adaptation en cherche une autre quand la situation change.",
+          "explanation": "L'insecte de cet exemple donne une réponse fixe : elle suffit tant que la situation ne change pas. Le poulpe rencontre un objet nouveau et cherche une réponse qu'il n'avait pas : c'est une forme d'adaptation, sans langage ni cerveau humain."
+        },
+        "en": {
+          "context": "An insect always responds to a signal in the same way. An octopus tries several gestures, then opens a jar it had never seen.",
+          "prompts": [
+            "Which of these statements is true?",
+            "Only one of these statements is right. Which one?"
+          ],
+          "answers": [
+            "The octopus shows a form of adaptation.",
+            "The response of the insect looks like a reflex.",
+            "The octopus looks for a response to a new case.",
+            "A reflex can be enough when nothing changes."
+          ],
+          "decoys": [
+            "The octopus follows a reflex made for jars.",
+            "The response of the insect shows adaptation.",
+            "It takes a language to solve a problem.",
+            "A reflex changes with each new situation.",
+            "Intelligence requires a human brain to exist.",
+            "A gesture that works at once proves more."
+          ],
+          "reverse": {
+            "prompts": [
+              "Which of these statements is false?"
+            ],
+            "truths": [
+              "The octopus shows a form of adaptation.",
+              "The response of the insect looks like a reflex.",
+              "The octopus looks for a response to a new case.",
+              "A reflex can be enough when nothing changes."
+            ],
+            "falsehoods": [
+              "The octopus follows a reflex made for jars.",
+              "The response of the insect shows adaptation.",
+              "It takes a language to solve a problem.",
+              "A reflex changes with each new situation.",
+              "Intelligence requires a human brain to exist.",
+              "A gesture that works at once proves more."
+            ]
+          },
+          "card": "A reflex gives the same response again; adaptation looks for another one when the situation changes.",
+          "explanation": "The insect in this example gives a fixed response: it is enough as long as the situation does not change. The octopus meets a new object and looks for a response it did not have: this is a form of adaptation, without a language or a human brain."
+        }
+      }
+    },
+    {
       "id": "intelligence-tache",
       "level": 1,
       "source": "concept",
-      "figure": "task",
+      "figure": "verdicts",
       "texts": {
         "fr": {
           "context": "La première vision juge un programme sur la tâche qu'il réussit.",
@@ -190,7 +466,7 @@
       "id": "intelligence-adaptation",
       "level": 1,
       "source": "concept",
-      "figure": "adapt",
+      "figure": "verdicts",
       "texts": {
         "fr": {
           "context": "La seconde vision juge un programme sur son adaptation.",
@@ -374,7 +650,7 @@
       "id": "intelligence-regles",
       "level": 2,
       "source": "practice",
-      "figure": "adapt",
+      "figure": "verdicts",
       "texts": {
         "fr": {
           "context": "Le programme à règles reconnaît Ball et Crate. On lui donne maintenant des images de Croix et de Cadre.",
@@ -466,7 +742,7 @@
       "id": "intelligence-exemples",
       "level": 2,
       "source": "practice",
-      "figure": "adapt",
+      "figure": "verdicts",
       "texts": {
         "fr": {
           "context": "Le programme à exemples garde une image de Croix et une de Cadre. Une nouvelle image diffère de Croix par 12 pixels, et de Cadre par 28.",
@@ -558,7 +834,7 @@
       "id": "intelligence-comparer",
       "level": 3,
       "source": "concept",
-      "figure": "adapt",
+      "figure": "verdicts",
       "texts": {
         "fr": {
           "context": "Deux programmes partent sans rien savoir et apprennent la même tâche nouvelle. Au même score, le premier a eu besoin de 10 exemples, le second de 10 000.",
@@ -650,7 +926,7 @@
       "id": "intelligence-annonce",
       "level": 3,
       "source": "concept",
-      "figure": "visions",
+      "figure": "verdicts",
       "texts": {
         "fr": {
           "context": "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",
@@ -742,7 +1018,7 @@
       "id": "intelligence-histoire",
       "level": 3,
       "source": "history",
-      "figure": "visions",
+      "figure": "verdicts",
       "texts": {
         "fr": {
           "context": "En 1950, Alan Turing propose un jeu : par écrit, un interrogateur doit distinguer une machine d'un humain.",

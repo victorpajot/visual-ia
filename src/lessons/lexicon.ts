@@ -18,8 +18,22 @@ export const lexicon: LexiconEntry[] = [
   {
     id: 'intelligence',
     texts: {
-      fr: { term: 'intelligence', what: "Aucune définition n'est admise par tous. En IA, deux visions reviennent : réussir une tâche qui demanderait de l'intelligence à un humain, ou apprendre vite à réussir une tâche nouvelle.", prod: "Deux façons de juger un candidat : sa bande démo, ou le temps qu'il met à être autonome sur un logiciel qu'il ne connaît pas." },
-      en: { term: 'intelligence', what: 'No definition is accepted by everyone. In AI, two visions keep coming back: succeeding at a task that would require intelligence from a human, or quickly learning to succeed at a new task.', prod: 'Two ways to judge a candidate: their demo reel, or the time they need to work on their own in software they do not know.' },
+      fr: { term: 'intelligence', what: "La capacité à comprendre, à apprendre, à s'adapter et à résoudre des problèmes. Aucune définition n'est admise par tous ; en IA, on juge soit la tâche réussie, soit l'adaptation à une tâche nouvelle.", prod: "Trouver pourquoi un plan est trop long à rendre, alors qu'aucun cas connu ne lui ressemble." },
+      en: { term: 'intelligence', what: 'The ability to understand, to learn, to adapt and to solve problems. No definition is accepted by everyone; in AI, we judge either the task that is done, or the adaptation to a new task.', prod: 'Finding why a shot takes too long to render, when it looks like no known case.' },
+    },
+  },
+  {
+    id: 'crystallized-intelligence',
+    texts: {
+      fr: { term: 'intelligence cristallisée', what: "Les savoirs et les habitudes accumulés avec l'expérience.", prod: "Connaître les réglages d'Arnold et savoir lesquels marchent d'habitude." },
+      en: { term: 'crystallized intelligence', what: 'The knowledge and habits built up with experience.', prod: 'Knowing the settings of Arnold, and which ones usually work.' },
+    },
+  },
+  {
+    id: 'fluid-intelligence',
+    texts: {
+      fr: { term: 'intelligence fluide', what: "La capacité à raisonner devant un problème nouveau, sans s'appuyer sur ce que l'on a déjà appris.", prod: "Comprendre un défaut de rendu que personne n'a encore rencontré." },
+      en: { term: 'fluid intelligence', what: 'The ability to reason about a new problem, without relying on what one has already learned.', prod: 'Understanding a render defect that nobody has met before.' },
     },
   },
   {
