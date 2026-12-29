@@ -1,7 +1,8 @@
 /**
- * Leçon 0 : deux façons de définir l'intelligence, par la tâche réussie ou par l'adaptation à une tâche
- * nouvelle. Deux petits programmes les départagent : celui de la leçon 1, qui suit des règles, et un autre,
- * qui compare une image à des exemples. Pas de formule ni de script Python (Victor, 2026-12-29).
+ * Leçon 0 : l'intelligence au sens large (psychologie, monde animal), puis les deux façons de la juger en IA :
+ * la tâche réussie, ou l'adaptation à une tâche nouvelle. Deux petits programmes départagent ces deux visions :
+ * celui de la leçon 1, qui suit des règles, et un autre, qui compare une image à des exemples. Pas de formule
+ * ni de script Python (Victor, 2026-12-29).
  */
 import { differences, nearest, type Example } from '../../engine/examples';
 import { BALL, CRATE, CROSS, FRAME, shift, type Image } from '../../engine/images';
@@ -32,31 +33,38 @@ export const lesson: LessonModule = {
   params: [],
   controls: { test: 'cross' },
 
-  ideaFigures: ['visions', 'task', 'adapt', 'verdicts'],
+  ideaFigures: ['broad', 'known', 'living', 'verdicts'],
   figures: {
-    visions: ({ t }) => [
+    broad: ({ t }) => [
       {
         kind: 'rows',
-        title: t('La question que pose chaque vision', 'The question each vision asks'),
         rows: [
-          { left: t('la tâche', 'the task'), right: t('est-elle réussie ?', 'is it done well?') },
-          { left: t("l'adaptation", 'adaptation'), right: t('une tâche nouvelle est-elle vite apprise ?', 'is a new task quickly learned?') },
+          { left: t('comprendre', 'understand'), right: t('ce qui se passe autour de soi', 'what happens around you') },
+          { left: t('apprendre', 'learn'), right: t("de l'expérience", 'from experience') },
+          { left: t("s'adapter", 'adapt'), right: t('à une situation nouvelle', 'to a new situation') },
+          { left: t('résoudre', 'solve'), right: t('un problème, pour atteindre un but', 'a problem, to reach a goal') },
         ],
       },
     ],
-    task: ({ t }) => [
+    known: ({ t }) => [
       {
-        kind: 'flow',
-        steps: [
-          { label: t('une tâche', 'a task'), sub: t('jouer aux échecs', 'playing chess') },
-          { label: t('un programme', 'a program'), sub: t('peu importe sa méthode', 'whatever its method') },
-          { label: t('un résultat', 'a result'), sub: t("c'est lui que l'on juge", 'this is what is judged'), tone: 'vert' },
+        kind: 'rows',
+        title: t('Devant un rendu', 'Facing a render'),
+        rows: [
+          { left: t('cristallisée', 'crystallized'), right: t('connaître les réglages du moteur', 'knowing the settings of the renderer') },
+          { left: t('fluide', 'fluid'), right: t('comprendre un défaut jamais vu', 'understanding a defect never seen before') },
         ],
       },
     ],
-    adapt: ({ t }) => [
-      { kind: 'text', text: t('Une tâche nouvelle : quelques exemples, puis une image jamais vue.', 'A new task: a few examples, then an image never seen before.') },
-      { kind: 'pictures', items: [...examplePictures(t), testPicture(t, 'cross', t('jamais vue → ?', 'never seen → ?'))] },
+    living: ({ t }) => [
+      {
+        kind: 'rows',
+        title: t('Quand la situation change', 'When the situation changes'),
+        rows: [
+          { left: t('un réflexe', 'a reflex'), right: t('donne la même réponse', 'gives the same response') },
+          { left: t("l'adaptation", 'adaptation'), right: t('cherche une autre réponse', 'looks for another response') },
+        ],
+      },
     ],
     verdicts: ({ t }) => [
       {
@@ -71,7 +79,17 @@ export const lesson: LessonModule = {
   },
 
   worked: {
-    known: ({ t }) => [
+    words: ({ t }) =>
+      (
+        [
+          [t("L'intelligence", 'Intelligence'), t('Sait-on atteindre le but ?', 'Can we reach the goal?'), t('trouver ce qui ralentit ce plan', 'finding what slows this shot down')],
+          [t("L'érudition", 'Erudition'), t('Que sait-on déjà ?', 'What do we already know?'), t('connaître chaque réglage du moteur', 'knowing every setting of the renderer')],
+          [t('La rationalité', 'Rationality'), t('Se fie-t-on aux faits ?', 'Do we trust the facts?'), t('faire un test, même si on croit savoir', 'running a test, even if we think we know'), t('[Keith Stanovich](https://www.scientificamerican.com/article/rational-and-irrational-thought/) ne trouve qu’un lien modeste avec le QI : des corrélations de 0,20 à 0,35.', '[Keith Stanovich](https://www.scientificamerican.com/article/rational-and-irrational-thought/) finds only a modest link with IQ: correlations of 0.20 to 0.35.')],
+          [t('La sagesse', 'Wisdom'), t('Le but est-il le bon ?', 'Is it the right goal?'), t('se demander si ce plan vaut ces heures', 'asking whether this shot is worth these hours')],
+        ] as [string, string, string, string?][]
+      ).map(([name, value, example, note]) => ({ name, value, note, blocks: [{ kind: 'text' as const, text: `**${example}**` }] })),
+
+    task: ({ t }) => [
       ...([['Ball', BALL, 'ball'], ['Crate', CRATE, 'crate']] as const).map(([name, image, expected]) => {
         const answer = recognize(image, DEFAULT_THRESHOLD);
         return {
@@ -139,85 +157,119 @@ export const lesson: LessonModule = {
 
   history: [
     {
+      date: '1904',
+      source: { label: 'Spearman, “General Intelligence”, Objectively Determined and Measured', url: 'https://psychclassics.yorku.ca/Spearman/chap5.htm' },
+      texts: {
+        fr: { title: 'Une capacité commune : le facteur g', text: "Le psychologue Charles Spearman compare les résultats d'écoliers dans plusieurs matières. Ils varient ensemble : il en déduit une capacité générale, que les tests de QI cherchent à estimer." },
+        en: { title: 'A shared ability: the g factor', text: 'The psychologist Charles Spearman compares the results of school pupils in several subjects. They vary together: he deduces a general ability, which IQ tests try to estimate.' },
+      },
+    },
+    {
+      date: '1905',
+      source: { label: 'Binet, New Methods for the Diagnosis of the Intellectual Level of Subnormals', url: 'https://psychclassics.yorku.ca/Binet/binet1.htm' },
+      texts: {
+        fr: { title: "Les premiers tests d'intelligence", text: "Alfred Binet et Théodore Simon créent une série d'épreuves pour repérer un retard chez l'enfant. L'essentiel, pour Binet : bien juger, bien comprendre, bien raisonner." },
+        en: { title: 'The first intelligence tests', text: 'Alfred Binet and Théodore Simon create a series of tests to detect a delay in children. What matters, for Binet: to judge well, to comprehend well, to reason well.' },
+      },
+    },
+    {
+      date: '1943',
+      source: { label: 'Brown, Hebb and Cattell: The Genesis of the Theory of Fluid and Crystallized Intelligence', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5156710/' },
+      texts: {
+        fr: { title: 'Fluide ou cristallisée', text: "Raymond Cattell sépare deux intelligences. La fluide saisit des relations nouvelles, la cristallisée s'appuie sur des habitudes acquises dans un domaine." },
+        en: { title: 'Fluid or crystallized', text: 'Raymond Cattell separates two kinds of intelligence. The fluid one perceives new relations, the crystallized one relies on habits acquired in a field.' },
+      },
+    },
+    {
       date: '1950',
       source: { label: 'Turing, Computing Machinery and Intelligence, Mind', url: 'https://www.psy.miami.edu/_assets/pdf/rpo-articles/turing-1950.pdf' },
       texts: {
-        fr: { title: 'Le jeu de l’imitation', text: "Alan Turing juge la question « une machine peut-elle penser ? » trop vague pour être discutée. Il la remplace par un jeu : par écrit, un interrogateur doit distinguer la machine d'un humain." },
-        en: { title: 'The imitation game', text: 'Alan Turing finds the question “can machines think?” too vague to be discussed. He replaces it with a game: in writing, an interrogator has to tell the machine from a human.' },
+        fr: { title: 'Et les machines ?', text: "Alan Turing juge la question « une machine peut-elle penser ? » trop vague. Il la remplace par un jeu : par écrit, un interrogateur doit distinguer la machine d'un humain." },
+        en: { title: 'What about machines?', text: 'Alan Turing finds the question “can machines think?” too vague. He replaces it with a game: in writing, an interrogator has to tell the machine from a human.' },
+      },
+    },
+    {
+      date: '1960',
+      source: { label: 'History, Jane Goodall observes a chimpanzee making and using tools', url: 'https://www.history.com/this-day-in-history/november-4/jane-goodall-observes-a-chimpanzee-making-and-using-tools' },
+      texts: {
+        fr: { title: 'Un chimpanzé fabrique un outil', text: "En Tanzanie, Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites. On croyait les outils réservés à l'humain." },
+        en: { title: 'A chimpanzee makes a tool', text: 'In Tanzania, Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites. Tools were thought to be reserved for humans.' },
       },
     },
     {
       date: '1968',
       source: { label: 'Chollet, On the Measure of Intelligence, I.2.1', url: 'https://arxiv.org/abs/1911.01547' },
       texts: {
-        fr: { title: 'Juger sur la tâche', text: "Marvin Minsky définit l'IA comme la science de faire réaliser par des machines des tâches qui demanderaient de l'intelligence à un humain." },
-        en: { title: 'Judging by the task', text: 'Marvin Minsky defines AI as the science of making machines perform tasks that would require intelligence from a human.' },
+        fr: { title: 'En IA, juger sur la tâche', text: "Marvin Minsky définit l'IA comme la science de faire réaliser par des machines des tâches qui demanderaient de l'intelligence à un humain." },
+        en: { title: 'In AI, judging by the task', text: 'Marvin Minsky defines AI as the science of making machines perform tasks that would require intelligence from a human.' },
       },
     },
     {
-      date: '1997',
-      source: { label: 'IBM, Deep Blue', url: 'https://www.ibm.com/history/deep-blue' },
+      date: '1983',
+      source: { label: 'Wikipedia, Theory of multiple intelligences', url: 'https://en.wikipedia.org/wiki/Theory_of_multiple_intelligences' },
       texts: {
-        fr: { title: 'Deep Blue bat Kasparov', text: "L'ordinateur d'IBM gagne 3,5 à 2,5 contre le champion du monde d'échecs. Il évalue 200 millions de positions par seconde." },
-        en: { title: 'Deep Blue beats Kasparov', text: 'The IBM computer wins 3.5 to 2.5 against the world chess champion. It evaluates 200 million positions per second.' },
+        fr: { title: 'Les intelligences multiples', text: "Howard Gardner propose des intelligences séparées : musicale, corporelle, sociale… L'idée est populaire, mais les tests la confirment peu : ces capacités varient souvent ensemble." },
+        en: { title: 'Multiple intelligences', text: 'Howard Gardner proposes separate intelligences: musical, bodily, social… The idea is popular, but tests give it little support: these abilities often vary together.' },
       },
     },
     {
       date: '2007',
       source: { label: 'Legg, Hutter, A Collection of Definitions of Intelligence', url: 'https://arxiv.org/abs/0706.3639' },
       texts: {
-        fr: { title: 'Environ 70 définitions', text: "Shane Legg et Marcus Hutter rassemblent environ 70 définitions de l'intelligence, venues de dictionnaires, de psychologues et de chercheurs en IA." },
-        en: { title: 'About 70 definitions', text: 'Shane Legg and Marcus Hutter gather about 70 definitions of intelligence, from dictionaries, psychologists and AI researchers.' },
+        fr: { title: 'Environ 70 définitions', text: "Shane Legg et Marcus Hutter en rassemblent environ 70, puis les résument ainsi : la capacité d'un agent à atteindre des objectifs dans un large éventail d'environnements." },
+        en: { title: 'About 70 definitions', text: 'Shane Legg and Marcus Hutter gather about 70 of them, then sum them up: the ability of an agent to achieve goals in a wide range of environments.' },
       },
     },
     {
       date: '2019',
       source: { label: 'Chollet, On the Measure of Intelligence', url: 'https://arxiv.org/abs/1911.01547' },
       texts: {
-        fr: { title: "Juger sur l'adaptation", text: "François Chollet propose de mesurer l'efficacité avec laquelle un système acquiert de nouvelles compétences, en tenant compte de ce qu'il savait déjà et de son expérience. Il publie ARC, une série d'exercices conçue pour cette mesure." },
-        en: { title: 'Judging by adaptation', text: 'François Chollet proposes to measure how efficiently a system acquires new skills, taking into account what it already knew and its experience. He publishes ARC, a set of exercises designed for this measure.' },
+        fr: { title: "En IA, juger sur l'adaptation", text: "François Chollet propose de mesurer l'efficacité avec laquelle un système acquiert de nouvelles compétences, en tenant compte de ce qu'il savait déjà et de son expérience." },
+        en: { title: 'In AI, judging by adaptation', text: 'François Chollet proposes to measure how efficiently a system acquires new skills, taking into account what it already knew and its experience.' },
       },
     },
   ],
 
-  lexicon: ['intelligence', 'skill', 'adaptation'],
+  lexicon: ['intelligence', 'crystallized-intelligence', 'fluid-intelligence', 'skill', 'adaptation'],
 
   texts: {
     fr: {
       title: "Définir l'intelligence",
       ideas: [
-        "**Il n'existe pas de définition de l'{{terme:intelligence}} admise par tous.**\n\nEn IA, deux visions reviennent souvent : l'une juge la tâche réussie, l'autre l'adaptation à une tâche nouvelle.",
-        "**Première vision : réussir une tâche qui demanderait de l'intelligence à un humain.**\n\nOn juge une {{terme:compétence}} : seul le résultat compte, pas la façon d'y arriver. C'est dans ce sens que l'on parle d'IA pour un programme qui joue aux échecs.",
-        "**Seconde vision : apprendre vite à réussir une tâche nouvelle.**\n\nOn juge l'{{terme:adaptation}} : moins il faut d'exemples, mieux c'est. On tient compte aussi de ce que le système savait déjà.",
-        "**Les deux visions peuvent juger différemment le même programme.**\n\nAvant de dire d'un programme qu'il est intelligent, il faut donc dire selon quelle vision. Tu peux poser les deux questions à chaque programme du parcours.",
+        "**L'{{terme:intelligence}} est la capacité à comprendre, à apprendre, à s'adapter et à résoudre des problèmes.**\n\nAucune définition n'est admise par tous, mais ces idées reviennent souvent. Elles demandent de faire le tri entre ce qui compte dans une situation et ce qui ne compte pas.",
+        "**Savoir beaucoup de choses et affronter l'inédit sont deux capacités différentes.**\n\nLes psychologues appellent {{terme:intelligence cristallisée}} les savoirs accumulés, et {{terme:intelligence fluide}} le raisonnement devant un problème nouveau.",
+        "**L'intelligence n'est pas réservée à l'humain.**\n\nDes chimpanzés fabriquent des outils, des poulpes ouvrent des bocaux. Dans le monde animal, on la reconnaît à l'{{terme:adaptation}}, quand un réflexe ne suffit plus.",
+        "**En IA, on juge soit la tâche réussie, soit l'adaptation à une tâche nouvelle.**\n\nLa première vision regarde une {{terme:compétence}}, quelle que soit la méthode ; la seconde compte les exemples qu'il a fallu pour l'acquérir. Un même programme peut satisfaire l'une et pas l'autre.",
       ],
       cases: [
-        { title: 'Juger sur la tâche', text: 'Un programme suit des règles écrites par un humain. Sa tâche : reconnaître Ball et Crate.', worked: 'known' },
+        { title: "Ce que l'intelligence n'est pas", text: 'Quatre mots que l’on confond, devant un même problème : un plan trop long à rendre.', worked: 'words' },
+        { title: 'Juger sur la tâche', text: 'Un programme suit des règles écrites par un humain. Sa tâche : reconnaître Ball et Crate.', worked: 'task' },
         { title: 'Juger sur une tâche nouvelle', text: "La tâche change : reconnaître Croix et Cadre, décalés d'un pixel. Un second programme, lui, répond d'après des exemples.", worked: 'fresh' },
       ],
       demo: { title: 'À toi : inventer une tâche', text: "A est une croix, B un cadre. L'image de départ est une croix décalée de deux pixels, et le programme à exemples hésite : donne-la en exemple de A, puis décale ou repeins l'image. Tu peux aussi tout oublier et inventer deux objets." },
       history: {
-        problem: "Avant de construire une machine intelligente, il faut savoir à quoi on la reconnaîtrait. Or le mot n'a pas de sens précis, même pour un humain.",
-        open: "Juger l'adaptation reste difficile : il faut des tâches que le programme n'a jamais vues, et savoir ce qu'il connaissait déjà.\n\n**Les premiers programmes d'IA visent la tâche : en réussir une seule, avec des règles écrites par un humain.**",
+        problem: "Le mot vient du latin « intelligere », comprendre, formé de « inter » (entre) et « legere » (choisir, cueillir).\n\nPsychologues, biologistes et informaticiens ont chacun cherché à définir cette capacité, d'abord chez l'humain, puis chez l'animal et dans les machines.",
+        open: "Aucune de ces définitions n'est admise par tous. Pour une machine, juger l'adaptation reste difficile : il faut des tâches que le programme n'a jamais vues, et savoir ce qu'il connaissait déjà.\n\n**Les premiers programmes d'IA visent la tâche : en réussir une seule, avec des règles écrites par un humain.**",
       },
       params: {},
     },
     en: {
       title: 'Defining intelligence',
       ideas: [
-        '**There is no definition of {{terme:intelligence}} that everyone accepts.**\n\nIn AI, two visions often come back: one judges the task that is done, the other the adaptation to a new task.',
-        '**First vision: succeeding at a task that would require intelligence from a human.**\n\nWe judge a {{terme:skill}}: only the result counts, not the way to get there. It is in this sense that we speak of AI for a program that plays chess.',
-        '**Second vision: quickly learning to succeed at a new task.**\n\nWe judge {{terme:adaptation}}: the fewer examples it takes, the better. We also take into account what the system already knew.',
-        '**The two visions can judge the same program differently.**\n\nBefore saying that a program is intelligent, we therefore have to say according to which vision. You can ask both questions about each program of the course.',
+        '**{{terme:Intelligence}} is the ability to understand, to learn, to adapt and to solve problems.**\n\nNo definition is accepted by everyone, but these ideas often come back. They require sorting what matters in a situation from what does not.',
+        '**Knowing many things and facing the unknown are two different abilities.**\n\nPsychologists call {{terme:crystallized intelligence}} the knowledge that has built up, and {{terme:fluid intelligence}} the reasoning in front of a new problem.',
+        '**Intelligence is not reserved for humans.**\n\nChimpanzees make tools, octopuses open jars. In the animal world, it is recognized by {{terme:adaptation}}, when a reflex is no longer enough.',
+        '**In AI, we judge either the task that is done, or the adaptation to a new task.**\n\nThe first vision looks at a {{terme:skill}}, whatever the method; the second counts the examples it took to acquire it. The same program can satisfy one and not the other.',
       ],
       cases: [
-        { title: 'Judge by the task', text: 'A program follows rules written by a human. Its task: recognize Ball and Crate.', worked: 'known' },
+        { title: 'What intelligence is not', text: 'Four words that get mixed up, in front of the same problem: a shot that takes too long to render.', worked: 'words' },
+        { title: 'Judge by the task', text: 'A program follows rules written by a human. Its task: recognize Ball and Crate.', worked: 'task' },
         { title: 'Judge by a new task', text: 'The task changes: recognize Cross and Frame, shifted by one pixel. A second program answers from examples instead.', worked: 'fresh' },
       ],
       demo: { title: 'Your turn: invent a task', text: 'A is a cross, B a frame. The starting image is a cross shifted by two pixels, and the program with examples hesitates: give it as an example of A, then shift or repaint the image. You can also forget everything and invent two objects.' },
       history: {
-        problem: 'Before building an intelligent machine, one has to know how to recognize it. Yet the word has no precise meaning, even for a human.',
-        open: 'Judging adaptation remains hard: it takes tasks that the program has never seen, and knowing what it already knew.\n\n**The first AI programs aim at the task: succeeding at a single one, with rules written by a human.**',
+        problem: 'The word comes from the Latin “intelligere”, to understand, made of “inter” (between) and “legere” (to choose, to pick).\n\nPsychologists, biologists and computer scientists have each tried to define this ability, first in humans, then in animals and in machines.',
+        open: 'None of these definitions is accepted by everyone. For a machine, judging adaptation remains hard: it takes tasks that the program has never seen, and knowing what it already knew.\n\n**The first AI programs aim at the task: succeeding at a single one, with rules written by a human.**',
       },
       params: {},
     },

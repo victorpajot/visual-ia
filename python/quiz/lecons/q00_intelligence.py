@@ -1,6 +1,6 @@
 """Quiz de la leçon 0, « Définir l'intelligence ».
 
-Niveau 1 : reconnaître les deux visions.
+Niveau 1 : reconnaître les mots de l'intelligence et les deux visions de l'IA.
 Niveau 2 : appliquer chaque vision à un programme.
 Niveau 3 : comparer deux programmes, ou juger un résultat annoncé.
 """
@@ -24,7 +24,7 @@ def ask(id, level, source, figure, fr, en):
 
 
 QUESTIONS = [
-    ask("definition", 1, "concept", "visions", (
+    ask("definition", 1, "concept", "broad", (
         "On cherche une définition de l'intelligence qui serve en IA.",
         [
             "Les chercheurs utilisent plusieurs définitions.",
@@ -61,7 +61,118 @@ QUESTIONS = [
         "No definition of intelligence is accepted by everyone. In AI, two visions come back: the task that is done, or adaptation.",
         "There are dozens of definitions of intelligence, and none is accepted by everyone. In AI, two visions often come back: judging the task that is done, or judging the adaptation to a new task. Saying “this program is intelligent” therefore requires saying according to which one.",
     )),
-    ask("tache", 1, "concept", "task", (
+    ask("fluide", 1, "concept", "known", (
+        "Les psychologues distinguent l'intelligence fluide et l'intelligence cristallisée.",
+        [
+            "La fluide sert devant l'inédit.",
+            "La cristallisée s'appuie sur l'expérience.",
+            "Connaître un logiciel par cœur est cristallisé.",
+            "Savoir beaucoup ne suffit pas toujours devant l'inédit.",
+        ],
+        [
+            "La fluide regroupe tous les savoirs accumulés avec l'âge.",
+            "La cristallisée est là dès la naissance.",
+            "La fluide concerne les animaux, la cristallisée l'humain.",
+            "La fluide s'apprend dans un manuel.",
+            "Les deux mots désignent une seule et même capacité.",
+            "Réciter un manuel montre une intelligence fluide.",
+        ],
+        "Cristallisée : ce que l'on a accumulé. Fluide : raisonner devant un problème nouveau.",
+        "L'intelligence cristallisée réunit les savoirs et les habitudes acquis avec l'expérience. L'intelligence fluide sert à raisonner devant un problème nouveau, que ces savoirs ne suffisent pas à résoudre. Les deux se complètent, et avoir l'une ne garantit pas d'avoir l'autre.",
+    ), (
+        "Psychologists distinguish fluid intelligence from crystallized intelligence.",
+        [
+            "The fluid one is for new cases.",
+            "The crystallized one relies on experience.",
+            "Knowing software by heart is crystallized.",
+            "Knowing a lot may not be enough on a new problem.",
+        ],
+        [
+            "The fluid one gathers all the knowledge that was built up.",
+            "The crystallized one is mostly for the unknown.",
+            "The fluid one is for animals, the other one for humans.",
+            "The crystallized one fades as we learn.",
+            "Both words refer to one and the same ability.",
+            "Reciting a manual is fluid.",
+        ],
+        "Crystallized: what has been built up. Fluid: reasoning about a new problem.",
+        "Crystallized intelligence gathers the knowledge and habits acquired with experience. Fluid intelligence is used to reason about a new problem, which this knowledge is not enough to solve. The two complete each other, and having one does not ensure having the other.",
+    )),
+    ask("mots", 2, "practice", "known", (
+        "Un plan est trop long à rendre. Une personne connaît chaque réglage du moteur de rendu, mais ne trouve pas ce qui ralentit ce plan.",
+        [
+            "Elle montre de l'érudition sur le moteur.",
+            "Ses savoirs ne suffisent pas devant ce cas.",
+            "Trouver la cause demanderait de relier ses savoirs.",
+            "Se demander si le plan vaut ce temps serait de la sagesse.",
+        ],
+        [
+            "Elle montre ainsi une grande sagesse.",
+            "Ses savoirs garantissent qu'elle trouvera la cause.",
+            "Apprendre un réglage de plus serait de la rationalité.",
+            "Elle s'adapte forcément vite.",
+            "Garder son premier avis sans test serait rationnel.",
+            "Le temps de rendu mesure l'intelligence du moteur.",
+        ],
+        "Savoir beaucoup, raisonner juste et choisir un bon but sont trois choses différentes de l'intelligence.",
+        "Connaître chaque réglage est de l'érudition : cela aide, sans garantir de trouver la cause d'un cas nouveau. La rationalité consiste à se fier aux faits, par exemple en faisant un test. La sagesse porte sur le but lui-même : ce plan mérite-t-il ces heures de calcul ?",
+    ), (
+        "A shot takes too long to render. Someone knows every setting of the renderer, but cannot find what slows this shot down.",
+        [
+            "They show erudition about the renderer.",
+            "Their knowledge is not enough for this case.",
+            "Finding the cause would require linking what they know.",
+            "Asking whether the shot is worth it would be wisdom.",
+        ],
+        [
+            "They show great wisdom by doing so.",
+            "Their knowledge ensures they will find the cause.",
+            "Learning one more setting would be called rationality.",
+            "They surely adapt fast to new cases.",
+            "Keeping a first opinion without a test is rational.",
+            "The render time measures how intelligent it is.",
+        ],
+        "Knowing a lot, reasoning soundly and choosing a good goal are three things that differ from intelligence.",
+        "Knowing every setting is erudition: it helps, without ensuring that the cause of a new case is found. Rationality means trusting the facts, for example by running a test. Wisdom is about the goal itself: is this shot worth these hours of computing?",
+    )),
+    ask("animaux", 2, "concept", "living", (
+        "Un insecte répond toujours de la même façon à un signal. Un poulpe essaie plusieurs gestes, puis ouvre un bocal qu'il n'avait jamais vu.",
+        [
+            "Le poulpe montre une forme d'adaptation.",
+            "La réponse de l'insecte ressemble à un réflexe.",
+            "Le poulpe cherche une réponse à un cas nouveau.",
+            "Un réflexe peut suffire quand rien ne change.",
+        ],
+        [
+            "Le poulpe suit un réflexe prévu pour les bocaux.",
+            "La réponse de l'insecte montre une adaptation.",
+            "Il faut un langage pour résoudre un problème.",
+            "Un réflexe change sans cesse.",
+            "Il faut un cerveau humain pour cela.",
+            "Un geste réussi du premier coup prouve plus.",
+        ],
+        "Un réflexe redonne la même réponse ; l'adaptation en cherche une autre quand la situation change.",
+        "L'insecte de cet exemple donne une réponse fixe : elle suffit tant que la situation ne change pas. Le poulpe rencontre un objet nouveau et cherche une réponse qu'il n'avait pas : c'est une forme d'adaptation, sans langage ni cerveau humain.",
+    ), (
+        "An insect always responds to a signal in the same way. An octopus tries several gestures, then opens a jar it had never seen.",
+        [
+            "The octopus shows a form of adaptation.",
+            "The response of the insect looks like a reflex.",
+            "The octopus looks for a response to a new case.",
+            "A reflex can be enough when nothing changes.",
+        ],
+        [
+            "The octopus follows a reflex made for jars.",
+            "The response of the insect shows adaptation.",
+            "It takes a language to solve a problem.",
+            "A reflex changes with each new situation.",
+            "Intelligence requires a human brain to exist.",
+            "A gesture that works at once proves more.",
+        ],
+        "A reflex gives the same response again; adaptation looks for another one when the situation changes.",
+        "The insect in this example gives a fixed response: it is enough as long as the situation does not change. The octopus meets a new object and looks for a response it did not have: this is a form of adaptation, without a language or a human brain.",
+    )),
+    ask("tache", 1, "concept", "verdicts", (
         "La première vision juge un programme sur la tâche qu'il réussit.",
         [
             "Elle regarde le résultat obtenu.",
@@ -98,7 +209,7 @@ QUESTIONS = [
         "First vision: a task that would require intelligence from a human is done. Only the result counts.",
         "According to the first vision, a machine shows intelligence when it succeeds at a task that would require some from a human. We look at the result, without judging the way to get there: rules written by hand are fine, and a single task is enough.",
     )),
-    ask("adaptation", 1, "concept", "adapt", (
+    ask("adaptation", 1, "concept", "verdicts", (
         "La seconde vision juge un programme sur son adaptation.",
         [
             "Elle propose au programme une tâche nouvelle.",
@@ -172,7 +283,7 @@ QUESTIONS = [
         "Succeeding at a hard task does not say whether one could learn another.",
         "The program succeeds at a task that would require intelligence from a human: the first vision accepts it. Facing another game, it could do nothing and could not learn: the second vision rejects it. A victory shows a skill, not adaptation.",
     )),
-    ask("regles", 2, "practice", "adapt", (
+    ask("regles", 2, "practice", "verdicts", (
         "Le programme à règles reconnaît Ball et Crate. On lui donne maintenant des images de Croix et de Cadre.",
         [
             "Il peut répondre Ball devant une croix.",
@@ -209,7 +320,7 @@ QUESTIONS = [
         "A program with fixed rules does not change when it is shown examples.",
         "The rules of this program only speak of Ball and Crate. Facing a cross, it applies them as they are: the center is light and the corner dark, so it answers Ball. No example changes its rules; for the new task, a human would have to write others.",
     )),
-    ask("exemples", 2, "practice", "adapt", (
+    ask("exemples", 2, "practice", "verdicts", (
         "Le programme à exemples garde une image de Croix et une de Cadre. Une nouvelle image diffère de Croix par 12 pixels, et de Cadre par 28.",
         [
             "Il donne le nom Croix à cette image.",
@@ -246,7 +357,7 @@ QUESTIONS = [
         "The program with examples gives the name of the example with the fewest different pixels.",
         "This program counts the pixels that differ from each example, then takes the name of the closest one. Here, 12 is smaller than 28: it answers Cross, even though the image is identical to no example. When two names are tied, nothing separates them and it hesitates.",
     )),
-    ask("comparer", 3, "concept", "adapt", (
+    ask("comparer", 3, "concept", "verdicts", (
         "Deux programmes partent sans rien savoir et apprennent la même tâche nouvelle. Au même score, le premier a eu besoin de 10 exemples, le second de 10 000.",
         [
             "Selon la seconde vision, le premier s'adapte mieux.",
@@ -283,7 +394,7 @@ QUESTIONS = [
         "With the same score and the same starting knowledge, the one that needed fewer examples adapts better.",
         "Both programs succeed equally well: the first vision, which looks at the result, does not separate them. The second counts the examples needed. As they both start without knowing anything, the one that needed 10 examples adapted better than the other.",
     )),
-    ask("annonce", 3, "concept", "visions", (
+    ask("annonce", 3, "concept", "verdicts", (
         "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",
         [
             "L'annonce juge le programme sur une tâche.",
@@ -320,7 +431,7 @@ QUESTIONS = [
         "When a score is announced, ask what the program had already seen.",
         "Passing an exam shows a skill: this is the first vision. For the second, two pieces of information are missing: had the program already seen these questions, and how many examples did it take? A brand-new test would say more about its adaptation.",
     )),
-    ask("histoire", 3, "history", "visions", (
+    ask("histoire", 3, "history", "verdicts", (
         "En 1950, Alan Turing propose un jeu : par écrit, un interrogateur doit distinguer une machine d'un humain.",
         [
             "Le jeu juge la machine sur ses réponses.",
