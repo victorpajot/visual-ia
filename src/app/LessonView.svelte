@@ -66,6 +66,9 @@
             <div class="idea-title"><Prose text={idea.head} /></div>
             {#if idea.body}<div class="idea-body"><Prose text={idea.body} /></div>{/if}
             {#if ideaFigs[n]}{@render figure(ideaFigs[n], true)}{/if}
+            {#if lesson.ideaSources?.[n]?.length}
+              <p class="idea-src">{t('readMore')}{t('colon')} {#each lesson.ideaSources[n] as s, k (s.url)}{k ? ', ' : ''}<a href={s.url} target="_blank" rel="noopener">{typo(s.label)}</a>{/each}</p>
+            {/if}
           </li>
         {/each}
       </ul>
@@ -147,6 +150,7 @@
   .idea-title :global(p) { font: 700 1.18rem/1.3 var(--font-display); }
   .idea-body { margin-top: 6px; color: var(--sourd); font-size: 1.02rem; }
   .idea-fig { margin-top: 14px; max-width: 480px; }
+  .ideas .idea-src { margin-top: 10px; color: var(--text-dim); font-size: 0.85rem; }
   .words { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--text-dim); font-size: 0.88rem; }
   .word { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; }
   .word:hover { border-color: currentColor; }

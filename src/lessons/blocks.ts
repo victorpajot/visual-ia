@@ -51,6 +51,7 @@ export type Block =
   | { kind: 'flow'; steps: FlowStep[]; vertical?: boolean }
   | { kind: 'stepper'; id: string; label: string; min: number; max: number; step?: number }
   | { kind: 'choice'; id: string; label: string; options: { value: string; label: string }[] }
+  | { kind: 'drawing'; /** Un dessin de src/app/figures/drawings/index.ts. */ name: string; /** Ce que montre le dessin, pour les lecteurs d'écran. */ alt: string }
   | { kind: 'text'; text: string };
 
 /** Une ligne d'un cas pratique : le nom de la valeur, la valeur, une remarque, et son dessin. */

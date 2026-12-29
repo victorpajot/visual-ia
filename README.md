@@ -62,7 +62,7 @@ légende, la partie 3 les génère.
 
 | Leçon | Ce qu'elle ajoute |
 | --- | --- |
-| 0. Définir l'intelligence | les images `cross` et `frame`, une tâche que les règles n'ont pas prévue, et un programme qui répond d'après l'exemple le plus proche ; pas de script Python, ses calculs sont vérifiés par `tests/examples.test.ts` |
+| 0. Qu'est-ce que l'intelligence ? | les images `cross` et `frame`, une tâche que les règles n'ont pas prévue, et un programme qui répond d'après l'exemple le plus proche ; pas de script Python, ses calculs sont vérifiés par `tests/examples.test.ts` |
 | 1. Des règles écrites à la main | les images `ball` et `crate`, les faits lus sur deux pixels, trois règles et le moteur qui les enchaîne ; trois images que les règles ratent |
 
 ## La page d'accueil
@@ -76,7 +76,7 @@ Les images (`public/home/*.webp`) sont dessinées par `tools/home-images/draw.py
 Onglets : Histoire, Idée, Formule (si utile), Cas pratiques, Python, puis le quiz.
 
 - Histoire : lue en premier, elle se comprend sans l'Idée. Elle donne le problème de départ, les repères (qui, quand, chaque date avec sa source), puis ce qui restait bloqué, que la leçon suivante reprend.
-- Idée : 2 à 4 puces, une phrase clé en gras puis deux phrases au plus, aucun chiffre, un schéma sous chaque puce.
+- Idée : 2 à 4 puces, une phrase clé en gras puis deux phrases au plus, aucun chiffre, un schéma sous chaque puce. La leçon 0 fait exception : sept questions et une carte finale, trois phrases au plus, avec leurs sources (`ideaSources`).
 - Cas pratiques : pas à pas, une ligne nommée par valeur, un dessin par ligne, petites valeurs entières. Le dernier cas est la démo : le lecteur modifie l'exemple librement, sans refaire un cas précédent.
 - Python : absent si la leçon n'a rien à calculer (leçon 0). Sinon, le code le plus proche du concept, des noms explicites, tout en anglais.
 - Une couleur par notion, la même dans les textes et les schémas (`src/app/theme.css`), jamais dans le code.

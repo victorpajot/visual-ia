@@ -1,8 +1,11 @@
 /** Ce que toute leçon doit respecter : les règles du gabarit que l'on peut vérifier sans la lire. */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
+// Les dessins lisent l'adresse de la page pour connaître l'onglet : il n'y en a pas ici.
+vi.hoisted(() => { (globalThis as { location?: unknown }).location ??= { hash: '', pathname: '/' }; });
 import { DEMOS } from '../src/app/demos';
+import { DRAWINGS } from '../src/app/figures/drawings';
 import { plainText } from '../src/app/proseText';
 import { FIRST_TAB, tabsOf } from '../src/app/tabs';
 import { envOf } from '../src/lessons/blocks';
@@ -29,16 +32,19 @@ test('le lexique n’a pas deux entrées de même id', () => {
 });
 
 describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
-  test.each(LOCALES)('%s : l’Idée a de deux à quatre puces, sans chiffre, avec un schéma par puce', (locale) => {
+  // La leçon 0 est un tour d'horizon : sept questions et une carte finale, trois phrases au plus (Victor, 2026-12-29).
+  const [maxIdeas, maxSentences] = lesson.order === 0 ? [8, 3] : [4, 2];
+  test.each(LOCALES)('%s : l’Idée a son compte de puces, sans chiffre, avec un schéma par puce', (locale) => {
     const { ideas } = lesson.texts[locale];
     expect(ideas.length).toBeGreaterThanOrEqual(2);
-    expect(ideas.length).toBeLessThanOrEqual(4);
+    expect(ideas.length).toBeLessThanOrEqual(maxIdeas);
     expect(lesson.ideaFigures).toHaveLength(ideas.length);
+    if (lesson.ideaSources) expect(lesson.ideaSources).toHaveLength(ideas.length);
     for (const idea of ideas) {
       expect(idea).toMatch(/^\*\*/);
       expect(plainText(idea)).not.toMatch(/\d/);
       const body = plainText(idea.split(/\n\s*\n/).slice(1).join(' '));
-      expect(body.split(/[.?!](?:\s|$)/).filter((s) => s.trim()).length, body).toBeLessThanOrEqual(2);
+      expect(body.split(/[.?!](?:\s|$)/).filter((s) => s.trim()).length, body).toBeLessThanOrEqual(maxSentences);
     }
   });
 
@@ -47,7 +53,8 @@ describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
     const figures = [...lesson.ideaFigures, lesson.formulaFigure].filter((id) => id !== undefined);
     expect(Object.keys(lesson.worked).filter((id) => id in lesson.figures), 'un id sert à la fois à un schéma et à un cas pratique').toEqual([]);
     for (const id of figures) expect(lesson.figures[id](env).length, id).toBeGreaterThan(0);
-    for (const c of lesson.texts[locale].cases) expect(lesson.worked[c.worked](env).length, c.worked).toBeGreaterThan(0);
+    for (const id of Object.keys(lesson.figures)) for (const b of lesson.figures[id](env)) if (b.kind === 'drawing') expect(DRAWINGS[b.name], b.name).toBeDefined();
+    for (const c of lesson.texts[locale].cases) expect((lesson.worked[c.worked] ?? lesson.figures[c.worked])(env).length, c.worked).toBeGreaterThan(0);
   });
 
   test('une démo, des mots au lexique, des repères sourcés', () => {

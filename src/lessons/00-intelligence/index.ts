@@ -1,15 +1,15 @@
 /**
- * Leçon 0 : l'intelligence au sens large (psychologie, monde animal), puis les deux façons de la juger en IA :
- * la tâche réussie, ou l'adaptation à une tâche nouvelle. Deux petits programmes départagent ces deux visions :
- * celui de la leçon 1, qui suit des règles, et un autre, qui compare une image à des exemples. Pas de formule
- * ni de script Python (Victor, 2026-12-29).
+ * Leçon 0 : un tour d'horizon de la question « qu'est-ce que l'intelligence ? » (refonte validée par Victor,
+ * 2026-12-29). Sept questions et une carte finale, chaque position attribuée à son auteur ; la leçon ne tranche
+ * pas. Les positions et la grille des candidats sont dans positions.ts. Ni formule ni script Python.
  */
 import { differences, nearest, type Example } from '../../engine/examples';
-import { BALL, CRATE, CROSS, FRAME, shift, type Image } from '../../engine/images';
+import { CROSS, FRAME, shift, type Image } from '../../engine/images';
 import { DEFAULT_THRESHOLD, recognize } from '../../engine/rules';
 import type { Env, Picture } from '../blocks';
 import type { LessonModule } from '../types';
 import { answerName } from '../01-rules/names';
+import { SOURCES as S } from './positions';
 
 type T = Env['t'];
 type Shape = 'cross' | 'frame';
@@ -31,51 +31,29 @@ export const lesson: LessonModule = {
   id: 'intelligence',
   order: 0,
   params: [],
-  controls: { test: 'cross' },
+  controls: { test: 'cross', map: 'searle', jury: 'deepblue-chollet' },
 
-  ideaFigures: ['broad', 'known', 'living', 'verdicts'],
+  ideaFigures: ['word', 'measure', 'animals', 'group', 'learn', 'room', 'agi', 'map'],
+  ideaSources: [
+    [S.etymology],
+    [S.spearman, S.cattell, S.gardner, S.neisser],
+    [S.roth, S.octopus],
+    [S.galton, S.lorenz, S.woolley, S.riedl],
+    [S.minsky, S.leggHutter, S.lake],
+    [S.turing, S.searle, S.sep],
+    [S.morris, S.hendrycks, S.mitchell],
+    [],
+  ],
   figures: {
-    broad: ({ t }) => [
-      {
-        kind: 'rows',
-        rows: [
-          { left: t('comprendre', 'understand'), right: t('ce qui se passe autour de soi', 'what happens around you') },
-          { left: t('apprendre', 'learn'), right: t("de l'expérience", 'from experience') },
-          { left: t("s'adapter", 'adapt'), right: t('à une situation nouvelle', 'to a new situation') },
-          { left: t('résoudre', 'solve'), right: t('un problème, pour atteindre un but', 'a problem, to reach a goal') },
-        ],
-      },
-    ],
-    known: ({ t }) => [
-      {
-        kind: 'rows',
-        title: t('Devant un rendu', 'Facing a render'),
-        rows: [
-          { left: t('cristallisée', 'crystallized'), right: t('connaître les réglages du moteur', 'knowing the settings of the renderer') },
-          { left: t('fluide', 'fluid'), right: t('comprendre un défaut jamais vu', 'understanding a defect never seen before') },
-        ],
-      },
-    ],
-    living: ({ t }) => [
-      {
-        kind: 'rows',
-        title: t('Quand la situation change', 'When the situation changes'),
-        rows: [
-          { left: t('un réflexe', 'a reflex'), right: t('donne la même réponse', 'gives the same response') },
-          { left: t("l'adaptation", 'adaptation'), right: t('cherche une autre réponse', 'looks for another response') },
-        ],
-      },
-    ],
-    verdicts: ({ t }) => [
-      {
-        kind: 'rows',
-        title: t('Un programme qui ne sait que jouer aux échecs', 'A program that can only play chess'),
-        rows: [
-          { left: t('la tâche', 'the task'), right: t('il gagne', 'it wins'), tag: t('oui', 'yes'), tone: 'vert' },
-          { left: t("l'adaptation", 'adaptation'), right: t("il n'apprend rien d'autre", 'it learns nothing else'), tag: t('non', 'no'), tone: 'rouge' },
-        ],
-      },
-    ],
+    word: ({ t }) => [{ kind: 'drawing', name: 'word', alt: t("Des éléments alignés ; l'un d'eux est choisi parmi les autres", "A row of items; one of them is chosen among the others") }],
+    measure: ({ t }) => [{ kind: 'drawing', name: 'measure', alt: t("Un disque pour Spearman, deux pour Cattell, sept pour Gardner", "One disc for Spearman, two for Cattell, seven for Gardner") }],
+    animals: ({ t }) => [{ kind: 'drawing', name: 'animals', alt: t("Un arbre : grands singes et humains, éléphants, baleines et dauphins chez les vertébrés, poulpes chez les mollusques", "A tree: great apes and humans, elephants, whales and dolphins among vertebrates, octopuses among molluscs") }],
+    group: ({ t }) => [{ kind: 'drawing', name: 'group', alt: t("Des réponses dispersées de part et d'autre de la vraie valeur ; celle du milieu en est tout près", "Answers scattered on both sides of the true value; the middle one is very close to it") }],
+    learn: ({ t }) => [{ kind: 'drawing', name: 'learn', alt: t("Deux courbes atteignent le même niveau : l'une avec peu d'exemples, l'autre avec beaucoup", "Two curves reach the same level: one with few examples, the other with many") }],
+    room: ({ t }) => [{ kind: 'drawing', name: 'room', alt: t("Une question en chinois entre dans une pièce, une personne suit un livre de règles, une réponse juste en sort", "A question in Chinese enters a room, a person follows a rule book, a right answer comes out") }],
+    agi: ({ t }) => [{ kind: 'drawing', name: 'agi', alt: t("Une grille : cinq niveaux, pour une tâche ou pour un large éventail. Sur le large éventail, seul le premier niveau est atteint, par ChatGPT", "A grid: five levels, for one task or for a wide range. On the wide range, only the first level is reached, by ChatGPT") }],
+    map: ({ t }) => [{ kind: 'drawing', name: 'map', alt: t("Les positions rangées en familles", "The positions sorted into families") }],
+    jury: ({ t }) => [{ kind: 'drawing', name: 'jury', alt: t("Une grille : cinq définitions, quatre candidats", "A grid: five definitions, four candidates") }],
   },
 
   worked: {
@@ -88,23 +66,6 @@ export const lesson: LessonModule = {
           [t('La sagesse', 'Wisdom'), t('Le but est-il le bon ?', 'Is it the right goal?'), t('se demander si ce plan vaut ces heures', 'asking whether this shot is worth these hours')],
         ] as [string, string, string, string?][]
       ).map(([name, value, example, note]) => ({ name, value, note, blocks: [{ kind: 'text' as const, text: `**${example}**` }] })),
-
-    task: ({ t }) => [
-      ...([['Ball', BALL, 'ball'], ['Crate', CRATE, 'crate']] as const).map(([name, image, expected]) => {
-        const answer = recognize(image, DEFAULT_THRESHOLD);
-        return {
-          name: `Image ${name}`,
-          value: `${t('réponse :', 'answer:')} {{${answer === expected ? 'vert' : 'rouge'}:${answerName(t, answer)}}}`,
-          blocks: [{ kind: 'pictures' as const, items: [{ image, alt: name === 'Ball' ? t('Un disque blanc sur fond noir', 'A white disc on black') : t('Un carré blanc sur fond noir', 'A white square on black') }] }],
-        };
-      }),
-      {
-        name: 'Score',
-        value: `${[BALL, CRATE].filter((image, n) => recognize(image, DEFAULT_THRESHOLD) === ['ball', 'crate'][n]).length} / 2`,
-        note: t('Première vision : la tâche est réussie, et cela suffit.', 'First vision: the task is done, and that is enough.'),
-        blocks: [{ kind: 'rows', rows: [{ left: t('tâche réussie', 'task done'), tag: t('oui', 'yes'), tone: 'vert' }] }],
-      },
-    ],
 
     fresh: ({ t, ui }) => {
       const shape = String(ui.test) as Shape;
@@ -139,7 +100,7 @@ export const lesson: LessonModule = {
         {
           name: t('Le bilan', 'The outcome'),
           value: t('2 exemples ont suffi', '2 examples were enough'),
-          note: t("Seconde vision : seul le programme à exemples s'est adapté.", 'Second vision: only the program with examples adapted.'),
+          note: t("Au sens de Chollet, seul le programme à exemples s'est adapté.", 'In the sense of Chollet, only the program with examples adapted.'),
           blocks: [
             {
               kind: 'rows',
@@ -158,118 +119,162 @@ export const lesson: LessonModule = {
   history: [
     {
       date: '1904',
-      source: { label: 'Spearman, “General Intelligence”, Objectively Determined and Measured', url: 'https://psychclassics.yorku.ca/Spearman/chap5.htm' },
+      source: S.spearman,
+      period: { fr: "Chez l'humain", en: "In humans" },
       texts: {
-        fr: { title: 'Une capacité commune : le facteur g', text: "Le psychologue Charles Spearman compare les résultats d'écoliers dans plusieurs matières. Ils varient ensemble : il en déduit une capacité générale, que les tests de QI cherchent à estimer." },
-        en: { title: 'A shared ability: the g factor', text: 'The psychologist Charles Spearman compares the results of school pupils in several subjects. They vary together: he deduces a general ability, which IQ tests try to estimate.' },
+        fr: { title: "Une capacité commune : le facteur g", text: "Le psychologue Charles Spearman compare les résultats d'écoliers dans plusieurs matières. Ils varient ensemble : il en déduit une capacité générale, que les tests de QI cherchent à estimer." },
+        en: { title: "A shared ability: the g factor", text: "The psychologist Charles Spearman compares the results of school pupils in several subjects. They vary together: he deduces a general ability, which IQ tests try to estimate." },
       },
     },
     {
       date: '1905',
-      source: { label: 'Binet, New Methods for the Diagnosis of the Intellectual Level of Subnormals', url: 'https://psychclassics.yorku.ca/Binet/binet1.htm' },
+      source: S.binet,
       texts: {
         fr: { title: "Les premiers tests d'intelligence", text: "Alfred Binet et Théodore Simon créent une série d'épreuves pour repérer un retard chez l'enfant. L'essentiel, pour Binet : bien juger, bien comprendre, bien raisonner." },
-        en: { title: 'The first intelligence tests', text: 'Alfred Binet and Théodore Simon create a series of tests to detect a delay in children. What matters, for Binet: to judge well, to comprehend well, to reason well.' },
+        en: { title: "The first intelligence tests", text: "Alfred Binet and Théodore Simon create a series of tests to detect a delay in children. What matters, for Binet: to judge well, to comprehend well, to reason well." },
       },
     },
     {
       date: '1943',
-      source: { label: 'Brown, Hebb and Cattell: The Genesis of the Theory of Fluid and Crystallized Intelligence', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5156710/' },
+      source: S.cattell,
       texts: {
-        fr: { title: 'Fluide ou cristallisée', text: "Raymond Cattell sépare deux intelligences. La fluide saisit des relations nouvelles, la cristallisée s'appuie sur des habitudes acquises dans un domaine." },
-        en: { title: 'Fluid or crystallized', text: 'Raymond Cattell separates two kinds of intelligence. The fluid one perceives new relations, the crystallized one relies on habits acquired in a field.' },
-      },
-    },
-    {
-      date: '1950',
-      source: { label: 'Turing, Computing Machinery and Intelligence, Mind', url: 'https://www.psy.miami.edu/_assets/pdf/rpo-articles/turing-1950.pdf' },
-      texts: {
-        fr: { title: 'Et les machines ?', text: "Alan Turing juge la question « une machine peut-elle penser ? » trop vague. Il la remplace par un jeu : par écrit, un interrogateur doit distinguer la machine d'un humain." },
-        en: { title: 'What about machines?', text: 'Alan Turing finds the question “can machines think?” too vague. He replaces it with a game: in writing, an interrogator has to tell the machine from a human.' },
-      },
-    },
-    {
-      date: '1960',
-      source: { label: 'History, Jane Goodall observes a chimpanzee making and using tools', url: 'https://www.history.com/this-day-in-history/november-4/jane-goodall-observes-a-chimpanzee-making-and-using-tools' },
-      texts: {
-        fr: { title: 'Un chimpanzé fabrique un outil', text: "En Tanzanie, Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites. On croyait les outils réservés à l'humain." },
-        en: { title: 'A chimpanzee makes a tool', text: 'In Tanzania, Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites. Tools were thought to be reserved for humans.' },
-      },
-    },
-    {
-      date: '1968',
-      source: { label: 'Chollet, On the Measure of Intelligence, I.2.1', url: 'https://arxiv.org/abs/1911.01547' },
-      texts: {
-        fr: { title: 'En IA, juger sur la tâche', text: "Marvin Minsky définit l'IA comme la science de faire réaliser par des machines des tâches qui demanderaient de l'intelligence à un humain." },
-        en: { title: 'In AI, judging by the task', text: 'Marvin Minsky defines AI as the science of making machines perform tasks that would require intelligence from a human.' },
+        fr: { title: "Fluide ou cristallisée", text: "Raymond Cattell sépare deux intelligences. La fluide saisit des relations nouvelles, la cristallisée s'appuie sur des habitudes acquises dans un domaine." },
+        en: { title: "Fluid or crystallized", text: "Raymond Cattell separates two kinds of intelligence. The fluid one perceives new relations, the crystallized one relies on habits acquired in a field." },
       },
     },
     {
       date: '1983',
-      source: { label: 'Wikipedia, Theory of multiple intelligences', url: 'https://en.wikipedia.org/wiki/Theory_of_multiple_intelligences' },
+      source: S.gardner,
       texts: {
-        fr: { title: 'Les intelligences multiples', text: "Howard Gardner propose des intelligences séparées : musicale, corporelle, sociale… L'idée est populaire, mais les tests la confirment peu : ces capacités varient souvent ensemble." },
-        en: { title: 'Multiple intelligences', text: 'Howard Gardner proposes separate intelligences: musical, bodily, social… The idea is popular, but tests give it little support: these abilities often vary together.' },
+        fr: { title: "Les intelligences multiples", text: "Howard Gardner en propose sept, séparées : musicale, corporelle, sociale… L'idée est populaire, mais les tests la confirment peu : ces capacités varient souvent ensemble." },
+        en: { title: "Multiple intelligences", text: "Howard Gardner proposes seven separate ones: musical, bodily, social… The idea is popular, but tests give it little support: these abilities often vary together." },
       },
     },
     {
-      date: '2007',
-      source: { label: 'Legg, Hutter, A Collection of Definitions of Intelligence', url: 'https://arxiv.org/abs/0706.3639' },
+      date: '1960',
+      source: S.goodall,
+      period: { fr: "Chez l'animal", en: "In animals" },
       texts: {
-        fr: { title: 'Environ 70 définitions', text: "Shane Legg et Marcus Hutter en rassemblent environ 70, puis les résument ainsi : la capacité d'un agent à atteindre des objectifs dans un large éventail d'environnements." },
-        en: { title: 'About 70 definitions', text: 'Shane Legg and Marcus Hutter gather about 70 of them, then sum them up: the ability of an agent to achieve goals in a wide range of environments.' },
+        fr: { title: "Un chimpanzé fabrique un outil", text: "En Tanzanie, Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites. On croyait les outils réservés à l'humain." },
+        en: { title: "A chimpanzee makes a tool", text: "In Tanzania, Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites. Tools were thought to be reserved for humans." },
+      },
+    },
+    {
+      date: '2006',
+      source: S.bees,
+      texts: {
+        fr: { title: "Dix mille abeilles choisissent un nid", text: "Des éclaireuses visitent plusieurs sites, puis dansent d'autant plus que le site est bon. Quand une quinzaine d'entre elles se retrouvent au même endroit, l'essaim se prépare à partir." },
+        en: { title: "Ten thousand bees choose a nest", text: "Scouts visit several sites, then dance all the more when the site is good. When about fifteen of them meet at the same place, the swarm gets ready to leave." },
+      },
+    },
+    {
+      date: '1907',
+      source: S.galton,
+      period: { fr: "Dans un groupe", en: "In a group" },
+      texts: {
+        fr: { title: "Le poids d'un bœuf", text: "À une foire, près de 800 personnes estiment le poids de viande d'un bœuf. Francis Galton relève l'estimation du milieu : elle se trompe de moins de 1 %." },
+        en: { title: "The weight of an ox", text: "At a fair, nearly 800 people estimate the dressed weight of an ox. Francis Galton takes the middle estimate: it is wrong by less than 1%." },
+      },
+    },
+    {
+      date: '2010',
+      source: S.woolley,
+      texts: {
+        fr: { title: "L'intelligence d'une équipe", text: "Anita Woolley et ses collègues testent 699 personnes en petits groupes. Un groupe qui réussit une épreuve réussit souvent les autres, et le QI de ses membres l'explique mal : l'écoute et le partage de la parole comptent davantage." },
+        en: { title: "The intelligence of a team", text: "Anita Woolley and her colleagues test 699 people in small groups. A group that succeeds at one test often succeeds at the others, and the IQ of its members explains it poorly: listening and sharing the floor matter more." },
+      },
+    },
+    {
+      date: '1950',
+      source: S.turing,
+      period: { fr: "Dans la machine", en: "In machines" },
+      texts: {
+        fr: { title: "Une machine peut-elle penser ?", text: "Alan Turing juge la question trop vague. Il la remplace par un jeu : par écrit, un interrogateur doit distinguer la machine d'un humain." },
+        en: { title: "Can machines think?", text: "Alan Turing finds the question too vague. He replaces it with a game: in writing, an interrogator has to tell the machine from a human." },
+      },
+    },
+    {
+      date: '1980',
+      source: S.searle,
+      texts: {
+        fr: { title: "La chambre chinoise", text: "John Searle s'imagine enfermé dans une pièce, à répondre en chinois grâce à un livre de règles. Ses réponses sont justes, et il ne comprend pas un mot." },
+        en: { title: "The Chinese room", text: "John Searle imagines himself locked in a room, answering in Chinese thanks to a rule book. His answers are right, and he does not understand a word." },
+      },
+    },
+    {
+      date: '1997',
+      source: S.morris,
+      texts: {
+        fr: { title: "Le mot AGI", text: "Mark Gubrud écrit « artificial general intelligence » dans un article sur les technologies militaires. Shane Legg et Ben Goertzel font connaître le terme en informatique au début des années 2000." },
+        en: { title: "The word AGI", text: "Mark Gubrud writes “artificial general intelligence” in an article on military technologies. Shane Legg and Ben Goertzel make the term known in computer science in the early 2000s." },
       },
     },
     {
       date: '2019',
-      source: { label: 'Chollet, On the Measure of Intelligence', url: 'https://arxiv.org/abs/1911.01547' },
+      source: S.chollet,
       texts: {
-        fr: { title: "En IA, juger sur l'adaptation", text: "François Chollet propose de mesurer l'efficacité avec laquelle un système acquiert de nouvelles compétences, en tenant compte de ce qu'il savait déjà et de son expérience." },
-        en: { title: 'In AI, judging by adaptation', text: 'François Chollet proposes to measure how efficiently a system acquires new skills, taking into account what it already knew and its experience.' },
+        fr: { title: "Mesurer la vitesse d'apprentissage", text: "François Chollet propose de mesurer l'efficacité avec laquelle un système acquiert de nouvelles compétences, et publie ARC, un test fait de petites tâches inédites." },
+        en: { title: "Measuring how fast it learns", text: "François Chollet proposes to measure how efficiently a system acquires new skills, and publishes ARC, a test made of small, brand-new tasks." },
+      },
+    },
+    {
+      date: '2026',
+      source: S.arc,
+      texts: {
+        fr: { title: "Un test réussi, la question reste", text: "ARC-AGI-3, un test fait de jeux sans mode d'emploi, sort [en mars](https://arcprize.org/blog/arc-agi-3-launch) : 100 % pour les humains, 0,51 % pour les meilleures IA. En septembre, un modèle atteint 62,7 % dans les conditions standard, et jusqu'à 99,9 % avec les outils de son éditeur. Les auteurs du test précisent que ce n'est pas une AGI." },
+        en: { title: "A test passed, the question remains", text: "ARC-AGI-3, a test made of games without instructions, comes out [in March](https://arcprize.org/blog/arc-agi-3-launch): 100% for humans, 0.51% for the best AIs. In September, a model reaches 62.7% under standard conditions, and up to 99.9% with the tools of its maker. The authors of the test state that this is not an AGI." },
       },
     },
   ],
 
-  lexicon: ['intelligence', 'crystallized-intelligence', 'fluid-intelligence', 'skill', 'adaptation'],
+  lexicon: ['intelligence', 'crystallized-intelligence', 'fluid-intelligence', 'collective-intelligence', 'skill', 'adaptation', 'turing-test', 'chinese-room', 'agi'],
 
   texts: {
     fr: {
-      title: "Définir l'intelligence",
+      title: "Qu'est-ce que l'intelligence ?",
       ideas: [
-        "**L'{{terme:intelligence}} est la capacité à comprendre, à apprendre, à s'adapter et à résoudre des problèmes.**\n\nAucune définition n'est admise par tous, mais ces idées reviennent souvent. Elles demandent de faire le tri entre ce qui compte dans une situation et ce qui ne compte pas.",
-        "**Savoir beaucoup de choses et affronter l'inédit sont deux capacités différentes.**\n\nLes psychologues appellent {{terme:intelligence cristallisée}} les savoirs accumulés, et {{terme:intelligence fluide}} le raisonnement devant un problème nouveau.",
-        "**L'intelligence n'est pas réservée à l'humain.**\n\nDes chimpanzés fabriquent des outils, des poulpes ouvrent des bocaux. Dans le monde animal, on la reconnaît à l'{{terme:adaptation}}, quand un réflexe ne suffit plus.",
-        "**En IA, on juge soit la tâche réussie, soit l'adaptation à une tâche nouvelle.**\n\nLa première vision regarde une {{terme:compétence}}, quelle que soit la méthode ; la seconde compte les exemples qu'il a fallu pour l'acquérir. Un même programme peut satisfaire l'une et pas l'autre.",
+        "**D'où vient le mot ?**\n\nDu latin « intelligere », comprendre, formé de « inter » (entre) et « legere » (choisir). Le mot dit d'abord une façon de discerner : voir ce qui compte, parmi le reste.",
+        "**Peut-on la mesurer chez l'humain ?**\n\nSpearman trouve une capacité générale. Cattell en voit deux : l'{{terme:intelligence cristallisée}} (ce que l'on sait) et l'{{terme:intelligence fluide}} (raisonner devant du nouveau) ; Gardner en compte sept. Les tests laissent de côté la créativité, la sagesse et le sens pratique.",
+        "**Est-elle réservée à l'humain ?**\n\nNon : elle a évolué plusieurs fois, dans des corps très différents. Le poulpe, dont la lignée est séparée de la nôtre depuis des centaines de millions d'années, apprend à ouvrir un bocal.",
+        "**Un groupe peut-il être intelligent ?**\n\nL'{{terme:intelligence collective}} dépend de la façon dont le groupe travaille, plus que du talent de chacun. Au milieu de nombreuses réponses, on trouve souvent une bonne estimation, à condition que chacun réponde sans copier les autres.",
+        "**Est-ce réussir, ou apprendre à réussir ?**\n\nMinsky regarde la {{terme:compétence}} : une tâche d'humain est réussie. Legg et Hutter demandent d'atteindre des buts dans beaucoup de situations. Pour Chollet, c'est l'{{terme:adaptation}} qui compte : apprendre du nouveau avec peu d'expérience.",
+        "**Bien répondre, est-ce comprendre ?**\n\nLe {{terme:test de Turing}} juge les réponses, pas ce qui se passe à l'intérieur. Avec la {{terme:chambre chinoise}}, Searle objecte que l'on peut suivre des règles et répondre juste sans rien comprendre. D'autres lui répondent que c'est la pièce entière qui comprend, pas la personne seule.",
+        "**Et l'AGI ?**\n\nL'{{terme:AGI}}, l'intelligence artificielle générale, n'a pas de définition commune : égaler un adulte instruit, faire la plupart des métiers, ou tout pouvoir apprendre. Morris et ses collègues proposent des niveaux plutôt qu'une ligne d'arrivée. Mitchell doute que l'intelligence se mesure sur une seule échelle.",
+        "**Alors, qu'est-ce que l'{{terme:intelligence}} ?**\n\nAucune définition n'est admise par tous. Elles se rangent selon ce qu'elles regardent : réussir, apprendre ou comprendre. Touche un nom pour lire sa position.",
       ],
       cases: [
-        { title: "Ce que l'intelligence n'est pas", text: 'Quatre mots que l’on confond, devant un même problème : un plan trop long à rendre.', worked: 'words' },
-        { title: 'Juger sur la tâche', text: 'Un programme suit des règles écrites par un humain. Sa tâche : reconnaître Ball et Crate.', worked: 'task' },
-        { title: 'Juger sur une tâche nouvelle', text: "La tâche change : reconnaître Croix et Cadre, décalés d'un pixel. Un second programme, lui, répond d'après des exemples.", worked: 'fresh' },
+        { title: "Qui est intelligent ?", text: "Quatre candidats, cinq définitions. Touche une case pour lire la raison.", worked: 'jury' },
+        { title: "Réussir ou apprendre", text: "Deux programmes face à une tâche nouvelle : reconnaître Croix et Cadre, décalés d'un pixel. Le premier suit les règles écrites pour Ball et Crate, le second répond d'après des exemples.", worked: 'fresh' },
+        { title: "Ce que l'intelligence n'est pas", text: "Quatre mots que l'on confond, devant un même problème : un plan trop long à rendre.", worked: 'words' },
       ],
       demo: { title: 'À toi : inventer une tâche', text: "A est une croix, B un cadre. L'image de départ est une croix décalée de deux pixels, et le programme à exemples hésite : donne-la en exemple de A, puis décale ou repeins l'image. Tu peux aussi tout oublier et inventer deux objets." },
       history: {
-        problem: "Le mot vient du latin « intelligere », comprendre, formé de « inter » (entre) et « legere » (choisir, cueillir).\n\nPsychologues, biologistes et informaticiens ont chacun cherché à définir cette capacité, d'abord chez l'humain, puis chez l'animal et dans les machines.",
-        open: "Aucune de ces définitions n'est admise par tous. Pour une machine, juger l'adaptation reste difficile : il faut des tâches que le programme n'a jamais vues, et savoir ce qu'il connaissait déjà.\n\n**Les premiers programmes d'IA visent la tâche : en réussir une seule, avec des règles écrites par un humain.**",
+        problem: "On emploie le mot tous les jours, pour une personne, un animal, une équipe ou un logiciel. Dès qu'il faut dire ce qu'il désigne, les réponses divergent.\n\nEn 1986, on a demandé une définition à deux douzaines de spécialistes. Ils en ont donné [deux douzaines, un peu différentes](https://webspace.ship.edu/cgboer/iku.html).",
+        open: "Peut-on mesurer l'intelligence sans prendre l'humain pour repère ? Faut-il un corps, des besoins, une vie avec les autres ? Comment savoir qu'une machine comprend ? Ces questions restent ouvertes.\n\n**Les premiers programmes d'IA prennent un chemin plus simple : réussir une seule tâche, avec des règles écrites par un humain.**",
       },
       params: {},
     },
     en: {
-      title: 'Defining intelligence',
+      title: "What is intelligence?",
       ideas: [
-        '**{{terme:Intelligence}} is the ability to understand, to learn, to adapt and to solve problems.**\n\nNo definition is accepted by everyone, but these ideas often come back. They require sorting what matters in a situation from what does not.',
-        '**Knowing many things and facing the unknown are two different abilities.**\n\nPsychologists call {{terme:crystallized intelligence}} the knowledge that has built up, and {{terme:fluid intelligence}} the reasoning in front of a new problem.',
-        '**Intelligence is not reserved for humans.**\n\nChimpanzees make tools, octopuses open jars. In the animal world, it is recognized by {{terme:adaptation}}, when a reflex is no longer enough.',
-        '**In AI, we judge either the task that is done, or the adaptation to a new task.**\n\nThe first vision looks at a {{terme:skill}}, whatever the method; the second counts the examples it took to acquire it. The same program can satisfy one and not the other.',
+        "**Where does the word come from?**\n\nFrom the Latin “intelligere”, to understand, made of “inter” (between) and “legere” (to choose). The word first describes a way of discerning: seeing what matters, among the rest.",
+        "**Can it be measured in humans?**\n\nSpearman finds one general ability. Cattell sees two: {{terme:crystallized intelligence}} (what we know) and {{terme:fluid intelligence}} (reasoning about something new); Gardner counts seven. Tests leave out creativity, wisdom and practical sense.",
+        "**Is it reserved for humans?**\n\nNo: it evolved several times, in very different bodies. The octopus, whose lineage split from ours hundreds of millions of years ago, learns to open a jar.",
+        "**Can a group be intelligent?**\n\n{{terme:Collective intelligence}} depends on how the group works, more than on the talent of each member. In the middle of many answers, there is often a good estimate, as long as everyone answers without copying the others.",
+        "**Is it succeeding, or learning to succeed?**\n\nMinsky looks at the {{terme:skill}}: a human task is done. Legg and Hutter ask for goals to be reached in many situations. For Chollet, {{terme:adaptation}} is what counts: learning something new with little experience.",
+        "**Is answering well the same as understanding?**\n\nThe {{terme:Turing test}} judges the answers, not what happens inside. With the {{terme:Chinese room}}, Searle objects that one can follow rules and answer right without understanding anything. Others reply that the whole room understands, not the person alone.",
+        "**What about AGI?**\n\n{{terme:AGI}}, artificial general intelligence, has no shared definition: matching an educated adult, doing most jobs, or being able to learn anything. Morris and colleagues propose levels rather than a finish line. Mitchell doubts that intelligence can be measured on a single scale.",
+        "**So, what is {{terme:intelligence}}?**\n\nNo definition is accepted by everyone. They can be sorted by what they look at: succeeding, learning or understanding. Tap a name to read its position.",
       ],
       cases: [
-        { title: 'What intelligence is not', text: 'Four words that get mixed up, in front of the same problem: a shot that takes too long to render.', worked: 'words' },
-        { title: 'Judge by the task', text: 'A program follows rules written by a human. Its task: recognize Ball and Crate.', worked: 'task' },
-        { title: 'Judge by a new task', text: 'The task changes: recognize Cross and Frame, shifted by one pixel. A second program answers from examples instead.', worked: 'fresh' },
+        { title: "Who is intelligent?", text: "Four candidates, five definitions. Tap a cell to read the reason.", worked: 'jury' },
+        { title: "Succeeding or learning", text: "Two programs face a new task: recognizing Cross and Frame, shifted by one pixel. The first follows the rules written for Ball and Crate, the second answers from examples.", worked: 'fresh' },
+        { title: "What intelligence is not", text: "Four words that get mixed up, in front of the same problem: a shot that takes too long to render.", worked: 'words' },
       ],
       demo: { title: 'Your turn: invent a task', text: 'A is a cross, B a frame. The starting image is a cross shifted by two pixels, and the program with examples hesitates: give it as an example of A, then shift or repaint the image. You can also forget everything and invent two objects.' },
       history: {
-        problem: 'The word comes from the Latin “intelligere”, to understand, made of “inter” (between) and “legere” (to choose, to pick).\n\nPsychologists, biologists and computer scientists have each tried to define this ability, first in humans, then in animals and in machines.',
-        open: 'None of these definitions is accepted by everyone. For a machine, judging adaptation remains hard: it takes tasks that the program has never seen, and knowing what it already knew.\n\n**The first AI programs aim at the task: succeeding at a single one, with rules written by a human.**',
+        problem: "We use the word every day, for a person, an animal, a team or a piece of software. As soon as we have to say what it means, the answers diverge.\n\nIn 1986, two dozen experts were asked for a definition. They gave [two dozen, somewhat different ones](https://webspace.ship.edu/cgboer/iku.html).",
+        open: "Can intelligence be measured without taking humans as the reference? Does it take a body, needs, a life with others? How can we know that a machine understands? These questions remain open.\n\n**The first AI programs take a simpler path: succeeding at a single task, with rules written by a human.**",
       },
       params: {},
     },

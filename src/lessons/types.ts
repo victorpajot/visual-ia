@@ -42,7 +42,7 @@ export interface PracticeCase {
   title: string;
   /** Une phrase, au plus deux. */
   text?: string;
-  /** Le pas à pas chiffré : une entrée de `worked`. */
+  /** Le pas à pas chiffré : une entrée de `worked`, ou un schéma de `figures`. */
   worked: string;
 }
 
@@ -73,6 +73,8 @@ export interface HistoryEntry {
   /** L'année ou la date, telle qu'elle s'affiche. */
   date: string;
   source: { label: string; url: string };
+  /** La période qui commence à ce repère : un intertitre dans la frise. */
+  period?: Record<Locale, string>;
   texts: Record<Locale, { title: string; text: string }>;
 }
 
@@ -84,6 +86,8 @@ export interface LessonModule {
   params: ParamDef[];
   /** Le schéma de chaque puce de l'idée, dans le même ordre (ids de `figures`). */
   ideaFigures: string[];
+  /** Les publications sur lesquelles s'appuie chaque puce de l'idée, dans le même ordre (leçon 0). */
+  ideaSources?: { label: string; url: string }[][];
   /** Le schéma de l'onglet Formule, sous sa lecture. */
   formulaFigure?: string;
   /** Les schémas de la leçon, par id. */
@@ -92,7 +96,7 @@ export interface LessonModule {
   worked: Record<string, (env: Env) => Line[]>;
   /** Les réglages que le lecteur change sur place dans ces schémas, avec leur valeur de départ. */
   controls?: Record<string, number | string>;
-  /** Les repères historiques, du plus ancien au plus récent. */
+  /** Les repères historiques, du plus ancien au plus récent, dans chaque période s'il y en a. */
   history: HistoryEntry[];
   /** Le script Python affiché (python/lecons/*.py, exécuté en CI). Il correspond aux réglages par défaut. Sans lui, pas d'onglet Python. */
   python?: { source: string; file: string };

@@ -1,11 +1,13 @@
 <script lang="ts">
   /** Dessine les blocs d'un schéma déclaré par une leçon (src/lessons/blocks.ts). */
   import type { Block } from '../../lessons/blocks';
+  import type { Locale } from '../../lessons/types';
   import Prose from '../Prose.svelte';
+  import { DRAWINGS } from './drawings';
   import PixelGrid from './PixelGrid.svelte';
   import Stepper from './Stepper.svelte';
 
-  let { blocks, ui }: { blocks: Block[]; /** Les réglages de la leçon : les blocs `stepper` et `choice` y écrivent. */ ui: Record<string, number | string> } = $props();
+  let { blocks, ui, locale }: { blocks: Block[]; locale: Locale; /** Les réglages de la leçon : les blocs `stepper` et `choice` y écrivent. */ ui: Record<string, number | string> } = $props();
 </script>
 
 <div class="blocks">
@@ -50,6 +52,9 @@
           {/each}
         </span>
       </div>
+    {:else if b.kind === 'drawing'}
+      {const Drawing = $derived(DRAWINGS[b.name])}
+      <Drawing {locale} {ui} alt={b.alt} />
     {:else}
       <p class="txt"><Prose text={b.text} inline /></p>
     {/if}
