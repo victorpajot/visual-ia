@@ -377,88 +377,88 @@
       "figure": "animals",
       "texts": {
         "fr": {
-          "context": "Un insecte répond toujours de la même façon à un signal. Un poulpe essaie plusieurs gestes, puis ouvre un bocal qu'il n'avait jamais vu.",
+          "context": "Des chercheurs observent des animaux très différents : un chimpanzé, un poulpe, d'autres vertébrés.",
           "prompts": [
             "Laquelle de ces affirmations est vraie ?",
             "Une seule de ces affirmations est juste. Laquelle ?"
           ],
           "answers": [
-            "Le poulpe montre une forme d'adaptation.",
-            "La réponse de l'insecte ressemble à un réflexe.",
-            "Le poulpe cherche une réponse à un cas nouveau.",
-            "Un réflexe peut suffire quand rien ne change."
+            "Un chimpanzé fabrique un outil avec une tige.",
+            "L'intelligence a évolué plusieurs fois chez les vertébrés.",
+            "Le poulpe est un mollusque qui apprend à ouvrir un bocal.",
+            "Le nombre de neurones compte plus que la taille du cerveau."
           ],
           "decoys": [
-            "Le poulpe suit un réflexe prévu pour les bocaux.",
-            "La réponse de l'insecte montre une adaptation.",
-            "Il faut un langage pour résoudre un problème.",
-            "Un réflexe change sans cesse.",
-            "Il faut un cerveau humain pour cela.",
-            "Un geste réussi du premier coup prouve plus."
+            "Seuls les humains sont capables de fabriquer un outil.",
+            "L'intelligence est apparue une seule fois, chez les primates.",
+            "Le poulpe est un proche parent des grands singes.",
+            "La taille du cerveau explique mieux l'intelligence que le nombre de neurones.",
+            "Il faut un langage pour résoudre un problème nouveau.",
+            "Aucun animal n'apprend un geste qu'il ne connaissait pas."
           ],
           "reverse": {
             "prompts": [
               "Laquelle de ces affirmations est fausse ?"
             ],
             "truths": [
-              "Le poulpe montre une forme d'adaptation.",
-              "La réponse de l'insecte ressemble à un réflexe.",
-              "Le poulpe cherche une réponse à un cas nouveau.",
-              "Un réflexe peut suffire quand rien ne change."
+              "Un chimpanzé fabrique un outil avec une tige.",
+              "L'intelligence a évolué plusieurs fois chez les vertébrés.",
+              "Le poulpe est un mollusque qui apprend à ouvrir un bocal.",
+              "Le nombre de neurones compte plus que la taille du cerveau."
             ],
             "falsehoods": [
-              "Le poulpe suit un réflexe prévu pour les bocaux.",
-              "La réponse de l'insecte montre une adaptation.",
-              "Il faut un langage pour résoudre un problème.",
-              "Un réflexe change sans cesse.",
-              "Il faut un cerveau humain pour cela.",
-              "Un geste réussi du premier coup prouve plus."
+              "Seuls les humains sont capables de fabriquer un outil.",
+              "L'intelligence est apparue une seule fois, chez les primates.",
+              "Le poulpe est un proche parent des grands singes.",
+              "La taille du cerveau explique mieux l'intelligence que le nombre de neurones.",
+              "Il faut un langage pour résoudre un problème nouveau.",
+              "Aucun animal n'apprend un geste qu'il ne connaissait pas."
             ]
           },
-          "card": "Un réflexe redonne la même réponse ; l'adaptation en cherche une autre quand la situation change.",
-          "explanation": "L'insecte de cet exemple donne une réponse fixe : elle suffit tant que la situation ne change pas. Le poulpe rencontre un objet nouveau et cherche une réponse qu'il n'avait pas : c'est une forme d'adaptation, sans langage ni cerveau humain."
+          "card": "L'intelligence n'est pas réservée à l'humain : elle a évolué plusieurs fois, séparément.",
+          "explanation": "Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites, alors que l'on croyait les outils réservés à l'humain. Roth et Dicke montrent que l'intelligence a évolué plusieurs fois chez les vertébrés, et que le nombre de neurones du cortex l'explique mieux que la taille du cerveau. Le poulpe, dont la lignée est très éloignée de la nôtre, apprend à ouvrir un bocal."
         },
         "en": {
-          "context": "An insect always responds to a signal in the same way. An octopus tries several gestures, then opens a jar it had never seen.",
+          "context": "Researchers observe very different animals: a chimpanzee, an octopus, other vertebrates.",
           "prompts": [
             "Which of these statements is true?",
             "Only one of these statements is right. Which one?"
           ],
           "answers": [
-            "The octopus shows a form of adaptation.",
-            "The response of the insect looks like a reflex.",
-            "The octopus looks for a response to a new case.",
-            "A reflex can be enough when nothing changes."
+            "A chimpanzee makes a tool out of a stem.",
+            "Intelligence evolved several times among vertebrates.",
+            "The octopus is a mollusc that learns to open a jar.",
+            "The number of neurons matters more than brain size."
           ],
           "decoys": [
-            "The octopus follows a reflex made for jars.",
-            "The response of the insect shows adaptation.",
-            "It takes a language to solve a problem.",
-            "A reflex changes with each new situation.",
-            "Intelligence requires a human brain to exist.",
-            "A gesture that works at once proves more."
+            "Only humans are able to make a tool by themselves.",
+            "Intelligence appeared one single time, among the primates.",
+            "The octopus is a close relative of the great apes.",
+            "Brain size explains intelligence better than the number of neurons does.",
+            "It takes a language to solve a new problem.",
+            "No animal learns a gesture that it did not already know."
           ],
           "reverse": {
             "prompts": [
               "Which of these statements is false?"
             ],
             "truths": [
-              "The octopus shows a form of adaptation.",
-              "The response of the insect looks like a reflex.",
-              "The octopus looks for a response to a new case.",
-              "A reflex can be enough when nothing changes."
+              "A chimpanzee makes a tool out of a stem.",
+              "Intelligence evolved several times among vertebrates.",
+              "The octopus is a mollusc that learns to open a jar.",
+              "The number of neurons matters more than brain size."
             ],
             "falsehoods": [
-              "The octopus follows a reflex made for jars.",
-              "The response of the insect shows adaptation.",
-              "It takes a language to solve a problem.",
-              "A reflex changes with each new situation.",
-              "Intelligence requires a human brain to exist.",
-              "A gesture that works at once proves more."
+              "Only humans are able to make a tool by themselves.",
+              "Intelligence appeared one single time, among the primates.",
+              "The octopus is a close relative of the great apes.",
+              "Brain size explains intelligence better than the number of neurons does.",
+              "It takes a language to solve a new problem.",
+              "No animal learns a gesture that it did not already know."
             ]
           },
-          "card": "A reflex gives the same response again; adaptation looks for another one when the situation changes.",
-          "explanation": "The insect in this example gives a fixed response: it is enough as long as the situation does not change. The octopus meets a new object and looks for a response it did not have: this is a form of adaptation, without a language or a human brain."
+          "card": "Intelligence is not reserved for humans: it evolved several times, separately.",
+          "explanation": "Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites, when tools were thought to be reserved for humans. Roth and Dicke show that intelligence evolved several times among vertebrates, and that the number of neurons in the cortex explains it better than brain size. The octopus, whose lineage is very distant from ours, learns to open a jar."
         }
       }
     },
@@ -876,7 +876,7 @@
             ]
           },
           "card": "L'AGI n'a pas de définition commune : demande toujours laquelle est employée.",
-          "explanation": "Égaler un adulte instruit, faire la plupart des métiers, tout pouvoir apprendre : le même mot recouvre des exigences différentes. Un test réussi ne tranche pas non plus : les auteurs d'ARC-AGI-3 précisent que réussir leur test n'est pas une preuve d'AGI."
+          "explanation": "Meredith Morris et ses collègues comparent neuf définitions de l'AGI : le même mot recouvre des exigences différentes. Un test réussi ne tranche pas non plus : quand un modèle dépasse 60 % à ARC-AGI-3, les auteurs du test précisent que ce n'est pas une AGI."
         },
         "en": {
           "context": "A company announces that it is close to AGI.",
@@ -918,7 +918,7 @@
             ]
           },
           "card": "AGI has no shared definition: always ask which one is used.",
-          "explanation": "Matching an educated adult, doing most jobs, being able to learn anything: the same word covers different requirements. Passing a test does not settle it either: the authors of ARC-AGI-3 state that passing their test is not a proof of AGI."
+          "explanation": "Meredith Morris and her colleagues compare nine definitions of AGI: the same word covers different requirements. Passing a test does not settle it either: when a model goes above 60% on ARC-AGI-3, the authors of the test state that it is not an AGI."
         }
       }
     },
