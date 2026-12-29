@@ -7,9 +7,9 @@ import { typo } from './typo';
 export const COLORS = ['or', 'ciel', 'turquoise', 'vert', 'violet', 'orange', 'rose', 'rouge', 'lime'] as const;
 export type ColorPart = { color?: string; text: string };
 
-const TOKEN = new RegExp(`\\{\\{(${COLORS.join('|')}):([^}]+)\\}\\}|\\{\\{note:[^}]*\\}\\}|\\{\\{terme:([^}]+)\\}\\}`, 'g');
+const TOKEN = new RegExp(`\\{\\{(${COLORS.join('|')}):([^}]+)\\}\\}|\\{\\{note:[^}]*\\}\\}|\\{\\{terme:([^}]+)\\}\\}|\\{\\{plus:([^|}]+)\\|(?:[^}]|\\}(?!\\}))+\\}\\}`, 'g');
 
-/** Découpe un texte en morceaux : les jetons de couleur portent leur couleur, les notes sont omises. */
+/** Découpe un texte en morceaux : les jetons de couleur portent leur couleur, les notes et le détail d'un {{plus:…}} sont omis. */
 export function colorParts(text: string): ColorPart[] {
   const out: ColorPart[] = [];
   let last = 0;
@@ -17,6 +17,7 @@ export function colorParts(text: string): ColorPart[] {
     if (m.index > last) out.push({ text: typo(text.slice(last, m.index)) });
     if (m[1]) out.push({ color: m[1], text: typo(m[2]) });
     else if (m[3]) out.push({ text: typo(m[3]) });
+    else if (m[4]) out.push({ text: typo(m[4]) });
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push({ text: typo(text.slice(last)) });
