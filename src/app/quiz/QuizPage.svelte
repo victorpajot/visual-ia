@@ -3,6 +3,7 @@
    * La page du quiz : une séance sur les thèmes que le lecteur coche (lus ou non), puis les compétences
    * une par une (état, palier, prochain rappel, courbe de l'oubli) et le mur de révision.
    */
+  import { FIRST_TAB } from '../tabs';
   import { INTERVALS, agenda, lastChanceDay, planHome, skillStatus, type Report, type Session } from '../../quiz';
   import type { Locale } from '../../lessons/types';
   import { planEntries } from '../../lessons/plan';
@@ -63,7 +64,7 @@
   function open(ev: MouseEvent, lessonId: string, quiz = false) {
     ev.preventDefault();
     navigate({ lessonId });
-    lessonUi.tab = quiz ? 'quiz' : 'concept';
+    lessonUi.tab = quiz ? 'quiz' : FIRST_TAB;
   }
 </script>
 

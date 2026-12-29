@@ -32,12 +32,12 @@ export const homeText: Record<Locale, HomeText> = {
     quiz: 'Retenir ce que tu as lu',
     quizzes: 'quiz',
     method: {
-      lead: "Toutes les leçons suivent le même chemin, de l'idée jusqu'au calcul. Les onglets se lisent dans l'ordre, mais rien n'oblige à tous les ouvrir.",
+      lead: "Toutes les leçons suivent le même chemin, de l'histoire jusqu'au calcul. Les onglets se lisent dans l'ordre, mais rien n'oblige à tous les ouvrir.",
       tabs: [
+        ['history', "Le problème de départ, qui a proposé l'idée et quand, puis ce qui restait bloqué."],
         ['concept', 'Deux à quatre phrases clés, chacune avec son schéma.'],
         ['practice', 'Un exemple concret, pas à pas, puis une démo à modifier librement.'],
         ['code', 'Le même calcul en Python, étape par étape.'],
-        ['history', "Le problème de départ, qui a proposé l'idée et quand, puis ce qui restait bloqué."],
         ['quiz', 'Optionnel : huit questions, puis des rappels de plus en plus espacés.'],
       ],
       formula: "Certaines leçons ajoutent un onglet Formule. La leçon 0, qui définit l'intelligence, n'a pas d'onglet Python.",
@@ -68,12 +68,12 @@ export const homeText: Record<Locale, HomeText> = {
     quiz: 'Remember what you have read',
     quizzes: 'quizzes',
     method: {
-      lead: 'Every lesson follows the same path, from the idea to the computation. The tabs read in order, but you do not have to open them all.',
+      lead: 'Every lesson follows the same path, from the history to the computation. The tabs read in order, but you do not have to open them all.',
       tabs: [
+        ['history', 'The initial problem, who proposed the idea and when, then what was still unsolved.'],
         ['concept', 'Two to four key sentences, each with its diagram.'],
         ['practice', 'A concrete example, step by step, then a demo to edit freely.'],
         ['code', 'The same computation in Python, step by step.'],
-        ['history', 'The initial problem, who proposed the idea and when, then what was still unsolved.'],
         ['quiz', 'Optional: eight questions, then recalls spaced further and further apart.'],
       ],
       formula: 'Some lessons add a Formula tab. Lesson 0, which defines intelligence, has no Python tab.',

@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { DEMOS } from '../src/app/demos';
 import { plainText } from '../src/app/proseText';
+import { FIRST_TAB, tabsOf } from '../src/app/tabs';
 import { envOf } from '../src/lessons/blocks';
 import { findEntry, lexicon } from '../src/lessons/lexicon';
 import { planEntries } from '../src/lessons/plan';
@@ -17,6 +18,10 @@ test('le sommaire compte 33 leçons, de 0 à 32, et chaque leçon prête y a sa 
 
 test('le titre d’une leçon est celui du sommaire', () => {
   for (const { lesson, title } of planEntries) for (const locale of LOCALES) if (lesson) expect(lesson.texts[locale].title).toBe(title[locale]);
+});
+
+test('chaque leçon s’ouvre sur l’Histoire, puis l’Idée', () => {
+  for (const lesson of lessons) expect(tabsOf(lesson).slice(0, 2)).toEqual([FIRST_TAB, 'concept']);
 });
 
 test('le lexique n’a pas deux entrées de même id', () => {

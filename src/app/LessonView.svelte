@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * Une leçon : un onglet à la fois (Idée, Formule, Cas pratiques, Python, Histoire, Quiz), choisi
+   * Une leçon : un onglet à la fois (Histoire, Idée, Formule, Cas pratiques, Python, Quiz), choisi
    * dans le menu « Étape » de l'en-tête. Le panneau Réglages reste collé en bas des onglets où il agit.
    */
   import { defaultValues, type LessonModule, type Locale, type Tab } from '../lessons/types';
@@ -8,7 +8,7 @@
   import { uiText, type UiKey } from './i18n.svelte';
   import { navigate, routeUrl, LEXICON } from './router.svelte';
   import { lessonUi } from './ui.svelte';
-  import { tabsOf, TAB_KEYS } from './tabs';
+  import { FIRST_TAB, tabsOf, TAB_KEYS } from './tabs';
   import { typo } from './typo';
   import { figureOf, type FigureDef } from './figures';
   import { DEMOS } from './demos';
@@ -23,7 +23,7 @@
   const t = (k: UiKey) => uiText(locale, k);
   const tx = $derived(lesson.texts[locale]);
   const tabs = $derived(tabsOf(lesson));
-  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : 'concept');
+  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : FIRST_TAB);
   const prevTab = $derived(tabs[tabs.indexOf(tab) - 1]);
   const nextTab = $derived(tabs[tabs.indexOf(tab) + 1]);
   const Demo = $derived(DEMOS[lesson.id]);

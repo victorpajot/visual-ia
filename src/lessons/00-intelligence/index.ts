@@ -198,7 +198,7 @@ export const lesson: LessonModule = {
       demo: { title: 'À toi : inventer une tâche', text: "A est une croix, B un cadre. L'image de départ est une croix décalée de deux pixels, et le programme à exemples hésite : donne-la en exemple de A, puis décale ou repeins l'image. Tu peux aussi tout oublier et inventer deux objets." },
       history: {
         problem: "Avant de construire une machine intelligente, il faut savoir à quoi on la reconnaîtrait. Or le mot n'a pas de sens précis, même pour un humain.",
-        open: "La seconde vision reste difficile à mesurer : il faut des tâches que le programme n'a jamais vues, et savoir ce qu'il connaissait déjà.\n\n**Les premiers programmes d'IA visent la première : réussir une tâche précise, avec des règles écrites par un humain.**",
+        open: "Juger l'adaptation reste difficile : il faut des tâches que le programme n'a jamais vues, et savoir ce qu'il connaissait déjà.\n\n**Les premiers programmes d'IA visent la tâche : en réussir une seule, avec des règles écrites par un humain.**",
       },
       params: {},
     },
@@ -217,7 +217,7 @@ export const lesson: LessonModule = {
       demo: { title: 'Your turn: invent a task', text: 'A is a cross, B a frame. The starting image is a cross shifted by two pixels, and the program with examples hesitates: give it as an example of A, then shift or repaint the image. You can also forget everything and invent two objects.' },
       history: {
         problem: 'Before building an intelligent machine, one has to know how to recognize it. Yet the word has no precise meaning, even for a human.',
-        open: 'The second vision remains hard to measure: it takes tasks that the program has never seen, and knowing what it already knew.\n\n**The first AI programs aim at the first one: succeeding at a specific task, with rules written by a human.**',
+        open: 'Judging adaptation remains hard: it takes tasks that the program has never seen, and knowing what it already knew.\n\n**The first AI programs aim at the task: succeeding at a single one, with rules written by a human.**',
       },
       params: {},
     },
