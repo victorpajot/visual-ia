@@ -72,6 +72,17 @@ export const lesson: LessonModule = {
         blocks: [{ kind: 'drawing', name: 'iq', alt: t("Une courbe en cloche centrée sur 100 : environ 95 % des gens se trouvent entre 70 et 130", 'A bell curve centred on 100: about 95% of people are between 70 and 130') }],
       },
       {
+        name: t('Les tests de QI les plus connus', 'The best-known IQ tests'),
+        value: t('quatre tests', 'four tests'),
+        note: t("Les trois premiers se passent seul avec un psychologue ; les matrices de Raven peuvent se passer en groupe.", 'The first three are taken one-to-one with a psychologist; Raven’s matrices can be taken in a group.'),
+        blocks: [
+          { kind: 'text', text: t("**[Stanford-Binet](https://en.wikipedia.org/wiki/Stanford%E2%80%93Binet_Intelligence_Scales), 1916.** L'échelle de Binet, adaptée aux États-Unis par Lewis Terman. Elle sert surtout pour les jeunes enfants.", "**[Stanford–Binet](https://en.wikipedia.org/wiki/Stanford%E2%80%93Binet_Intelligence_Scales), 1916.** Binet's scale, adapted in the United States by Lewis Terman. It is mostly used for young children.") },
+          { kind: 'text', text: t("**[WISC](https://en.wikipedia.org/wiki/Wechsler_Intelligence_Scale_for_Children), 1949.** L'échelle de David Wechsler pour les enfants de 6 à 16 ans.", "**[WISC](https://en.wikipedia.org/wiki/Wechsler_Intelligence_Scale_for_Children), 1949.** David Wechsler's scale for children aged 6 to 16.") },
+          { kind: 'text', text: t("**[WAIS](https://en.wikipedia.org/wiki/Wechsler_Adult_Intelligence_Scale), 1955.** L'échelle de Wechsler pour les adultes : c'est le test de QI le plus utilisé au monde. Elle fait passer plusieurs épreuves : vocabulaire, raisonnement, mémoire, vitesse.", "**[WAIS](https://en.wikipedia.org/wiki/Wechsler_Adult_Intelligence_Scale), 1955.** Wechsler's scale for adults: it is the most widely used IQ test in the world. It includes several tasks: vocabulary, reasoning, memory, speed.") },
+          { kind: 'text', text: t("**[Matrices de Raven](https://en.wikipedia.org/wiki/Raven%27s_Progressive_Matrices), 1938.** Un test sans mots : trouver la pièce qui manque à un motif. Il vise le raisonnement, donc l'{{terme:intelligence fluide}}.", "**[Raven's matrices](https://en.wikipedia.org/wiki/Raven%27s_Progressive_Matrices), 1938.** A test without words: finding the piece missing from a pattern. It targets reasoning, hence {{terme:fluid intelligence}}.") },
+        ],
+      },
+      {
         name: t("Chez l'animal", 'In animals'),
         value: t('une capacité à la fois', 'one ability at a time'),
         note: t("Exemple : faire le tour d'un cylindre transparent pour atteindre la nourriture, au lieu d'aller droit dessus. Ce test a comparé [36 espèces](https://pmc.ncbi.nlm.nih.gov/articles/PMC4034204) sur ce point précis ; il n'existe pas de [QI animal](https://pubmed.ncbi.nlm.nih.gov/32630788/).", 'Example: going round a transparent cylinder to reach the food, instead of heading straight for it. This test compared [36 species](https://pmc.ncbi.nlm.nih.gov/articles/PMC4034204) on this precise point; there is no [animal IQ](https://pubmed.ncbi.nlm.nih.gov/32630788/).'),
