@@ -66,8 +66,10 @@ export interface LessonTexts {
   formulaSection?: FormulaSection;
   /** Comment le script Python traduit l'idée : un court paragraphe par étape du script. Absent si la leçon n'a pas de script. */
   code?: string;
-  /** La démo, dernier des cas pratiques : le lecteur modifie l'exemple librement. */
-  demo: { title: string; text: string };
+  /** La démo, dernier des cas pratiques : le lecteur modifie l'exemple librement. Un complément n'en a pas. */
+  demo?: { title: string; text: string };
+  /** Ce que raconte un complément, en une phrase : sa ligne au sommaire et le lien depuis sa leçon. */
+  teaser?: string;
   /** L'onglet Histoire, le premier : il se comprend sans avoir lu l'Idée. Autour des repères : le problème que l'on cherchait à résoudre, puis ce qui restait bloqué. */
   history: { problem: string; open: string };
   /** Libellés des réglages, par id ; `<id>.<option>` pour le libellé d'une option. */
@@ -91,8 +93,13 @@ export interface HistoryEntry {
 export interface LessonModule {
   /** Identifiant stable, utilisé dans l'URL. */
   id: string;
-  /** Numéro de la leçon dans le parcours (voir plan.ts). */
+  /** Numéro de la leçon dans le parcours (voir plan.ts). Un complément se range après sa leçon : 0.5 pour celui de la leçon 0. */
   order: number;
+  /**
+   * Un complément : une page hors numérotation, rangée sous la leçon de cet id (Victor, 2026-12-30). Elle se lit
+   * à part : l'Histoire, puis le quiz. La leçon y renvoie à la fin de son Histoire, le sommaire sous sa ligne.
+   */
+  complementOf?: string;
   params: ParamDef[];
   /** Le schéma de chaque puce de l'idée, dans le même ordre (ids de `figures`). */
   ideaFigures: string[];

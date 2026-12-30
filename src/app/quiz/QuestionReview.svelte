@@ -6,7 +6,7 @@
   import { choiceText, counts, promptText, type Choice, type ItemResult, type Presentation, type Question } from '../../quiz';
   import type { Locale } from '../../lessons/types';
   import { findLesson } from '../../lessons/registry';
-  import { planEntries } from '../../lessons/plan';
+  import { numberOf } from '../../lessons/plan';
   import { uiText } from '../i18n.svelte';
   import { routeUrl } from '../router.svelte';
   import { TAB_KEYS } from '../tabs';
@@ -40,7 +40,6 @@
   const tx = $derived(quizTexts(locale));
   const texts = $derived(question.texts[locale]);
   const lesson = $derived(findLesson(lessonId));
-  const entry = $derived(planEntries.find((e) => e.lesson?.id === lessonId));
   const text = (c: Choice) => choiceText(question, c, locale, tx.nota);
   const mark = (c: Choice, picked: boolean) => (c.correct ? 'right' : picked ? 'wrong' : '');
   const reverse = $derived(presentation.form === 'reverse');
@@ -103,11 +102,11 @@
     </section>
   {/if}
 
-  {#if reveal >= 3 && lesson && entry}
+  {#if reveal >= 3 && lesson}
     <section>
       <h4>{tx.source}</h4>
       <p class="source">
-        <a href={`${routeUrl(locale, lesson.id)}#tab-${sourceTab}`} target="_blank" rel="noopener">{tx.sourceLesson(entry.n, lesson.texts[locale].title, uiText(locale, TAB_KEYS[sourceTab]))}</a>
+        <a href={`${routeUrl(locale, lesson.id)}#tab-${sourceTab}`} target="_blank" rel="noopener">{tx.sourceLesson(numberOf(lesson.id), lesson.texts[locale].title, uiText(locale, TAB_KEYS[sourceTab]))}</a>
       </p>
       {#if wallNote}<p class="wall-note">{wallNote}</p>{/if}
     </section>

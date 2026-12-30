@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { lessons, findLesson } from '../lessons/registry';
+  import { findLesson } from '../lessons/registry';
   import { LOCALES, type Tab } from '../lessons/types';
-  import { parts, plan } from '../lessons/plan';
+  import { neighbours, parts, plan } from '../lessons/plan';
   import { route, navigate, routeUrl, HOME, LEXICON, METHOD, PART_PAGES, QUIZ } from './router.svelte';
   import { uiText } from './i18n.svelte';
   import { FIRST_TAB, tabsOf, TAB_KEYS } from './tabs';
@@ -22,7 +22,8 @@
   // Les pages ouvertes depuis l'accueil (une partie, la méthode) : même en-tête que l'accueil.
   const part = $derived(parts.find((p) => PART_PAGES[p.n] === route.lessonId));
   const methodPage = $derived(route.lessonId === METHOD);
-  const index = $derived(lesson ? lessons.indexOf(lesson) : -1);
+  // Les leçons voisines suivent le parcours numéroté : un complément se rejoint depuis sa leçon ou le sommaire.
+  const near = $derived(lesson ? neighbours(lesson) : {});
   const t = (k: Parameters<typeof uiText>[1]) => uiText(route.locale, k);
   let mainEl: HTMLElement;
 
@@ -47,12 +48,15 @@
     { id: HOME, label: `⌂ ${t('home')}` },
     ...plan.flatMap((c) => [
       { id: `chapter-${c.n}`, label: `${c.n}. ${c.title[route.locale]}`, heading: true },
-      ...c.entries.map((e) => ({
-        id: e.lesson?.id ?? `soon-${e.n}`,
-        label: `${e.n}. ${e.lesson ? e.lesson.texts[route.locale].title : e.title[route.locale]}`,
-        hint: e.lesson ? undefined : t('soon'),
-        disabled: !e.lesson,
-      })),
+      ...c.entries.flatMap((e) => [
+        {
+          id: e.lesson?.id ?? `soon-${e.n}`,
+          label: `${e.n}. ${e.lesson ? e.lesson.texts[route.locale].title : e.title[route.locale]}`,
+          hint: e.lesson ? undefined : t('soon'),
+          disabled: !e.lesson,
+        },
+        ...e.complements.map((m) => ({ id: m.id, label: `+ ${m.texts[route.locale].title}`, hint: t('complement') })),
+      ]),
     ]),
     { id: 'extra', label: t('reference'), heading: true },
     { id: QUIZ, label: `✓ ${t('tabQuiz')}`, hint: t('quizHint') },
@@ -66,9 +70,9 @@
     if (!lesson) return;
     const k = tabs.indexOf(tab) + d;
     if (k >= 0 && k < tabs.length) goTab(tabs[k]);
-    else if (d > 0 && index < lessons.length - 1) goLesson(lessons[index + 1].id);
+    else if (d > 0 && near.next) goLesson(near.next.id);
     // En revenant à la leçon précédente, on arrive sur son dernier onglet de lecture : le quiz est optionnel.
-    else if (d < 0 && index > 0) goLesson(lessons[index - 1].id, tabsOf(lessons[index - 1]).filter((k) => k !== 'quiz').at(-1));
+    else if (d < 0 && near.prev) goLesson(near.prev.id, tabsOf(near.prev).filter((k) => k !== 'quiz').at(-1));
   }
 
   // La page défile dans <main> : nouvelle page = retour en haut.
@@ -133,8 +137,8 @@
         <LessonView
           {lesson}
           locale={route.locale}
-          onNext={index < lessons.length - 1 ? () => goLesson(lessons[index + 1].id) : undefined}
-          onPrev={index > 0 ? () => goLesson(lessons[index - 1].id) : undefined}
+          onNext={near.next ? () => goLesson(near.next!.id) : undefined}
+          onPrev={near.prev ? () => goLesson(near.prev!.id) : undefined}
           onTab={goTab}
         />
       {/key}

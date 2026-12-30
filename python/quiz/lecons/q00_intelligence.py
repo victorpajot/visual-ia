@@ -1,8 +1,10 @@
 """Quiz de la leçon 0, « Qu'est-ce que l'intelligence ? ».
 
 Niveau 1 : reconnaître la définition de travail, ses capacités, les mesures et leurs mots.
-Niveau 2 : appliquer ces notions à un humain, un animal ou un groupe.
-Niveau 3 : juger une comparaison entre deux équipes ou deux espèces.
+Niveau 2 : appliquer ces notions à une personne, un test, un mot.
+Niveau 3 : juger un cas : un exemple d'Aristote, une comparaison entre deux espèces.
+
+Les questions sur l'animal et le groupe sont dans q00b_animals_groups.py, avec le complément de la leçon.
 """
 
 from quiz.model import question, statements
@@ -250,155 +252,46 @@ QUESTIONS = [
         "Binet creates the test, Stern proposes the quotient, Terman multiplies it by a hundred.",
         "Binet and Simon want to detect a delay in children, and do not claim to measure a fixed quantity. Stern proposes dividing mental age by real age, then Terman multiplies this quotient by a hundred: this is the IQ of the first tests. The calculation has changed since.",
     )),
-    ask("animaux", 2, "history", "animals", (
-        "Des chercheurs observent des animaux très différents : un chimpanzé, un poulpe, d'autres vertébrés.",
+    ask("dispositions", 3, "history", "five", (
+        "Selon Aristote, Thalès sait des choses admirables et difficiles, mais ignore son propre intérêt.",
         [
-            "Un chimpanzé fabrique un outil avec une tige.",
-            "L'intelligence a évolué plusieurs fois chez les vertébrés.",
-            "Le poulpe est un mollusque qui apprend à ouvrir un bocal.",
-            "Le nombre de neurones compte plus que la taille du cerveau.",
+            "Il lui manque la sagesse pratique.",
+            "Aristote lui reconnaît pourtant la sagesse.",
+            "Savoir démontrer ne garantit pas de bien décider.",
+            "Sagesse et sagesse pratique sont deux dispositions distinctes.",
         ],
         [
-            "Seuls les humains sont capables de fabriquer un outil.",
-            "L'intelligence est apparue une seule fois, chez les primates.",
-            "Le poulpe est un proche parent des grands singes.",
-            "La taille du cerveau explique mieux l'intelligence que le nombre de neurones.",
-            "Il faut un langage pour résoudre un problème nouveau.",
-            "Aucun animal n'apprend un geste qu'il ne connaissait pas.",
+            "Aristote donne un QI à Thalès.",
+            "Une seule qualité explique donc tout.",
+            "Thalès n'a pas la moindre disposition.",
+            "La sagesse pratique se mesure par un test.",
+            "Qui sait démontrer sait aussi bien décider.",
+            "Aristote place Thalès en bas d'une échelle unique.",
+            "Pour Aristote, bien fabriquer et bien décider sont une même qualité.",
+            "Aristote en conclut que Thalès ne mérite pas d'être appelé sage.",
         ],
-        "L'intelligence n'est pas réservée à l'humain : elle a évolué plusieurs fois, séparément.",
-        "Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites, alors que l'on croyait les outils réservés à l'humain. Roth et Dicke montrent que l'intelligence a évolué plusieurs fois chez les vertébrés, et que le nombre de neurones du cortex l'explique mieux que la taille du cerveau. Le poulpe, dont la lignée est très éloignée de la nôtre, apprend à ouvrir un bocal.",
+        "Chez Aristote, on peut avoir une disposition sans une autre : il n'y a pas une intelligence unique.",
+        "Aristote distingue cinq dispositions qui mènent au vrai. Thalès et Anaxagore sont son exemple de sagesse sans sagesse pratique : ils savent des choses admirables et difficiles, mais ignorent leur propre intérêt. Une personne ne se range donc pas sur une seule échelle.",
     ), (
-        "Researchers observe very different animals: a chimpanzee, an octopus, other vertebrates.",
+        "According to Aristotle, Thales knows admirable and difficult things, but is ignorant of his own advantage.",
         [
-            "A chimpanzee makes a tool out of a stem.",
-            "Intelligence evolved several times among vertebrates.",
-            "The octopus is a mollusc that learns to open a jar.",
-            "The number of neurons matters more than brain size.",
+            "Thales lacks practical wisdom.",
+            "Aristotle still credits him with wisdom.",
+            "Knowing how to demonstrate does not ensure deciding well.",
+            "Wisdom and practical wisdom are two distinct dispositions.",
         ],
         [
-            "Only humans are able to make a tool by themselves.",
-            "Intelligence appeared one single time, among the primates.",
-            "The octopus is a close relative of the great apes.",
-            "Brain size explains intelligence better than the number of neurons does.",
-            "It takes a language to solve a new problem.",
-            "No animal learns a gesture that it did not already know.",
+            "Aristotle gives Thales an IQ.",
+            "One quality therefore explains the whole.",
+            "Thales has not the slightest disposition.",
+            "Practical wisdom is measured by a test.",
+            "Whoever can demonstrate can decide just as well.",
+            "Aristotle puts Thales at the bottom of a single scale.",
+            "For Aristotle, making well and deciding well are the same quality.",
+            "Aristotle concludes that Thales does not deserve to be called wise.",
         ],
-        "Intelligence is not reserved for humans: it evolved several times, separately.",
-        "Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites, when tools were thought to be reserved for humans. Roth and Dicke show that intelligence evolved several times among vertebrates, and that the number of neurons in the cortex explains it better than brain size. The octopus, whose lineage is very distant from ours, learns to open a jar.",
-    )),
-    ask("groupe", 2, "history", "group", (
-        "Vingt personnes estiment le nombre de billes d'un bocal.",
-        [
-            "La médiane des estimations est souvent proche.",
-            "Répondre sans se copier aide le groupe.",
-            "Voir les réponses des autres réduit leur diversité.",
-            "Une très mauvaise réponse déplace peu la médiane.",
-        ],
-        [
-            "L'estimation la plus haute est souvent la bonne.",
-            "Copier son voisin aide le groupe à trouver la bonne valeur.",
-            "Voir les réponses des autres augmente leur diversité.",
-            "Une très mauvaise réponse fausse la médiane.",
-            "Il faut un expert dans le groupe.",
-            "Le groupe se trompe autant que son pire membre.",
-        ],
-        "La médiane de réponses données séparément est souvent une bonne estimation.",
-        "Les erreurs vont dans les deux sens : la médiane, qui laisse autant de réponses au-dessus qu'en dessous, tombe souvent près de la vraie valeur, comme pour le bœuf de Galton. Cela demande des réponses données séparément. Quand chacun voit celles des autres, les réponses se ressemblent davantage sans devenir plus justes.",
-    ), (
-        "Twenty people estimate the number of marbles in a jar.",
-        [
-            "The median estimate is often close.",
-            "Answering without copying helps the group.",
-            "Seeing the answers of others reduces their diversity.",
-            "One very bad answer hardly moves the median.",
-        ],
-        [
-            "The highest estimate is often the right one.",
-            "Copying a neighbour helps the group find the right value.",
-            "Seeing the answers of others increases their diversity.",
-            "One very bad answer ruins the median.",
-            "It takes an expert for the median to be close.",
-            "The group is as wrong as its worst member.",
-        ],
-        "The median of answers given separately is often a good estimate.",
-        "Errors go both ways: the median, with as many answers above as below, often falls close to the true value, as with the ox of Galton. This requires answers given separately. When everyone sees those of the others, the answers become more alike without becoming more accurate.",
-    )),
-    ask("equipe", 3, "history", "team", (
-        "Deux équipes ont des membres de même QI. Dans la première, une personne parle presque tout le temps ; dans la seconde, la parole circule.",
-        [
-            "L'étude de Woolley donne l'avantage à la seconde équipe.",
-            "Le QI des membres départage mal ces deux équipes.",
-            "La façon de travailler ensemble compte dans le résultat.",
-            "Percevoir ce que ressentent les autres aide l'équipe.",
-        ],
-        [
-            "L'étude de Woolley donne l'avantage à la première équipe.",
-            "Le QI des membres suffit à prévoir laquelle réussira.",
-            "La façon de travailler ensemble ne change rien au résultat.",
-            "Une équipe vaut exactement ce que vaut son meilleur membre.",
-            "Un orateur unique rend le groupe plus intelligent.",
-            "Ce résultat est admis sans discussion par les chercheurs.",
-        ],
-        "Une équipe a sa propre intelligence : la parole partagée et l'attention aux autres comptent plus que le QI des membres.",
-        "Woolley et ses collègues font passer plusieurs épreuves à des groupes de deux à cinq personnes. Le QI des membres explique peu la réussite du groupe. Les meilleurs groupes partagent bien la parole, et leurs membres perçoivent ce que ressentent les autres. Ce résultat a été retrouvé en 2021, et d'autres chercheurs le contestent.",
-    ), (
-        "Two teams have members with the same IQ. In the first, one person talks most of the time; in the second, everyone gets to speak.",
-        [
-            "Woolley's study gives the advantage to the second team.",
-            "The IQ of the members tells these two teams apart poorly.",
-            "The way of working together matters for the result.",
-            "Perceiving what the others feel helps the team.",
-        ],
-        [
-            "Woolley's study gives the advantage to the first team.",
-            "The IQ of the members is enough to predict which will succeed.",
-            "The way of working together changes nothing in the result.",
-            "A team is worth exactly what its best member is worth.",
-            "A single speaker makes the group more intelligent.",
-            "This result is accepted without debate by researchers.",
-        ],
-        "A team has its own intelligence: shared speaking time and attention to others matter more than the IQ of its members.",
-        "Woolley and her colleagues give several tests to groups of two to five people. The IQ of the members explains little of the success of the group. The best groups share speaking time well, and their members perceive what the others feel. This result was found again in 2021, and other researchers dispute it.",
-    )),
-    ask("vote", 3, "history", "vote", (
-        "Des internautes répondent chacun seul à un test de QI ; on garde la réponse la plus choisie.",
-        [
-            "À douze, le groupe dépasse presque tous les individus.",
-            "Un groupe plus grand ne fait pas un sans-faute.",
-            "Une question piège fait échouer le vote.",
-            "Dans une reprise, le vote ne dépasse pas le meilleur.",
-        ],
-        [
-            "Un groupe immense répond juste à chaque question.",
-            "Le vote fait moins bien que chacun des membres du groupe.",
-            "Chacun voit les réponses des autres avant de voter.",
-            "Le groupe garde la réponse de son meilleur membre.",
-            "À douze, le groupe atteint juste la moyenne des individus.",
-            "Un groupe plus grand corrige une question piège.",
-            "Le vote exige que l'on se concerte.",
-        ],
-        "Le vote d'un groupe dépasse presque tous les individus, sans atteindre le sans-faute.",
-        "Chacun répond seul et l'on garde la réponse la plus choisie : les erreurs se dispersent, la bonne réponse ressort. À douze, le groupe dépasse presque tous les individus. Mais si une question piège la plupart des gens, la réponse la plus choisie est fausse, et agrandir le groupe n'y change rien.",
-    ), (
-        "Internet users each answer an IQ test alone; the most chosen answer is kept.",
-        [
-            "At twelve, the group beats almost every individual.",
-            "A larger group does not get a perfect score.",
-            "A trick question makes the vote fail.",
-            "In a replication, the vote does not beat the best.",
-        ],
-        [
-            "A huge group answers each question correctly.",
-            "The vote does worse than each of the members of the group.",
-            "Each person sees the other answers before voting.",
-            "The group keeps the answer of its best member.",
-            "At twelve, the group just reaches the average individual.",
-            "A much larger group corrects a trick question.",
-            "The vote requires members to confer.",
-        ],
-        "The vote of a group beats almost every individual, without reaching a perfect score.",
-        "Each person answers alone and the most chosen answer is kept: errors scatter, the right answer stands out. With twelve people, the group beats almost every individual. But if a question traps most people, the most chosen answer is wrong, and enlarging the group changes nothing.",
+        "In Aristotle, one can have a disposition without another: there is no single intelligence.",
+        "Aristotle distinguishes five dispositions that lead to truth. Thales and Anaxagoras are his example of wisdom without practical wisdom: they know admirable and difficult things, but are ignorant of their own advantage. So a person is not ranked on a single scale.",
     )),
     ask("mots", 2, "practice", "comprehend", (
         "Une lampe ne s'allume plus. Une personne connaît tous les modèles d'ampoules, mais ne trouve pas la panne.",

@@ -1,6 +1,7 @@
 /**
- * Leçon 0 : « qu'est-ce que l'intelligence ? », chez l'humain, l'animal et le groupe (refonte validée par Victor,
- * 2026-12-29 ; la partie sur les machines est devenue la leçon 1 le 2026-12-30). L'Histoire porte les débats et
+ * Leçon 0 : « qu'est-ce que l'intelligence ? », chez l'humain (refonte validée par Victor, 2026-12-29 ; la partie
+ * sur les machines est devenue la leçon 1 le 2026-12-30, celle sur l'animal et le groupe un complément,
+ * 00b-animals-groups, le même jour : elle alourdissait la page). L'Histoire porte les débats et
  * leurs dessins : chez l'humain, elle va de plusieurs facultés (Aristote) à une seule échelle (1869 à 1916), puis
  * au retour du pluriel (demande de Victor, 2026-12-30) ; l'Idée part d'une définition de travail et décrit ses quatre capacités ; les mesures admises
  * sont le premier cas pratique, la démo fait reconnaître les quatre capacités. Les sources et la carte des
@@ -37,11 +38,6 @@ export const lesson: LessonModule = {
     gfactor: ({ t }) => [{ kind: 'drawing', name: 'gfactor', alt: t("Quatre matières scolaires reliées à un seul disque, g, la capacité générale", "Four school subjects linked to a single disc, g, the general ability") }],
     fluid: ({ t }) => [{ kind: 'drawing', name: 'fluid', alt: t("Une vague pour l'intelligence fluide, un cristal pour l'intelligence cristallisée", "A wave for fluid intelligence, a crystal for crystallized intelligence") }],
     multiple: ({ t }) => [{ kind: 'drawing', name: 'multiple', alt: t("Sept disques, un par intelligence selon Gardner", "Seven discs, one per intelligence according to Gardner") }],
-    animals: ({ t }) => [{ kind: 'drawing', name: 'animals', alt: t("Un arbre : grands singes et humains, éléphants, baleines et dauphins chez les vertébrés, poulpes chez les mollusques", "A tree: great apes and humans, elephants, whales and dolphins among vertebrates, octopuses among molluscs") }],
-    group: ({ t }) => [{ kind: 'drawing', name: 'group', alt: t("Des réponses dispersées de part et d'autre de la vraie valeur ; la médiane en est tout près", "Answers scattered on both sides of the true value; the median is very close to it") }],
-    team: ({ t }) => [{ kind: 'drawing', name: 'team', alt: t("Deux groupes : dans l'un une personne parle presque tout le temps, dans l'autre la parole est partagée et le groupe réussit mieux", "Two groups: in one a single person talks most of the time, in the other speaking time is shared and the group does better") }],
-    influence: ({ t }) => [{ kind: 'drawing', name: 'influence', alt: t("Deux lignes d'estimations : dispersées quand chacun répond seul, resserrées quand chacun a vu les réponses des autres, sans être plus près de la vraie valeur", "Two rows of estimates: spread out when each one answers alone, tightened when each one has seen the answers of the others, without being closer to the true value") }],
-    vote: ({ t }) => [{ kind: 'drawing', name: 'vote', alt: t("Deux questions : à la première, la bonne réponse est la plus choisie et le vote a raison ; à la seconde, un piège attire plus de monde et le vote se trompe", "Two questions: in the first, the right answer is the most chosen and the vote is right; in the second, a trap attracts more people and the vote is wrong") }],
     iq: ({ t }) => [{ kind: 'drawing', name: 'iq', alt: t("Une courbe en cloche centrée sur 100 : environ 95 % des gens se trouvent entre 70 et 130", "A bell curve centred on 100: about 95% of people are between 70 and 130") }],
     cylinder: ({ t }) => [{ kind: 'drawing', name: 'cylinder', alt: t("Un cylindre transparent avec de la nourriture dedans : aller tout droit échoue, passer par le côté ouvert réussit", "A transparent cylinder with food inside: going straight fails, going round to the open side succeeds") }],
   },
@@ -178,72 +174,9 @@ export const lesson: LessonModule = {
         en: { title: "What tests say, and do not say", text: "A group of psychologists, gathered by their American association, takes stock. IQ explains about a quarter of the differences in school grades. Tests leave out creativity, wisdom and practical sense." },
       },
     },
-    {
-      date: '1960',
-      source: S.goodall,
-      period: { fr: "Chez l'animal", en: "In animals" },
-      texts: {
-        fr: { title: "Un chimpanzé fabrique un outil", text: "En Tanzanie, Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites. On croyait les outils réservés à l'humain." },
-        en: { title: "A chimpanzee makes a tool", text: "In Tanzania, Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites. Tools were thought to be reserved for humans." },
-      },
-    },
-    {
-      date: '2005',
-      source: S.roth,
-      figure: 'animals',
-      texts: {
-        fr: { title: "Elle est apparue plusieurs fois", text: "Gerhard Roth et Ursula Dicke comparent les vertébrés : l'intelligence y a évolué plusieurs fois, séparément. Le nombre de neurones du cortex l'explique mieux que la taille du cerveau. Plus loin de nous encore, le [poulpe](https://scientificamerican.com/article/the-mind-of-an-octopus), dont la lignée s'est séparée de la nôtre il y a environ 600 millions d'années, apprend à ouvrir un bocal." },
-        en: { title: "It appeared several times", text: "Gerhard Roth and Ursula Dicke compare vertebrates: intelligence evolved there several times, separately. The number of neurons in the cortex explains it better than the size of the brain. Even further from us, the [octopus](https://scientificamerican.com/article/the-mind-of-an-octopus), whose lineage split from ours about 600 million years ago, learns to open a jar." },
-      },
-    },
-    {
-      date: '1907',
-      source: S.galton,
-      figure: 'group',
-      period: { fr: "Dans un groupe", en: "In a group" },
-      texts: {
-        fr: { title: "Le poids d'un bœuf", text: "À une foire, près de 800 personnes estiment le poids de viande d'un bœuf. Francis Galton retient la médiane, qui laisse autant de réponses au-dessus qu'en dessous : 1 207 livres, pour un poids réel de 1 198. L'écart est de moins de 1 %." },
-        en: { title: "The weight of an ox", text: "At a fair, nearly 800 people estimate the dressed weight of an ox. Francis Galton takes the median, with as many answers above as below: 1,207 pounds, for a real weight of 1,198. The gap is less than 1%." },
-      },
-    },
-    {
-      date: '2006',
-      source: S.bees,
-      texts: {
-        fr: { title: "Dix mille abeilles choisissent un nid", text: "Des éclaireuses visitent plusieurs sites, puis dansent d'autant plus que le site est bon. Quand une quinzaine d'entre elles se retrouvent au même endroit, l'essaim se prépare à partir." },
-        en: { title: "Ten thousand bees choose a nest", text: "Scouts visit several sites, then dance all the more when the site is good. When about fifteen of them meet at the same place, the swarm gets ready to leave." },
-      },
-    },
-    {
-      date: '2010',
-      source: S.woolley,
-      figure: 'team',
-      texts: {
-        fr: { title: "L'intelligence d'une équipe", text: "Anita Woolley et ses collègues font passer plusieurs épreuves à 699 personnes, par groupes de deux à cinq. Un groupe qui réussit une épreuve réussit souvent les autres : c'est son {{terme:intelligence collective}}. Le QI de ses membres l'explique peu. Les meilleurs groupes partagent bien la parole, et leurs membres perçoivent ce que ressentent les autres. En 2021, une [analyse de 1 356 groupes](https://pmc.ncbi.nlm.nih.gov/articles/PMC8166150) confirme ce résultat ; d'autres chercheurs le contestent." },
-        en: { title: "The intelligence of a team", text: "Anita Woolley and her colleagues give several tests to 699 people, in groups of two to five. A group that succeeds at one test often succeeds at the others: this is its {{terme:collective intelligence}}. The IQ of its members explains little of it. The best groups share speaking time well, and their members perceive what the others feel. In 2021, an [analysis of 1,356 groups](https://pmc.ncbi.nlm.nih.gov/articles/PMC8166150) confirms this result; other researchers dispute it." },
-      },
-    },
-    {
-      date: '2011',
-      source: S.lorenz,
-      figure: 'influence',
-      texts: {
-        fr: { title: "Voir les réponses des autres", text: "Jan Lorenz et ses collègues posent des questions d'estimation à 144 étudiants, par exemple la longueur de la frontière entre la Suisse et l'Italie. Quand chacun peut corriger sa réponse après avoir vu celles des autres, les réponses se rapprochent entre elles, sans vraiment se rapprocher de la vraie valeur. À la foire de Galton, chacun répondait seul : les erreurs, dans les deux sens, se compensaient." },
-        en: { title: "Seeing the answers of the others", text: "Jan Lorenz and his colleagues ask 144 students estimation questions, for example the length of the border between Switzerland and Italy. When everyone can correct their answer after seeing those of the others, the answers move closer to one another, without really getting closer to the true value. At Galton's fair, each person answered alone: the errors, going both ways, cancelled out." },
-      },
-    },
-    {
-      date: '2012',
-      source: S.kosinski,
-      figure: 'vote',
-      texts: {
-        fr: { title: "Un groupe passe un test de QI", text: "Michal Kosinski et ses collègues posent en ligne les questions d'un test de QI sans mots, les matrices de Raven. Chacun répond seul, et l'on garde pour chaque question la réponse la plus choisie. À douze, le groupe obtient un QI de 145 : une personne sur mille fait mieux. Mais un groupe plus grand ne fait pas un sans-faute. Une [reprise de 2019](https://dlab.sauder.ubc.ca/sjdm/journal/18/18813/jdm18813.html) trouve moins : entre 114 et 132 à vingt, et jamais plus que le meilleur du groupe. {{plus:Condorcet en donne la raison dès 1785.|Selon son [théorème](https://en.wikipedia.org/wiki/Condorcet%27s_jury_theorem), la majorité tend vers la bonne réponse si chacun, seul, a plus d'une chance sur deux de la trouver. Sinon, agrandir le groupe aggrave l'erreur : à une question qui piège la plupart des gens, la réponse la plus choisie reste fausse.}}" },
-        en: { title: "A group takes an IQ test", text: "Michal Kosinski and his colleagues put online the questions of an IQ test without words, Raven's matrices. Each person answers alone, and for each question the most chosen answer is kept. With twelve people, the group gets an IQ of 145: one person in a thousand does better. But a larger group does not get a perfect score. A [2019 replication](https://dlab.sauder.ubc.ca/sjdm/journal/18/18813/jdm18813.html) finds less: between 114 and 132 with twenty people, and never more than the best of the group. {{plus:Condorcet gives the reason as early as 1785.|According to his [theorem](https://en.wikipedia.org/wiki/Condorcet%27s_jury_theorem), the majority tends towards the right answer if each person, alone, has more than one chance in two of finding it. Otherwise, enlarging the group makes the error worse: on a question that traps most people, the most chosen answer stays wrong.}}" },
-      },
-    },
   ],
 
-  lexicon: ['intelligence', 'crystallized-intelligence', 'fluid-intelligence', 'collective-intelligence', 'adaptation', 'g-factor', 'iq'],
+  lexicon: ['intelligence', 'crystallized-intelligence', 'fluid-intelligence', 'adaptation', 'g-factor', 'iq'],
 
   texts: {
     fr: {
@@ -262,7 +195,7 @@ export const lesson: LessonModule = {
       demo: { title: "À toi : quelle capacité ?", text: "Huit situations de tous les jours. Chacune met surtout en avant une des quatre capacités : touche celle que tu reconnais." },
       history: {
         problem: "On dit d'une personne, d'un animal, d'une équipe ou d'une machine qu'ils sont intelligents. Mais {{plus:les spécialistes ne s'accordent pas sur ce que désigne le mot « intelligence ».|En 1986, on a demandé une définition à deux douzaines de spécialistes. Ils en ont donné [deux douzaines, un peu différentes](https://webspace.ship.edu/cgboer/iku.html).}}\n\nL'idée d'une intelligence unique, que l'on classe sur une seule échelle, paraît aller de soi. Elle est pourtant récente : elle s'installe entre 1869 et 1916.",
-        open: "Une seule échelle suffit-elle à décrire l'intelligence ? Le facteur g résiste aux mesures, mais des chercheurs refusent d'y réduire toute l'intelligence. On peut y lire un retour à l'idée d'Aristote : plusieurs qualités, que l'on ne range pas sur une même échelle.\n\nPeut-on mesurer l'intelligence sans prendre l'humain pour repère ? Celle d'un groupe se résume-t-elle à celle de ses membres ? Ces questions restent ouvertes.\n\n**Il en reste une, plus récente : une machine peut-elle être intelligente ? C'est le sujet de la leçon suivante.**",
+        open: "Une seule échelle suffit-elle à décrire l'intelligence ? Le facteur g résiste aux mesures, mais des chercheurs refusent d'y réduire toute l'intelligence. On peut y lire un retour à l'idée d'Aristote : plusieurs qualités, que l'on ne range pas sur une même échelle.\n\n**Une question plus récente s'y ajoute : une machine peut-elle être intelligente ? C'est le sujet de la leçon suivante.**",
       },
       params: {},
     },
@@ -282,7 +215,7 @@ export const lesson: LessonModule = {
       demo: { title: "Your turn: which ability?", text: "Eight everyday situations. Each one mainly brings out one of the four abilities: tap the one you recognise." },
       history: {
         problem: "We say that a person, an animal, a team or a machine is intelligent. But {{plus:experts do not agree on what the word “intelligence” means.|In 1986, two dozen experts were asked for a definition. They gave [two dozen, somewhat different ones](https://webspace.ship.edu/cgboer/iku.html).}}\n\nThe idea of a single intelligence, ranked on a single scale, seems obvious. Yet it is recent: it settles in between 1869 and 1916.",
-        open: "Is a single scale enough to describe intelligence? The g factor holds up in measurements, but some researchers refuse to reduce all of intelligence to it. One can read this as a return to Aristotle's idea: several qualities, which are not ranked on one scale.\n\nCan intelligence be measured without taking humans as the reference? Does that of a group come down to that of its members? These questions remain open.\n\n**One more recent question is left: can a machine be intelligent? This is the subject of the next lesson.**",
+        open: "Is a single scale enough to describe intelligence? The g factor holds up in measurements, but some researchers refuse to reduce all of intelligence to it. One can read this as a return to Aristotle's idea: several qualities, which are not ranked on one scale.\n\n**A more recent question comes on top: can a machine be intelligent? This is the subject of the next lesson.**",
       },
       params: {},
     },

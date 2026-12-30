@@ -5,6 +5,9 @@
    */
   import { defaultValues, type LessonModule, type Locale, type Tab } from '../lessons/types';
   import { findEntry } from '../lessons/lexicon';
+  import { numberOf } from '../lessons/plan';
+  import { lessons } from '../lessons/registry';
+  import PageLink from './PageLink.svelte';
   import { uiText, type UiKey } from './i18n.svelte';
   import { navigate, routeUrl, LEXICON } from './router.svelte';
   import { lessonUi } from './ui.svelte';
@@ -27,6 +30,9 @@
   const prevTab = $derived(tabs[tabs.indexOf(tab) - 1]);
   const nextTab = $derived(tabs[tabs.indexOf(tab) + 1]);
   const Demo = $derived(DEMOS[lesson.id]);
+  // Un complément dit de quelle leçon il vient ; sa leçon y renvoie à la fin de son Histoire.
+  const parentNumber = $derived(lesson.complementOf ? numberOf(lesson.complementOf) : undefined);
+  const complements = $derived(lessons.filter((l) => l.complementOf === lesson.id));
   // Le quiz retient les onglets ouverts : Idée et Cas pratiques font de la leçon une leçon lue.
   $effect(() => noteTab(lesson.id, tab));
 
@@ -105,7 +111,7 @@
           {:else if caseFigs[n]}{@render figure(caseFigs[n], false)}{/if}
         </section>
       {/each}
-      {#if Demo}
+      {#if Demo && tx.demo}
         <section class="case">
           <h3><span class="num">{tx.cases.length + 1}</span>{typo(tx.demo.title)}</h3>
           <div class="prose"><Prose text={tx.demo.text} /></div>
@@ -117,10 +123,24 @@
       <CodeView source={lesson.python.source} file={lesson.python.file} {locale} />
     {:else if tab === 'history'}
       <!-- Le titre entier : l'en-tête le coupe sur un téléphone. -->
-      <h1>{typo(tx.title)}</h1>
+      <div class="head">
+        {#if parentNumber !== undefined}<p class="kicker">{t('complementOf')} {parentNumber}</p>{/if}
+        <h1>{typo(tx.title)}</h1>
+      </div>
       <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} />{#if historyFig}{@render figure(historyFig, true)}{/if}</section>
       <HistoryList {lesson} {locale} />
       <section class="story"><h3>{t('historyOpen')}</h3><Prose text={tx.history.open} /></section>
+      {#if complements.length}
+        <section class="story more">
+          <h3>{t('reference')}</h3>
+          {#each complements as c (c.id)}
+            <PageLink {locale} to={c.id} class="more-link">
+              <span class="more-title">{typo(c.texts[locale].title)}&nbsp;→</span>
+              {#if c.texts[locale].teaser}<span class="more-teaser">{typo(c.texts[locale].teaser)}</span>{/if}
+            </PageLink>
+          {/each}
+        </section>
+      {/if}
     {:else if tab === 'quiz'}
       <QuizTab lessonId={lesson.id} {locale} />
     {/if}
@@ -135,7 +155,7 @@
       {/if}
       {#if onPrev || onNext}
         <div class="row lessons">
-          {#if onPrev}<button class="lesson-link left" onclick={onPrev}>←&nbsp;{t('prevLesson')}</button>{/if}
+          {#if onPrev}<button class="lesson-link left" onclick={onPrev}>←&nbsp;{parentNumber !== undefined ? `${t('backToLesson')} ${parentNumber}` : t('prevLesson')}</button>{/if}
           {#if onNext}<button class="lesson-link right" onclick={onNext}>{t('nextLesson')}&nbsp;→</button>{/if}
         </div>
       {/if}
@@ -183,7 +203,13 @@
   .num { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; border: 1px solid var(--ciel); color: var(--ciel); font: 700 0.85rem var(--font-mono); flex: none; }
 
   h1 { margin: 0; font-size: 1.7rem; line-height: 1.2; text-wrap: balance; }
+  .head { display: flex; flex-direction: column; gap: 6px; }
+  .kicker { margin: 0; color: var(--accent); font: 700 0.8rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
   .story { max-width: 68ch; }
+  .more :global(.more-link) { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); text-decoration: none; }
+  .more :global(.more-link:hover) { border-color: var(--accent); background: var(--surface-2); }
+  .more-title { font: 700 1.02rem/1.3 var(--font-display); color: var(--accent); }
+  .more-teaser { color: var(--text-dim); font-size: 0.9rem; }
   .story h3 { margin: 0 0 8px; font-size: 1.1rem; }
   .story :global(p:last-child) { margin-bottom: 0; }
 

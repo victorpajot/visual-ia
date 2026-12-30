@@ -14,7 +14,7 @@ const CHAPTERS: { title: T; lessons: { title: T; teaser: T }[] }[] = [
   {
     title: t('Des règles aux exemples', 'From rules to examples'),
     lessons: [
-      l(t("Qu'est-ce que l'intelligence ?", 'What is intelligence?'), t("Chez l'humain, l'animal et le groupe : une définition de travail, et ce que l'on sait mesurer.", 'In humans, animals and groups: a working definition, and what can be measured.')),
+      l(t("Qu'est-ce que l'intelligence ?", 'What is intelligence?'), t("D'Aristote au QI : une définition de travail, et ce que l'on sait mesurer.", 'From Aristotle to IQ: a working definition, and what can be measured.')),
       l(t("L'intelligence des machines", 'Machine intelligence'), t("Du test de Turing à l'AGI : comment on juge une machine, et ce qu'un score ne dit pas.", 'From the Turing test to AGI: how a machine is judged, and what a score does not say.')),
       l(t('Des règles écrites à la main', 'Rules written by hand'), t("L'IA symbolique : un humain écrit chaque règle, la machine les applique.", 'Symbolic AI: a human writes every rule, the machine applies them.')),
       l(t('Le neurone artificiel', 'The artificial neuron'), t('Pondérer des entrées, les additionner, comparer à un seuil.', 'Weighting inputs, adding them up, comparing with a threshold.')),
@@ -89,6 +89,8 @@ export interface PlanEntry {
   teaser: T;
   /** Le module, si la leçon est prête. */
   lesson?: LessonModule;
+  /** Les compléments de la leçon : des pages hors numérotation, affichées sous sa ligne. */
+  complements: LessonModule[];
 }
 export interface PlanChapter {
   n: number;
@@ -96,17 +98,35 @@ export interface PlanChapter {
   entries: PlanEntry[];
 }
 
+const complementsOf = (lesson?: LessonModule): LessonModule[] => (lesson ? lessons.filter((m) => m.complementOf === lesson.id) : []);
+
 let n = 0;
 export const plan: PlanChapter[] = CHAPTERS.map((c, k) => ({
   n: k + 1,
   title: c.title,
   entries: c.lessons.map((entry) => {
     const order = n++;
-    return { n: order, ...entry, lesson: lessons.find((m) => m.order === order) };
+    const lesson = lessons.find((m) => m.order === order && !m.complementOf);
+    return { n: order, ...entry, lesson, complements: complementsOf(lesson) };
   }),
 }));
 
 export const planEntries: PlanEntry[] = plan.flatMap((c) => c.entries);
+
+/** Le parcours numéroté, dans l'ordre : « leçon suivante » et « leçon précédente » le suivent, sans passer par les compléments. */
+export const path: LessonModule[] = lessons.filter((m) => !m.complementOf);
+
+/** Le numéro d'une leçon du parcours. Un complément n'en a pas. */
+export function numberOf(lessonId: string): number | undefined {
+  return planEntries.find((e) => e.lesson?.id === lessonId)?.n;
+}
+
+/** Les leçons voisines. Depuis un complément : sa leçon, puis celle qui la suit dans le parcours. */
+export function neighbours(lesson: LessonModule): { prev?: LessonModule; next?: LessonModule } {
+  const parent = lesson.complementOf ? path.find((m) => m.id === lesson.complementOf) : undefined;
+  const k = path.indexOf(parent ?? lesson);
+  return { prev: parent ?? path[k - 1], next: path[k + 1] };
+}
 
 /** Les trois parties de la page d'accueil : une tuile et une page chacune. */
 export type PartNumber = 1 | 2 | 3;

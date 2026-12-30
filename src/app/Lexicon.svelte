@@ -3,23 +3,26 @@
    * Le lexique : tous les mots du parcours (src/lessons/lexicon.ts), une entrée chacun. C'est la source
    * unique des définitions ; les leçons y renvoient par ancre (#lex-<id>).
    */
-  import type { Locale } from '../lessons/types';
+  import type { LessonModule, Locale } from '../lessons/types';
   import { lexicon, type LexiconEntry } from '../lessons/lexicon';
-  import { planEntries, type PlanEntry } from '../lessons/plan';
+  import { numberOf } from '../lessons/plan';
+  import { findLesson, lessons } from '../lessons/registry';
   import { navigate, routeUrl, cameFrom, HOME } from './router.svelte';
   import { uiText, type UiKey } from './i18n.svelte';
   import Prose from './Prose.svelte';
 
   let { locale }: { locale: Locale } = $props();
   const t = (k: UiKey) => uiText(locale, k);
-  const usedBy = (entry: LexiconEntry): PlanEntry[] => planEntries.filter((e) => e.lesson?.lexicon.includes(entry.id));
+  /** Les pages qui emploient le mot, dans l'ordre du parcours ; un complément n'a pas de numéro. */
+  const label = (l: LessonModule) => { const n = numberOf(l.id); return `${n === undefined ? '+' : `${n}.`} ${l.texts[locale].title}`; };
+  const usedBy = (entry: LexiconEntry): LessonModule[] => lessons.filter((l) => l.lexicon.includes(entry.id));
   function open(ev: MouseEvent, lessonId: string) {
     ev.preventDefault();
     navigate({ lessonId });
   }
   const from = $derived(cameFrom.lessonId ?? HOME);
-  const fromEntry = $derived(planEntries.find((e) => e.lesson?.id === from));
-  const backLabel = $derived(fromEntry?.lesson ? `${t('backTo')}${t('colon')} ${fromEntry.n}. ${fromEntry.lesson.texts[locale].title}` : t('home'));
+  const fromLesson = $derived(findLesson(from));
+  const backLabel = $derived(fromLesson ? `${t('backTo')}${t('colon')} ${label(fromLesson)}` : t('home'));
 
   // Arrivée par un lien d'une leçon (#lex-<id>) : on fait défiler jusqu'à l'entrée, une fois la page en place.
   $effect(() => {
@@ -45,9 +48,7 @@
             <div>
               <dt>{t('lexUsedIn')}</dt>
               <dd class="used">
-                {#each usedBy(e) as p (p.n)}
-                  {#if p.lesson}<a href={routeUrl(locale, p.lesson.id)} onclick={(ev) => open(ev, p.lesson!.id)}>{p.n}. {p.lesson.texts[locale].title}</a>{/if}
-                {/each}
+                {#each usedBy(e) as l (l.id)}<a href={routeUrl(locale, l.id)} onclick={(ev) => open(ev, l.id)}>{label(l)}</a>{/each}
               </dd>
             </div>
           {/if}
