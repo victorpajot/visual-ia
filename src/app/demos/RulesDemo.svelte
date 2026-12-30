@@ -1,12 +1,12 @@
 <script lang="ts">
   /**
-   * Leçon 1 : une image à modifier ou à peindre, les deux faits que le programme y lit, les règles qui
+   * Leçon 2 : une image à modifier ou à peindre, les deux faits que le programme y lit, les règles qui
    * s'appliquent, la réponse. Tant que l'image vient d'un exemple, la réponse attendue est connue.
    */
   import { BALL, BLACK, CRATE, darken, EMPTY, invert, shift, WHITE, type Image } from '../../engine/images';
   import { CENTER, CORNER, infer, readFacts, recognize, RULES, type Answer } from '../../engine/rules';
   import { envOf } from '../../lessons/blocks';
-  import { answerName, conditionsText, factName } from '../../lessons/01-rules/names';
+  import { answerName, conditionsText, factName } from '../../lessons/02-rules/names';
   import type { Locale, ParamValues } from '../../lessons/types';
   import PixelGrid from '../figures/PixelGrid.svelte';
   import { typo } from '../typo';

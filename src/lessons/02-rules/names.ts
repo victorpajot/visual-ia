@@ -1,4 +1,4 @@
-/** Les noms des faits et des réponses de la leçon 1, dans la langue du lecteur. Le script Python garde les siens en anglais. */
+/** Les noms des faits et des réponses de la leçon 2, dans la langue du lecteur. Le script Python garde les siens en anglais. */
 import type { Answer, Fact } from '../../engine/rules';
 import type { Env } from '../blocks';
 

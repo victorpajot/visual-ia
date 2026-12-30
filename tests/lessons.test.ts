@@ -14,8 +14,8 @@ import { planEntries } from '../src/lessons/plan';
 import { lessons } from '../src/lessons/registry';
 import { defaultValues, LOCALES } from '../src/lessons/types';
 
-test('le sommaire compte 33 leçons, de 0 à 32, et chaque leçon prête y a sa place', () => {
-  expect(planEntries).toHaveLength(33);
+test('le sommaire compte 34 leçons, de 0 à 33, et chaque leçon prête y a sa place', () => {
+  expect(planEntries).toHaveLength(34);
   for (const lesson of lessons) expect(planEntries[lesson.order].lesson).toBe(lesson);
 });
 

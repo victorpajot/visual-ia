@@ -4,7 +4,7 @@
     python tools/home-images/draw.py public/home
 
  - banniere : du bruit à gauche, Ball et Crate qui s'en dégagent à droite ;
- - partie-1 : Ball en 8 x 8 pixels, le pixel que lit la règle de la leçon 1 est entouré ;
+ - partie-1 : Ball en 8 x 8 pixels, le pixel que lit la règle de la leçon 2 est entouré ;
  - partie-2 : une légende découpée en tokens, et le token suivant à prédire ;
  - partie-3 : la même image, de moins en moins bruitée ;
  - quiz : la courbe de l'oubli, relevée par chaque rappel.

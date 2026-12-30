@@ -1,13 +1,13 @@
 <script lang="ts">
   /**
-   * Leçon 1 : une image à peindre, que deux programmes regardent. Celui à règles ne change jamais ;
+   * Leçon 2 : une image à peindre, que deux programmes regardent. Celui à règles ne change jamais ;
    * celui à exemples apprend deux objets, A et B, que le lecteur lui montre.
    */
   import { differences, nearest, type Example } from '../../engine/examples';
   import { BLACK, CROSS, EMPTY, FRAME, shift, WHITE, type Image } from '../../engine/images';
   import { DEFAULT_THRESHOLD, recognize } from '../../engine/rules';
   import { envOf } from '../../lessons/blocks';
-  import { answerName } from '../../lessons/01-rules/names';
+  import { answerName } from '../../lessons/02-rules/names';
   import type { Locale, ParamValues } from '../../lessons/types';
   import PixelGrid from '../figures/PixelGrid.svelte';
   import { typo } from '../typo';

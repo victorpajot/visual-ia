@@ -33,7 +33,7 @@ export const CRATE: Image = [
   [0, 0, 0, 0, 0, 0, 0, 0],
 ];
 
-/** Croix et Cadre : la tâche nouvelle de la leçon 0, que les règles de la leçon 1 n'ont pas prévue. */
+/** Croix et Cadre : la tâche nouvelle de la leçon 2, que ses règles n'ont pas prévue. */
 export const CROSS: Image = [
   [0, 0, 0, 0, 0, 0, 0, 0],
   [0, 0, 0, 9, 9, 0, 0, 0],
