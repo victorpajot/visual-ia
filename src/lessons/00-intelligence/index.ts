@@ -31,7 +31,7 @@ export const lesson: LessonModule = {
     ],
     word: ({ t }) => [{ kind: 'drawing', name: 'word', alt: t("Des éléments alignés ; l'un d'eux est choisi parmi les autres", "A row of items; one of them is chosen among the others") }],
     gfactor: ({ t }) => [{ kind: 'drawing', name: 'gfactor', alt: t("Quatre matières scolaires reliées à un seul disque, g, la capacité générale", "Four school subjects linked to a single disc, g, the general ability") }],
-    fluid: ({ t }) => [{ kind: 'drawing', name: 'fluid', alt: t("Deux disques : l'intelligence fluide, l'intelligence cristallisée", "Two discs: fluid intelligence, crystallized intelligence") }],
+    fluid: ({ t }) => [{ kind: 'drawing', name: 'fluid', alt: t("Une vague pour l'intelligence fluide, un cristal pour l'intelligence cristallisée", "A wave for fluid intelligence, a crystal for crystallized intelligence") }],
     multiple: ({ t }) => [{ kind: 'drawing', name: 'multiple', alt: t("Sept disques, un par intelligence selon Gardner", "Seven discs, one per intelligence according to Gardner") }],
     animals: ({ t }) => [{ kind: 'drawing', name: 'animals', alt: t("Un arbre : grands singes et humains, éléphants, baleines et dauphins chez les vertébrés, poulpes chez les mollusques", "A tree: great apes and humans, elephants, whales and dolphins among vertebrates, octopuses among molluscs") }],
     group: ({ t }) => [{ kind: 'drawing', name: 'group', alt: t("Des réponses dispersées de part et d'autre de la vraie valeur ; la médiane en est tout près", "Answers scattered on both sides of the true value; the median is very close to it") }],
