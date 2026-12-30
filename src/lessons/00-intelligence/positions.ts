@@ -30,6 +30,7 @@ export const SOURCES = {
   bees: { label: 'Cornell University, How 10,000 bees decide where to go', url: 'https://news.cornell.edu/node/276432' },
   galton: { label: 'Galton, 1907', url: 'https://gwern.net/doc/statistics/prediction/1907-galton.pdf' },
   lorenz: { label: 'Lorenz et al., 2011', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3107299' },
+  kosinski: { label: 'Kosinski et al., 2012', url: 'https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/WebSci2012.pdf' },
   woolley: { label: 'Woolley et al., 2010', url: 'https://pubmed.ncbi.nlm.nih.gov/20929725/' },
   riedl: { label: 'Riedl et al., 2021', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8166150' },
   turing: { label: 'Turing, 1950', url: 'https://www.cs.princeton.edu/courses/archive/fall13/cos402/readings/turing.pdf' },

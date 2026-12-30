@@ -361,6 +361,45 @@ QUESTIONS = [
         "A team has its own intelligence: shared speaking time and attention to others matter more than the IQ of its members.",
         "Woolley and her colleagues give several tests to groups of two to five people. The IQ of the members explains little of the success of the group. The best groups share speaking time well, and their members perceive what the others feel. This result was found again in 2021, and other researchers dispute it.",
     )),
+    ask("vote", 3, "history", "vote", (
+        "Des internautes répondent chacun seul à un test de QI ; on garde la réponse la plus choisie.",
+        [
+            "À douze, le groupe dépasse presque tous les individus.",
+            "Un groupe plus grand ne fait pas un sans-faute.",
+            "Une question piège fait échouer le vote.",
+            "Dans une reprise, le vote ne dépasse pas le meilleur.",
+        ],
+        [
+            "Un groupe immense répond juste à chaque question.",
+            "Le vote fait moins bien que chacun des membres du groupe.",
+            "Chacun voit les réponses des autres avant de voter.",
+            "Le groupe garde la réponse de son meilleur membre.",
+            "À douze, le groupe atteint juste la moyenne des individus.",
+            "Un groupe plus grand corrige une question piège.",
+            "Le vote exige que l'on se concerte.",
+        ],
+        "Le vote d'un groupe dépasse presque tous les individus, sans atteindre le sans-faute.",
+        "Chacun répond seul et l'on garde la réponse la plus choisie : les erreurs se dispersent, la bonne réponse ressort. À douze, le groupe dépasse presque tous les individus. Mais si une question piège la plupart des gens, la réponse la plus choisie est fausse, et agrandir le groupe n'y change rien.",
+    ), (
+        "Internet users each answer an IQ test alone; the most chosen answer is kept.",
+        [
+            "At twelve, the group beats almost every individual.",
+            "A larger group does not get a perfect score.",
+            "A trick question makes the vote fail.",
+            "In a replication, the vote does not beat the best.",
+        ],
+        [
+            "A huge group answers each question correctly.",
+            "The vote does worse than each of the members of the group.",
+            "Each person sees the other answers before voting.",
+            "The group keeps the answer of its best member.",
+            "At twelve, the group just reaches the average individual.",
+            "A much larger group corrects a trick question.",
+            "The vote requires members to confer.",
+        ],
+        "The vote of a group beats almost every individual, without reaching a perfect score.",
+        "Each person answers alone and the most chosen answer is kept: errors scatter, the right answer stands out. With twelve people, the group beats almost every individual. But if a question traps most people, the most chosen answer is wrong, and enlarging the group changes nothing.",
+    )),
     ask("mots", 2, "practice", "comprehend", (
         "Une lampe ne s'allume plus. Une personne connaît tous les modèles d'ampoules, mais ne trouve pas la panne.",
         [
