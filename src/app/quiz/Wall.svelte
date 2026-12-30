@@ -5,7 +5,7 @@
    */
   import type { Locale } from '../../lessons/types';
   import { findLesson } from '../../lessons/registry';
-  import { planEntries } from '../../lessons/plan';
+  import { numberOf } from '../../lessons/plan';
   import { uiText } from '../i18n.svelte';
   import { navigate, routeUrl } from '../router.svelte';
   import { lessonUi } from '../ui.svelte';
@@ -53,7 +53,7 @@
             <LessonFigure lessonId={e.entry.lesson} figure={e.question!.figure} {locale} />
             <p class="source">
               <a href={`${routeUrl(locale, e.entry.lesson)}#tab-${tabOf(e.question!.source)}`} onclick={(ev) => openSource(ev, e.entry.lesson, e.question!.source)}>
-                {tx.sourceLesson(planEntries.find((p) => p.lesson?.id === e.entry.lesson)?.n ?? 0, findLesson(e.entry.lesson)?.texts[locale].title ?? '', uiText(locale, TAB_KEYS[tabOf(e.question!.source)]))}
+                {tx.sourceLesson(numberOf(e.entry.lesson), findLesson(e.entry.lesson)?.texts[locale].title ?? '', uiText(locale, TAB_KEYS[tabOf(e.question!.source)]))}
               </a>
             </p>
           </div>

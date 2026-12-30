@@ -10,21 +10,36 @@ import { plainText } from '../src/app/proseText';
 import { FIRST_TAB, tabsOf } from '../src/app/tabs';
 import { envOf } from '../src/lessons/blocks';
 import { findEntry, lexicon } from '../src/lessons/lexicon';
-import { planEntries } from '../src/lessons/plan';
+import { neighbours, numberOf, path, planEntries } from '../src/lessons/plan';
 import { lessons } from '../src/lessons/registry';
 import { defaultValues, LOCALES } from '../src/lessons/types';
 
 test('le sommaire compte 34 leçons, de 0 à 33, et chaque leçon prête y a sa place', () => {
   expect(planEntries).toHaveLength(34);
-  for (const lesson of lessons) expect(planEntries[lesson.order].lesson).toBe(lesson);
+  for (const lesson of lessons) expect(lesson.complementOf ? planEntries.find((e) => e.lesson?.id === lesson.complementOf)?.complements : [planEntries[lesson.order].lesson]).toContain(lesson);
 });
 
 test('le titre d’une leçon est celui du sommaire', () => {
   for (const { lesson, title } of planEntries) for (const locale of LOCALES) if (lesson) expect(lesson.texts[locale].title).toBe(title[locale]);
 });
 
-test('chaque leçon s’ouvre sur l’Histoire, puis l’Idée', () => {
-  for (const lesson of lessons) expect(tabsOf(lesson).slice(0, 2)).toEqual([FIRST_TAB, 'concept']);
+test('chaque leçon s’ouvre sur l’Histoire, puis l’Idée ; un complément n’a que l’Histoire et son quiz', () => {
+  for (const lesson of lessons) {
+    if (lesson.complementOf) expect(tabsOf(lesson)).toEqual([FIRST_TAB, 'quiz']);
+    else expect(tabsOf(lesson).slice(0, 2)).toEqual([FIRST_TAB, 'concept']);
+  }
+});
+
+test('un complément est hors numérotation : le parcours passe de sa leçon à la suivante, et il y ramène', () => {
+  expect(path.map((l) => l.id)).toEqual(planEntries.flatMap((e) => (e.lesson ? [e.lesson.id] : [])));
+  for (const lesson of lessons.filter((l) => l.complementOf)) {
+    const parent = path.find((l) => l.id === lesson.complementOf)!;
+    expect(parent, lesson.id).toBeDefined();
+    expect(numberOf(lesson.id)).toBeUndefined();
+    expect(neighbours(parent).next).toBe(path[path.indexOf(parent) + 1]);
+    expect(neighbours(lesson)).toEqual({ prev: parent, next: path[path.indexOf(parent) + 1] });
+    for (const locale of LOCALES) expect(lesson.texts[locale].teaser, lesson.id).toBeTruthy();
+  }
 });
 
 test('le lexique n’a pas deux entrées de même id', () => {
@@ -34,6 +49,7 @@ test('le lexique n’a pas deux entrées de même id', () => {
 describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
   test.each(LOCALES)('%s : l’Idée a de deux à quatre puces, sans chiffre (sauf une année), avec un schéma par puce', (locale) => {
     const { ideas } = lesson.texts[locale];
+    if (lesson.complementOf) return expect(ideas).toEqual([]);
     expect(ideas.length).toBeGreaterThanOrEqual(2);
     expect(ideas.length).toBeLessThanOrEqual(4);
     expect(lesson.ideaFigures).toHaveLength(ideas.length);
@@ -59,7 +75,8 @@ describe.each(lessons.map((l) => [l.id, l] as const))('%s', (_id, lesson) => {
   });
 
   test('une démo, des mots au lexique, des repères sourcés', () => {
-    expect(DEMOS[lesson.id]).toBeDefined();
+    expect(!!DEMOS[lesson.id]).toBe(!lesson.complementOf);
+    for (const locale of LOCALES) expect(!!lesson.texts[locale].demo).toBe(!lesson.complementOf);
     for (const id of lesson.lexicon) expect(findEntry(id), id).toBeDefined();
     expect(lesson.history.length).toBeGreaterThan(0);
     for (const h of lesson.history) expect(h.source.url).toMatch(/^https:\/\//);

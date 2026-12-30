@@ -6,7 +6,7 @@
   import { FIRST_TAB } from '../tabs';
   import { INTERVALS, agenda, lastChanceDay, planHome, skillStatus, type Report, type Session } from '../../quiz';
   import type { Locale } from '../../lessons/types';
-  import { planEntries } from '../../lessons/plan';
+  import { numberOf } from '../../lessons/plan';
   import { lessons } from '../../lessons/registry';
   import { uiText } from '../i18n.svelte';
   import { navigate, routeUrl } from '../router.svelte';
@@ -50,7 +50,7 @@
       todo.lost.length ? tx.todoLost(todo.lost.length) : '',
     ].filter(Boolean),
   );
-  const rows = $derived(quizzes.map((quiz) => ({ quiz, lesson: lessons.find((l) => l.id === quiz.lesson)!, n: planEntries.find((e) => e.lesson?.id === quiz.lesson)?.n ?? 0, skill: progress.save.skills[quiz.lesson] })));
+  const rows = $derived(quizzes.map((quiz) => ({ quiz, lesson: lessons.find((l) => l.id === quiz.lesson)!, n: numberOf(quiz.lesson) ?? '+', skill: progress.save.skills[quiz.lesson] })));
 
   let view = $state<'home' | 'run' | 'bilan'>('home');
   let session = $state.raw<Session>();
