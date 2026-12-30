@@ -9,7 +9,11 @@ import ArcTask from './ArcTask.svelte';
 import Benchmark from './Benchmark.svelte';
 import Comprehend from './Comprehend.svelte';
 import Cylinder from './Cylinder.svelte';
+import Five from './Five.svelte';
 import Fluid from './Fluid.svelte';
+import Grades from './Grades.svelte';
+import Quotient from './Quotient.svelte';
+import Reason from './Reason.svelte';
 import GFactor from './GFactor.svelte';
 import Group from './Group.svelte';
 import Imitation from './Imitation.svelte';
@@ -29,4 +33,4 @@ import Word from './Word.svelte';
 
 export type Drawing = Component<{ locale: Locale; ui: Record<string, number | string>; alt: string }>;
 
-export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team };
+export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team, five: Five, grades: Grades, quotient: Quotient, onereason: Reason };

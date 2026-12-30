@@ -47,8 +47,8 @@
               "Ils reprennent chacun la définition donnée autrefois par Binet."
             ]
           },
-          "card": "Aucune définition de l'intelligence n'est admise par tous ; le mot vient du latin « intelligere », comprendre.",
-          "explanation": "En 1986, deux douzaines de spécialistes donnent deux douzaines de définitions, un peu différentes : aucune n'est admise par tous. Le mot vient du latin « intelligere », comprendre, où l'on retrouve « inter » (entre) et « legere » (choisir) : l'intelligence, c'est d'abord savoir discerner."
+          "card": "Aucune définition de l'intelligence n'est admise par tous ; le mot vient du latin « intellegere », comprendre.",
+          "explanation": "En 1986, deux douzaines de spécialistes donnent deux douzaines de définitions, un peu différentes : aucune n'est admise par tous. Le mot vient du latin « intellegere », comprendre, où l'on retrouve « inter » (entre) et « legere » (choisir) : l'intelligence, c'est d'abord savoir discerner."
         },
         "en": {
           "context": "In 1986, two dozen experts are asked to define intelligence.",
@@ -89,8 +89,8 @@
               "Each of them repeats the definition given long before by Binet."
             ]
           },
-          "card": "No definition of intelligence is accepted by everyone; the word comes from the Latin “intelligere”, to understand.",
-          "explanation": "In 1986, two dozen experts give two dozen somewhat different definitions: none is accepted by everyone. The word comes from the Latin “intelligere”, to understand, which contains “inter” (between) and “legere” (to choose): intelligence is first about being able to discern."
+          "card": "No definition of intelligence is accepted by everyone; the word comes from the Latin “intellegere”, to understand.",
+          "explanation": "In 1986, two dozen experts give two dozen somewhat different definitions: none is accepted by everyone. The word comes from the Latin “intellegere”, to understand, which contains “inter” (between) and “legere” (to choose): intelligence is first about being able to discern."
         }
       }
     },
@@ -367,6 +367,198 @@
           },
           "card": "Crystallized: what has been built up. Fluid: reasoning about a new problem.",
           "explanation": "Crystallized intelligence gathers the knowledge and habits acquired with experience. Fluid intelligence is used to reason about a new problem, which this knowledge is not enough to solve. The two complete each other, and having one does not ensure having the other."
+        }
+      }
+    },
+    {
+      "id": "intelligence-echelle",
+      "level": 2,
+      "source": "history",
+      "figure": "grades",
+      "texts": {
+        "fr": {
+          "context": "L'idée d'une intelligence unique, classée sur une seule échelle, a une histoire.",
+          "prompts": [
+            "Laquelle de ces affirmations est vraie ?",
+            "Une seule de ces affirmations est juste. Laquelle ?"
+          ],
+          "answers": [
+            "Aristote décrit cinq dispositions.",
+            "Descartes dit la raison égale chez chaque homme.",
+            "Galton range les hommes par niveaux sur une courbe.",
+            "Le QI résume un test par un nombre."
+          ],
+          "decoys": [
+            "Aristote classe les hommes par niveaux.",
+            "Descartes classe les hommes selon leur part de raison.",
+            "Galton refuse de comparer l'aptitude à la taille.",
+            "Le QI date du temps de Descartes.",
+            "Le facteur g vient de l'Antiquité grecque.",
+            "Binet présente son test comme la mesure d'une quantité fixe.",
+            "Descartes sépare cinq raisons distinctes."
+          ],
+          "reverse": {
+            "prompts": [
+              "Laquelle de ces affirmations est fausse ?"
+            ],
+            "truths": [
+              "Aristote décrit cinq dispositions.",
+              "Descartes dit la raison égale chez chaque homme.",
+              "Galton range les hommes par niveaux sur une courbe.",
+              "Le QI résume un test par un nombre."
+            ],
+            "falsehoods": [
+              "Aristote classe les hommes par niveaux.",
+              "Descartes classe les hommes selon leur part de raison.",
+              "Galton refuse de comparer l'aptitude à la taille.",
+              "Le QI date du temps de Descartes.",
+              "Le facteur g vient de l'Antiquité grecque.",
+              "Binet présente son test comme la mesure d'une quantité fixe.",
+              "Descartes sépare cinq raisons distinctes."
+            ]
+          },
+          "card": "Plusieurs dispositions chez Aristote, une raison égale chez Descartes, un classement à partir de Galton.",
+          "explanation": "Aristote décrit cinq dispositions distinctes. Descartes nomme raison une seule puissance, qu'il dit égale chez tous : il ne classe personne. Le classement sur une seule échelle vient plus tard, avec Galton, puis le facteur g de Spearman et le QI de Stern et Terman."
+        },
+        "en": {
+          "context": "The idea of a single intelligence, ranked on a single scale, has a history.",
+          "prompts": [
+            "Which of these statements is true?",
+            "Only one of these statements is right. Which one?"
+          ],
+          "answers": [
+            "Aristotle describes five dispositions.",
+            "Descartes calls reason equal in every man.",
+            "Galton ranks men by levels on a curve.",
+            "IQ sums up a test with one number."
+          ],
+          "decoys": [
+            "Aristotle ranks men on a single scale.",
+            "Descartes ranks men by their share of reason.",
+            "Galton refuses to compare ability with height.",
+            "IQ dates from the time of Descartes.",
+            "The g factor comes from ancient Greece.",
+            "Binet presents his test as the measure of a fixed quantity.",
+            "Descartes separates five reasons."
+          ],
+          "reverse": {
+            "prompts": [
+              "Which of these statements is false?"
+            ],
+            "truths": [
+              "Aristotle describes five dispositions.",
+              "Descartes calls reason equal in every man.",
+              "Galton ranks men by levels on a curve.",
+              "IQ sums up a test with one number."
+            ],
+            "falsehoods": [
+              "Aristotle ranks men on a single scale.",
+              "Descartes ranks men by their share of reason.",
+              "Galton refuses to compare ability with height.",
+              "IQ dates from the time of Descartes.",
+              "The g factor comes from ancient Greece.",
+              "Binet presents his test as the measure of a fixed quantity.",
+              "Descartes separates five reasons."
+            ]
+          },
+          "card": "Several dispositions in Aristotle, an equal reason in Descartes, a ranking from Galton onwards.",
+          "explanation": "Aristotle describes five distinct dispositions. Descartes gives the name reason to a single power, which he calls equal in everyone: he ranks nobody. Ranking on a single scale comes later, with Galton, then Spearman's g factor and the IQ of Stern and Terman."
+        }
+      }
+    },
+    {
+      "id": "intelligence-quotient",
+      "level": 2,
+      "source": "history",
+      "figure": "quotient",
+      "texts": {
+        "fr": {
+          "context": "Binet et Simon créent un test ; Stern puis Terman en tirent le QI.",
+          "prompts": [
+            "Laquelle de ces affirmations est vraie ?",
+            "Une seule de ces affirmations est juste. Laquelle ?"
+          ],
+          "answers": [
+            "Le test de Binet sert à repérer un retard.",
+            "Stern divise l'âge mental par l'âge réel.",
+            "Terman multiplie le quotient de Stern par cent.",
+            "Pour Binet, l'intelligence peut se développer."
+          ],
+          "decoys": [
+            "Le test de Binet sert à recruter des soldats pour l'armée.",
+            "Stern additionne l'âge mental et l'âge réel.",
+            "Terman divise le quotient de Stern par cent.",
+            "Pour Binet, l'intelligence est fixée à la naissance.",
+            "Binet invente lui-même le mot QI.",
+            "Terman crée son test avant celui de Binet et Simon.",
+            "Stern refuse de résumer le test par un nombre."
+          ],
+          "reverse": {
+            "prompts": [
+              "Laquelle de ces affirmations est fausse ?"
+            ],
+            "truths": [
+              "Le test de Binet sert à repérer un retard.",
+              "Stern divise l'âge mental par l'âge réel.",
+              "Terman multiplie le quotient de Stern par cent.",
+              "Pour Binet, l'intelligence peut se développer."
+            ],
+            "falsehoods": [
+              "Le test de Binet sert à recruter des soldats pour l'armée.",
+              "Stern additionne l'âge mental et l'âge réel.",
+              "Terman divise le quotient de Stern par cent.",
+              "Pour Binet, l'intelligence est fixée à la naissance.",
+              "Binet invente lui-même le mot QI.",
+              "Terman crée son test avant celui de Binet et Simon.",
+              "Stern refuse de résumer le test par un nombre."
+            ]
+          },
+          "card": "Binet crée le test, Stern propose le quotient, Terman le multiplie par cent.",
+          "explanation": "Binet et Simon veulent repérer un retard chez l'enfant, et ne prétendent pas mesurer une quantité fixe. Stern propose de diviser l'âge mental par l'âge réel, puis Terman multiplie ce quotient par cent : c'est le QI des premiers tests. Le calcul a changé depuis."
+        },
+        "en": {
+          "context": "Binet and Simon create a test; Stern then Terman derive IQ from it.",
+          "prompts": [
+            "Which of these statements is true?",
+            "Only one of these statements is right. Which one?"
+          ],
+          "answers": [
+            "Binet's test serves to detect a delay in children.",
+            "Stern divides mental age by real age.",
+            "Terman multiplies Stern's quotient by a hundred.",
+            "For Binet, intelligence can develop."
+          ],
+          "decoys": [
+            "Binet's test serves to recruit soldiers for the army.",
+            "Stern adds mental age and real age.",
+            "Terman divides Stern's quotient by a hundred.",
+            "For Binet, intelligence is fixed at birth.",
+            "Binet coins the word IQ himself.",
+            "Terman creates his test before that of Binet and Simon.",
+            "Stern refuses to sum up the test with a number."
+          ],
+          "reverse": {
+            "prompts": [
+              "Which of these statements is false?"
+            ],
+            "truths": [
+              "Binet's test serves to detect a delay in children.",
+              "Stern divides mental age by real age.",
+              "Terman multiplies Stern's quotient by a hundred.",
+              "For Binet, intelligence can develop."
+            ],
+            "falsehoods": [
+              "Binet's test serves to recruit soldiers for the army.",
+              "Stern adds mental age and real age.",
+              "Terman divides Stern's quotient by a hundred.",
+              "For Binet, intelligence is fixed at birth.",
+              "Binet coins the word IQ himself.",
+              "Terman creates his test before that of Binet and Simon.",
+              "Stern refuses to sum up the test with a number."
+            ]
+          },
+          "card": "Binet creates the test, Stern proposes the quotient, Terman multiplies it by a hundred.",
+          "explanation": "Binet and Simon want to detect a delay in children, and do not claim to measure a fixed quantity. Stern proposes dividing mental age by real age, then Terman multiplies this quotient by a hundred: this is the IQ of the first tests. The calculation has changed since."
         }
       }
     },

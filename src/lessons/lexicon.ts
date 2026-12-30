@@ -79,6 +79,13 @@ export const lexicon: LexiconEntry[] = [
     },
   },
   {
+    id: 'g-factor',
+    texts: {
+      fr: { term: 'facteur g', what: "La capacité générale que Charles Spearman déduit en 1904 : les résultats d'une même personne à des épreuves différentes varient ensemble. Les tests de QI cherchent à l'estimer.", prod: "Une machine lente sur la ferme de rendu l'est sur toutes ses tâches : un seul nombre résume sa vitesse." },
+      en: { term: 'g factor', what: "The general ability that Charles Spearman deduces in 1904: the results of one person on different tests vary together. IQ tests try to estimate it.", prod: "A slow machine on the render farm is slow on all its tasks: a single number sums up its speed." },
+    },
+  },
+  {
     id: 'iq',
     texts: {
       fr: { term: "QI", what: "Quotient intellectuel : le résultat d'un test, situé par rapport à la population. La moyenne est fixée à 100, et environ 95 % des gens se trouvent entre 70 et 130.", prod: "Comparer le temps de rendu d'un plan à la moyenne de la séquence, au lieu de le lire seul." },

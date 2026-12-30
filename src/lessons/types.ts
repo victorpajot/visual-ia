@@ -78,6 +78,8 @@ export interface LessonTexts {
 export interface HistoryEntry {
   /** L'année ou la date, telle qu'elle s'affiche. */
   date: string;
+  /** La date affichée, quand elle ne s'écrit pas de la même façon dans les deux langues (« IVe s. av. J.-C. », « 4th c. BC »). */
+  dateText?: Record<Locale, string>;
   source: { label: string; url: string };
   /** Un dessin sous le texte : une entrée de `figures`. */
   figure?: string;

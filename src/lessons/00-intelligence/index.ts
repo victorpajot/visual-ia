@@ -1,7 +1,8 @@
 /**
  * Leçon 0 : « qu'est-ce que l'intelligence ? », chez l'humain, l'animal et le groupe (refonte validée par Victor,
  * 2026-12-29 ; la partie sur les machines est devenue la leçon 1 le 2026-12-30). L'Histoire porte les débats et
- * leurs dessins ; l'Idée part d'une définition de travail et décrit ses quatre capacités ; les mesures admises
+ * leurs dessins : chez l'humain, elle va de plusieurs facultés (Aristote) à une seule échelle (1869 à 1916), puis
+ * au retour du pluriel (demande de Victor, 2026-12-30) ; l'Idée part d'une définition de travail et décrit ses quatre capacités ; les mesures admises
  * sont le premier cas pratique, la démo fait reconnaître les quatre capacités. Les sources et la carte des
  * positions sont dans positions.ts. Ni formule ni script Python.
  */
@@ -13,7 +14,6 @@ export const lesson: LessonModule = {
   order: 0,
   params: [],
 
-  historyFigure: 'word',
   ideaFigures: ['comprehend', 'improve', 'reason', 'adapt'],
   figures: {
     comprehend: ({ t }) => [{ kind: 'drawing', name: 'comprehend', alt: t("Parmi les causes possibles, une seule est reliée à la lampe qui reste éteinte : la cause", "Among the possible causes, a single one is linked to the lamp that stays off: the cause") }],
@@ -30,6 +30,10 @@ export const lesson: LessonModule = {
       },
     ],
     word: ({ t }) => [{ kind: 'drawing', name: 'word', alt: t("Des éléments alignés ; l'un d'eux est choisi parmi les autres", "A row of items; one of them is chosen among the others") }],
+    five: ({ t }) => [{ kind: 'drawing', name: 'five', alt: t("Cinq cases séparées, une par disposition selon Aristote : savoir-faire, science, sagesse pratique, saisie des principes, sagesse", "Five separate tiles, one per disposition according to Aristotle: craft, knowledge, practical wisdom, grasp of principles, wisdom") }],
+    onereason: ({ t }) => [{ kind: 'drawing', name: 'onereason', alt: t("Trois personnes, chacune avec le même disque : une seule raison, égale chez chacun", "Three people, each with the same disc: a single reason, equal in everyone") }],
+    grades: ({ t }) => [{ kind: 'drawing', name: 'grades', alt: t("Une courbe en cloche découpée en niveaux : la plupart des gens au milieu, peu de gens aux deux extrémités", "A bell curve cut into levels: most people in the middle, few people at both ends") }],
+    quotient: ({ t }) => [{ kind: 'drawing', name: 'quotient', alt: t("Un âge mental de 12 ans divisé par un âge réel de 10 ans, multiplié par 100 : un QI de 120", "A mental age of 12 divided by a real age of 10, multiplied by 100: an IQ of 120") }],
     gfactor: ({ t }) => [{ kind: 'drawing', name: 'gfactor', alt: t("Quatre matières scolaires reliées à un seul disque, g, la capacité générale", "Four school subjects linked to a single disc, g, the general ability") }],
     fluid: ({ t }) => [{ kind: 'drawing', name: 'fluid', alt: t("Une vague pour l'intelligence fluide, un cristal pour l'intelligence cristallisée", "A wave for fluid intelligence, a crystal for crystallized intelligence") }],
     multiple: ({ t }) => [{ kind: 'drawing', name: 'multiple', alt: t("Sept disques, un par intelligence selon Gardner", "Seven discs, one per intelligence according to Gardner") }],
@@ -81,27 +85,76 @@ export const lesson: LessonModule = {
 
   history: [
     {
+      date: 'IVe s. av. J.-C.',
+      dateText: { fr: 'IVe s. av. J.-C.', en: '4th c. BC' },
+      source: S.aristotle,
+      figure: 'five',
+      period: { fr: "Plusieurs facultés", en: "Several faculties" },
+      texts: {
+        fr: { title: "Cinq façons d'atteindre le vrai", text: "Dans l'« Éthique à Nicomaque », Aristote ne décrit pas une intelligence unique. Il distingue cinq dispositions qui mènent au vrai : le savoir-faire, la science, la sagesse pratique, la saisie des principes et la sagesse. Bien fabriquer, bien démontrer et bien décider sont pour lui des qualités différentes." },
+        en: { title: "Five ways of reaching truth", text: "In the “Nicomachean Ethics”, Aristotle does not describe a single intelligence. He distinguishes five dispositions that lead to truth: craft, knowledge, practical wisdom, the grasp of principles, and wisdom. Making well, demonstrating well and deciding well are, for him, different qualities." },
+      },
+    },
+    {
+      date: 'Ier s. av. J.-C.',
+      dateText: { fr: 'Ier s. av. J.-C.', en: '1st c. BC' },
+      source: S.cicero,
+      figure: 'word',
+      texts: {
+        fr: { title: "Le mot latin", text: "Le mot vient [du latin](https://www.etymonline.com/word/intelligence) « intellegere », comprendre. On y retrouve « inter » (entre) et « legere » (choisir) : comprendre, c'est d'abord discerner. Chez Cicéron, l'« intellegentia » est l'une des trois parties de la prudence, avec la mémoire et la prévoyance : celle qui voit les choses telles qu'elles sont. {{plus:Le mot ne désigne pas encore une capacité générale.|Au XIIIe siècle, Thomas d'Aquin [sépare encore](https://www.newadvent.org/summa/1079.htm#article8) comprendre, qui saisit une vérité d'un coup, et raisonner, qui passe d'une vérité à une autre. Il y voit pourtant une seule faculté.}}" },
+        en: { title: "The Latin word", text: "The word comes [from the Latin](https://www.etymonline.com/word/intelligence) “intellegere”, to understand. It contains “inter” (between) and “legere” (to choose): to understand is first to discern. In Cicero, “intellegentia” is one of the three parts of prudence, with memory and foresight: the one that sees things as they are. {{plus:The word does not yet name a general ability.|In the 13th century, Thomas Aquinas [still separates](https://www.newadvent.org/summa/1079.htm#article8) understanding, which grasps a truth at once, from reasoning, which moves from one truth to another. Yet he sees a single power in them.}}" },
+      },
+    },
+    {
+      date: '1637',
+      source: S.descartes,
+      figure: 'onereason',
+      texts: {
+        fr: { title: "Une seule raison, égale chez tous", text: "Dans le « Discours de la méthode », René Descartes nomme « bon sens » ou « raison » une seule puissance : celle « de bien juger et distinguer le vrai d'avec le faux ». Il la dit « naturellement égale en tous les hommes ». Il n'y a donc qu'une raison, mais personne n'est classé." },
+        en: { title: "A single reason, equal in everyone", text: "In the “Discourse on the Method”, René Descartes gives the name “good sense” or “reason” to a single power: that “of judging aright and of distinguishing truth from error”. He calls it “by nature equal in all men”. So there is only one reason, but nobody is ranked." },
+      },
+    },
+    {
+      date: '1869',
+      source: S.galton1869,
+      figure: 'grades',
+      period: { fr: "Une seule échelle", en: "A single scale" },
+      texts: {
+        fr: { title: "Classer les esprits comme les tailles", text: "Dans « Hereditary Genius », Francis Galton traite l'aptitude d'un homme comme sa taille : héritée des parents, selon lui, et répartie autour d'une moyenne, avec peu de gens aux deux extrémités. Il range ainsi les hommes par niveaux, et se dit le premier à traiter le sujet par les statistiques. {{plus:Il en tire un projet pour la société.|En 1883, il [invente le mot « eugénisme »](https://en.wikipedia.org/wiki/Francis_Galton) : améliorer une population en agissant sur les naissances.}}" },
+        en: { title: "Ranking minds like heights", text: "In “Hereditary Genius”, Francis Galton treats a man's ability like his height: inherited from the parents, in his view, and spread around an average, with few people at both ends. He thus ranks men by levels, and calls himself the first to treat the subject with statistics. {{plus:He draws a project for society from it.|In 1883, he [coins the word “eugenics”](https://en.wikipedia.org/wiki/Francis_Galton): improving a population by acting on births.}}" },
+      },
+    },
+    {
       date: '1904',
       source: S.spearman,
       figure: 'gfactor',
-      period: { fr: "Chez l'humain", en: "In humans" },
       texts: {
-        fr: { title: "Une capacité commune : le facteur g", text: "Le psychologue Charles Spearman compare les résultats d'écoliers dans plusieurs matières. Ils varient ensemble : il en déduit une capacité générale, que les tests de QI cherchent à estimer." },
-        en: { title: "A shared ability: the g factor", text: "The psychologist Charles Spearman compares the results of school pupils in several subjects. They vary together: he deduces a general ability, which IQ tests try to estimate." },
+        fr: { title: "Une capacité commune : le facteur g", text: "Le psychologue Charles Spearman compare les résultats d'écoliers dans plusieurs matières. Ils varient ensemble : il en déduit une capacité générale unique, le {{terme:facteur g}}. {{plus:Cette capacité unique est contestée très tôt.|En 1938, [Louis Thurstone](https://en.wikipedia.org/wiki/Two-factor_theory_of_intelligence) fait passer 56 épreuves et y voit sept aptitudes distinctes. Mais ceux qui réussissent dans l'une réussissent souvent dans les autres : g résiste.}}" },
+        en: { title: "A shared ability: the g factor", text: "The psychologist Charles Spearman compares the results of school pupils in several subjects. They vary together: he deduces a single general ability, the {{terme:g factor}}. {{plus:This single ability is disputed very early.|In 1938, [Louis Thurstone](https://en.wikipedia.org/wiki/Two-factor_theory_of_intelligence) gives 56 tests and sees seven distinct abilities in them. But those who do well in one often do well in the others: g holds.}}" },
       },
     },
     {
       date: '1905',
       source: S.binet,
       texts: {
-        fr: { title: "Les premiers tests d'intelligence", text: "Alfred Binet et Théodore Simon créent une série d'épreuves pour repérer un retard chez l'enfant. L'essentiel, pour Binet : bien juger, bien comprendre, bien raisonner." },
-        en: { title: "The first intelligence tests", text: "Alfred Binet and Théodore Simon create a series of tests to detect a delay in children. What matters, for Binet: to judge well, to comprehend well, to reason well." },
+        fr: { title: "Les premiers tests d'intelligence", text: "Alfred Binet et Théodore Simon créent une série d'épreuves pour repérer un retard chez l'enfant. L'essentiel, pour Binet : bien juger, bien comprendre, bien raisonner. Ils ne prétendent pas mesurer une quantité fixe : pour eux, l'intelligence est [diverse et peut se développer](https://en.wikipedia.org/wiki/Alfred_Binet)." },
+        en: { title: "The first intelligence tests", text: "Alfred Binet and Théodore Simon create a series of tests to detect a delay in children. What matters, for Binet: to judge well, to comprehend well, to reason well. They do not claim to measure a fixed quantity: for them, intelligence is [diverse and can develop](https://en.wikipedia.org/wiki/Alfred_Binet)." },
+      },
+    },
+    {
+      date: '1912',
+      source: S.stern,
+      figure: 'quotient',
+      texts: {
+        fr: { title: "Un seul nombre : le QI", text: "William Stern propose de résumer le test de Binet par un quotient : l'âge mental divisé par l'âge réel. En 1916, à Stanford, Lewis Terman adapte le test aux États-Unis et multiplie ce quotient par 100 : c'est le {{terme:QI}}. Un enfant de 10 ans qui réussit les épreuves des enfants de 12 ans obtient 120. Le calcul a changé depuis, le nombre unique est resté." },
+        en: { title: "A single number: IQ", text: "William Stern proposes to sum up Binet's test with a quotient: mental age divided by real age. In 1916, at Stanford, Lewis Terman adapts the test for the United States and multiplies this quotient by 100: this is {{terme:IQ}}. A 10-year-old child who passes the tests of 12-year-olds gets 120. The calculation has changed since; the single number has stayed." },
       },
     },
     {
       date: '1943',
       source: S.cattell,
       figure: 'fluid',
+      period: { fr: "Le retour du pluriel", en: "Back to several" },
       texts: {
         fr: { title: "Fluide ou cristallisée", text: "Raymond Cattell sépare deux intelligences. L'{{terme:intelligence fluide}} saisit des relations nouvelles, l'{{terme:intelligence cristallisée}} s'appuie sur des habitudes acquises dans un domaine." },
         en: { title: "Fluid or crystallized", text: "Raymond Cattell separates two kinds of intelligence. {{terme:Fluid intelligence}} perceives new relations, {{terme:crystallized intelligence}} relies on habits acquired in a field." },
@@ -180,7 +233,7 @@ export const lesson: LessonModule = {
     },
   ],
 
-  lexicon: ['intelligence', 'crystallized-intelligence', 'fluid-intelligence', 'collective-intelligence', 'adaptation', 'iq'],
+  lexicon: ['intelligence', 'crystallized-intelligence', 'fluid-intelligence', 'collective-intelligence', 'adaptation', 'g-factor', 'iq'],
 
   texts: {
     fr: {
@@ -198,8 +251,8 @@ export const lesson: LessonModule = {
       ],
       demo: { title: "À toi : quelle capacité ?", text: "Huit situations de tous les jours. Chacune met surtout en avant une des quatre capacités : touche celle que tu reconnais." },
       history: {
-        problem: "On dit d'une personne, d'un animal, d'une équipe ou d'une machine qu'ils sont intelligents. Mais {{plus:les spécialistes ne s'accordent pas sur ce que désigne le mot « intelligence ».|En 1986, on a demandé une définition à deux douzaines de spécialistes. Ils en ont donné [deux douzaines, un peu différentes](https://webspace.ship.edu/cgboer/iku.html).}}\n\nLe mot vient [du latin](https://www.etymonline.com/word/intelligence) « intelligere », comprendre. On y retrouve « inter » (entre) et « legere » (choisir) : l'intelligence, c'est d'abord savoir discerner.",
-        open: "Peut-on mesurer l'intelligence sans prendre l'humain pour repère ? Celle d'un groupe se résume-t-elle à celle de ses membres ? Ces questions restent ouvertes.\n\n**Il en reste une, plus récente : une machine peut-elle être intelligente ? C'est le sujet de la leçon suivante.**",
+        problem: "On dit d'une personne, d'un animal, d'une équipe ou d'une machine qu'ils sont intelligents. Mais {{plus:les spécialistes ne s'accordent pas sur ce que désigne le mot « intelligence ».|En 1986, on a demandé une définition à deux douzaines de spécialistes. Ils en ont donné [deux douzaines, un peu différentes](https://webspace.ship.edu/cgboer/iku.html).}}\n\nL'idée d'une intelligence unique, que l'on classe sur une seule échelle, paraît aller de soi. Elle est pourtant récente : elle s'installe entre 1869 et 1916.",
+        open: "Une seule échelle suffit-elle à décrire l'intelligence ? Le facteur g résiste aux mesures, mais des chercheurs refusent d'y réduire toute l'intelligence. On peut y lire un retour à l'idée d'Aristote : plusieurs qualités, que l'on ne range pas sur une même échelle.\n\nPeut-on mesurer l'intelligence sans prendre l'humain pour repère ? Celle d'un groupe se résume-t-elle à celle de ses membres ? Ces questions restent ouvertes.\n\n**Il en reste une, plus récente : une machine peut-elle être intelligente ? C'est le sujet de la leçon suivante.**",
       },
       params: {},
     },
@@ -218,8 +271,8 @@ export const lesson: LessonModule = {
       ],
       demo: { title: "Your turn: which ability?", text: "Eight everyday situations. Each one mainly brings out one of the four abilities: tap the one you recognise." },
       history: {
-        problem: "We say that a person, an animal, a team or a machine is intelligent. But {{plus:experts do not agree on what the word “intelligence” means.|In 1986, two dozen experts were asked for a definition. They gave [two dozen, somewhat different ones](https://webspace.ship.edu/cgboer/iku.html).}}\n\nThe word comes [from the Latin](https://www.etymonline.com/word/intelligence) “intelligere”, to understand. It contains “inter” (between) and “legere” (to choose): intelligence is first about being able to discern.",
-        open: "Can intelligence be measured without taking humans as the reference? Does that of a group come down to that of its members? These questions remain open.\n\n**One more recent question is left: can a machine be intelligent? This is the subject of the next lesson.**",
+        problem: "We say that a person, an animal, a team or a machine is intelligent. But {{plus:experts do not agree on what the word “intelligence” means.|In 1986, two dozen experts were asked for a definition. They gave [two dozen, somewhat different ones](https://webspace.ship.edu/cgboer/iku.html).}}\n\nThe idea of a single intelligence, ranked on a single scale, seems obvious. Yet it is recent: it settles in between 1869 and 1916.",
+        open: "Is a single scale enough to describe intelligence? The g factor holds up in measurements, but some researchers refuse to reduce all of intelligence to it. One can read this as a return to Aristotle's idea: several qualities, which are not ranked on one scale.\n\nCan intelligence be measured without taking humans as the reference? Does that of a group come down to that of its members? These questions remain open.\n\n**One more recent question is left: can a machine be intelligent? This is the subject of the next lesson.**",
       },
       params: {},
     },
