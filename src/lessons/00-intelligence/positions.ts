@@ -9,6 +9,11 @@ export interface Source { label: string; url: string }
 
 export const SOURCES = {
   etymology: { label: 'Online Etymology Dictionary', url: 'https://www.etymonline.com/word/intelligence' },
+  aristotle: { label: 'Wikipedia, Nicomachean Ethics', url: 'https://en.wikipedia.org/wiki/Nicomachean_Ethics' },
+  cicero: { label: 'Cicero, De inventione, II, 160', url: 'https://www.studenti.it/de-inventione-cicerone-versione-di-latino-libro-02-151-160.html' },
+  descartes: { label: 'Descartes, 1637', url: 'https://people.duke.edu/~garci/cibertextos/frances/DESCARTES-RENE/TRANSLATE/DISCOURS-METHODE-FR-EN.HTM' },
+  galton1869: { label: 'Wozniak, 1999, on Galton, 1869', url: 'https://psychclassics.yorku.ca/Galton/wozniak.htm' },
+  stern: { label: 'Wikipedia, Stanford–Binet Intelligence Scales', url: 'https://en.wikipedia.org/wiki/Stanford%E2%80%93Binet_Intelligence_Scales' },
   spearman: { label: 'Spearman, 1904', url: 'https://psychclassics.yorku.ca/Spearman/chap5.htm' },
   binet: { label: 'Binet, 1905', url: 'https://psychclassics.yorku.ca/Binet/binet1.htm' },
   cattell: { label: 'Brown, 2016', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5156710/' },

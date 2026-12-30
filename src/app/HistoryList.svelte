@@ -23,7 +23,8 @@
       {const fig = $derived(figureOf(lesson, e.figure))}
       {#if e.period}<li class="period" id={periodId(e.date)}>{typo(e.period[locale])}</li>{/if}
       <li>
-        <span class="date">{e.date}</span>
+        {const date = $derived(e.dateText?.[locale] ?? e.date)}
+        <span class={['date', date.length > 5 && 'long']}>{typo(date)}</span>
         <div>
           <strong>{typo(e.texts[locale].title)}</strong>
           <Prose text={e.texts[locale].text} />
@@ -45,6 +46,7 @@
   .periods button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text); font: 600 0.88rem/1.3 var(--font); cursor: pointer; }
   .period { scroll-margin-top: 84px; display: block; padding: 6px 0 14px; color: var(--sourd); font: 700 0.95rem/1.4 var(--font-display); }
   .date { color: var(--or); font: 700 1.05rem/1.4 var(--font-display); text-align: right; }
+  .date.long { font-size: 0.82rem; line-height: 1.35; padding-top: 3px; }
   strong { display: block; margin-bottom: 4px; font: 700 1.02rem/1.4 var(--font-display); }
   li :global(p) { margin: 0; color: var(--sourd); }
   .fig { margin: 12px 0 10px; max-width: 480px; }
