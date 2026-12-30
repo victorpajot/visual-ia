@@ -1,4 +1,4 @@
-/** Le programme à exemples de la leçon 0, et les comptes que la leçon affiche. */
+/** Le programme à exemples de la leçon 2, et les comptes que la leçon affiche. */
 import { expect, test } from 'vitest';
 import { differences, nearest } from '../src/engine/examples';
 import { CROSS, FRAME, shift } from '../src/engine/images';
@@ -27,7 +27,7 @@ test('il hésite sans exemple ou à égalité, et un exemple de plus suffit', ()
   expect(nearest([...EXAMPLES, { name: 'cross', image }], image)).toBe('cross');
 });
 
-test('les règles de la leçon 1 ratent la tâche nouvelle', () => {
+test('les règles de la leçon 2 ratent la tâche nouvelle', () => {
   expect(recognize(shift(CROSS, 1, 0), 4)).toBe('ball');
   expect(recognize(shift(FRAME, 1, 0), 4)).toBe('no answer');
 });

@@ -1,4 +1,4 @@
-"""Quiz de la leçon 1, « Des règles écrites à la main ».
+"""Quiz de la leçon 2, « Des règles écrites à la main ».
 
 Niveau 1 : reconnaître ce que sont l'IA symbolique, une règle, un fait.
 Niveau 2 : prédire ce que lisent et concluent les règles.

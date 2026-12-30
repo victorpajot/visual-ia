@@ -1,6 +1,6 @@
 <script lang="ts">
-  /** Leçon 0 : la grille « Qui est intelligent ? ». Quatre candidats, cinq façons de juger ; le lecteur touche une case ou un nom. */
-  import { lesson } from '../../lessons/00-intelligence';
+  /** Leçon 1 : la grille « Qui est intelligent ? ». Quatre candidats, cinq façons de juger ; le lecteur touche une case ou un nom. */
+  import { lesson } from '../../lessons/01-machines';
   import type { Locale, ParamValues } from '../../lessons/types';
   import Declared from '../figures/Declared.svelte';
 

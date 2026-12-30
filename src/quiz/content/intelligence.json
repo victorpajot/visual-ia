@@ -6,91 +6,91 @@
       "id": "intelligence-definition",
       "level": 1,
       "source": "history",
-      "figure": "map",
+      "figure": "word",
       "texts": {
         "fr": {
-          "context": "On compare les définitions de l'intelligence données par les chercheurs.",
+          "context": "En 1986, on demande à deux douzaines de spécialistes de définir l'intelligence.",
           "prompts": [
             "Laquelle de ces affirmations est vraie ?",
             "Une seule de ces affirmations est juste. Laquelle ?"
           ],
           "answers": [
-            "Aucune d'elles n'est admise par tous.",
-            "Certaines regardent la tâche réussie.",
-            "D'autres regardent la façon d'apprendre du nouveau.",
-            "Le mot latin d'origine veut dire comprendre, discerner."
+            "Ils donnent des définitions un peu différentes.",
+            "Le mot latin d'origine veut dire comprendre.",
+            "On retrouve dans ce mot l'idée de choisir entre plusieurs.",
+            "Les spécialistes ne s'accordent pas sur le sens du mot."
           ],
           "decoys": [
-            "Les chercheurs se sont accordés sur l'une d'elles.",
-            "Elles mesurent toutes la mémoire, et rien d'autre.",
-            "Elles reprennent toutes le jeu écrit inventé par Turing.",
-            "Le mot latin d'origine veut dire calculer vite et bien.",
-            "Elles datent des ordinateurs.",
-            "Elles écartent les animaux et les groupes humains."
+            "Ils se mettent d'accord sur une définition.",
+            "Le mot latin d'origine veut dire calculer vite.",
+            "On retrouve dans ce mot l'idée de retenir par cœur.",
+            "Leur définition commune sert depuis de référence aux tests de QI.",
+            "Ils concluent que ce mot ne désigne rien de précis.",
+            "Ils reprennent chacun la définition donnée autrefois par Binet."
           ],
           "reverse": {
             "prompts": [
               "Laquelle de ces affirmations est fausse ?"
             ],
             "truths": [
-              "Aucune d'elles n'est admise par tous.",
-              "Certaines regardent la tâche réussie.",
-              "D'autres regardent la façon d'apprendre du nouveau.",
-              "Le mot latin d'origine veut dire comprendre, discerner."
+              "Ils donnent des définitions un peu différentes.",
+              "Le mot latin d'origine veut dire comprendre.",
+              "On retrouve dans ce mot l'idée de choisir entre plusieurs.",
+              "Les spécialistes ne s'accordent pas sur le sens du mot."
             ],
             "falsehoods": [
-              "Les chercheurs se sont accordés sur l'une d'elles.",
-              "Elles mesurent toutes la mémoire, et rien d'autre.",
-              "Elles reprennent toutes le jeu écrit inventé par Turing.",
-              "Le mot latin d'origine veut dire calculer vite et bien.",
-              "Elles datent des ordinateurs.",
-              "Elles écartent les animaux et les groupes humains."
+              "Ils se mettent d'accord sur une définition.",
+              "Le mot latin d'origine veut dire calculer vite.",
+              "On retrouve dans ce mot l'idée de retenir par cœur.",
+              "Leur définition commune sert depuis de référence aux tests de QI.",
+              "Ils concluent que ce mot ne désigne rien de précis.",
+              "Ils reprennent chacun la définition donnée autrefois par Binet."
             ]
           },
-          "card": "Aucune définition n'est admise par tous : elles regardent soit la réussite, soit l'apprentissage, soit la compréhension.",
-          "explanation": "Il existe des dizaines de définitions de l'intelligence, et aucune n'est admise par tous. Les unes regardent ce qui est réussi, d'autres la façon d'apprendre du nouveau, d'autres la compréhension. Devant « ce programme est intelligent », la bonne question est donc : selon quelle définition ?"
+          "card": "Aucune définition de l'intelligence n'est admise par tous ; le mot vient du latin « intelligere », comprendre.",
+          "explanation": "En 1986, deux douzaines de spécialistes donnent deux douzaines de définitions, un peu différentes : aucune n'est admise par tous. Le mot vient du latin « intelligere », comprendre, où l'on retrouve « inter » (entre) et « legere » (choisir) : l'intelligence, c'est d'abord savoir discerner."
         },
         "en": {
-          "context": "We compare the definitions of intelligence given by researchers.",
+          "context": "In 1986, two dozen experts are asked to define intelligence.",
           "prompts": [
             "Which of these statements is true?",
             "Only one of these statements is right. Which one?"
           ],
           "answers": [
-            "None is accepted by everyone.",
-            "Some of them look at the task that is done.",
-            "Others look at how something new is learned.",
-            "The Latin word it comes from means to understand, to discern."
+            "They give somewhat different definitions.",
+            "The original Latin word means to understand.",
+            "The word carries the idea of choosing between several things.",
+            "Experts do not agree on what the word means."
           ],
           "decoys": [
-            "Researchers have agreed on one of these definitions.",
-            "They all measure how good the memory is.",
-            "They all repeat the test invented by Turing.",
-            "The Latin word it comes from means to compute fast.",
-            "They date from the arrival of computers.",
-            "They leave out animals and human groups."
+            "They agree on a single definition.",
+            "The original Latin word means to calculate fast.",
+            "The word carries the idea of memorising things by heart.",
+            "Their shared definition has since been the reference for IQ tests.",
+            "They conclude that the word refers to nothing precise.",
+            "Each of them repeats the definition given long before by Binet."
           ],
           "reverse": {
             "prompts": [
               "Which of these statements is false?"
             ],
             "truths": [
-              "None is accepted by everyone.",
-              "Some of them look at the task that is done.",
-              "Others look at how something new is learned.",
-              "The Latin word it comes from means to understand, to discern."
+              "They give somewhat different definitions.",
+              "The original Latin word means to understand.",
+              "The word carries the idea of choosing between several things.",
+              "Experts do not agree on what the word means."
             ],
             "falsehoods": [
-              "Researchers have agreed on one of these definitions.",
-              "They all measure how good the memory is.",
-              "They all repeat the test invented by Turing.",
-              "The Latin word it comes from means to compute fast.",
-              "They date from the arrival of computers.",
-              "They leave out animals and human groups."
+              "They agree on a single definition.",
+              "The original Latin word means to calculate fast.",
+              "The word carries the idea of memorising things by heart.",
+              "Their shared definition has since been the reference for IQ tests.",
+              "They conclude that the word refers to nothing precise.",
+              "Each of them repeats the definition given long before by Binet."
             ]
           },
-          "card": "No definition is accepted by everyone: they look at success, at learning, or at understanding.",
-          "explanation": "There are dozens of definitions of intelligence, and none is accepted by everyone. Some look at what is achieved, others at how something new is learned, others at understanding. Facing “this program is intelligent”, the right question is therefore: according to which definition?"
+          "card": "No definition of intelligence is accepted by everyone; the word comes from the Latin “intelligere”, to understand.",
+          "explanation": "In 1986, two dozen experts give two dozen somewhat different definitions: none is accepted by everyone. The word comes from the Latin “intelligere”, to understand, which contains “inter” (between) and “legere” (to choose): intelligence is first about being able to discern."
         }
       }
     },
@@ -555,370 +555,94 @@
       }
     },
     {
-      "id": "intelligence-reussir",
-      "level": 2,
-      "source": "history",
-      "figure": "learn",
-      "texts": {
-        "fr": {
-          "context": "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Il répond à la définition de Minsky.",
-            "Il ne répond pas à celle de Chollet.",
-            "Legg et Hutter lui reprocheraient son domaine étroit.",
-            "Sa victoire montre une compétence."
-          ],
-          "decoys": [
-            "Il répond à la définition de Chollet.",
-            "Il ne répond pas à celle de Minsky.",
-            "Legg et Hutter le jugeraient à l'aise partout.",
-            "Sa victoire montre une adaptation.",
-            "Les quatre auteurs l'accepteraient sans réserve.",
-            "Sa victoire prouve qu'il apprendrait vite un métier."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Il répond à la définition de Minsky.",
-              "Il ne répond pas à celle de Chollet.",
-              "Legg et Hutter lui reprocheraient son domaine étroit.",
-              "Sa victoire montre une compétence."
-            ],
-            "falsehoods": [
-              "Il répond à la définition de Chollet.",
-              "Il ne répond pas à celle de Minsky.",
-              "Legg et Hutter le jugeraient à l'aise partout.",
-              "Sa victoire montre une adaptation.",
-              "Les quatre auteurs l'accepteraient sans réserve.",
-              "Sa victoire prouve qu'il apprendrait vite un métier."
-            ]
-          },
-          "card": "Réussir une tâche difficile ne dit pas si l'on saurait en apprendre une autre.",
-          "explanation": "Battre un champion demande de l'intelligence à un humain : au sens de Minsky, la tâche est réussie. Legg et Hutter demandent des buts atteints dans beaucoup de situations, et Chollet regarde l'apprentissage du nouveau : pour eux, un programme limité aux échecs ne convient pas."
-        },
-        "en": {
-          "context": "Deep Blue beats the world chess champion. It can do nothing outside this game.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "It fits the definition of Minsky.",
-            "It does not fit that of Chollet.",
-            "Legg and Hutter would point out its narrow field.",
-            "Its victory shows a skill."
-          ],
-          "decoys": [
-            "It fits the definition of Chollet.",
-            "It does not fit that of Minsky.",
-            "Legg and Hutter would find it at ease in any field.",
-            "Its victory shows adaptation.",
-            "The four authors would accept it without reserve.",
-            "Its victory proves it would learn a job fast."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "It fits the definition of Minsky.",
-              "It does not fit that of Chollet.",
-              "Legg and Hutter would point out its narrow field.",
-              "Its victory shows a skill."
-            ],
-            "falsehoods": [
-              "It fits the definition of Chollet.",
-              "It does not fit that of Minsky.",
-              "Legg and Hutter would find it at ease in any field.",
-              "Its victory shows adaptation.",
-              "The four authors would accept it without reserve.",
-              "Its victory proves it would learn a job fast."
-            ]
-          },
-          "card": "Succeeding at a hard task does not say whether one could learn another.",
-          "explanation": "Beating a champion requires intelligence from a human: in the sense of Minsky, the task is done. Legg and Hutter ask for goals reached in many situations, and Chollet looks at learning something new: for them, a program limited to chess does not fit."
-        }
-      }
-    },
-    {
-      "id": "intelligence-histoire",
+      "id": "intelligence-equipe",
       "level": 3,
       "source": "history",
-      "figure": "room",
+      "figure": "team",
       "texts": {
         "fr": {
-          "context": "En 1950, Alan Turing propose un jeu : par écrit, un interrogateur doit distinguer une machine d'un humain.",
+          "context": "Deux équipes ont des membres de même QI. Dans la première, une personne parle presque tout le temps ; dans la seconde, la parole circule.",
           "prompts": [
             "Laquelle de ces affirmations est vraie ?",
             "Une seule de ces affirmations est juste. Laquelle ?"
           ],
           "answers": [
-            "Le jeu juge la machine sur ses réponses.",
-            "Le jeu ne regarde pas comment la machine est faite.",
-            "Le jeu remplace une question jugée trop vague.",
-            "Le jeu prend l'humain comme point de comparaison."
+            "L'étude de Woolley donne l'avantage à la seconde équipe.",
+            "Le QI des membres départage mal ces deux équipes.",
+            "La façon de travailler ensemble compte dans le résultat.",
+            "Percevoir ce que ressentent les autres aide l'équipe."
           ],
           "decoys": [
-            "Le jeu juge la machine sur son apparence physique et sa voix.",
-            "Le jeu compte les exemples montrés à la machine.",
-            "Le jeu donne une définition exacte du mot penser.",
-            "Le jeu consiste en une partie d'échecs.",
-            "Le jeu demande de lire le code qui fait tourner la machine.",
-            "Le jeu se joue entre deux machines."
+            "L'étude de Woolley donne l'avantage à la première équipe.",
+            "Le QI des membres suffit à prévoir laquelle réussira.",
+            "La façon de travailler ensemble ne change rien au résultat.",
+            "Une équipe vaut exactement ce que vaut son meilleur membre.",
+            "Un orateur unique rend le groupe plus intelligent.",
+            "Ce résultat est admis sans discussion par les chercheurs."
           ],
           "reverse": {
             "prompts": [
               "Laquelle de ces affirmations est fausse ?"
             ],
             "truths": [
-              "Le jeu juge la machine sur ses réponses.",
-              "Le jeu ne regarde pas comment la machine est faite.",
-              "Le jeu remplace une question jugée trop vague.",
-              "Le jeu prend l'humain comme point de comparaison."
+              "L'étude de Woolley donne l'avantage à la seconde équipe.",
+              "Le QI des membres départage mal ces deux équipes.",
+              "La façon de travailler ensemble compte dans le résultat.",
+              "Percevoir ce que ressentent les autres aide l'équipe."
             ],
             "falsehoods": [
-              "Le jeu juge la machine sur son apparence physique et sa voix.",
-              "Le jeu compte les exemples montrés à la machine.",
-              "Le jeu donne une définition exacte du mot penser.",
-              "Le jeu consiste en une partie d'échecs.",
-              "Le jeu demande de lire le code qui fait tourner la machine.",
-              "Le jeu se joue entre deux machines."
+              "L'étude de Woolley donne l'avantage à la première équipe.",
+              "Le QI des membres suffit à prévoir laquelle réussira.",
+              "La façon de travailler ensemble ne change rien au résultat.",
+              "Une équipe vaut exactement ce que vaut son meilleur membre.",
+              "Un orateur unique rend le groupe plus intelligent.",
+              "Ce résultat est admis sans discussion par les chercheurs."
             ]
           },
-          "card": "Turing remplace « une machine peut-elle penser ? » par une épreuve que l'on peut observer.",
-          "explanation": "Turing juge la question « une machine peut-elle penser ? » trop vague, et la remplace par une épreuve. L'interrogateur ne voit que des réponses écrites : il ne sait pas comment la machine les produit, ni comment elle a appris. Le résultat compte, avec l'humain pour repère."
+          "card": "Une équipe a sa propre intelligence : la parole partagée et l'attention aux autres comptent plus que le QI des membres.",
+          "explanation": "Woolley et ses collègues font passer plusieurs épreuves à des groupes de deux à cinq personnes. Le QI des membres explique peu la réussite du groupe. Les meilleurs groupes partagent bien la parole, et leurs membres perçoivent ce que ressentent les autres. Ce résultat a été retrouvé en 2021, et d'autres chercheurs le contestent."
         },
         "en": {
-          "context": "In 1950, Alan Turing proposes a game: in writing, an interrogator has to tell a machine from a human.",
+          "context": "Two teams have members with the same IQ. In the first, one person talks most of the time; in the second, everyone gets to speak.",
           "prompts": [
             "Which of these statements is true?",
             "Only one of these statements is right. Which one?"
           ],
           "answers": [
-            "The game judges the machine by its answers.",
-            "The game does not look at how the machine is made.",
-            "The game replaces a question seen as too vague.",
-            "The game takes the human as a point of comparison."
+            "Woolley's study gives the advantage to the second team.",
+            "The IQ of the members tells these two teams apart poorly.",
+            "The way of working together matters for the result.",
+            "Perceiving what the others feel helps the team."
           ],
           "decoys": [
-            "The game judges the machine by its appearance.",
-            "The game counts the examples shown to the machine.",
-            "The game gives an exact definition of thinking.",
-            "The game asks the machine to play chess.",
-            "The game compares two machines without any human.",
-            "The game requires reading the code of the machine."
+            "Woolley's study gives the advantage to the first team.",
+            "The IQ of the members is enough to predict which will succeed.",
+            "The way of working together changes nothing in the result.",
+            "A team is worth exactly what its best member is worth.",
+            "A single speaker makes the group more intelligent.",
+            "This result is accepted without debate by researchers."
           ],
           "reverse": {
             "prompts": [
               "Which of these statements is false?"
             ],
             "truths": [
-              "The game judges the machine by its answers.",
-              "The game does not look at how the machine is made.",
-              "The game replaces a question seen as too vague.",
-              "The game takes the human as a point of comparison."
+              "Woolley's study gives the advantage to the second team.",
+              "The IQ of the members tells these two teams apart poorly.",
+              "The way of working together matters for the result.",
+              "Perceiving what the others feel helps the team."
             ],
             "falsehoods": [
-              "The game judges the machine by its appearance.",
-              "The game counts the examples shown to the machine.",
-              "The game gives an exact definition of thinking.",
-              "The game asks the machine to play chess.",
-              "The game compares two machines without any human.",
-              "The game requires reading the code of the machine."
+              "Woolley's study gives the advantage to the first team.",
+              "The IQ of the members is enough to predict which will succeed.",
+              "The way of working together changes nothing in the result.",
+              "A team is worth exactly what its best member is worth.",
+              "A single speaker makes the group more intelligent.",
+              "This result is accepted without debate by researchers."
             ]
           },
-          "card": "Turing replaces “can machines think?” with a test that can be observed.",
-          "explanation": "Turing finds the question “can machines think?” too vague, and replaces it with a test. The interrogator only sees written answers, without knowing how the machine produces them or how it learned. The result counts, with the human as the reference."
-        }
-      }
-    },
-    {
-      "id": "intelligence-searle",
-      "level": 2,
-      "source": "history",
-      "figure": "room",
-      "texts": {
-        "fr": {
-          "context": "Dans la chambre chinoise, une personne répond en chinois grâce à un livre de règles.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Vues du dehors, ses réponses sont justes.",
-            "Elle ne comprend pas ce qu'elle écrit.",
-            "Searle y voit une objection au test de Turing.",
-            "Certains répondent que la pièce entière comprend."
-          ],
-          "decoys": [
-            "Vues du dehors, ses réponses sont absurdes.",
-            "Elle finit par apprendre le chinois en lisant les règles.",
-            "Searle y voit une preuve en faveur du test de Turing.",
-            "Tous les philosophes ont accepté l'argument de Searle.",
-            "Elle échoue parce que le livre a des erreurs.",
-            "Elle traduit d'abord chaque question."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Vues du dehors, ses réponses sont justes.",
-              "Elle ne comprend pas ce qu'elle écrit.",
-              "Searle y voit une objection au test de Turing.",
-              "Certains répondent que la pièce entière comprend."
-            ],
-            "falsehoods": [
-              "Vues du dehors, ses réponses sont absurdes.",
-              "Elle finit par apprendre le chinois en lisant les règles.",
-              "Searle y voit une preuve en faveur du test de Turing.",
-              "Tous les philosophes ont accepté l'argument de Searle.",
-              "Elle échoue parce que le livre a des erreurs.",
-              "Elle traduit d'abord chaque question."
-            ]
-          },
-          "card": "Searle : suivre des règles et bien répondre ne prouve pas que l'on comprend.",
-          "explanation": "Vue du dehors, la pièce semble comprendre le chinois ; dedans, une personne suit des règles sans saisir le sens. Searle en conclut qu'un programme peut réussir le test de Turing sans rien comprendre. D'autres lui répondent que la compréhension serait celle du système entier."
-        },
-        "en": {
-          "context": "In the Chinese room, a person answers in Chinese thanks to a rule book.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "Seen from outside, the answers are right.",
-            "The person does not understand what they write.",
-            "Searle uses it as an objection to the Turing test.",
-            "Some reply that the whole room understands."
-          ],
-          "decoys": [
-            "Seen from outside, the answers are absurd.",
-            "The person learns Chinese by reading the rules.",
-            "Searle uses it as a proof in favour of the Turing test.",
-            "All philosophers have accepted the argument of Searle.",
-            "The person fails because the book has errors.",
-            "The person translates each question first."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "Seen from outside, the answers are right.",
-              "The person does not understand what they write.",
-              "Searle uses it as an objection to the Turing test.",
-              "Some reply that the whole room understands."
-            ],
-            "falsehoods": [
-              "Seen from outside, the answers are absurd.",
-              "The person learns Chinese by reading the rules.",
-              "Searle uses it as a proof in favour of the Turing test.",
-              "All philosophers have accepted the argument of Searle.",
-              "The person fails because the book has errors.",
-              "The person translates each question first."
-            ]
-          },
-          "card": "Searle: following rules and answering well does not prove understanding.",
-          "explanation": "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything. Others reply that the understanding would be that of the whole system."
-        }
-      }
-    },
-    {
-      "id": "intelligence-agi",
-      "level": 1,
-      "source": "history",
-      "figure": "agi",
-      "texts": {
-        "fr": {
-          "context": "Une entreprise annonce qu'elle est proche de l'AGI.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Il faut demander sa définition du mot.",
-            "Plusieurs définitions de l'AGI existent.",
-            "Réussir un test ne suffit pas à le prouver.",
-            "Le mot parle d'un très large éventail de tâches différentes."
-          ],
-          "decoys": [
-            "Le mot a le même sens pour tous les chercheurs.",
-            "Une seule définition de l'AGI existe à ce jour.",
-            "Réussir un test suffit à le prouver.",
-            "Le mot parle d'une seule tâche, très difficile.",
-            "Le mot désigne un robot dont la forme imite celle d'un humain.",
-            "Le mot veut dire que la machine est devenue consciente d'elle-même."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Il faut demander sa définition du mot.",
-              "Plusieurs définitions de l'AGI existent.",
-              "Réussir un test ne suffit pas à le prouver.",
-              "Le mot parle d'un très large éventail de tâches différentes."
-            ],
-            "falsehoods": [
-              "Le mot a le même sens pour tous les chercheurs.",
-              "Une seule définition de l'AGI existe à ce jour.",
-              "Réussir un test suffit à le prouver.",
-              "Le mot parle d'une seule tâche, très difficile.",
-              "Le mot désigne un robot dont la forme imite celle d'un humain.",
-              "Le mot veut dire que la machine est devenue consciente d'elle-même."
-            ]
-          },
-          "card": "L'AGI n'a pas de définition commune : demande toujours laquelle est employée.",
-          "explanation": "Meredith Morris et ses collègues comparent neuf définitions de l'AGI : le même mot recouvre des exigences différentes. Un test réussi ne tranche pas non plus : quand un modèle dépasse 60 % à ARC-AGI-3, les auteurs du test précisent que ce n'est pas une AGI."
-        },
-        "en": {
-          "context": "A company announces that it is close to AGI.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "We should ask how it defines the word.",
-            "Several definitions of AGI exist.",
-            "Passing one test is not enough to prove it.",
-            "The word is about a wide range of tasks."
-          ],
-          "decoys": [
-            "The word has the same meaning for everyone.",
-            "A single definition of AGI exists.",
-            "Passing one test is enough to prove it.",
-            "The word is about one very hard task.",
-            "The word refers to a robot that looks like a human.",
-            "The word means the machine is conscious."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "We should ask how it defines the word.",
-              "Several definitions of AGI exist.",
-              "Passing one test is not enough to prove it.",
-              "The word is about a wide range of tasks."
-            ],
-            "falsehoods": [
-              "The word has the same meaning for everyone.",
-              "A single definition of AGI exists.",
-              "Passing one test is enough to prove it.",
-              "The word is about one very hard task.",
-              "The word refers to a robot that looks like a human.",
-              "The word means the machine is conscious."
-            ]
-          },
-          "card": "AGI has no shared definition: always ask which one is used.",
-          "explanation": "Meredith Morris and her colleagues compare nine definitions of AGI: the same word covers different requirements. Passing a test does not settle it either: when a model goes above 60% on ARC-AGI-3, the authors of the test state that it is not an AGI."
+          "card": "A team has its own intelligence: shared speaking time and attention to others matter more than the IQ of its members.",
+          "explanation": "Woolley and her colleagues give several tests to groups of two to five people. The IQ of the members explains little of the success of the group. The best groups share speaking time well, and their members perceive what the others feel. This result was found again in 2021, and other researchers dispute it."
         }
       }
     },
@@ -1199,186 +923,94 @@
       }
     },
     {
-      "id": "intelligence-comparer",
-      "level": 3,
-      "source": "history",
-      "figure": "learn",
-      "texts": {
-        "fr": {
-          "context": "Deux programmes partent sans rien savoir et apprennent la même tâche nouvelle. Au même score, le premier a eu besoin de 10 exemples, le second de 10 000.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Au sens de Chollet, le premier s'adapte mieux.",
-            "Au sens de Minsky, ils se valent sur cette tâche.",
-            "Le score seul ne les départage pas.",
-            "Leur écart se voit dans le nombre d'exemples qu'il a fallu."
-          ],
-          "decoys": [
-            "Au sens de Chollet, le second s'adapte mieux.",
-            "Au sens de Chollet, ils se valent sur cette tâche.",
-            "Le score seul montre que le premier est meilleur que le second.",
-            "Avoir vu plus d'exemples prouve que l'on est plus intelligent.",
-            "Au sens de Minsky, le second a échoué.",
-            "Leur écart vient de la difficulté de la tâche."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Au sens de Chollet, le premier s'adapte mieux.",
-              "Au sens de Minsky, ils se valent sur cette tâche.",
-              "Le score seul ne les départage pas.",
-              "Leur écart se voit dans le nombre d'exemples qu'il a fallu."
-            ],
-            "falsehoods": [
-              "Au sens de Chollet, le second s'adapte mieux.",
-              "Au sens de Chollet, ils se valent sur cette tâche.",
-              "Le score seul montre que le premier est meilleur que le second.",
-              "Avoir vu plus d'exemples prouve que l'on est plus intelligent.",
-              "Au sens de Minsky, le second a échoué.",
-              "Leur écart vient de la difficulté de la tâche."
-            ]
-          },
-          "card": "À score égal et savoir de départ égal, celui qui a eu besoin de moins d'exemples s'adapte mieux.",
-          "explanation": "Les deux programmes réussissent aussi bien : Minsky, qui regarde la tâche accomplie, ne les départage pas. Chollet tient compte des exemples nécessaires. Comme ils partent tous les deux sans rien savoir, celui qui a eu besoin de 10 exemples s'est mieux adapté que l'autre."
-        },
-        "en": {
-          "context": "Two programs start without knowing anything and learn the same new task. For the same score, the first needed 10 examples, the second 10,000.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "For Chollet, the first one adapts better.",
-            "For Minsky, they are equal on this task.",
-            "The score alone cannot separate them.",
-            "The gap shows in the number of examples that were needed."
-          ],
-          "decoys": [
-            "For Chollet, the second one adapts better.",
-            "For Chollet, they are equal on this task.",
-            "The score alone shows that the first one is the better one.",
-            "Having seen more examples proves that it is more intelligent.",
-            "For Minsky, the second one failed.",
-            "The gap comes from how hard the task is."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "For Chollet, the first one adapts better.",
-              "For Minsky, they are equal on this task.",
-              "The score alone cannot separate them.",
-              "The gap shows in the number of examples that were needed."
-            ],
-            "falsehoods": [
-              "For Chollet, the second one adapts better.",
-              "For Chollet, they are equal on this task.",
-              "The score alone shows that the first one is the better one.",
-              "Having seen more examples proves that it is more intelligent.",
-              "For Minsky, the second one failed.",
-              "The gap comes from how hard the task is."
-            ]
-          },
-          "card": "With the same score and the same starting knowledge, the one that needed fewer examples adapts better.",
-          "explanation": "Both programs succeed equally well: Minsky, who looks at the task that is done, does not separate them. Chollet takes into account the examples needed. As they both start without knowing anything, the one that needed 10 examples adapted better than the other."
-        }
-      }
-    },
-    {
-      "id": "intelligence-annonce",
+      "id": "intelligence-especes",
       "level": 3,
       "source": "practice",
-      "figure": "benchmark",
+      "figure": "cylinder",
       "texts": {
         "fr": {
-          "context": "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",
+          "context": "Un article annonce : « le corbeau a un QI plus élevé que le chien ».",
           "prompts": [
             "Laquelle de ces affirmations est vraie ?",
             "Une seule de ces affirmations est juste. Laquelle ?"
           ],
           "answers": [
-            "L'annonce juge le programme sur une tâche.",
-            "On ignore s'il avait déjà vu les questions.",
-            "Une épreuve inédite renseignerait sur son adaptation.",
-            "L'annonce ne dit rien du nombre d'exemples utilisés."
+            "Il n'existe pas de QI animal.",
+            "Chez l'animal on mesure une capacité à la fois.",
+            "Le QI situe une personne parmi les autres humains.",
+            "Le test du cylindre compare les espèces sur un point précis."
           ],
           "decoys": [
-            "L'annonce juge le programme sur son adaptation.",
-            "Le score prouve qu'il n'avait pas vu les questions.",
-            "Repasser le même examen mesurerait son adaptation.",
-            "Le score prouve qu'il réussirait un autre métier.",
-            "Minsky refuserait un examen comme tâche.",
-            "Le score prouve qu'il a tout compris."
+            "Le QI se calcule pareil pour chaque espèce.",
+            "Le test du cylindre mesure l'intelligence entière d'un animal.",
+            "Le QI compte les bonnes réponses du corbeau.",
+            "La taille du cerveau classe ces deux espèces.",
+            "Un corbeau peut passer le WAIS.",
+            "Les chercheurs classent déjà les espèces sur une échelle unique."
           ],
           "reverse": {
             "prompts": [
               "Laquelle de ces affirmations est fausse ?"
             ],
             "truths": [
-              "L'annonce juge le programme sur une tâche.",
-              "On ignore s'il avait déjà vu les questions.",
-              "Une épreuve inédite renseignerait sur son adaptation.",
-              "L'annonce ne dit rien du nombre d'exemples utilisés."
+              "Il n'existe pas de QI animal.",
+              "Chez l'animal on mesure une capacité à la fois.",
+              "Le QI situe une personne parmi les autres humains.",
+              "Le test du cylindre compare les espèces sur un point précis."
             ],
             "falsehoods": [
-              "L'annonce juge le programme sur son adaptation.",
-              "Le score prouve qu'il n'avait pas vu les questions.",
-              "Repasser le même examen mesurerait son adaptation.",
-              "Le score prouve qu'il réussirait un autre métier.",
-              "Minsky refuserait un examen comme tâche.",
-              "Le score prouve qu'il a tout compris."
+              "Le QI se calcule pareil pour chaque espèce.",
+              "Le test du cylindre mesure l'intelligence entière d'un animal.",
+              "Le QI compte les bonnes réponses du corbeau.",
+              "La taille du cerveau classe ces deux espèces.",
+              "Un corbeau peut passer le WAIS.",
+              "Les chercheurs classent déjà les espèces sur une échelle unique."
             ]
           },
-          "card": "Devant un score annoncé, demande ce que le programme avait déjà vu.",
-          "explanation": "Un examen réussi montre une compétence. Pour juger l'adaptation, comme le demande Chollet, il manque deux informations : le programme avait-il déjà vu ces questions, et combien d'exemples lui a-t-il fallu ? Une épreuve inédite renseignerait mieux sur son adaptation."
+          "card": "On ne compare pas deux espèces avec un QI : chez l'animal, on mesure une capacité à la fois.",
+          "explanation": "Le QI situe une personne par rapport à la population humaine : il n'a pas de sens pour un corbeau ou un chien. Chez l'animal, on compare une capacité à la fois, par exemple faire le tour d'un cylindre transparent pour atteindre la nourriture. Ce test a comparé 36 espèces sur ce point précis, et non leur intelligence entière."
         },
         "en": {
-          "context": "An announcement says: “Our program is intelligent, it does better at this exam than most candidates.”",
+          "context": "An article claims: “the crow has a higher IQ than the dog”.",
           "prompts": [
             "Which of these statements is true?",
             "Only one of these statements is right. Which one?"
           ],
           "answers": [
-            "The announcement judges the program by a task.",
-            "We do not know if it had seen the questions.",
-            "A brand-new test would tell us about its adaptation.",
-            "The announcement leaves out the number of examples."
+            "There is no such thing as an animal IQ.",
+            "In animals we measure one ability at a time.",
+            "IQ places a person among other humans.",
+            "The cylinder test compares species on one precise point."
           ],
           "decoys": [
-            "The announcement judges the program by its adaptation.",
-            "The score proves it had not seen the questions.",
-            "Taking the same exam again would measure adaptation.",
-            "The score proves it would succeed at another job.",
-            "Minsky would reject an exam as a task.",
-            "The score proves it understood everything."
+            "IQ is computed the same way for each species.",
+            "The cylinder test measures the whole intelligence of an animal.",
+            "IQ counts the right answers of the crow.",
+            "Brain size is enough to rank these species.",
+            "A crow can take the WAIS like us.",
+            "Researchers already rank the species on one single shared scale."
           ],
           "reverse": {
             "prompts": [
               "Which of these statements is false?"
             ],
             "truths": [
-              "The announcement judges the program by a task.",
-              "We do not know if it had seen the questions.",
-              "A brand-new test would tell us about its adaptation.",
-              "The announcement leaves out the number of examples."
+              "There is no such thing as an animal IQ.",
+              "In animals we measure one ability at a time.",
+              "IQ places a person among other humans.",
+              "The cylinder test compares species on one precise point."
             ],
             "falsehoods": [
-              "The announcement judges the program by its adaptation.",
-              "The score proves it had not seen the questions.",
-              "Taking the same exam again would measure adaptation.",
-              "The score proves it would succeed at another job.",
-              "Minsky would reject an exam as a task.",
-              "The score proves it understood everything."
+              "IQ is computed the same way for each species.",
+              "The cylinder test measures the whole intelligence of an animal.",
+              "IQ counts the right answers of the crow.",
+              "Brain size is enough to rank these species.",
+              "A crow can take the WAIS like us.",
+              "Researchers already rank the species on one single shared scale."
             ]
           },
-          "card": "When a score is announced, ask what the program had already seen.",
-          "explanation": "Passing an exam shows a skill. To judge adaptation, as Chollet asks, two pieces of information are missing: had the program already seen these questions, and how many examples did it take? A brand-new test would say more about its adaptation."
+          "card": "Two species are not compared with an IQ: in animals, one ability is measured at a time.",
+          "explanation": "IQ places a person relative to the human population: it has no meaning for a crow or a dog. In animals, one ability is compared at a time, for example going round a transparent cylinder to reach the food. This test compared 36 species on this precise point, and not their whole intelligence."
         }
       }
     }

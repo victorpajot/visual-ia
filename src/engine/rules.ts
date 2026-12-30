@@ -1,6 +1,6 @@
 /**
- * Leçon 1 : reconnaître une image avec des règles écrites à la main. Le même calcul que
- * python/lecons/01_rules.py : lire des faits dans l'image, puis appliquer les règles jusqu'à ce qu'aucune
+ * Leçon 2 : reconnaître une image avec des règles écrites à la main. Le même calcul que
+ * python/lecons/02_rules.py : lire des faits dans l'image, puis appliquer les règles jusqu'à ce qu'aucune
  * n'apporte de fait nouveau (forward chaining).
  */
 import type { Image } from './images';

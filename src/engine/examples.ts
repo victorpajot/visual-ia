@@ -1,5 +1,5 @@
 /**
- * Le programme à exemples de la leçon 0 : il garde les images qu'on lui montre avec leur nom, et donne à une
+ * Le programme à exemples de la leçon 2 : il garde les images qu'on lui montre avec leur nom, et donne à une
  * nouvelle image le nom de l'exemple qui en diffère le moins. Il n'écrit aucune règle.
  */
 import type { Image } from './images';

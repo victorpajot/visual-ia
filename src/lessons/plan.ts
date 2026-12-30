@@ -1,6 +1,6 @@
 /**
  * Le sommaire du parcours : trois parties, sept chapitres, une ligne par leçon (PRD validé par Victor,
- * 2026-12-28), précédées de la leçon 0 (Victor, 2026-12-29). Une leçon est « prête » dès qu'un module du registre porte son numéro ; les autres
+ * 2026-12-28), précédées de la leçon 0 (Victor, 2026-12-29) et de la leçon 1 sur l'intelligence des machines (Victor, 2026-12-30). Une leçon est « prête » dès qu'un module du registre porte son numéro ; les autres
  * s'affichent grisées (« bientôt »).
  */
 import { lessons } from './registry';
@@ -14,7 +14,8 @@ const CHAPTERS: { title: T; lessons: { title: T; teaser: T }[] }[] = [
   {
     title: t('Des règles aux exemples', 'From rules to examples'),
     lessons: [
-      l(t("Qu'est-ce que l'intelligence ?", 'What is intelligence?'), t("L'histoire de la question, une définition de travail, et ce que l'on sait mesurer.", 'The history of the question, a working definition, and what can be measured.')),
+      l(t("Qu'est-ce que l'intelligence ?", 'What is intelligence?'), t("Chez l'humain, l'animal et le groupe : une définition de travail, et ce que l'on sait mesurer.", 'In humans, animals and groups: a working definition, and what can be measured.')),
+      l(t("L'intelligence des machines", 'Machine intelligence'), t("Du test de Turing à l'AGI : comment on juge une machine, et ce qu'un score ne dit pas.", 'From the Turing test to AGI: how a machine is judged, and what a score does not say.')),
       l(t('Des règles écrites à la main', 'Rules written by hand'), t("L'IA symbolique : un humain écrit chaque règle, la machine les applique.", 'Symbolic AI: a human writes every rule, the machine applies them.')),
       l(t('Le neurone artificiel', 'The artificial neuron'), t('Pondérer des entrées, les additionner, comparer à un seuil.', 'Weighting inputs, adding them up, comparing with a threshold.')),
       l(t('Le perceptron', 'The perceptron'), t("Les poids se corrigent à chaque erreur : personne ne les écrit.", 'The weights are corrected at each error: nobody writes them.')),

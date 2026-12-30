@@ -1,6 +1,6 @@
 /**
- * Les publications de la leçon 0, les positions de la carte finale, et l'avis de cinq définitions sur quatre
- * candidats. Chaque avis dit d'où il vient : de l'auteur, d'une mesure publiée, ou de notre déduction.
+ * Les publications des leçons 0 et 1, et l'avis de cinq façons de juger sur quatre candidats (la grille de la
+ * leçon 1). Chaque avis dit d'où il vient : de l'auteur, d'une mesure publiée, ou de notre déduction.
  */
 import type { Tone } from '../blocks';
 
@@ -41,33 +41,6 @@ export const SOURCES = {
   jones: { label: 'Jones, Bergen, 2025', url: 'https://arxiv.org/abs/2503.23674v1' },
   arc: { label: 'ARC Prize, 2026', url: 'https://arcprize.org/blog/astra' },
 } satisfies Record<string, Source>;
-
-export type Family = 'succeed' | 'learn' | 'understand' | 'many';
-/** Une couleur par famille, le temps de cette leçon. */
-export const FAMILIES: { id: Family; tone?: Tone; name: L; question: L }[] = [
-  { id: 'succeed', tone: 'turquoise', name: { fr: 'réussir', en: 'succeeding' }, question: { fr: 'Que sait-il faire ?', en: 'What can it do?' } },
-  { id: 'learn', tone: 'orange', name: { fr: 'apprendre', en: 'learning' }, question: { fr: 'Comment aborde-t-il du nouveau ?', en: 'How does it face something new?' } },
-  { id: 'understand', tone: 'violet', name: { fr: 'comprendre', en: 'understanding' }, question: { fr: 'Saisit-il le sens ?', en: 'Does it grasp the meaning?' } },
-  { id: 'many', name: { fr: 'pas une seule échelle', en: 'not a single scale' }, question: { fr: 'Et si la question était mal posée ?', en: 'What if it were the wrong question?' } },
-];
-
-export const POSITIONS: { id: string; family: Family; name: string; date: string; text: L; source: Source }[] = [
-  { id: 'spearman', family: 'succeed', name: 'Spearman', date: '1904', source: SOURCES.spearman, text: { fr: "Qui réussit une épreuve réussit souvent les autres : une capacité générale l'expliquerait.", en: 'Those who succeed at one test often succeed at the others: a general ability would explain it.' } },
-  { id: 'turing', family: 'succeed', name: 'Turing', date: '1950', source: SOURCES.turing, text: { fr: "Une machine que l'on ne distingue pas d'un humain, par écrit, a passé l'épreuve.", en: 'A machine that cannot be told from a human, in writing, has passed the test.' } },
-  { id: 'minsky', family: 'succeed', name: 'Minsky', date: '1968', source: SOURCES.minsky, text: { fr: "L'IA fait réaliser par des machines des tâches qui demanderaient de l'intelligence à un humain.", en: 'AI makes machines perform tasks that would require intelligence from a human.' } },
-  { id: 'legg', family: 'succeed', name: 'Legg, Hutter', date: '2007', source: SOURCES.leggHutter, text: { fr: "La capacité d'un agent à atteindre des buts dans un large éventail d'environnements.", en: 'The ability of an agent to achieve goals in a wide range of environments.' } },
-  { id: 'morris', family: 'succeed', name: 'Morris', date: '2023', source: SOURCES.morris, text: { fr: "Deux mesures à croiser : le niveau atteint, et l'éventail des tâches.", en: 'Two measures to combine: the level reached, and the range of tasks.' } },
-  { id: 'hendrycks', family: 'succeed', name: 'Hendrycks', date: '2025', source: SOURCES.hendrycks, text: { fr: "L'AGI égalerait un adulte instruit dans dix domaines tirés de la psychologie, dont la mémoire et le raisonnement.", en: 'AGI would match a well-educated adult in ten domains taken from psychology, memory and reasoning among them.' } },
-  { id: 'cattell', family: 'learn', name: 'Cattell', date: '1943', source: SOURCES.cattell, text: { fr: "Raisonner devant du nouveau est une capacité à part, distincte de ce que l'on sait déjà.", en: 'Reasoning about something new is a separate ability, distinct from what one already knows.' } },
-  { id: 'lake', family: 'learn', name: 'Lake', date: '2016', source: SOURCES.lake, text: { fr: "Un humain apprend avec très peu d'exemples, parce qu'il se construit un modèle de ce qui cause quoi.", en: 'A human learns from very few examples, by building a model of what causes what.' } },
-  { id: 'chollet', family: 'learn', name: 'Chollet', date: '2019', source: SOURCES.chollet, text: { fr: "L'efficacité avec laquelle on acquiert une compétence nouvelle, compte tenu de ce que l'on savait et de l'expérience reçue.", en: 'How efficiently one acquires a new skill, given what was already known and the experience received.' } },
-  { id: 'latin', family: 'understand', name: 'Intelligere', date: 'latin', source: SOURCES.etymology, text: { fr: 'Comprendre : choisir entre plusieurs choses.', en: 'To understand: to choose between several things.' } },
-  { id: 'binet', family: 'understand', name: 'Binet', date: '1905', source: SOURCES.binet, text: { fr: 'Bien juger, bien comprendre, bien raisonner.', en: 'To judge well, to comprehend well, to reason well.' } },
-  { id: 'searle', family: 'understand', name: 'Searle', date: '1980', source: SOURCES.searle, text: { fr: "Un programme manipule des symboles sans en saisir le sens. Bien répondre ne prouve pas que l'on comprend.", en: 'A program handles symbols without grasping their meaning. Answering well does not prove understanding.' } },
-  { id: 'gardner', family: 'many', name: 'Gardner', date: '1983', source: SOURCES.gardner, text: { fr: 'Il y en a plusieurs, séparées : musicale, corporelle, sociale…', en: 'There are several, separate from one another: musical, bodily, social…' } },
-  { id: 'woolley', family: 'many', name: 'Woolley', date: '2010', source: SOURCES.woolley, text: { fr: "Un groupe a la sienne, que l'intelligence de ses membres explique mal.", en: 'A group has its own, which the intelligence of its members explains poorly.' } },
-  { id: 'mitchell', family: 'many', name: 'Mitchell', date: '2024', source: SOURCES.mitchell, text: { fr: "Ce n'est pas une quantité que l'on augmente à volonté. Celle de l'humain tient aussi à son corps, à ses émotions et à la vie en société.", en: 'It is not a quantity to be dialled up at will. That of humans also relies on their body, their emotions and life in society.' } },
-];
 
 export type Verdict = 'yes' | 'part' | 'no' | 'none';
 export type Basis = 'author' | 'measured' | 'deduced';

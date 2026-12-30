@@ -1,10 +1,10 @@
 /**
- * Leçon 1 : l'IA symbolique. Un humain écrit les règles, la machine les enchaîne. Les règles lisent deux
+ * Leçon 2 : l'IA symbolique. Un humain écrit les règles, la machine les enchaîne. Les règles lisent deux
  * pixels, reconnaissent Ball et Crate, puis échouent sur les images que leur auteur n'a pas prévues :
  * c'est le problème que les leçons suivantes résolvent, en réglant des poids au lieu d'écrire des règles.
  * Le dernier cas et la démo opposent ce programme à un programme qui répond d'après des exemples.
  */
-import source from '../../../python/lecons/01_rules.py?raw';
+import source from '../../../python/lecons/02_rules.py?raw';
 import { differences, nearest, type Example } from '../../engine/examples';
 import { BALL, CRATE, CROSS, darken, EMPTY, FRAME, invert, shift, type Image } from '../../engine/images';
 import { CENTER, CORNER, DEFAULT_THRESHOLD, infer, readFacts, recognize, RULES } from '../../engine/rules';
@@ -72,7 +72,7 @@ function compare(env: Env, name: string, where: 'corner' | 'center'): Line {
 
 export const lesson: LessonModule = {
   id: 'rules',
-  order: 1,
+  order: 2,
   params: [{ id: 'threshold', kind: 'range', min: 0, max: 8, step: 1, default: DEFAULT_THRESHOLD }],
   controls: { read: 'ball', chain: 'ball', test: 'cross' },
 
@@ -306,7 +306,7 @@ export const lesson: LessonModule = {
     },
   ],
 
-  python: { source, file: 'python/lecons/01_rules.py' },
+  python: { source, file: 'python/lecons/02_rules.py' },
   results: () => {
     const images = { ball: BALL, crate: CRATE, empty: EMPTY, 'shifted crate': CHANGES.shifted, 'inverted crate': CHANGES.inverted, 'darker crate': CHANGES.darker };
     return Object.fromEntries(Object.entries(images).map(([name, image]) => [name, recognize(image, DEFAULT_THRESHOLD)]));
