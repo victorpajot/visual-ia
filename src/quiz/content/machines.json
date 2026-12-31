@@ -193,7 +193,7 @@
       "figure": "learn",
       "texts": {
         "fr": {
-          "context": "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu.",
+          "context": "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu. Trois définitions de la leçon le jugent.",
           "prompts": [
             "Laquelle de ces affirmations est vraie ?",
             "Une seule de ces affirmations est juste. Laquelle ?"
@@ -235,7 +235,7 @@
           "explanation": "Battre un champion demande de l'intelligence à un humain : au sens de Minsky, la tâche est réussie. Legg et Hutter demandent des buts atteints dans beaucoup de situations, et Chollet regarde l'apprentissage du nouveau : pour eux, un programme limité aux échecs ne convient pas."
         },
         "en": {
-          "context": "Deep Blue beats the world chess champion. It can do nothing outside this game.",
+          "context": "Deep Blue beats the world chess champion. It can do nothing outside this game. Three definitions from the lesson judge it.",
           "prompts": [
             "Which of these statements is true?",
             "Only one of these statements is right. Which one?"
