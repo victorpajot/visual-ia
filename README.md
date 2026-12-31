@@ -110,6 +110,12 @@ l'envers (« laquelle est fausse ? »), au moins six leurres plausibles tirés d
 même longueur et de même forme que la bonne réponse, une fiche d'une phrase et une explication longue.
 De 8 à 15 questions par leçon, sur trois niveaux : reconnaître, prédire, diagnostiquer.
 
+Une question directe (`direct()` dans `model.py`, quiz de la leçon 0) se passe de la forme à l'envers :
+l'énoncé pose une vraie question et nomme son sujet (« Pour Aristote, qu'est-ce qui permet d'atteindre le
+vrai ? »), la bonne réponse est courte, et les mauvaises réponses, de même forme, viennent des autres
+notions de la leçon et n'en diffèrent que sur un point. Ses listes `reverse` sont vides : le moteur ne
+la retourne pas.
+
 - **L'interface** (`src/app/quiz/`) : l'onglet Quiz de chaque leçon, la page `/fr/quiz` (séance sur les
   thèmes que le lecteur coche, lus ou non, compétences, mur de révision), la correction après chaque
   réponse et le bilan avec la courbe de l'oubli. Une question à l'envers s'annonce en rouge, et sa

@@ -18,8 +18,10 @@ function texts(id: string, numeric: boolean, why: boolean): QuestionTexts {
   };
 }
 
-export function makeQuestion(id: string, level: Level, options: { numeric?: boolean; why?: boolean; nota?: boolean } = {}): Question {
-  const t = texts(id, !!options.numeric, !!options.why);
+export function makeQuestion(id: string, level: Level, options: { numeric?: boolean; why?: boolean; nota?: boolean; direct?: boolean } = {}): Question {
+  const full = texts(id, !!options.numeric, !!options.why);
+  // Une question directe : une seule bonne réponse, pas de forme à l'envers.
+  const t = options.direct ? { ...full, answers: full.answers.slice(0, 1), reverse: { prompts: [], truths: [], falsehoods: [] } } : full;
   return { id, level, source: 'concept', figure: 'schema', ...(options.numeric ? { numeric: true } : {}), ...(options.nota === false ? { nota: false } : {}), texts: { fr: t, en: t } };
 }
 

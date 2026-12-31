@@ -171,13 +171,20 @@ def valid_draws(rights, wrongs, count=3):
     ]
 
 
+def has_reverse(question):
+    """Une question directe (une vraie question, des réponses courtes) n'a pas de forme à l'envers : ses trois
+    listes `reverse` sont vides, et le moteur ne la retourne pas."""
+    return any(question["texts"][l]["reverse"]["prompts"] for l in LOCALES if question.get("texts", {}).get(l))
+
+
 def pools(question):
     """Les jeux de choix d'une question : {forme: (bons choix par langue, mauvais choix par langue)}."""
     texts = question["texts"]
     out = {
         "à l'endroit": ({l: texts[l]["answers"] for l in LOCALES}, {l: texts[l]["decoys"] for l in LOCALES}),
-        "à l'envers": ({l: texts[l]["reverse"]["falsehoods"] for l in LOCALES}, {l: texts[l]["reverse"]["truths"] for l in LOCALES}),
     }
+    if has_reverse(question):
+        out["à l'envers"] = ({l: texts[l]["reverse"]["falsehoods"] for l in LOCALES}, {l: texts[l]["reverse"]["truths"] for l in LOCALES})
     if all(texts[l].get("why") for l in LOCALES):
         out["pourquoi"] = ({l: [texts[l]["why"]["answer"]] for l in LOCALES}, {l: texts[l]["why"]["decoys"] for l in LOCALES})
     return out
@@ -245,15 +252,16 @@ def audit_question(question, lesson, errors, rates):
         sizes.add((len(texts["prompts"]), len(texts["answers"]), len(texts["decoys"]), len(reverse["prompts"]), len(reverse["truths"]), len(reverse["falsehoods"]), len(why["decoys"]) if why else -1))
         if len(texts["prompts"]) < MIN_PROMPTS or len(set(map(norm, texts["prompts"]))) < len(texts["prompts"]):
             errors.append(f"{where} : au moins {MIN_PROMPTS} formulations différentes")
-        if not reverse["prompts"]:
-            errors.append(f"{where} : pas de formulation à l'envers")
+        direct = not reverse["prompts"]
+        if direct and (reverse["truths"] or reverse["falsehoods"]):
+            errors.append(f"{where} : des affirmations à l'envers sans formulation à l'envers")
         if any(not re.search(rf"\b{REVERSE_WORD[locale]}\b", prompt) for prompt in reverse["prompts"]):
             errors.append(f"{where} : une formulation à l'envers doit contenir le mot « {REVERSE_WORD[locale]} », que l'interface met en rouge")
         if not texts["answers"]:
             errors.append(f"{where} : pas de bonne réponse")
         if len(texts["decoys"]) < MIN_DECOYS:
             errors.append(f"{where} : {len(texts['decoys'])} leurres, {MIN_DECOYS} au moins")
-        if len(reverse["truths"]) < MIN_TRUTHS or len(reverse["falsehoods"]) < MIN_FALSEHOODS:
+        if not direct and (len(reverse["truths"]) < MIN_TRUTHS or len(reverse["falsehoods"]) < MIN_FALSEHOODS):
             errors.append(f"{where} : à l'envers, {MIN_TRUTHS} affirmations vraies et {MIN_FALSEHOODS} fausses au moins")
         if why and len(why["decoys"]) < MIN_WHY_DECOYS:
             errors.append(f"{where} : « pourquoi ? » avec moins de {MIN_WHY_DECOYS} mauvaises raisons")
@@ -263,7 +271,8 @@ def audit_question(question, lesson, errors, rates):
             errors.append(f"{where} : explication trop courte ({MIN_EXPLANATION} caractères au moins)")
 
         check_pool(where, "à l'endroit", texts["answers"], texts["decoys"], errors)
-        check_pool(where, "à l'envers", reverse["falsehoods"], reverse["truths"], errors)
+        if not direct:
+            check_pool(where, "à l'envers", reverse["falsehoods"], reverse["truths"], errors)
         if why:
             check_pool(where, "pourquoi", [why["answer"]], why["decoys"], errors)
         if question.get("numeric"):

@@ -145,7 +145,8 @@ export function draw(question: Question, memory: QuestionMemory | undefined, rng
     const r = rng();
     const typedShare = question.numeric ? TYPED_RATE : 0;
     if (r < typedShare) form = 'typed';
-    else if (r < typedShare + REVERSE_RATE) form = 'reverse';
+    // Une question directe (réponses courtes à une vraie question) n'a pas de forme à l'envers.
+    else if (r < typedShare + REVERSE_RATE && fr.reverse.prompts.length > 0) form = 'reverse';
     // Une seule formulation à l'envers, déjà posée au dernier passage : on change de forme.
     if (form === 'reverse' && fr.reverse.prompts.length === 1 && lastVariant === 'reverse:0') form = 'direct';
   }

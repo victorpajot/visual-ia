@@ -230,7 +230,7 @@ def test_trop_peu_de_leurres_ou_de_formulations_est_repere(exemple):
     errors = errors_of(broken(exemple, "exemple-pixel", change))
     assert_flagged(errors, "5 leurres")
     assert_flagged(errors, "formulations différentes")
-    assert_flagged(errors, "pas de formulation à l'envers")
+    assert_flagged(errors, "sans formulation à l'envers")
 
 
 def test_des_listes_de_tailles_differentes_entre_les_langues_sont_reperees(exemple):
