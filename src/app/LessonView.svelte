@@ -132,17 +132,6 @@
       <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} />{#if historyFig}{@render figure(historyFig, true)}{/if}</section>
       <HistoryList {lesson} {locale} />
       <section class="story"><h3>{t('historyOpen')}</h3><Prose text={tx.history.open} /></section>
-      {#if complements.length}
-        <section class="story more">
-          <h3>{t('reference')}</h3>
-          {#each complements as c (c.id)}
-            <PageLink {locale} to={c.id} class="more-link">
-              <span class="more-title">{typo(c.texts[locale].title)}&nbsp;→</span>
-              {#if c.texts[locale].teaser}<span class="more-teaser">{typo(c.texts[locale].teaser)}</span>{/if}
-            </PageLink>
-          {/each}
-        </section>
-      {/if}
     {:else if tab === 'quiz'}
       <QuizTab lessonId={lesson.id} {locale} />
     {/if}
@@ -152,8 +141,26 @@
       {#if prevTab || nextTab}
         <div class="row tabs">
           {#if prevTab}<button class="nav-btn left" onclick={() => onTab(prevTab)}>←&nbsp;<span class="pfx">{t('prev')}{t('colon')}&nbsp;</span>{t(TAB_KEYS[prevTab])}</button>{/if}
-          {#if nextTab}<button class="nav-btn right" onclick={() => onTab(nextTab)}><span class="pfx">{t('next')}{t('colon')}&nbsp;</span>{t(TAB_KEYS[nextTab])}&nbsp;→</button>{/if}
+          {#if nextTab}
+            <!-- La suite du parcours : le bouton le plus visible du pied de page, placé avant tout lien annexe (Victor, 2026-12-31). -->
+            <button class={['nav-btn right primary', { solo: !prevTab }]} onclick={() => onTab(nextTab)}>
+              <span class="kicker">{t('nextStep')}</span>
+              <span class="name">{t(TAB_KEYS[nextTab])}&nbsp;→</span>
+            </button>
+          {/if}
         </div>
+      {/if}
+      {#if tab === 'history' && complements.length}
+        <!-- Une page annexe : après l'étape suivante, pour ne pas détourner du parcours. -->
+        <section class="story more">
+          <h3>{t('reference')}</h3>
+          {#each complements as c (c.id)}
+            <PageLink {locale} to={c.id} class="more-link">
+              <span class="more-title">{typo(c.texts[locale].title)}&nbsp;→</span>
+              {#if c.texts[locale].teaser}<span class="more-teaser">{typo(c.texts[locale].teaser)}</span>{/if}
+            </PageLink>
+          {/each}
+        </section>
       {/if}
       {#if prev || next}
         <!-- Les leçons voisines : une carte chacune, avec son numéro et son titre. -->
@@ -219,9 +226,10 @@
   .head { display: flex; flex-direction: column; gap: 6px; }
   .kicker { margin: 0; color: var(--accent); font: 700 0.8rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
   .story { max-width: 68ch; }
-  .more :global(.more-link) { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); text-decoration: none; }
-  .more :global(.more-link:hover) { border-color: var(--accent); background: var(--surface-2); }
-  .more-title { font: 700 1.02rem/1.3 var(--font-display); color: var(--accent); }
+  .more :global(.more-link) { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px dashed var(--border); border-radius: var(--radius-lg); background: none; color: var(--text); text-decoration: none; }
+  .more :global(.more-link:hover) { border-color: var(--accent); border-style: solid; background: var(--surface); }
+  .nav .more h3 { margin: 0 0 6px; color: var(--text-dim); font: 700 0.72rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
+  .more-title { font: 700 0.95rem/1.3 var(--font-display); color: var(--text); }
   .more-teaser { color: var(--text-dim); font-size: 0.9rem; }
   .story h3 { margin: 0 0 8px; font-size: 1.1rem; }
   .story :global(p:last-child) { margin-bottom: 0; }
@@ -247,6 +255,10 @@
   .nav-btn.right { border-color: var(--accent); }
   .nav-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 14px; cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; }
   .nav-btn:hover { border-color: var(--accent); }
+  .nav-btn.primary { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; padding: 8px 18px; background: var(--accent); border-color: var(--accent); color: var(--encre); }
+  .nav-btn.primary:hover { filter: brightness(1.08); }
+  .nav-btn.primary .kicker { margin: 0; font: 700 0.72rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--encre); }
+  .nav-btn.primary .name { font: 700 1.05rem/1.3 var(--font-display); }
   /* Une leçon voisine : une carte, pour ne pas la confondre avec l'onglet suivant ni avec un lien du texte. */
   .nav .row.lessons { align-items: stretch; }
   .lesson-card { display: flex; flex-direction: column; gap: 3px; max-width: 100%; padding: 10px 14px; border: 1px dashed var(--border); border-radius: var(--radius-lg); background: none; cursor: pointer; color: var(--text); font: inherit; }
@@ -264,5 +276,7 @@
     .term { grid-template-columns: 1fr; }
     .pfx { display: none; }
     .nav-btn { padding: 8px 12px; font-size: 0.95rem; }
+    /* Sans onglet précédent (l'Histoire), le bouton prend toute la largeur du téléphone. */
+    .nav-btn.primary.solo { grid-column: 1 / -1; justify-self: stretch; align-items: center; padding: 10px 18px; }
   }
 </style>
