@@ -99,7 +99,7 @@ QUESTIONS = [
         "Turing finds the question “can machines think?” too vague, and replaces it with a test. The interrogator only sees written answers, without knowing how the machine produces them or how it learned. The result counts, with the human as the reference.",
     )),
     ask("reussir", 2, "history", "learn", (
-        "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu.",
+        "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu. Trois définitions de la leçon le jugent.",
         [
             "Il répond à la définition de Minsky.",
             "Il ne répond pas à celle de Chollet.",
@@ -117,7 +117,7 @@ QUESTIONS = [
         "Réussir une tâche difficile ne dit pas si l'on saurait en apprendre une autre.",
         "Battre un champion demande de l'intelligence à un humain : au sens de Minsky, la tâche est réussie. Legg et Hutter demandent des buts atteints dans beaucoup de situations, et Chollet regarde l'apprentissage du nouveau : pour eux, un programme limité aux échecs ne convient pas.",
     ), (
-        "Deep Blue beats the world chess champion. It can do nothing outside this game.",
+        "Deep Blue beats the world chess champion. It can do nothing outside this game. Three definitions from the lesson judge it.",
         [
             "It fits the definition of Minsky.",
             "It does not fit that of Chollet.",
