@@ -30,9 +30,10 @@ import Scale from './Scale.svelte';
 import Task from './Task.svelte';
 import Team from './Team.svelte';
 import Swarm from './Swarm.svelte';
+import Proposal from './Proposal.svelte';
 import Vote from './Vote.svelte';
 import Word from './Word.svelte';
 
 export type Drawing = Component<{ locale: Locale; ui: Record<string, number | string>; alt: string }>;
 
-export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team, five: Five, grades: Grades, quotient: Quotient, onereason: Reason, vote: Vote, swarm: Swarm };
+export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team, five: Five, grades: Grades, quotient: Quotient, onereason: Reason, vote: Vote, swarm: Swarm, proposal: Proposal };

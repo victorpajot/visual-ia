@@ -249,14 +249,6 @@ export const lesson: LessonModule = {
 
   history: [
     {
-      date: '1955',
-      source: { label: 'McCarthy, Minsky, Rochester, Shannon, A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence', url: 'https://aitopics.org/doc/journals:F8602CA7' },
-      texts: {
-        fr: { title: 'Le nom « intelligence artificielle »', text: "John McCarthy, Marvin Minsky, Nathaniel Rochester et Claude Shannon proposent un atelier de recherche au Dartmouth College pour l'été 1956. Leur texte, daté du 31 août 1955, est le premier à employer le terme." },
-        en: { title: 'The name “artificial intelligence”', text: 'John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon propose a research workshop at Dartmouth College for the summer of 1956. Their text, dated 31 August 1955, is the first to use the term.' },
-      },
-    },
-    {
       date: '1956',
       source: { label: 'Newell, Simon, The Logic Theory Machine, RAND P-868', url: 'https://www.rand.org/pubs/papers/P868.html' },
       texts: {

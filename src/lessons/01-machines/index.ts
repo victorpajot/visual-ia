@@ -29,6 +29,7 @@ export const lesson: LessonModule = {
       },
     ],
     learn: ({ t }) => [{ kind: 'drawing', name: 'learn', alt: t("Deux courbes atteignent le même niveau : l'une avec peu d'exemples, l'autre avec beaucoup", "Two curves reach the same level: one with few examples, the other with many") }],
+    proposal: ({ t }) => [{ kind: 'drawing', name: 'proposal', alt: t("Une page datée du 31 août 1955, signée McCarthy, Minsky, Rochester et Shannon : le terme artificial intelligence y apparaît pour la première fois", "A page dated 31 August 1955, signed McCarthy, Minsky, Rochester and Shannon: the term artificial intelligence appears there for the first time") }],
     imitation: ({ t }) => [{ kind: 'drawing', name: 'imitation', alt: t("Un interrogateur échange par écrit avec deux interlocuteurs qu'il ne voit pas, A et B : un humain et une machine", "An interrogator exchanges written messages with two parties that cannot be seen, A and B: a human and a machine") }],
     room: ({ t }) => [{ kind: 'drawing', name: 'room', alt: t("Une question en chinois entre dans une pièce, une personne suit un livre de règles, une réponse juste en sort", "A question in Chinese enters a room, a person follows a rule book, a right answer comes out") }],
     range: ({ t }) => [{ kind: 'drawing', name: 'range', alt: t("Quatre environnements : Deep Blue n'atteint son but qu'aux échecs, la définition demande de l'atteindre dans tous", "Four environments: Deep Blue reaches its goal only at chess, the definition asks for reaching it in all of them") }],
@@ -81,6 +82,15 @@ export const lesson: LessonModule = {
       texts: {
         fr: { title: "Une machine peut-elle penser ?", text: "Alan Turing juge la question trop vague. Il la remplace par un jeu, le {{terme:test de Turing}} : par écrit, un interrogateur doit distinguer la machine d'un humain. Seules les réponses comptent, pas la façon dont la machine est faite." },
         en: { title: "Can machines think?", text: "Alan Turing finds the question too vague. He replaces it with a game, the {{terme:Turing test}}: in writing, an interrogator has to tell the machine from a human. Only the answers count, not the way the machine is built." },
+      },
+    },
+    {
+      date: '1955',
+      source: { label: 'McCarthy, Minsky, Rochester, Shannon, A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence', url: 'https://aitopics.org/doc/journals:F8602CA7' },
+      figure: 'proposal',
+      texts: {
+        fr: { title: 'Le nom « intelligence artificielle »', text: "John McCarthy, Marvin Minsky, Nathaniel Rochester et Claude Shannon proposent un atelier de recherche au Dartmouth College pour l'été 1956. Leur texte, daté du 31 août 1955, est le premier à employer le terme." },
+        en: { title: 'The name “artificial intelligence”', text: 'John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon propose a research workshop at Dartmouth College for the summer of 1956. Their text, dated 31 August 1955, is the first to use the term.' },
       },
     },
     {
