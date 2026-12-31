@@ -285,6 +285,14 @@ export const lesson: LessonModule = {
       },
     },
     {
+      date: '1981',
+      source: { label: 'van Melle, Shortliffe, Buchanan, EMYCIN, in Rule-Based Expert Systems, ch. 15', url: 'https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-15.pdf' },
+      texts: {
+        fr: { title: 'EMYCIN : le moteur sans les règles', text: "William van Melle, Edward Shortliffe et Bruce Buchanan décrivent EMYCIN : la partie de MYCIN qui ne dépend pas de la médecine. C'est le moteur d'inférence : le programme qui applique les règles, sans connaître aucun sujet. Avec une autre liste de règles, il donne SACON, un système expert en calcul de structures." },
+        en: { title: 'EMYCIN: the engine without the rules', text: 'William van Melle, Edward Shortliffe and Bruce Buchanan describe EMYCIN: the part of MYCIN that does not depend on medicine. It is the inference engine: the program that applies the rules, without knowing any subject. With another list of rules, it gives SACON, an expert system for structural analysis.' },
+      },
+    },
+    {
       date: '1987',
       source: { label: 'Wikipedia, AI winter', url: 'https://en.wikipedia.org/wiki/AI_winter' },
       texts: {
@@ -315,16 +323,16 @@ export const lesson: LessonModule = {
       ideas: [
         "**Dans l'{{terme:IA symbolique}}, un humain écrit les règles et la machine les applique.**\n\nC'est l'une des premières formes d'intelligence artificielle. Elle manipule des symboles : ici, des mots comme « coin clair » ou « objet ».",
         "**Une {{terme:règle}} associe des conditions à une conclusion, qui peut servir de condition à la règle suivante.**\n\nBall est un disque, Crate un carré : l'auteur des règles a remarqué qu'un seul {{ciel:pixel}} les sépare. Chaque conclusion devient un {{terme:fait}} : ce que le programme tient pour vrai.",
-        "**Appliquer des règles ne suffit pas pour parler d'IA : la différence tient à la tâche, puis à la forme.**\n\nLa tâche : vérifier un nom de fichier ne demande que la convention, alors que proposer un antibiotique demande un médecin ; c'est ce second cas que l'on appelle IA. La forme : un {{terme:système expert}} range ses règles dans une liste à part, et un {{terme:moteur d'inférence}} choisit lesquelles appliquer selon le cas, au lieu de suivre un ordre écrit dans le code.",
+        "**Aucune frontière technique nette ne sépare un logiciel à règles d'une IA symbolique : on parle d'IA quand la tâche demandait un spécialiste.**\n\nVérifier un nom de fichier ne demande que la convention, alors que proposer un antibiotique demandait un médecin. La forme diffère souvent aussi : un {{terme:système expert}} range ses règles dans une liste à part, et un {{terme:moteur d'inférence}}, programme général qui ne connaît aucun sujet, les applique.",
         "**Les règles ne couvrent que les cas prévus par leur auteur.**\n\nSur une image imprévue, le programme {{rouge:se trompe}} ou ne répond rien. Un humain doit alors écrire une règle de plus.",
       ],
       cases: [
         { title: "Lire des faits dans l'image", text: 'Chaque {{ciel:pixel}} va de 0 (noir) à 9 (blanc). Le programme ne voit ni disque ni carré : il compare deux de ces nombres au {{or:seuil}}.', worked: 'read' },
-        { title: 'Enchaîner les règles', text: "Une règle s'applique quand toutes ses conditions sont des faits connus.", worked: 'chaining' },
+        { title: 'Enchaîner les règles', text: "C'est le travail du {{terme:moteur d'inférence}} : il parcourt la liste, applique chaque règle dont toutes les conditions sont des faits connus, et recommence tant qu'un fait nouveau apparaît. Change d'image : le moteur et les règles restent les mêmes, seuls les faits changent.", worked: 'chaining' },
         { title: 'À toi : sortir des cas prévus', text: "Décale, inverse ou assombris Crate, ou peins l'image. Une fois l'image assombrie, essaie un {{or:seuil}} de 3 dans les réglages.", demo: 'rules' },
         { title: 'Face à une tâche nouvelle', text: "Deux objets que l'auteur des règles n'avait pas prévus : Croix et Cadre, décalés d'un pixel. Un second programme n'a aucune règle : il répond d'après des exemples.", worked: 'fresh' },
       ],
-      code: '`read_facts` lit deux {{ciel:pixels}}, `RULES` contient les règles, `infer` les enchaîne.\n\nLes règles sont des données, séparées du code qui les applique : en ajouter une ne change pas `infer`. `conditions <= facts` est vrai quand toutes les conditions sont des faits connus.',
+      code: "`read_facts` lit deux {{ciel:pixels}}, `RULES` contient les règles, `infer` est le {{terme:moteur d'inférence}} : il les enchaîne.\n\nLes règles sont des données, séparées du code qui les applique : en ajouter une ne change pas `infer`. `conditions <= facts` est vrai quand toutes les conditions sont des faits connus.",
       demo: { title: 'À toi : inventer une tâche', text: "A est une croix, B un cadre. L'image de départ est une croix décalée de deux pixels, et le programme à exemples hésite : donne-la en exemple de A, puis décale ou repeins l'image. Tu peux aussi tout oublier et inventer deux objets." },
       history: {
         problem: "Dans les années 1950, les ordinateurs servent surtout à calculer. Des chercheurs se demandent si une machine peut aussi raisonner, en appliquant des règles à des symboles : des mots, des formules de logique, les pièces d'un jeu d'échecs.",
@@ -337,16 +345,16 @@ export const lesson: LessonModule = {
       ideas: [
         '**In {{terme:symbolic AI}}, a human writes the rules and the machine applies them.**\n\nIt is one of the first forms of artificial intelligence. It handles symbols: here, words such as “corner is light” or “object”.',
         '**A {{terme:rule}} links conditions to a conclusion, which can be a condition of the next rule.**\n\nBall is a disc, Crate a square: the author of the rules noticed that a single {{ciel:pixel}} separates them. Each conclusion becomes a {{terme:fact}}: something the program holds as true.',
-        '**Applying rules is not enough to speak of AI: the difference lies in the task, then in the form.**\n\nThe task: checking a file name only takes the convention, whereas proposing an antibiotic takes a physician; this second case is the one we call AI. The form: an {{terme:expert system}} keeps its rules in a separate list, and an {{terme:inference engine}} picks which ones to apply for each case, instead of following an order written in the code.',
+        '**No sharp technical boundary separates rule-based software from symbolic AI: we speak of AI when the task used to take a specialist.**\n\nChecking a file name only takes the convention, whereas proposing an antibiotic took a physician. The form often differs too: an {{terme:expert system}} keeps its rules in a separate list, and an {{terme:inference engine}}, a general program that knows no subject, applies them.',
         '**Rules only cover the cases their author foresaw.**\n\nOn an unforeseen image, the program {{rouge:is wrong}} or gives no answer. A human then has to write one more rule.',
       ],
       cases: [
         { title: 'Read facts in the image', text: 'Each {{ciel:pixel}} goes from 0 (black) to 9 (white). The program sees neither a disc nor a square: it compares two of these numbers with the {{or:threshold}}.', worked: 'read' },
-        { title: 'Chain the rules', text: 'A rule applies when all its conditions are known facts.', worked: 'chaining' },
+        { title: 'Chain the rules', text: 'This is the work of the {{terme:inference engine}}: it goes through the list, applies each rule whose conditions are all known facts, and starts again as long as a new fact appears. Change the image: the engine and the rules stay the same, only the facts change.', worked: 'chaining' },
         { title: 'Your turn: leave the foreseen cases', text: 'Shift, invert or darken Crate, or paint the image. Once the image is darkened, try a {{or:threshold}} of 3 in the settings.', demo: 'rules' },
         { title: 'Facing a new task', text: 'Two objects the author of the rules had not foreseen: Cross and Frame, shifted by one pixel. A second program has no rule at all: it answers from examples.', worked: 'fresh' },
       ],
-      code: '`read_facts` reads two {{ciel:pixels}}, `RULES` holds the rules, `infer` chains them.\n\nThe rules are data, separate from the code that applies them: adding one does not change `infer`. `conditions <= facts` is true when all the conditions are known facts.',
+      code: '`read_facts` reads two {{ciel:pixels}}, `RULES` holds the rules, `infer` is the {{terme:inference engine}}: it chains them.\n\nThe rules are data, separate from the code that applies them: adding one does not change `infer`. `conditions <= facts` is true when all the conditions are known facts.',
       demo: { title: 'Your turn: invent a task', text: 'A is a cross, B a frame. The starting image is a cross shifted by two pixels, and the program with examples hesitates: give it as an example of A, then shift or repaint the image. You can also forget everything and invent two objects.' },
       history: {
         problem: 'In the 1950s, computers are mostly used to calculate. Researchers wonder whether a machine can also reason, by applying rules to symbols: words, logic formulas, the pieces of a chess game.',
