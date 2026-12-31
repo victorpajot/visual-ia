@@ -48,15 +48,13 @@
     { id: HOME, label: `⌂ ${t('home')}` },
     ...plan.flatMap((c) => [
       { id: `chapter-${c.n}`, label: `${c.n}. ${c.title[route.locale]}`, heading: true },
-      ...c.entries.flatMap((e) => [
-        {
-          id: e.lesson?.id ?? `soon-${e.n}`,
-          label: `${e.n}. ${e.lesson ? e.lesson.texts[route.locale].title : e.title[route.locale]}`,
-          hint: e.lesson ? undefined : t('soon'),
-          disabled: !e.lesson,
-        },
-        ...e.complements.map((m) => ({ id: m.id, label: `+ ${m.texts[route.locale].title}`, hint: t('complement') })),
-      ]),
+      // Un complément n'est pas au sommaire (Victor, 2026-12-31) : on y arrive par la fin de l'Histoire de sa leçon.
+      ...c.entries.map((e) => ({
+        id: e.lesson?.id ?? `soon-${e.n}`,
+        label: `${e.n}. ${e.lesson ? e.lesson.texts[route.locale].title : e.title[route.locale]}`,
+        hint: e.lesson ? undefined : t('soon'),
+        disabled: !e.lesson,
+      })),
     ]),
     { id: 'extra', label: t('reference'), heading: true },
     { id: QUIZ, label: `✓ ${t('tabQuiz')}`, hint: t('quizHint') },
