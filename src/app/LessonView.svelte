@@ -22,7 +22,7 @@
   import QuizTab from './quiz/QuizTab.svelte';
   import { noteTab } from './quiz/progress.svelte';
 
-  let { lesson, locale, onNext, onPrev, onTab }: { lesson: LessonModule; locale: Locale; onNext?: () => void; onPrev?: () => void; onTab: (tab: Tab) => void } = $props();
+  let { lesson, locale, next, prev, onLesson, onTab }: { lesson: LessonModule; locale: Locale; /** Les leçons voisines dans le parcours. */ next?: LessonModule; prev?: LessonModule; onLesson: (id: string) => void; onTab: (tab: Tab) => void } = $props();
   const t = (k: UiKey) => uiText(locale, k);
   const tx = $derived(lesson.texts[locale]);
   const tabs = $derived(tabsOf(lesson));
@@ -33,6 +33,8 @@
   // Un complément dit de quelle leçon il vient ; sa leçon y renvoie à la fin de son Histoire.
   const parentNumber = $derived(lesson.complementOf ? numberOf(lesson.complementOf) : undefined);
   const complements = $derived(lessons.filter((l) => l.complementOf === lesson.id));
+  /** « 1. L'intelligence des machines » : une leçon voisine, dans le pied de page. */
+  const lessonName = (l: LessonModule) => typo(`${numberOf(l.id)}. ${l.texts[locale].title}`);
   // Le quiz retient les onglets ouverts : Idée et Cas pratiques font de la leçon une leçon lue.
   $effect(() => noteTab(lesson.id, tab));
 
@@ -153,10 +155,21 @@
           {#if nextTab}<button class="nav-btn right" onclick={() => onTab(nextTab)}><span class="pfx">{t('next')}{t('colon')}&nbsp;</span>{t(TAB_KEYS[nextTab])}&nbsp;→</button>{/if}
         </div>
       {/if}
-      {#if onPrev || onNext}
+      {#if prev || next}
+        <!-- Les leçons voisines : une carte chacune, avec son numéro et son titre. -->
         <div class="row lessons">
-          {#if onPrev}<button class="lesson-link left" onclick={onPrev}>←&nbsp;{parentNumber !== undefined ? `${t('backToLesson')} ${parentNumber}` : t('prevLesson')}</button>{/if}
-          {#if onNext}<button class="lesson-link right" onclick={onNext}>{t('nextLesson')}&nbsp;→</button>{/if}
+          {#if prev}
+            <button class="lesson-card left" onclick={() => onLesson(prev.id)}>
+              <span class="kicker">←&nbsp;{parentNumber !== undefined ? t('backToLesson') : t('prevLesson')}</span>
+              <span class="name">{lessonName(prev)}</span>
+            </button>
+          {/if}
+          {#if next}
+            <button class="lesson-card right" onclick={() => onLesson(next.id)}>
+              <span class="kicker">{t('nextLesson')}&nbsp;→</span>
+              <span class="name">{lessonName(next)}</span>
+            </button>
+          {/if}
         </div>
       {/if}
     </nav>
@@ -230,13 +243,17 @@
   .nav .row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
   .nav .left { grid-column: 1; justify-self: start; text-align: left; }
   .nav .right { grid-column: 2; justify-self: end; text-align: right; }
-  /* L'onglet suivant est centré : c'est la suite immédiate de la lecture. */
-  .nav .row.tabs { grid-template-columns: 1fr auto 1fr; }
-  .nav .row.tabs .right { grid-column: 2; justify-self: center; text-align: center; }
+  /* L'onglet suivant est à droite, dans le sens de la lecture (Victor, 2026-12-31) ; c'est la suite immédiate : il porte la couleur d'accent. */
+  .nav-btn.right { border-color: var(--accent); }
   .nav-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 14px; cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; }
   .nav-btn:hover { border-color: var(--accent); }
-  .lesson-link { background: none; border: 0; padding: 2px 0; cursor: pointer; color: var(--text-dim); font: inherit; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--trait); }
-  .lesson-link:hover { color: var(--accent); }
+  /* Une leçon voisine : une carte, pour ne pas la confondre avec l'onglet suivant ni avec un lien du texte. */
+  .nav .row.lessons { align-items: stretch; }
+  .lesson-card { display: flex; flex-direction: column; gap: 3px; max-width: 100%; padding: 10px 14px; border: 1px dashed var(--border); border-radius: var(--radius-lg); background: none; cursor: pointer; color: var(--text); font: inherit; }
+  .lesson-card.right { align-items: flex-end; }
+  .lesson-card:hover { border-color: var(--accent); border-style: solid; background: var(--surface); }
+  .lesson-card .kicker { margin: 0; color: var(--text-dim); font: 700 0.72rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; }
+  .lesson-card .name { font: 700 0.95rem/1.3 var(--font-display); text-wrap: balance; }
 
   @media (max-width: 800px) {
     .lesson { padding: 16px 12px 0; }

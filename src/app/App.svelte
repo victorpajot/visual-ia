@@ -137,8 +137,9 @@
         <LessonView
           {lesson}
           locale={route.locale}
-          onNext={near.next ? () => goLesson(near.next!.id) : undefined}
-          onPrev={near.prev ? () => goLesson(near.prev!.id) : undefined}
+          next={near.next}
+          prev={near.prev}
+          onLesson={(id) => goLesson(id)}
           onTab={goTab}
         />
       {/key}
