@@ -35,7 +35,6 @@ export const lesson: LessonModule = {
     range: ({ t }) => [{ kind: 'drawing', name: 'range', alt: t("Quatre environnements : Deep Blue n'atteint son but qu'aux échecs, la définition demande de l'atteindre dans tous", "Four environments: Deep Blue reaches its goal only at chess, the definition asks for reaching it in all of them") }],
     arctask: ({ t }) => [{ kind: 'drawing', name: 'arctask', alt: t("Deux exemples : une case colorée devient une ligne colorée jusqu'au bord droit. Une troisième grille est à compléter", "Two examples: a coloured cell becomes a coloured line up to the right edge. A third grid is left to complete") }],
     agi: ({ t }) => [{ kind: 'drawing', name: 'agi', alt: t("Une grille : cinq niveaux, pour une tâche ou pour un large éventail. Sur le large éventail, seul le premier niveau est atteint, par ChatGPT", "A grid: five levels, for one task or for a wide range. On the wide range, only the first level is reached, by ChatGPT") }],
-    scale: ({ t }) => [{ kind: 'drawing', name: 'scale', alt: t("Une échelle graduée, de moins à plus ; dessous, trois choses dont dépend l'intelligence humaine : le corps, les émotions, les autres", "A graduated scale, from less to more; below, three things human intelligence relies on: the body, emotions, other people") }],
     passed: ({ t }) => [{ kind: 'drawing', name: 'passed', alt: t("GPT-4.5 est pris pour l'humain 73 % du temps ; au hasard, ce serait 50 %", "GPT-4.5 is taken for the human 73% of the time; by chance, it would be 50%") }],
     arc3: ({ t }) => [{ kind: 'drawing', name: 'arc3', alt: t("ARC-AGI-3 : 100 % pour les humains, moins de 1 % pour les meilleures IA en mars, plus de 60 % pour un modèle en septembre", "ARC-AGI-3: 100% for humans, less than 1% for the best AIs in March, more than 60% for one model in September") }],
     benchmark: ({ t }) => [{ kind: 'drawing', name: 'benchmark', alt: t("Lire l'heure sur un cadran : 90,1 % pour les humains, 50,6 % pour le meilleur modèle", "Reading an analog clock: 90.1% for humans, 50.6% for the best model") }],
@@ -138,15 +137,6 @@ export const lesson: LessonModule = {
       texts: {
         fr: { title: "L'AGI : des niveaux plutôt qu'une ligne d'arrivée", text: "Le mot {{terme:AGI}}, « artificial general intelligence », désigne une IA capable d'un très large éventail de tâches ; il se répand au début des années 2000. Meredith Morris et ses collègues en comparent neuf définitions, puis croisent deux mesures : le niveau atteint, et l'éventail des tâches. ChatGPT, un programme qui écrit du texte, y reçoit alors le premier niveau, « émergent »." },
         en: { title: "AGI: levels rather than a finish line", text: "The word {{terme:AGI}}, “artificial general intelligence”, refers to an AI capable of a very wide range of tasks; it spreads in the early 2000s. Meredith Morris and her colleagues compare nine definitions of it, then combine two measures: the level reached, and the range of tasks. ChatGPT, a program that writes text, then gets the first level, “emerging”." },
-      },
-    },
-    {
-      date: '2024',
-      source: S.mitchell,
-      figure: 'scale',
-      texts: {
-        fr: { title: "Et si ce n'était pas une quantité ?", text: "Melanie Mitchell rappelle que, pour la plupart des chercheurs en cognition, l'intelligence ne se règle pas sur une seule échelle. Celle de l'humain tient aussi à son corps, à ses émotions et à la vie avec les autres." },
-        en: { title: "What if it were not a quantity?", text: "Melanie Mitchell recalls that, for most cognitive scientists, intelligence cannot be dialled on a single scale. That of humans also relies on their body, their emotions and life with others." },
       },
     },
     {
