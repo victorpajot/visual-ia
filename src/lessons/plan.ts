@@ -89,7 +89,7 @@ export interface PlanEntry {
   teaser: T;
   /** Le module, si la leçon est prête. */
   lesson?: LessonModule;
-  /** Les compléments de la leçon : des pages hors numérotation, affichées sous sa ligne. */
+  /** Les compléments de la leçon : des pages hors numérotation, que le sommaire n'affiche pas. */
   complements: LessonModule[];
 }
 export interface PlanChapter {

@@ -33,18 +33,6 @@
             <div class="card soon" aria-disabled="true">{@render card(e)}</div>
           {/if}
         </li>
-        <!-- Un complément : une page hors numérotation, sous la ligne de sa leçon. -->
-        {#each e.complements as m (m.id)}
-          <li>
-            <PageLink {locale} to={m.id} class="card extra">
-              <span class="num">+</span>
-              <span class="body">
-                <span class="title">{typo(m.texts[locale].title)}<em class="badge">{t('complement')}</em></span>
-                {#if m.texts[locale].teaser}<span class="teaser">{typo(m.texts[locale].teaser)}</span>{/if}
-              </span>
-            </PageLink>
-          </li>
-        {/each}
       {/each}
     </ol>
   {/each}
@@ -60,8 +48,6 @@
   .toc :global(a.card:hover) { border-color: var(--accent); background: var(--surface-2); }
   .num { font: 700 1.4rem/1.1 var(--font-display); color: var(--accent); min-width: 1.6em; }
   .card.soon { opacity: 0.5; }
-  .toc :global(.card.extra) { border-style: dashed; }
-  .toc :global(.card.extra .num) { color: var(--text-dim); }
   .card.soon .num { color: var(--text-dim); }
   .body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .title { font: 700 1.02rem/1.3 var(--font-display); }
