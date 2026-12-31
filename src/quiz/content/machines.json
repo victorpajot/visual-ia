@@ -294,7 +294,7 @@
             "Vues du dehors, ses réponses sont justes.",
             "Elle ne comprend pas ce qu'elle écrit.",
             "Searle y voit une objection au test de Turing.",
-            "Certains répondent que la pièce entière comprend."
+            "Pour certains, l'ensemble de la pièce répond."
           ],
           "decoys": [
             "Vues du dehors, ses réponses sont absurdes.",
@@ -312,7 +312,7 @@
               "Vues du dehors, ses réponses sont justes.",
               "Elle ne comprend pas ce qu'elle écrit.",
               "Searle y voit une objection au test de Turing.",
-              "Certains répondent que la pièce entière comprend."
+              "Pour certains, l'ensemble de la pièce répond."
             ],
             "falsehoods": [
               "Vues du dehors, ses réponses sont absurdes.",
@@ -324,7 +324,7 @@
             ]
           },
           "card": "Searle : suivre des règles et bien répondre ne prouve pas que l'on comprend.",
-          "explanation": "Vue du dehors, la pièce semble comprendre le chinois ; dedans, une personne suit des règles sans saisir le sens. Searle en conclut qu'un programme peut réussir le test de Turing sans rien comprendre. D'autres lui répondent que la compréhension serait celle du système entier."
+          "explanation": "Vue du dehors, la pièce semble comprendre le chinois ; dedans, une personne suit des règles sans saisir le sens. Searle en conclut qu'un programme peut réussir le test de Turing sans rien comprendre. D'autres lui répondent que ce qui répond, c'est l'ensemble de la pièce : la personne, le livre de règles et ses notes. Ce serait cet ensemble qui comprend."
         },
         "en": {
           "context": "In the Chinese room, a person answers in Chinese thanks to a rule book.",
@@ -336,7 +336,7 @@
             "Seen from outside, the answers are right.",
             "The person does not understand what they write.",
             "Searle uses it as an objection to the Turing test.",
-            "Some reply that the whole room understands."
+            "Some reply that the room as a whole answers."
           ],
           "decoys": [
             "Seen from outside, the answers are absurd.",
@@ -354,7 +354,7 @@
               "Seen from outside, the answers are right.",
               "The person does not understand what they write.",
               "Searle uses it as an objection to the Turing test.",
-              "Some reply that the whole room understands."
+              "Some reply that the room as a whole answers."
             ],
             "falsehoods": [
               "Seen from outside, the answers are absurd.",
@@ -366,7 +366,7 @@
             ]
           },
           "card": "Searle: following rules and answering well does not prove understanding.",
-          "explanation": "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything. Others reply that the understanding would be that of the whole system."
+          "explanation": "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything. Others reply that what answers is the room as a whole: the person, the rule book and the notes. That whole would be what understands."
         }
       }
     },
