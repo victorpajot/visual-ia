@@ -62,6 +62,27 @@ def statements(*, prompts, reverse, truths, falsehoods, card, explanation, conte
     return texts
 
 
+def direct(*, prompts, answer, decoys, card, explanation, context=None):
+    """Les textes d'une question directe, dans une langue : un énoncé qui pose une vraie question, une bonne
+    réponse courte, des mauvaises réponses de même forme. Elle n'a pas de forme à l'envers.
+
+    prompts : deux formulations au moins de la même question ; answer : la bonne réponse, ou plusieurs
+    réponses équivalentes (le moteur en tire une) ; decoys : six mauvaises réponses au moins.
+    """
+    texts = {}
+    if context:
+        texts["context"] = context
+    texts.update(
+        prompts=list(prompts),
+        answers=[answer] if isinstance(answer, str) else list(answer),
+        decoys=list(decoys),
+        reverse={"prompts": [], "truths": [], "falsehoods": []},
+        card=card,
+        explanation=explanation,
+    )
+    return texts
+
+
 def question(*, id, level, source, figure, fr, en, code=None, checks=(), explanation_code=None, nota=True):
     """Une question faite d'affirmations. `checks` : ce qui doit être vrai une fois `code` exécuté."""
     out = {"id": id, "level": level}

@@ -28,7 +28,9 @@ export function checkQuiz(raw: unknown): string[] {
       if (t.prompts.length < 2) errors.push(`${where} (${locale}) : au moins deux formulations`);
       if (t.answers.length < 1) errors.push(`${where} (${locale}) : pas de bonne réponse`);
       if (t.decoys.length < 6) errors.push(`${where} (${locale}) : au moins six leurres`);
-      if (t.reverse.prompts.length < 1 || t.reverse.truths.length < 3 || t.reverse.falsehoods.length < 2) errors.push(`${where} (${locale}) : formulation à l'envers incomplète`);
+      // Une question directe n'a pas de forme à l'envers : ses trois listes sont vides.
+      const direct = t.reverse.prompts.length + t.reverse.truths.length + t.reverse.falsehoods.length === 0;
+      if (!direct && (t.reverse.prompts.length < 1 || t.reverse.truths.length < 3 || t.reverse.falsehoods.length < 2)) errors.push(`${where} (${locale}) : formulation à l'envers incomplète`);
       if (t.why && t.why.decoys.length < 3) errors.push(`${where} (${locale}) : « pourquoi ? » avec moins de trois leurres`);
       if (!t.card || !t.explanation) errors.push(`${where} (${locale}) : fiche ou explication manquante`);
       sizes.push([t.prompts.length, t.answers.length, t.decoys.length, t.reverse.prompts.length, t.reverse.truths.length, t.reverse.falsehoods.length, t.why ? t.why.decoys.length : -1].join(','));

@@ -120,6 +120,16 @@ describe('variantes', () => {
     expect(seen.size).toBe(question.texts.fr.prompts.length);
   });
 
+  test("une question directe n'est jamais posée à l'envers", () => {
+    const direct = makeQuestion('d', 1, { direct: true });
+    const all = passes(direct, 400);
+    expect(all.every((p) => p.form === 'direct')).toBe(true);
+    for (const p of all.filter((p) => p.nota === 'absent')) {
+      expect(p.choices.filter((c) => c.kind === 'answer' && c.correct)).toHaveLength(1);
+      expect(p.choices.filter((c) => c.kind === 'decoy')).toHaveLength(3);
+    }
+  });
+
   test("à l'envers : trois affirmations vraies, une fausse, et c'est la fausse qu'il faut désigner", () => {
     const reversed = passes().filter((p) => p.form === 'reverse');
     expect(reversed.length / N).toBeGreaterThan(REVERSE_RATE * 0.6);
