@@ -88,8 +88,8 @@ export const lesson: LessonModule = {
       figure: 'five',
       period: { fr: "Plusieurs facultés", en: "Several faculties" },
       texts: {
-        fr: { title: "Cinq façons d'atteindre le vrai", text: "Dans l'« Éthique à Nicomaque », Aristote ne décrit pas une intelligence unique. Il distingue cinq dispositions qui mènent au vrai : le savoir-faire, la science, la sagesse pratique, la saisie des principes et la sagesse. Bien fabriquer, bien démontrer et bien décider sont pour lui des qualités différentes." },
-        en: { title: "Five ways of reaching truth", text: "In the “Nicomachean Ethics”, Aristotle does not describe a single intelligence. He distinguishes five dispositions that lead to truth: craft, knowledge, practical wisdom, the grasp of principles, and wisdom. Making well, demonstrating well and deciding well are, for him, different qualities." },
+        fr: { title: "Cinq façons d'atteindre le vrai", text: "Dans l'« Éthique à Nicomaque », Aristote ne décrit pas une intelligence unique. Il distingue cinq dispositions qui mènent au vrai." },
+        en: { title: "Five ways of reaching truth", text: "In the “Nicomachean Ethics”, Aristotle does not describe a single intelligence. He distinguishes five dispositions that lead to truth." },
       },
     },
     {
