@@ -3,9 +3,10 @@
    * Le bilan d'une séance. Le verdict d'abord, puis le prochain rappel avec la courbe de l'oubli. Chaque
    * question a déjà été corrigée après sa réponse : la liste de la fin permet de rouvrir une correction.
    */
-  import { INTERVALS, type Outcome, type Report } from '../../quiz';
+  import { INTERVALS, googleCalendarUrl, icsDataUrl, icsFile, nextReminder, type CalendarEvent, type Outcome, type Report } from '../../quiz';
   import type { Locale } from '../../lessons/types';
   import { findLesson } from '../../lessons/registry';
+  import { QUIZ, routeUrl } from '../router.svelte';
   import { findQuestion } from './content';
   import { today as currentDay } from './clock';
   import { dayPhrase } from './dates';
@@ -34,6 +35,19 @@
     if (o.verdict === 'kept') return tx.recallKept(o.skill.stage + 1, INTERVALS.length, when);
     return tx.recallTrained(when);
   }
+  /** Le rappel le plus proche, à inscrire dans un agenda : un lien Google et un fichier .ics, sans compte ni serveur. */
+  const reminder = $derived(nextReminder(report, today));
+  const event = $derived.by((): CalendarEvent | undefined => {
+    if (!reminder) return undefined;
+    const one = reminder.lessons.length === 1 ? reminder.lessons[0] : undefined;
+    return {
+      uid: `quiz-${reminder.day}-${reminder.lessons.join('-')}@${location.hostname}`,
+      title: tx.agendaEvent(reminder.lessons.map(title)),
+      details: tx.agendaDetails,
+      url: location.origin + (one ? `${routeUrl(locale, one)}#tab-quiz` : routeUrl(locale, QUIZ)),
+      day: reminder.day,
+    };
+  });
   const wallNote = (wall: string) => (wall === 'added' || wall === 'kept' ? tx.onWall(dayPhrase(today + 1, today, locale)) : undefined);
 </script>
 
@@ -71,6 +85,15 @@
       </div>
     {/each}
     {#if onWall}<p class="quiet">{tx.recallWall(onWall, dayPhrase(today + 1, today, locale))}</p>{/if}
+    {#if reminder && event}
+      <div class="agenda">
+        <p>{typo(tx.agendaAsk(dayPhrase(reminder.day, today, locale)))}</p>
+        <div class="agenda-links">
+          <a class="qz-btn" href={googleCalendarUrl(event)} target="_blank" rel="noopener">{tx.agendaGoogle}</a>
+          <a class="qz-btn" href={icsDataUrl(icsFile(event, new Date()))} download="rappel-quiz.ics">{tx.agendaFile}</a>
+        </div>
+      </div>
+    {/if}
   </section>
 
   {#if rows.length}
@@ -106,6 +129,9 @@
   .recalls, .all { display: flex; flex-direction: column; gap: 12px; }
   .recall { display: flex; flex-direction: column; gap: 10px; }
   .recall p { margin: 0; }
+  .agenda { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; border: 1px dashed var(--border); border-radius: var(--radius); }
+  .agenda p { margin: 0; }
+  .agenda-links { display: flex; flex-wrap: wrap; gap: 10px; }
   details { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
   summary { display: flex; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; line-height: 1.4; }
   summary::-webkit-details-marker { display: none; }
@@ -116,6 +142,6 @@
   details[open] > :global(.review) { padding: 4px 12px 0; }
   .end { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 800px) {
-    .end :global(.qz-btn) { flex: 1 1 auto; }
+    .end :global(.qz-btn), .agenda-links :global(.qz-btn) { flex: 1 1 auto; }
   }
 </style>
