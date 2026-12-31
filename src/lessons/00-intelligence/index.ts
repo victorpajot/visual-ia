@@ -183,7 +183,7 @@ export const lesson: LessonModule = {
       ],
       cases: [
         { title: "Comment on la mesure", text: "Une seule mesure est largement admise, et seulement chez l'humain.", worked: 'measures' },
-        { title: "Ce que l'intelligence n'est pas", text: "Quatre mots que l'on confond, devant un même problème : une lampe qui ne s'allume plus.", worked: 'words' },
+        { title: "Quatre mots à ne pas confondre", text: "L'intelligence, l'érudition, la rationalité et la sagesse, devant un même problème : une lampe qui ne s'allume plus.", worked: 'words' },
       ],
       demo: { title: "À toi : quelle capacité ?", text: "Huit situations de tous les jours. Chacune met surtout en avant une des quatre capacités : touche celle que tu reconnais." },
       history: {
@@ -203,7 +203,7 @@ export const lesson: LessonModule = {
       ],
       cases: [
         { title: "How it is measured", text: "A single measure is widely accepted, and only in humans.", worked: 'measures' },
-        { title: "What intelligence is not", text: "Four words that get mixed up, in front of the same problem: a lamp that no longer lights up.", worked: 'words' },
+        { title: "Four words not to mix up", text: "Intelligence, erudition, rationality and wisdom, in front of the same problem: a lamp that no longer lights up.", worked: 'words' },
       ],
       demo: { title: "Your turn: which ability?", text: "Eight everyday situations. Each one mainly brings out one of the four abilities: tap the one you recognise." },
       history: {
