@@ -280,7 +280,7 @@ QUESTIONS = [
                 "Le moteur d'inférence invente les règles qui manquent.",
             ],
             card="Le mot IA désigne surtout la tâche visée : elle semble demander l'intelligence d'un humain.",
-            explanation="Presque tous les logiciels appliquent des règles. On parle d'IA symbolique quand la tâche semble demander l'intelligence d'un humain, comme un diagnostic. La forme aide aussi à la reconnaître : les règles sont rangées à part, et un moteur d'inférence choisit lesquelles appliquer d'après les faits connus.",
+            explanation="Aucune frontière technique nette ne sépare les deux : presque tous les logiciels appliquent des règles. On parle d'IA symbolique quand la tâche semble demander l'intelligence d'un humain, comme un diagnostic. La forme aide aussi à la reconnaître : les règles sont rangées à part, et un moteur d'inférence choisit lesquelles appliquer d'après les faits connus.",
         ),
         en=statements(
             context="A naming check before a publish and a medical expert system both apply rules written by humans.",
@@ -301,7 +301,7 @@ QUESTIONS = [
                 "The inference engine makes up the rules that are missing.",
             ],
             card="The word AI is mostly about the task: it seems to require human intelligence.",
-            explanation="Almost all software applies rules. We speak of symbolic AI when the task seems to require human intelligence, like a diagnosis. The form also helps to recognize it: the rules are kept apart, and an inference engine picks which ones to apply from the known facts.",
+            explanation="No sharp technical boundary separates the two: almost all software applies rules. We speak of symbolic AI when the task seems to require human intelligence, like a diagnosis. The form also helps to recognize it: the rules are kept apart, and an inference engine picks which ones to apply from the known facts.",
         ),
     ),
     api_question(

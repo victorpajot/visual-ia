@@ -144,8 +144,8 @@ export const lexicon: LexiconEntry[] = [
     id: 'inference-engine',
     api: "infer(facts)",
     texts: {
-      fr: { term: "moteur d'inférence", what: "La partie du programme qui applique les règles aux faits, jusqu'à ce qu'aucun fait nouveau n'apparaisse.", prod: "Le code qui lance les vérifications, séparé des vérifications elles-mêmes." },
-      en: { term: "inference engine", what: "The part of the program that applies the rules to the facts, until no new fact appears.", prod: "The code that runs the checks, separate from the checks themselves." },
+      fr: { term: "moteur d'inférence", what: "Le programme qui applique les règles aux faits. Il ne connaît aucun sujet : il cherche les règles dont toutes les conditions sont des faits connus, ajoute leurs conclusions aux faits, et recommence jusqu'à ce qu'aucun fait nouveau n'apparaisse.", prod: "« Moteur » a le même sens que dans « moteur de rendu » : un programme général, qui traite les données qu'on lui donne. L'un reçoit une scène, l'autre des règles et des faits." },
+      en: { term: "inference engine", what: "The program that applies the rules to the facts. It knows no subject: it looks for the rules whose conditions are all known facts, adds their conclusions to the facts, and starts again until no new fact appears.", prod: "“Engine” has the same sense as in “render engine”: a general program that processes the data it is given. One receives a scene, the other rules and facts." },
     },
   },
   {
