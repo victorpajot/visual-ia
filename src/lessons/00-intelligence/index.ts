@@ -195,7 +195,7 @@ export const lesson: LessonModule = {
       demo: { title: "À toi : quelle capacité ?", text: "Huit situations de tous les jours. Chacune met surtout en avant une des quatre capacités : touche celle que tu reconnais." },
       history: {
         problem: "On dit d'une personne, d'un animal, d'une équipe ou d'une machine qu'ils sont intelligents. Mais {{plus:les spécialistes ne s'accordent pas sur ce que désigne le mot « intelligence ».|En 1986, on a demandé une définition à deux douzaines de spécialistes. Ils en ont donné [deux douzaines, un peu différentes](https://webspace.ship.edu/cgboer/iku.html).}}\n\nL'idée d'une intelligence unique, que l'on classe sur une seule échelle, paraît aller de soi. Elle est pourtant récente : elle s'installe entre 1869 et 1916.",
-        open: "Une seule échelle suffit-elle à décrire l'intelligence ? Le facteur g résiste aux mesures, mais des chercheurs refusent d'y réduire toute l'intelligence. On peut y lire un retour à l'idée d'Aristote : plusieurs qualités, que l'on ne range pas sur une même échelle.\n\n**Une question plus récente s'y ajoute : une machine peut-elle être intelligente ? C'est le sujet de la leçon suivante.**",
+        open: "Une seule échelle suffit-elle à décrire l'intelligence ? Le facteur g résiste aux mesures, mais des chercheurs refusent d'y réduire toute l'intelligence. On peut y lire un retour à l'idée d'Aristote : plusieurs qualités, que l'on ne range pas sur une même échelle.\n\n**Pour avancer, il faut pourtant une définition de travail. L'étape suivante, l'Idée, en retient une et décrit les capacités qu'elle réunit.**",
       },
       params: {},
     },
@@ -215,7 +215,7 @@ export const lesson: LessonModule = {
       demo: { title: "Your turn: which ability?", text: "Eight everyday situations. Each one mainly brings out one of the four abilities: tap the one you recognise." },
       history: {
         problem: "We say that a person, an animal, a team or a machine is intelligent. But {{plus:experts do not agree on what the word “intelligence” means.|In 1986, two dozen experts were asked for a definition. They gave [two dozen, somewhat different ones](https://webspace.ship.edu/cgboer/iku.html).}}\n\nThe idea of a single intelligence, ranked on a single scale, seems obvious. Yet it is recent: it settles in between 1869 and 1916.",
-        open: "Is a single scale enough to describe intelligence? The g factor holds up in measurements, but some researchers refuse to reduce all of intelligence to it. One can read this as a return to Aristotle's idea: several qualities, which are not ranked on one scale.\n\n**A more recent question comes on top: can a machine be intelligent? This is the subject of the next lesson.**",
+        open: "Is a single scale enough to describe intelligence? The g factor holds up in measurements, but some researchers refuse to reduce all of intelligence to it. One can read this as a return to Aristotle's idea: several qualities, which are not ranked on one scale.\n\n**To move forward, a working definition is still needed. The next step, the Idea, settles on one and describes the abilities it brings together.**",
       },
       params: {},
     },
