@@ -111,16 +111,20 @@ export const lesson: LessonModule = {
         kind: 'rows',
         title: t('Logiciel classique : un contrôle de nommage avant un publish', 'Ordinary software: a naming check before a publish'),
         rows: [
-          { left: t('la tâche', 'the task'), right: t('vérifier un nom de fichier', 'check a file name') },
-          { left: t('les règles', 'the rules'), right: t('dans le code, ordre fixé', 'in the code, fixed order') },
+          { left: t('la tâche', 'the task'), right: t('vérifier un nom de fichier : la convention suffit', 'check a file name: the convention is enough') },
+          { left: t('une règle', 'a rule'), right: t('SI le nom n’a pas de version ALORS refuser', 'IF the name has no version THEN refuse') },
+          { left: t('l’ordre', 'the order'), right: t('écrit dans le code : toujours le même chemin', 'written in the code: always the same path') },
+          { left: t('une règle de plus', 'one more rule'), right: t('il faut modifier le programme', 'the program has to be changed') },
         ],
       },
       {
         kind: 'rows',
-        title: t('IA symbolique : un système expert', 'Symbolic AI: an expert system'),
+        title: t('IA symbolique : le système expert MYCIN', 'Symbolic AI: the expert system MYCIN'),
         rows: [
-          { left: t('la tâche', 'the task'), right: t('poser un diagnostic', 'make a diagnosis') },
-          { left: t('les règles', 'the rules'), right: t('à part, avec un moteur', 'apart, with an engine') },
+          { left: t('la tâche', 'the task'), right: t('proposer un antibiotique : un travail de médecin', 'propose an antibiotic: the work of a physician') },
+          { left: t('une règle', 'a rule'), right: t('SI telle observation ET telle autre ALORS telle bactérie est probable', 'IF this observation AND that one THEN this bacterium is likely') },
+          { left: t('l’ordre', 'the order'), right: t('choisi par le moteur, selon les réponses du médecin', 'chosen by the engine, from the answers of the physician') },
+          { left: t('une règle de plus', 'one more rule'), right: t('on l’ajoute à la liste, sans toucher au moteur', 'it is added to the list, without touching the engine') },
         ],
       },
     ],
@@ -311,7 +315,7 @@ export const lesson: LessonModule = {
       ideas: [
         "**Dans l'{{terme:IA symbolique}}, un humain écrit les règles et la machine les applique.**\n\nC'est l'une des premières formes d'intelligence artificielle. Elle manipule des symboles : ici, des mots comme « coin clair » ou « objet ».",
         "**Une {{terme:règle}} associe des conditions à une conclusion, qui peut servir de condition à la règle suivante.**\n\nBall est un disque, Crate un carré : l'auteur des règles a remarqué qu'un seul {{ciel:pixel}} les sépare. Chaque conclusion devient un {{terme:fait}} : ce que le programme tient pour vrai.",
-        "**Appliquer des règles ne suffit pas pour parler d'IA.**\n\nPresque tous les logiciels appliquent des règles ; on parle d'IA quand la tâche semble demander l'intelligence d'un humain, comme poser un diagnostic. La forme change aussi : un {{terme:système expert}} range ses règles à part, et un {{terme:moteur d'inférence}} choisit lesquelles appliquer.",
+        "**Appliquer des règles ne suffit pas pour parler d'IA : la différence tient à la tâche, puis à la forme.**\n\nLa tâche : vérifier un nom de fichier ne demande que la convention, alors que proposer un antibiotique demande un médecin ; c'est ce second cas que l'on appelle IA. La forme : un {{terme:système expert}} range ses règles dans une liste à part, et un {{terme:moteur d'inférence}} choisit lesquelles appliquer selon le cas, au lieu de suivre un ordre écrit dans le code.",
         "**Les règles ne couvrent que les cas prévus par leur auteur.**\n\nSur une image imprévue, le programme {{rouge:se trompe}} ou ne répond rien. Un humain doit alors écrire une règle de plus.",
       ],
       cases: [
@@ -333,7 +337,7 @@ export const lesson: LessonModule = {
       ideas: [
         '**In {{terme:symbolic AI}}, a human writes the rules and the machine applies them.**\n\nIt is one of the first forms of artificial intelligence. It handles symbols: here, words such as “corner is light” or “object”.',
         '**A {{terme:rule}} links conditions to a conclusion, which can be a condition of the next rule.**\n\nBall is a disc, Crate a square: the author of the rules noticed that a single {{ciel:pixel}} separates them. Each conclusion becomes a {{terme:fact}}: something the program holds as true.',
-        '**Applying rules is not enough to speak of AI.**\n\nAlmost all software applies rules; we speak of AI when the task seems to require human intelligence, like making a diagnosis. The form changes too: an {{terme:expert system}} keeps its rules apart, and an {{terme:inference engine}} picks which ones to apply.',
+        '**Applying rules is not enough to speak of AI: the difference lies in the task, then in the form.**\n\nThe task: checking a file name only takes the convention, whereas proposing an antibiotic takes a physician; this second case is the one we call AI. The form: an {{terme:expert system}} keeps its rules in a separate list, and an {{terme:inference engine}} picks which ones to apply for each case, instead of following an order written in the code.',
         '**Rules only cover the cases their author foresaw.**\n\nOn an unforeseen image, the program {{rouge:is wrong}} or gives no answer. A human then has to write one more rule.',
       ],
       cases: [
