@@ -3,6 +3,10 @@
  * l'Histoire de la leçon 0, le test du cylindre dans son premier cas pratique ; Victor les a fait sortir le 2026-12-30 (« passionnant, mais ça alourdit trop la
  * page »). La page est hors numérotation : la leçon 0 y renvoie à la fin de son Histoire, le sommaire sous sa
  * ligne. Elle n'a que l'Histoire et le quiz : ni Idée, ni cas pratiques, ni Python.
+ *
+ * Le 2026-12-31, Victor demande d'y parler de l'intelligence dans les autres civilisations antiques (choix sur la
+ * carte : dans cette page, en tête). Quatre repères, chacun lu dans une source : Mésopotamie, Égypte, Inde, Chine.
+ * L'adresse de la page (`animals-groups`) ne change pas, pour garder les liens et la progression des quiz.
  */
 import type { LessonModule } from '../types';
 import { SOURCES as S } from '../00-intelligence/positions';
@@ -21,11 +25,56 @@ export const lesson: LessonModule = {
     influence: ({ t }) => [{ kind: 'drawing', name: 'influence', alt: t("Deux lignes d'estimations : dispersées quand chacun répond seul, resserrées quand chacun a vu les réponses des autres, sans être plus près de la vraie valeur", "Two rows of estimates: spread out when each one answers alone, tightened when each one has seen the answers of the others, without being closer to the true value") }],
     vote: ({ t }) => [{ kind: 'drawing', name: 'vote', alt: t("Deux questions : à la première, la bonne réponse est la plus choisie et le vote a raison ; à la seconde, un piège attire plus de monde et le vote se trompe", "Two questions: in the first, the right answer is the most chosen and the vote is right; in the second, a trap attracts more people and the vote is wrong") }],
     cylinder: ({ t }) => [{ kind: 'drawing', name: 'cylinder', alt: t("Un cylindre transparent avec de la nourriture dedans : aller tout droit échoue, passer par le côté ouvert réussit", "A transparent cylinder with food inside: going straight fails, going round to the open side succeeds") }],
+    ear: ({ t }) => [{ kind: 'drawing', name: 'ear', alt: t("Le mot akkadien uznu relié à deux sens : l'oreille et la sagesse", "The Akkadian word uznu linked to two meanings: the ear and wisdom") }],
+    heart: ({ t }) => [{ kind: 'drawing', name: 'heart', alt: t("Une silhouette : le cerveau est retiré et jeté, le cœur reste dans le corps comme siège de l'intelligence", "A figure: the brain is removed and thrown away, the heart stays in the body as the seat of intelligence") }],
+    chariot: ({ t }) => [{ kind: 'drawing', name: 'chariot', alt: t("Un char : les sens sont les chevaux, le mental les rênes, l'intelligence le cocher, le soi le maître du char, le corps le char", "A chariot: the senses are the horses, the mind the reins, intelligence the charioteer, the self the lord of the chariot, the body the chariot") }],
+    sprouts: ({ t }) => [{ kind: 'drawing', name: 'sprouts', alt: t("Quatre pousses pour quatre vertus : bienveillance, droiture, rites et sagesse ; la sagesse part du sentiment d'approuver ou de désapprouver", "Four sprouts for four virtues: benevolence, righteousness, propriety and wisdom; wisdom starts from the feeling of approving or disapproving") }],
     swarm: ({ t }) => [{ kind: 'drawing', name: 'swarm', alt: t("Trois sites visités par des éclaireuses : à l'un d'eux, une quinzaine d'éclaireuses sont réunies et l'essaim se prépare à partir", "Three sites visited by scouts: at one of them, about fifteen scouts are gathered and the swarm gets ready to leave") }],
   },
   worked: {},
 
   history: [
+    {
+      date: '-1750',
+      dateText: { fr: 'XVIIIe s. av. J.-C.', en: '18th c. BC' },
+      source: S.panayotov,
+      figure: 'ear',
+      period: { fr: "Dans d'autres civilisations antiques", en: "In other ancient civilizations" },
+      texts: {
+        fr: { title: "En Mésopotamie, l'oreille", text: "En akkadien, la langue de Babylone, un même mot, « uznu », désigne [l'oreille et la sagesse](https://assyrianlanguages.org/akkadian/dosearch.php?language=id&searchkey=91). Une personne « à l'oreille large » est une personne intelligente : comprendre, c'est d'abord bien entendre. Dans l'épopée d'Atrahasis, les dieux façonnent les humains avec de l'argile et la chair d'un dieu [« qui avait l'intelligence »](https://en.wikipedia.org/wiki/Geshtu-E)." },
+        en: { title: "In Mesopotamia, the ear", text: "In Akkadian, the language of Babylon, one word, “uznu”, means both [the ear and wisdom](https://assyrianlanguages.org/akkadian/dosearch.php?language=id&searchkey=91). A person “large of ear” is an intelligent person: to understand is first to hear well. In the Atrahasis epic, the gods shape humans out of clay and the flesh of a god [“who had intelligence”](https://en.wikipedia.org/wiki/Geshtu-E)." },
+      },
+    },
+    {
+      date: '-440',
+      dateText: { fr: 'Ve s. av. J.-C.', en: '5th c. BC' },
+      source: S.mummification,
+      figure: 'heart',
+      texts: {
+        fr: { title: "En Égypte, le cœur", text: "Pour embaumer un mort, les Égyptiens retirent le cerveau par le nez et le jettent. Le cœur, lui, reste le plus souvent dans le corps : il est tenu pour le siège de l'intelligence. L'historien grec Hérodote donne de ces gestes la description la plus détaillée." },
+        en: { title: "In Egypt, the heart", text: "To embalm a dead person, the Egyptians remove the brain through the nose and throw it away. The heart is usually left in the body: it is held to be the seat of intelligence. The Greek historian Herodotus gives the most detailed description of these steps." },
+      },
+    },
+    {
+      date: '-400',
+      dateText: { fr: 'Ve-Ier s. av. J.-C.', en: '5th-1st c. BC' },
+      source: S.katha,
+      figure: 'chariot',
+      texts: {
+        fr: { title: "En Inde, le cocher", text: "La Katha Upanishad, un texte sanskrit de date discutée, compare l'être humain à un char. Le corps est le char, les sens sont les chevaux, le mental (« manas ») sert de rênes. L'intelligence (« buddhi ») est le cocher : c'est elle qui dirige. Le maître du char est le soi (« atman »)." },
+        en: { title: "In India, the charioteer", text: "The Katha Upanishad, a Sanskrit text of debated date, compares a human being to a chariot. The body is the chariot, the senses are the horses, the mind (“manas”) is the reins. Intelligence (“buddhi”) is the charioteer: it is the one that steers. The lord of the chariot is the self (“atman”)." },
+      },
+    },
+    {
+      date: '-320',
+      dateText: { fr: 'IVe s. av. J.-C.', en: '4th c. BC' },
+      source: S.mencius,
+      figure: 'sprouts',
+      texts: {
+        fr: { title: "En Chine, une pousse", text: "Pour le philosophe Mencius, chaque humain naît avec quatre tendances, qu'il appelle des « pousses ». Elles mènent à quatre vertus : la bienveillance, la droiture, le respect des rites et la sagesse (« zhi »). La sagesse part d'un sentiment : celui d'approuver ou de désapprouver. Pour devenir une vertu, une pousse doit être développée." },
+        en: { title: "In China, a sprout", text: "For the philosopher Mencius, each human is born with four tendencies, which he calls “sprouts”. They lead to four virtues: benevolence, righteousness, propriety and wisdom (“zhi”). Wisdom starts from a feeling: that of approving or disapproving. To become a virtue, a sprout has to be developed." },
+      },
+    },
     {
       date: '1960',
       source: S.goodall,
@@ -105,23 +154,23 @@ export const lesson: LessonModule = {
 
   texts: {
     fr: {
-      title: "L'intelligence des animaux et des groupes",
-      teaser: "Un chimpanzé fabrique un outil, une foule estime un poids, un groupe passe un test de QI : huit repères.",
+      title: "Autres regards sur l'intelligence",
+      teaser: "Quatre civilisations antiques, puis les animaux et les groupes : douze repères.",
       ideas: [],
       cases: [],
       history: {
-        problem: "On ne dit pas seulement d'une personne qu'elle est intelligente : on le dit aussi d'un animal, ou d'une équipe. Or le QI situe une personne parmi les autres humains : il ne dit rien d'un poulpe, ni d'un groupe.\n\nDes chercheurs ont donc observé autrement : ce qu'un animal fait devant un problème, puis ce qu'un groupe réussit, comparé à ses membres.",
+        problem: "La leçon 0 suit l'idée d'intelligence d'Aristote au QI. Cette page regarde ailleurs.\n\nD'autres civilisations de l'Antiquité décrivent l'intelligence par une image : une oreille, un cœur, un cocher, une pousse.\n\nOn ne dit pas seulement d'une personne qu'elle est intelligente : on le dit aussi d'un animal, ou d'une équipe. Or le QI situe une personne parmi les autres humains : il ne dit rien d'un poulpe, ni d'un groupe.\n\nDes chercheurs ont donc observé autrement : ce qu'un animal fait devant un problème, puis ce qu'un groupe réussit, comparé à ses membres.",
         open: "Peut-on mesurer l'intelligence sans prendre l'humain pour repère ? Chez l'animal, on compare une capacité à la fois : il n'existe pas de [QI animal](https://pubmed.ncbi.nlm.nih.gov/32630788/).\n\nL'intelligence d'un groupe se résume-t-elle à celle de ses membres ? Ces expériences répondent non, dans les deux sens : un groupe peut dépasser la plupart de ses membres, ou se tromper avec eux.\n\n**Ces deux questions restent ouvertes. Une troisième, plus récente, est le sujet de la leçon 1 : une machine peut-elle être intelligente ?**",
       },
       params: {},
     },
     en: {
-      title: "Animal and group intelligence",
-      teaser: "A chimpanzee makes a tool, a crowd estimates a weight, a group takes an IQ test: eight milestones.",
+      title: "Other views of intelligence",
+      teaser: "Four ancient civilizations, then animals and groups: twelve milestones.",
       ideas: [],
       cases: [],
       history: {
-        problem: "We do not only say that a person is intelligent: we also say it of an animal, or of a team. Yet IQ places a person among other humans: it says nothing about an octopus, or about a group.\n\nSo researchers observed in another way: what an animal does in front of a problem, then what a group achieves, compared with its members.",
+        problem: "Lesson 0 follows the idea of intelligence from Aristotle to IQ. This page looks elsewhere.\n\nOther ancient civilizations describe intelligence with an image: an ear, a heart, a charioteer, a sprout.\n\nWe do not only say that a person is intelligent: we also say it of an animal, or of a team. Yet IQ places a person among other humans: it says nothing about an octopus, or about a group.\n\nSo researchers observed in another way: what an animal does in front of a problem, then what a group achieves, compared with its members.",
         open: "Can intelligence be measured without taking humans as the reference? In animals, one ability is compared at a time: there is no [animal IQ](https://pubmed.ncbi.nlm.nih.gov/32630788/).\n\nDoes the intelligence of a group come down to that of its members? These experiments answer no, both ways: a group can do better than most of its members, or be wrong along with them.\n\n**These two questions remain open. A third, more recent one is the subject of lesson 1: can a machine be intelligent?**",
       },
       params: {},
