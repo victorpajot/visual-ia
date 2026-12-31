@@ -1,21 +1,38 @@
 <script lang="ts">
-  /** Legg et Hutter, 2007 : atteindre des buts dans un large éventail d'environnements. Deep Blue n'en réussit qu'un. */
+  /**
+   * Legg et Hutter, 2007 : atteindre des buts dans un large éventail d'environnements. Deux agents, les mêmes
+   * quatre environnements : Deep Blue ne réussit qu'aux échecs, l'agent que vise la définition réussit dans beaucoup.
+   */
   import type { Locale } from '../../../lessons/types';
   import Sketch from './Sketch.svelte';
   let { locale, alt }: { locale: Locale; ui: Record<string, number | string>; alt: string } = $props();
   const t = $derived((fr: string, en: string) => (locale === 'fr' ? fr : en));
-  const columns = $derived([t('échecs', 'chess'), t('autre jeu', 'other game'), t('labyrinthe', 'maze'), t('dialogue', 'dialogue')]);
-  const rows = $derived([[t('Deep Blue', 'Deep Blue'), [true, false, false, false]], [t('large éventail', 'wide range'), [true, true, true, true]]] as [string, boolean[]][]);
+  const places = $derived([t('échecs', 'chess'), t('dames', 'checkers'), t('labyrinthe', 'maze'), t('dialogue', 'dialogue')]);
+  const agents = $derived([
+    { name: 'Deep Blue', what: t(' : réussit dans un seul environnement', ': succeeds in a single environment'), reached: [true, false, false, false] },
+    { name: t('Un agent intelligent', 'An intelligent agent'), what: t(' : réussit dans beaucoup', ': succeeds in many'), reached: [true, true, true, true] },
+  ]);
 </script>
 
-<Sketch height={170} {alt}>
-  {#each columns as name, k (name)}<text x={140 + k * 62} y="26" class="mid">{name}</text>{/each}
-  {#each rows as [name, cells], r (name)}
-    <text x="100" y={65 + r * 44} class="end strong">{name}</text>
-    {#each cells as reached, k (k)}
-      {#if reached}<circle cx={140 + k * 62} cy={60 + r * 44} r="13" fill="var(--ciel)" />{:else}<circle class="line dash" cx={140 + k * 62} cy={60 + r * 44} r="12" />{/if}
+<Sketch height={212} {alt}>
+  {#each agents as agent, r (agent.name)}
+    <text x="10" y={26 + r * 102}><tspan class="who">{agent.name}</tspan>{agent.what}</text>
+    {#each places as place, k (place)}
+      <g transform={`translate(${8 + k * 88} ${38 + r * 102})`}>
+        {#if agent.reached[k]}
+          <rect width="80" height="50" rx="8" fill="none" stroke="var(--vert)" stroke-width="1.5" />
+          <text x="40" y="20" class="mid strong">{place}</text>
+          <path d="M 33 36 l 5 5 l 9 -10" fill="none" stroke="var(--vert)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        {:else}
+          <rect class="line dash" width="80" height="50" rx="8" />
+          <text x="40" y="20" class="mid">{place}</text>
+          <path d="M 35 31 l 10 10 m 0 -10 l -10 10" fill="none" stroke="var(--rouge)" stroke-width="2.2" stroke-linecap="round" />
+        {/if}
+      </g>
     {/each}
   {/each}
-  <circle cx="22" cy="146" r="6" fill="var(--ciel)" /><text x="34" y="150.5">{t('but atteint', 'goal reached')}</text>
-  <circle class="line dash" cx="186" cy="146" r="6" /><text x="198" y="150.5">{t('but manqué', 'goal missed')}</text>
 </Sketch>
+
+<style>
+  .who { fill: var(--texte); font-weight: 700; }
+</style>

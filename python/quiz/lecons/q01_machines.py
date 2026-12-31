@@ -141,7 +141,7 @@ QUESTIONS = [
             "Vues du dehors, ses réponses sont justes.",
             "Elle ne comprend pas ce qu'elle écrit.",
             "Searle y voit une objection au test de Turing.",
-            "Certains répondent que la pièce entière comprend.",
+            "Pour certains, l'ensemble de la pièce répond.",
         ],
         [
             "Vues du dehors, ses réponses sont absurdes.",
@@ -152,14 +152,14 @@ QUESTIONS = [
             "Elle traduit d'abord chaque question.",
         ],
         "Searle : suivre des règles et bien répondre ne prouve pas que l'on comprend.",
-        "Vue du dehors, la pièce semble comprendre le chinois ; dedans, une personne suit des règles sans saisir le sens. Searle en conclut qu'un programme peut réussir le test de Turing sans rien comprendre. D'autres lui répondent que la compréhension serait celle du système entier.",
+        "Vue du dehors, la pièce semble comprendre le chinois ; dedans, une personne suit des règles sans saisir le sens. Searle en conclut qu'un programme peut réussir le test de Turing sans rien comprendre. D'autres lui répondent que ce qui répond, c'est l'ensemble de la pièce : la personne, le livre de règles et ses notes. Ce serait cet ensemble qui comprend.",
     ), (
         "In the Chinese room, a person answers in Chinese thanks to a rule book.",
         [
             "Seen from outside, the answers are right.",
             "The person does not understand what they write.",
             "Searle uses it as an objection to the Turing test.",
-            "Some reply that the whole room understands.",
+            "Some reply that the room as a whole answers.",
         ],
         [
             "Seen from outside, the answers are absurd.",
@@ -170,7 +170,7 @@ QUESTIONS = [
             "The person translates each question first.",
         ],
         "Searle: following rules and answering well does not prove understanding.",
-        "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything. Others reply that the understanding would be that of the whole system.",
+        "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything. Others reply that what answers is the room as a whole: the person, the rule book and the notes. That whole would be what understands.",
     )),
     ask("passe", 2, "history", "passed", (
         "En 2025, dans des échanges écrits de cinq minutes, un programme est pris pour l'humain plus de sept fois sur dix.",
