@@ -1,7 +1,7 @@
-"""Quiz du complément de la leçon 0, « L'intelligence des animaux et des groupes ».
+"""Quiz du complément de la leçon 0, « Autres regards sur l'intelligence » : civilisations antiques, animaux, groupes.
 
-Niveau 1 : reconnaître une expérience (l'outil du chimpanzé, le bœuf de Galton, l'essaim d'abeilles).
-Niveau 2 : appliquer ce qu'elle montre à un autre animal ou à un autre groupe.
+Niveau 1 : reconnaître un repère (l'oreille en Mésopotamie, le cœur en Égypte, l'outil du chimpanzé, le bœuf de Galton, l'essaim d'abeilles).
+Niveau 2 : appliquer ce qu'il montre (le char de la Katha Upanishad, les pousses de Mencius, un autre animal, un autre groupe).
 Niveau 3 : juger une comparaison entre deux espèces ou deux équipes, ou ce qu'un vote peut donner.
 """
 
@@ -24,6 +24,162 @@ def ask(id, level, source, figure, fr, en):
 
 
 QUESTIONS = [
+    ask("oreille", 1, "history", "ear", (
+        "En akkadien, la langue de Babylone, un même mot, « uznu », a deux sens.",
+        [
+            "Ce mot désigne d'abord l'oreille.",
+            "Ce mot désigne aussi la sagesse.",
+            "Avoir « l'oreille large », c'est être intelligent.",
+            "Comprendre y est lié au fait de bien entendre ce qui est dit.",
+        ],
+        [
+            "Ce mot désigne aussi l'œil.",
+            "Ce mot désigne aussi la main.",
+            "Comprendre y est lié au fait de bien voir.",
+            "Avoir « l'oreille large », c'est être distrait.",
+            "Avoir « l'oreille large », c'est être très âgé.",
+            "Comprendre y est lié au fait de parler bien mieux que les autres.",
+            "Ce mot désigne une échelle qui classe les personnes entre elles.",
+        ],
+        "En akkadien, « uznu » désigne l'oreille et la sagesse : comprendre, c'est d'abord bien entendre.",
+        "En akkadien, « uznu » veut dire à la fois oreille et sagesse, et une personne « à l'oreille large » est une personne intelligente. En Mésopotamie, comprendre passe d'abord par l'oreille : il faut avoir bien entendu.",
+    ), (
+        "In Akkadian, the language of Babylon, one word, “uznu”, has two meanings.",
+        [
+            "This word first means the ear.",
+            "The same word also means wisdom.",
+            "Being “large of ear” means being intelligent.",
+            "Understanding is tied there to hearing well what is said.",
+        ],
+        [
+            "This word also means the eye.",
+            "This word also means the hand.",
+            "Understanding is tied there to seeing well.",
+            "Being “large of ear” means being distracted.",
+            "Being “large of ear” means being very old.",
+            "Understanding is tied there to speaking far better than others.",
+            "This word names a scale that ranks people against one another.",
+        ],
+        "In Akkadian, “uznu” means the ear and wisdom: to understand is first to hear well.",
+        "In Akkadian, “uznu” means both ear and wisdom, and a person “large of ear” is an intelligent person. In Mesopotamia, understanding first goes through the ear: one has to have heard well.",
+    )),
+    ask("coeur", 1, "history", "heart", (
+        "Pour embaumer un mort, les Égyptiens traitent le cerveau et le cœur de deux façons.",
+        [
+            "Le cerveau finit par être jeté.",
+            "Le cerveau est retiré par le nez.",
+            "Le cœur reste le plus souvent dans le corps.",
+            "Le cœur est tenu pour le siège de l'intelligence d'une personne.",
+        ],
+        [
+            "Le cœur est retiré et jeté.",
+            "Le cerveau reste dans le corps.",
+            "Le cerveau est retiré par l'oreille.",
+            "Le cœur est retiré par le nez, puis jeté.",
+            "Le cerveau est tenu pour le siège de l'intelligence.",
+            "Le cerveau est embaumé à part, avec bien plus de soin que le cœur.",
+            "Le cœur et le cerveau sont tenus pour deux organes sans grand rôle.",
+        ],
+        "En Égypte ancienne, le cœur est le siège de l'intelligence ; le cerveau est retiré et jeté.",
+        "Pendant l'embaumement, le cerveau est retiré par le nez et jeté, tandis que le cœur reste le plus souvent dans le corps. Les Égyptiens tiennent le cœur, et non le cerveau, pour le siège de l'intelligence.",
+    ), (
+        "To embalm a dead person, the Egyptians treat the brain and the heart in two ways.",
+        [
+            "The brain ends up thrown away.",
+            "The brain is removed through the nose.",
+            "The heart is usually left in the body.",
+            "The heart is held to be the seat of a person's intelligence.",
+        ],
+        [
+            "The heart is removed and thrown away.",
+            "The brain is left in the body.",
+            "The brain is removed through the ear.",
+            "The heart is removed through the nose, then thrown away.",
+            "The brain is held to be the seat of intelligence.",
+            "The brain is embalmed apart, with far more care than the heart.",
+            "The heart and the brain are both held to be rather useless organs.",
+        ],
+        "In ancient Egypt, the heart is the seat of intelligence; the brain is removed and thrown away.",
+        "During embalming, the brain is removed through the nose and thrown away, while the heart is usually left in the body. The Egyptians hold the heart, and not the brain, to be the seat of intelligence.",
+    )),
+    ask("char", 2, "history", "chariot", (
+        "Un texte sanskrit, la Katha Upanishad, compare l'être humain à un char.",
+        [
+            "Le corps est le char lui-même.",
+            "Les sens sont les chevaux du char.",
+            "Le mental, « manas », sert de rênes.",
+            "L'intelligence, « buddhi », est le cocher qui dirige.",
+        ],
+        [
+            "Le corps est le cocher du char.",
+            "Les sens sont les rênes du char.",
+            "L'intelligence est le char lui-même.",
+            "Le mental, « manas », est le maître du char.",
+            "L'intelligence, « buddhi », est l'un des chevaux.",
+            "L'intelligence, « buddhi », est la route que suit le char.",
+            "Les sens sont le cocher du char, et l'intelligence les suit.",
+        ],
+        "Katha Upanishad : le corps est le char, les sens les chevaux, le mental les rênes, l'intelligence le cocher.",
+        "Dans la Katha Upanishad, le corps est le char, les sens sont les chevaux et le mental (« manas ») sert de rênes. L'intelligence (« buddhi ») est le cocher : c'est elle qui dirige. Le maître du char est le soi (« atman »).",
+    ), (
+        "A Sanskrit text, the Katha Upanishad, compares a human being to a chariot.",
+        [
+            "The body is the chariot itself.",
+            "The senses are the horses of the chariot.",
+            "The mind, “manas”, is the reins.",
+            "Intelligence, “buddhi”, is the charioteer who steers.",
+        ],
+        [
+            "The body is the charioteer.",
+            "The senses are the reins of the chariot.",
+            "Intelligence is the chariot itself.",
+            "The mind, “manas”, is the lord of the chariot.",
+            "Intelligence, “buddhi”, is one of the horses.",
+            "Intelligence, “buddhi”, is the road the chariot follows.",
+            "The senses are the charioteer, and intelligence follows them.",
+        ],
+        "Katha Upanishad: the body is the chariot, the senses the horses, the mind the reins, intelligence the charioteer.",
+        "In the Katha Upanishad, the body is the chariot, the senses are the horses and the mind (“manas”) is the reins. Intelligence (“buddhi”) is the charioteer: it is the one that steers. The lord of the chariot is the self (“atman”).",
+    )),
+    ask("pousse", 2, "history", "sprouts", (
+        "Pour le philosophe chinois Mencius, chaque humain naît avec des tendances qu'il appelle des « pousses ».",
+        [
+            "Ces pousses mènent à des vertus.",
+            "La sagesse est l'une de ces vertus.",
+            "Une pousse doit être développée pour devenir une vertu.",
+            "La sagesse part du sentiment d'approuver ou de désapprouver.",
+        ],
+        [
+            "Ces pousses mènent à un score.",
+            "La sagesse se mesure par un test.",
+            "Seuls quelques humains naissent avec ces pousses.",
+            "Une pousse devient une vertu sans le moindre effort.",
+            "La sagesse part du nombre de choses que l'on a apprises.",
+            "La sagesse part du sentiment d'être plus fort que les autres.",
+            "Mencius classe les humains sur une échelle, du moins au plus sage.",
+        ],
+        "Mencius : la sagesse est une pousse présente en chacun, le sentiment d'approuver ou de désapprouver.",
+        "Mencius appelle « pousses » les tendances avec lesquelles chaque humain naît. Elles mènent à quatre vertus : la bienveillance, la droiture, le respect des rites et la sagesse. La sagesse part du sentiment d'approuver ou de désapprouver, et une pousse doit être développée pour devenir une vertu.",
+    ), (
+        "For the Chinese philosopher Mencius, each human is born with tendencies he calls “sprouts”.",
+        [
+            "These sprouts lead to virtues.",
+            "Wisdom is one of these virtues.",
+            "A sprout has to be developed to become a virtue.",
+            "Wisdom starts from the feeling of approving or disapproving.",
+        ],
+        [
+            "These sprouts lead to a score.",
+            "Wisdom is measured by a test.",
+            "Just a few humans are born with these sprouts.",
+            "A sprout becomes a virtue without the slightest effort.",
+            "Wisdom starts from the number of things one has learned.",
+            "Wisdom starts from the feeling of being stronger than others.",
+            "Mencius ranks humans on a scale, from the least to the most wise.",
+        ],
+        "Mencius: wisdom is a sprout present in each person, the feeling of approving or disapproving.",
+        "Mencius calls “sprouts” the tendencies each human is born with. They lead to four virtues: benevolence, righteousness, propriety and wisdom. Wisdom starts from the feeling of approving or disapproving, and a sprout has to be developed to become a virtue.",
+    )),
     ask("outil", 1, "history", "animals", (
         "En 1960, en Tanzanie, Jane Goodall observe un chimpanzé près d'une termitière.",
         [
