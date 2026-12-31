@@ -41,14 +41,14 @@
     goLesson(HOME);
   }
 
-  // Les deux menus de l'en-tête : le chapitre (la leçon) et l'étape (l'onglet). Le menu Chapitre finit par le lexique.
+  // Les deux menus de l'en-tête : le chapitre (la leçon) et l'étape (l'onglet). Le menu Chapitre finit par le quiz, le lexique et les compléments.
   const tabs = $derived(lesson ? tabsOf(lesson) : []);
   const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : FIRST_TAB);
   const chapterItems = $derived<MenuItem[]>([
     { id: HOME, label: `⌂ ${t('home')}` },
     ...plan.flatMap((c) => [
       { id: `chapter-${c.n}`, label: `${c.n}. ${c.title[route.locale]}`, heading: true },
-      // Un complément n'est pas au sommaire (Victor, 2026-12-31) : on y arrive par la fin de l'Histoire de sa leçon.
+      // Un complément n'est pas listé sous sa leçon : il est tout en bas, sous « Pour aller plus loin » (Victor, 2026-12-31).
       ...c.entries.map((e) => ({
         id: e.lesson?.id ?? `soon-${e.n}`,
         label: `${e.n}. ${e.lesson ? e.lesson.texts[route.locale].title : e.title[route.locale]}`,
@@ -59,6 +59,7 @@
     { id: 'extra', label: t('reference'), heading: true },
     { id: QUIZ, label: `✓ ${t('tabQuiz')}`, hint: t('quizHint') },
     { id: LEXICON, label: `Aa ${t('lexicon')}`, hint: t('lexiconHint') },
+    ...plan.flatMap((c) => c.entries.flatMap((e) => e.complements)).map((m) => ({ id: m.id, label: `+ ${m.texts[route.locale].title}`, hint: t('complement') })),
   ]);
   const tabItems = $derived<MenuItem[]>(tabs.map((k, n) => ({ id: k, label: `${n + 1}. ${t(TAB_KEYS[k])}` })));
   const otherLocale = $derived(LOCALES.find((l) => l !== route.locale) ?? route.locale);

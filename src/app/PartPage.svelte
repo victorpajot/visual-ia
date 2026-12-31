@@ -10,6 +10,8 @@
 
   let { locale, part }: { locale: Locale; part: PlanPart } = $props();
   const t = (k: Parameters<typeof uiText>[1]) => uiText(locale, k);
+  // Les compléments des leçons de la partie : hors numérotation, listés tout en bas (Victor, 2026-12-31).
+  const extras = $derived(part.chapters.flatMap((c) => c.entries.flatMap((e) => e.complements)));
 </script>
 
 {#snippet card(e: PlanEntry)}
@@ -36,6 +38,22 @@
       {/each}
     </ol>
   {/each}
+  {#if extras.length}
+    <h2>{t('reference')}</h2>
+    <ul class="toc">
+      {#each extras as m (m.id)}
+        <li>
+          <PageLink {locale} to={m.id} class="card extra">
+            <span class="num">+</span>
+            <span class="body">
+              <span class="title">{typo(m.texts[locale].title)}<em class="badge">{t('complement')}</em></span>
+              {#if m.texts[locale].teaser}<span class="teaser">{typo(m.texts[locale].teaser)}</span>{/if}
+            </span>
+          </PageLink>
+        </li>
+      {/each}
+    </ul>
+  {/if}
   <nav class="more">
     {#each parts.filter((p) => p !== part) as p (p.n)}<PageLink {locale} to={PART_PAGES[p.n]} class="link">{t('part')} {p.n}{t('colon')} {p.title[locale]}</PageLink>{/each}
   </nav>
@@ -47,6 +65,8 @@
   .toc :global(.card) { display: flex; gap: 14px; height: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); text-decoration: none; }
   .toc :global(a.card:hover) { border-color: var(--accent); background: var(--surface-2); }
   .num { font: 700 1.4rem/1.1 var(--font-display); color: var(--accent); min-width: 1.6em; }
+  .toc :global(.card.extra) { border-style: dashed; }
+  .toc :global(.card.extra .num) { color: var(--text-dim); }
   .card.soon { opacity: 0.5; }
   .card.soon .num { color: var(--text-dim); }
   .body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
