@@ -68,7 +68,7 @@ export interface LessonTexts {
   code?: string;
   /** La démo, dernier des cas pratiques : le lecteur modifie l'exemple librement. Un complément n'en a pas. */
   demo?: { title: string; text: string };
-  /** Ce que raconte un complément, en une phrase, sous le lien depuis sa leçon. */
+  /** Ce que raconte un complément, en une phrase : sa ligne en bas du sommaire et le lien depuis sa leçon. */
   teaser?: string;
   /** L'onglet Histoire, le premier : il se comprend sans avoir lu l'Idée. Autour des repères : le problème que l'on cherchait à résoudre, puis ce qui restait bloqué. */
   history: { problem: string; open: string };
@@ -97,7 +97,7 @@ export interface LessonModule {
   order: number;
   /**
    * Un complément : une page hors numérotation, rangée sous la leçon de cet id (Victor, 2026-12-30). Elle se lit
-   * à part : l'Histoire, puis le quiz. La leçon y renvoie à la fin de son Histoire ; le sommaire ne la liste pas.
+   * à part : l'Histoire, puis le quiz. La leçon y renvoie à la fin de son Histoire ; le sommaire la liste tout en bas, sous « Pour aller plus loin ».
    */
   complementOf?: string;
   params: ParamDef[];
