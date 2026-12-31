@@ -1,6 +1,6 @@
 /**
- * Complément de la leçon 0 : l'intelligence chez l'animal et dans un groupe. Ces sept repères étaient dans
- * l'Histoire de la leçon 0 ; Victor les a fait sortir le 2026-12-30 (« passionnant, mais ça alourdit trop la
+ * Complément de la leçon 0 : l'intelligence chez l'animal et dans un groupe. Sept de ces repères étaient dans
+ * l'Histoire de la leçon 0, le test du cylindre dans son premier cas pratique ; Victor les a fait sortir le 2026-12-30 (« passionnant, mais ça alourdit trop la
  * page »). La page est hors numérotation : la leçon 0 y renvoie à la fin de son Histoire, le sommaire sous sa
  * ligne. Elle n'a que l'Histoire et le quiz : ni Idée, ni cas pratiques, ni Python.
  */
@@ -20,6 +20,7 @@ export const lesson: LessonModule = {
     team: ({ t }) => [{ kind: 'drawing', name: 'team', alt: t("Deux groupes : dans l'un une personne parle presque tout le temps, dans l'autre la parole est partagée et le groupe réussit mieux", "Two groups: in one a single person talks most of the time, in the other speaking time is shared and the group does better") }],
     influence: ({ t }) => [{ kind: 'drawing', name: 'influence', alt: t("Deux lignes d'estimations : dispersées quand chacun répond seul, resserrées quand chacun a vu les réponses des autres, sans être plus près de la vraie valeur", "Two rows of estimates: spread out when each one answers alone, tightened when each one has seen the answers of the others, without being closer to the true value") }],
     vote: ({ t }) => [{ kind: 'drawing', name: 'vote', alt: t("Deux questions : à la première, la bonne réponse est la plus choisie et le vote a raison ; à la seconde, un piège attire plus de monde et le vote se trompe", "Two questions: in the first, the right answer is the most chosen and the vote is right; in the second, a trap attracts more people and the vote is wrong") }],
+    cylinder: ({ t }) => [{ kind: 'drawing', name: 'cylinder', alt: t("Un cylindre transparent avec de la nourriture dedans : aller tout droit échoue, passer par le côté ouvert réussit", "A transparent cylinder with food inside: going straight fails, going round to the open side succeeds") }],
     swarm: ({ t }) => [{ kind: 'drawing', name: 'swarm', alt: t("Trois sites visités par des éclaireuses : à l'un d'eux, une quinzaine d'éclaireuses sont réunies et l'essaim se prépare à partir", "Three sites visited by scouts: at one of them, about fifteen scouts are gathered and the swarm gets ready to leave") }],
   },
   worked: {},
@@ -41,6 +42,15 @@ export const lesson: LessonModule = {
       texts: {
         fr: { title: "Elle est apparue plusieurs fois", text: "Gerhard Roth et Ursula Dicke comparent les vertébrés : l'intelligence y a évolué plusieurs fois, séparément. Le nombre de neurones du cortex l'explique mieux que la taille du cerveau. Plus loin de nous encore, le [poulpe](https://scientificamerican.com/article/the-mind-of-an-octopus), dont la lignée s'est séparée de la nôtre il y a environ 600 millions d'années, apprend à ouvrir un bocal." },
         en: { title: "It appeared several times", text: "Gerhard Roth and Ursula Dicke compare vertebrates: intelligence evolved there several times, separately. The number of neurons in the cortex explains it better than the size of the brain. Even further from us, the [octopus](https://scientificamerican.com/article/the-mind-of-an-octopus), whose lineage split from ours about 600 million years ago, learns to open a jar." },
+      },
+    },
+    {
+      date: '2014',
+      source: S.maclean,
+      figure: 'cylinder',
+      texts: {
+        fr: { title: "Une même épreuve pour des espèces très différentes", text: "Evan MacLean et ses collègues comparent 36 espèces de mammifères et d'oiseaux sur la maîtrise de soi. Dans l'une des deux épreuves, passée par 32 espèces, de la nourriture est visible dans un cylindre transparent : il faut passer par le côté, au lieu d'aller droit dessus. L'épreuve compare les espèces sur ce point précis, et non leur intelligence entière." },
+        en: { title: "The same task for very different species", text: "Evan MacLean and his colleagues compare 36 species of mammals and birds on self-control. In one of the two tasks, taken by 32 species, food is visible inside a transparent cylinder: the animal has to go round to the side, instead of going straight at it. The task compares species on this precise point, and not their whole intelligence." },
       },
     },
     {
@@ -96,7 +106,7 @@ export const lesson: LessonModule = {
   texts: {
     fr: {
       title: "L'intelligence des animaux et des groupes",
-      teaser: "Un chimpanzé fabrique un outil, une foule estime un poids, un groupe passe un test de QI : sept expériences.",
+      teaser: "Un chimpanzé fabrique un outil, une foule estime un poids, un groupe passe un test de QI : huit repères.",
       ideas: [],
       cases: [],
       history: {
@@ -107,7 +117,7 @@ export const lesson: LessonModule = {
     },
     en: {
       title: "Animal and group intelligence",
-      teaser: "A chimpanzee makes a tool, a crowd estimates a weight, a group takes an IQ test: seven experiments.",
+      teaser: "A chimpanzee makes a tool, a crowd estimates a weight, a group takes an IQ test: eight milestones.",
       ideas: [],
       cases: [],
       history: {

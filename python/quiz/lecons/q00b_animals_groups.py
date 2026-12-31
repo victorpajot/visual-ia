@@ -2,7 +2,7 @@
 
 Niveau 1 : reconnaître une expérience (l'outil du chimpanzé, le bœuf de Galton, l'essaim d'abeilles).
 Niveau 2 : appliquer ce qu'elle montre à un autre animal ou à un autre groupe.
-Niveau 3 : juger une comparaison entre deux équipes, ou ce qu'un vote peut donner.
+Niveau 3 : juger une comparaison entre deux espèces ou deux équipes, ou ce qu'un vote peut donner.
 """
 
 from quiz.model import question, statements
@@ -99,6 +99,43 @@ QUESTIONS = [
         ],
         "Intelligence is not reserved for humans: it evolved several times, separately.",
         "Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites, when tools were thought to be reserved for humans. Roth and Dicke show that intelligence evolved several times among vertebrates, and that the number of neurons in the cortex explains it better than brain size. The octopus, whose lineage is very distant from ours, learns to open a jar.",
+    )),
+    ask("especes", 3, "history", "cylinder", (
+        "Un article annonce : « le corbeau a un QI plus élevé que le chien ».",
+        [
+            "Il n'existe pas de QI animal.",
+            "Chez l'animal on mesure une capacité à la fois.",
+            "Le QI situe une personne parmi les autres humains.",
+            "Le test du cylindre compare les espèces sur un point précis.",
+        ],
+        [
+            "Le QI se calcule pareil pour chaque espèce.",
+            "Le test du cylindre mesure l'intelligence entière d'un animal.",
+            "Le QI compte les bonnes réponses du corbeau.",
+            "La taille du cerveau classe ces deux espèces.",
+            "Un corbeau peut passer le WAIS.",
+            "Les chercheurs classent déjà les espèces sur une échelle unique.",
+        ],
+        "On ne compare pas deux espèces avec un QI : chez l'animal, on mesure une capacité à la fois.",
+        "Le QI situe une personne par rapport à la population humaine : il n'a pas de sens pour un corbeau ou un chien. Chez l'animal, on compare une capacité à la fois, par exemple faire le tour d'un cylindre transparent pour atteindre la nourriture. Une étude a comparé ainsi 32 espèces sur ce point précis, et non leur intelligence entière.",
+    ), (
+        "An article claims: “the crow has a higher IQ than the dog”.",
+        [
+            "There is no such thing as an animal IQ.",
+            "In animals we measure one ability at a time.",
+            "IQ places a person among other humans.",
+            "The cylinder test compares species on one precise point.",
+        ],
+        [
+            "IQ is computed the same way for each species.",
+            "The cylinder test measures the whole intelligence of an animal.",
+            "IQ counts the right answers of the crow.",
+            "Brain size is enough to rank these species.",
+            "A crow can take the WAIS like us.",
+            "Researchers already rank the species on one single shared scale.",
+        ],
+        "Two species are not compared with an IQ: in animals, one ability is measured at a time.",
+        "IQ places a person relative to the human population: it has no meaning for a crow or a dog. In animals, one ability is compared at a time, for example going round a transparent cylinder to reach the food. A study compared 32 species in this way on this precise point, and not their whole intelligence.",
     )),
     ask("boeuf", 1, "history", "group", (
         "En 1907, à une foire, près de 800 personnes estiment le poids de viande d'un bœuf.",
