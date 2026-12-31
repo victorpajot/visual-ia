@@ -332,7 +332,7 @@ export const lesson: LessonModule = {
       demo: { title: 'À toi : inventer une tâche', text: "A est une croix, B un cadre. L'image de départ est une croix décalée de deux pixels, et le programme à exemples hésite : donne-la en exemple de A, puis décale ou repeins l'image. Tu peux aussi tout oublier et inventer deux objets." },
       history: {
         problem: "Dans les années 1950, les ordinateurs servent surtout à calculer. Des chercheurs se demandent si une machine peut aussi raisonner, en appliquant des règles à des symboles : des mots, des formules de logique, les pièces d'un jeu d'échecs.",
-        open: "Chaque réponse s'explique : il suffit de relire les règles appliquées. Mais quelqu'un doit formuler chaque règle, puis la tenir à jour. Et personne ne sait écrire les règles qui reconnaissent un chat dans une photo.\n\n**Il manquait un programme qui apprend à partir d'exemples. Une autre piste, ouverte dès 1943, y mène : imiter le neurone.**",
+        open: "Chaque réponse s'explique : il suffit de relire les règles appliquées. Mais quelqu'un doit formuler chaque règle, puis la tenir à jour. Et personne ne sait écrire les règles qui reconnaissent un chat dans une photo : il manquait un programme qui apprend à partir d'exemples.\n\n**L'étape suivante, l'Idée, décrit ce que ces programmes ont en commun : des règles écrites par un humain, que la machine applique.**",
       },
       params: { threshold: 'Seuil entre sombre et clair' },
     },
@@ -354,7 +354,7 @@ export const lesson: LessonModule = {
       demo: { title: 'Your turn: invent a task', text: 'A is a cross, B a frame. The starting image is a cross shifted by two pixels, and the program with examples hesitates: give it as an example of A, then shift or repaint the image. You can also forget everything and invent two objects.' },
       history: {
         problem: 'In the 1950s, computers are mostly used to calculate. Researchers wonder whether a machine can also reason, by applying rules to symbols: words, logic formulas, the pieces of a chess game.',
-        open: 'Every answer can be explained: just read the applied rules again. But someone has to state each rule, then keep it up to date. And nobody knows how to write the rules that recognize a cat in a photo.\n\n**What was missing was a program that learns from examples. Another path, opened as early as 1943, leads there: imitating the neuron.**',
+        open: 'Every answer can be explained: just read the applied rules again. But someone has to state each rule, then keep it up to date. And nobody knows how to write the rules that recognize a cat in a photo: what was missing was a program that learns from examples.\n\n**The next step, the Idea, describes what these programs have in common: rules written by a human, which the machine applies.**',
       },
       params: { threshold: 'Threshold between dark and light' },
     },

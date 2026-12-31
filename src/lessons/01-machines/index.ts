@@ -178,7 +178,7 @@ export const lesson: LessonModule = {
       demo: { title: "À toi : qui est intelligent ?", text: "Quatre candidats, cinq façons de juger : deux tests, une définition, une formule et une expérience de pensée. Touche une case pour lire la raison, ou un nom à gauche pour lire ce qu'il recouvre." },
       history: {
         problem: "Dès les premiers ordinateurs, une question se pose : une machine peut-elle être intelligente ?\n\nPour y répondre, il faut d'abord dire comment on en jugerait. Chaque repère propose une façon de juger une machine, ou montre la limite de la précédente.",
-        open: "Comment savoir qu'une machine comprend ? Faut-il un corps, des besoins, une vie avec les autres ? Ces questions restent ouvertes.\n\n**Les premiers programmes d'IA prennent un chemin plus simple : réussir une seule tâche, avec des règles écrites par un humain.**",
+        open: "Comment savoir qu'une machine comprend ? Faut-il un corps, des besoins, une vie avec les autres ? Ces questions restent ouvertes.\n\n**Ce parcours a pourtant besoin d'une définition de travail. L'étape suivante, l'Idée, en retient une et dit ce qu'elle laisse de côté.**",
       },
       params: {},
     },
@@ -198,7 +198,7 @@ export const lesson: LessonModule = {
       demo: { title: "Your turn: who is intelligent?", text: "Four candidates, five ways of judging: two tests, a definition, a formula and a thought experiment. Tap a cell to read the reason, or a name on the left to read what it covers." },
       history: {
         problem: "From the very first computers, one question comes up: can a machine be intelligent?\n\nTo answer it, we first have to say how we would judge. Each milestone proposes a way of judging a machine, or shows the limit of the previous one.",
-        open: "How can we know that a machine understands? Does it take a body, needs, a life with others? These questions remain open.\n\n**The first AI programs take a simpler path: succeeding at a single task, with rules written by a human.**",
+        open: "How can we know that a machine understands? Does it take a body, needs, a life with others? These questions remain open.\n\n**Yet this course needs a working definition. The next step, the Idea, settles on one and says what it leaves aside.**",
       },
       params: {},
     },
