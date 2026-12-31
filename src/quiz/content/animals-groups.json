@@ -191,6 +191,98 @@
       }
     },
     {
+      "id": "animals-groups-especes",
+      "level": 3,
+      "source": "history",
+      "figure": "cylinder",
+      "texts": {
+        "fr": {
+          "context": "Un article annonce : « le corbeau a un QI plus élevé que le chien ».",
+          "prompts": [
+            "Laquelle de ces affirmations est vraie ?",
+            "Une seule de ces affirmations est juste. Laquelle ?"
+          ],
+          "answers": [
+            "Il n'existe pas de QI animal.",
+            "Chez l'animal on mesure une capacité à la fois.",
+            "Le QI situe une personne parmi les autres humains.",
+            "Le test du cylindre compare les espèces sur un point précis."
+          ],
+          "decoys": [
+            "Le QI se calcule pareil pour chaque espèce.",
+            "Le test du cylindre mesure l'intelligence entière d'un animal.",
+            "Le QI compte les bonnes réponses du corbeau.",
+            "La taille du cerveau classe ces deux espèces.",
+            "Un corbeau peut passer le WAIS.",
+            "Les chercheurs classent déjà les espèces sur une échelle unique."
+          ],
+          "reverse": {
+            "prompts": [
+              "Laquelle de ces affirmations est fausse ?"
+            ],
+            "truths": [
+              "Il n'existe pas de QI animal.",
+              "Chez l'animal on mesure une capacité à la fois.",
+              "Le QI situe une personne parmi les autres humains.",
+              "Le test du cylindre compare les espèces sur un point précis."
+            ],
+            "falsehoods": [
+              "Le QI se calcule pareil pour chaque espèce.",
+              "Le test du cylindre mesure l'intelligence entière d'un animal.",
+              "Le QI compte les bonnes réponses du corbeau.",
+              "La taille du cerveau classe ces deux espèces.",
+              "Un corbeau peut passer le WAIS.",
+              "Les chercheurs classent déjà les espèces sur une échelle unique."
+            ]
+          },
+          "card": "On ne compare pas deux espèces avec un QI : chez l'animal, on mesure une capacité à la fois.",
+          "explanation": "Le QI situe une personne par rapport à la population humaine : il n'a pas de sens pour un corbeau ou un chien. Chez l'animal, on compare une capacité à la fois, par exemple faire le tour d'un cylindre transparent pour atteindre la nourriture. Une étude a comparé ainsi 32 espèces sur ce point précis, et non leur intelligence entière."
+        },
+        "en": {
+          "context": "An article claims: “the crow has a higher IQ than the dog”.",
+          "prompts": [
+            "Which of these statements is true?",
+            "Only one of these statements is right. Which one?"
+          ],
+          "answers": [
+            "There is no such thing as an animal IQ.",
+            "In animals we measure one ability at a time.",
+            "IQ places a person among other humans.",
+            "The cylinder test compares species on one precise point."
+          ],
+          "decoys": [
+            "IQ is computed the same way for each species.",
+            "The cylinder test measures the whole intelligence of an animal.",
+            "IQ counts the right answers of the crow.",
+            "Brain size is enough to rank these species.",
+            "A crow can take the WAIS like us.",
+            "Researchers already rank the species on one single shared scale."
+          ],
+          "reverse": {
+            "prompts": [
+              "Which of these statements is false?"
+            ],
+            "truths": [
+              "There is no such thing as an animal IQ.",
+              "In animals we measure one ability at a time.",
+              "IQ places a person among other humans.",
+              "The cylinder test compares species on one precise point."
+            ],
+            "falsehoods": [
+              "IQ is computed the same way for each species.",
+              "The cylinder test measures the whole intelligence of an animal.",
+              "IQ counts the right answers of the crow.",
+              "Brain size is enough to rank these species.",
+              "A crow can take the WAIS like us.",
+              "Researchers already rank the species on one single shared scale."
+            ]
+          },
+          "card": "Two species are not compared with an IQ: in animals, one ability is measured at a time.",
+          "explanation": "IQ places a person relative to the human population: it has no meaning for a crow or a dog. In animals, one ability is compared at a time, for example going round a transparent cylinder to reach the food. A study compared 32 species in this way on this precise point, and not their whole intelligence."
+        }
+      }
+    },
+    {
       "id": "animals-groups-boeuf",
       "level": 1,
       "source": "history",

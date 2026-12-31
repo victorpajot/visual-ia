@@ -2,7 +2,7 @@
 
 Niveau 1 : reconnaître la définition de travail, ses capacités, les mesures et leurs mots.
 Niveau 2 : appliquer ces notions à une personne, un test, un mot.
-Niveau 3 : juger un cas : un exemple d'Aristote, une comparaison entre deux espèces.
+Niveau 3 : juger un cas : un exemple d'Aristote, une conclusion tirée d'un QI.
 
 Les questions sur l'animal et le groupe sont dans q00b_animals_groups.py, avec le complément de la leçon.
 """
@@ -404,41 +404,47 @@ QUESTIONS = [
         "WAIS for adults, WISC for children, Raven without words, Stanford–Binet from Binet's scale.",
         "David Wechsler created a scale for children, the WISC, then one for adults, the WAIS, the most widely used IQ test. The Stanford–Binet adapts Binet's scale in the United States. Raven's matrices ask for the piece missing from a pattern, without a word: they target reasoning.",
     )),
-    ask("especes", 3, "practice", "cylinder", (
-        "Un article annonce : « le corbeau a un QI plus élevé que le chien ».",
+    ask("conclusion", 3, "practice", "iq", (
+        "Un candidat a un QI de 130. Le recruteur en conclut que cette personne sera aussi la plus créative et la plus sage.",
         [
-            "Il n'existe pas de QI animal.",
-            "Chez l'animal on mesure une capacité à la fois.",
-            "Le QI situe une personne parmi les autres humains.",
-            "Le test du cylindre compare les espèces sur un point précis.",
+            "Le QI ne mesure pas la créativité.",
+            "Ce score est bien au-dessus de la moyenne.",
+            "Le recruteur va au-delà de ce que le test mesure.",
+            "Le test laisse de côté la sagesse et le sens pratique.",
         ],
         [
-            "Le QI se calcule pareil pour chaque espèce.",
-            "Le test du cylindre mesure l'intelligence entière d'un animal.",
-            "Le QI compte les bonnes réponses du corbeau.",
-            "La taille du cerveau classe ces deux espèces.",
-            "Un corbeau peut passer le WAIS.",
-            "Les chercheurs classent déjà les espèces sur une échelle unique.",
+            "Ce score est dans la moyenne.",
+            "Le QI mesure aussi le sens pratique.",
+            "La conclusion du recruteur est démontrée.",
+            "Un QI élevé garantit une grande créativité.",
+            "Le test note la sagesse sur la même échelle.",
+            "La plupart des gens ont un score plus élevé.",
+            "Ce score compte ses bonnes réponses au test.",
+            "Le recruteur conclut exactement ce que le test a mesuré.",
+            "Le QI résume chacune des qualités utiles dans un métier.",
         ],
-        "On ne compare pas deux espèces avec un QI : chez l'animal, on mesure une capacité à la fois.",
-        "Le QI situe une personne par rapport à la population humaine : il n'a pas de sens pour un corbeau ou un chien. Chez l'animal, on compare une capacité à la fois, par exemple faire le tour d'un cylindre transparent pour atteindre la nourriture. Ce test a comparé 36 espèces sur ce point précis, et non leur intelligence entière.",
+        "Un QI élevé ne dit rien de la créativité, de la sagesse ni du sens pratique.",
+        "Un QI de 130 situe cette personne bien au-dessus de la moyenne : environ 95 % des gens se trouvent entre 70 et 130. Mais le test porte sur le raisonnement, les connaissances, la mémoire et la vitesse. Il laisse de côté la créativité, la sagesse et le sens pratique : le recruteur conclut plus que ce que le test mesure.",
     ), (
-        "An article claims: “the crow has a higher IQ than the dog”.",
+        "A candidate has an IQ of 130. The recruiter concludes that this person will also be the most creative and the wisest.",
         [
-            "There is no such thing as an animal IQ.",
-            "In animals we measure one ability at a time.",
-            "IQ places a person among other humans.",
-            "The cylinder test compares species on one precise point.",
+            "IQ does not measure creativity.",
+            "This score is well above the average.",
+            "The recruiter goes beyond what the test measures.",
+            "The test leaves aside both wisdom and practical sense.",
         ],
         [
-            "IQ is computed the same way for each species.",
-            "The cylinder test measures the whole intelligence of an animal.",
-            "IQ counts the right answers of the crow.",
-            "Brain size is enough to rank these species.",
-            "A crow can take the WAIS like us.",
-            "Researchers already rank the species on one single shared scale.",
+            "This score is in the average.",
+            "IQ also measures practical sense.",
+            "The recruiter's conclusion is proven.",
+            "A high IQ ensures great creativity.",
+            "The test rates wisdom on the same scale.",
+            "Most people have a higher score than this.",
+            "This score counts the right answers on the test.",
+            "The recruiter concludes exactly what the test has measured.",
+            "IQ sums up each one of the qualities that are useful in a job.",
         ],
-        "Two species are not compared with an IQ: in animals, one ability is measured at a time.",
-        "IQ places a person relative to the human population: it has no meaning for a crow or a dog. In animals, one ability is compared at a time, for example going round a transparent cylinder to reach the food. This test compared 36 species on this precise point, and not their whole intelligence.",
+        "A high IQ says nothing about creativity, wisdom or practical sense.",
+        "An IQ of 130 places this person well above the average: about 95% of people are between 70 and 130. But the test covers reasoning, knowledge, memory and speed. It leaves out creativity, wisdom and practical sense: the recruiter concludes more than what the test measures.",
     )),
 ]
