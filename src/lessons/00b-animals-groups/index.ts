@@ -4,6 +4,9 @@
  * page »). La page est hors numérotation : la leçon 0 y renvoie à la fin de son Histoire, le sommaire sous sa
  * ligne. Elle n'a que l'Histoire et le quiz : ni Idée, ni cas pratiques, ni Python.
  *
+ * Le 2027-01-01, Victor demande de remplacer l'étape Histoire par trois étapes, une par période : les autres
+ * civilisations, les animaux, l'intelligence collective (`texts.history.steps`).
+ *
  * Le 2026-12-31, Victor demande d'y parler de l'intelligence dans les autres civilisations antiques (choix sur la
  * carte : dans cette page, en tête). Quatre repères, chacun lu dans une source : Mésopotamie, Égypte, Inde, Chine.
  * L'adresse de la page (`animals-groups`) ne change pas, pour garder les liens et la progression des quiz.
@@ -209,8 +212,25 @@ export const lesson: LessonModule = {
       ideas: [],
       cases: [],
       history: {
-        problem: "La leçon 0 suit l'idée d'intelligence d'Aristote au QI. Cette page regarde ailleurs.\n\nD'autres civilisations de l'Antiquité décrivent l'intelligence par une image : une oreille, un cœur, un cocher, une pousse.\n\nOn ne dit pas seulement d'une personne qu'elle est intelligente : on le dit aussi d'un animal, ou d'une équipe. Or le QI situe une personne parmi les autres humains : il ne dit rien d'un poulpe, ni d'un groupe.\n\nDes chercheurs ont donc observé autrement : ce qu'un animal fait devant un problème, puis ce qu'un groupe réussit, comparé à ses membres.",
-        open: "Peut-on mesurer l'intelligence sans prendre l'humain pour repère ? Chez l'animal, on compare une capacité à la fois : il n'existe pas de [QI animal](https://pubmed.ncbi.nlm.nih.gov/32630788/).\n\nL'intelligence d'un groupe se résume-t-elle à celle de ses membres ? Ces expériences répondent non, dans les deux sens : un groupe peut dépasser la plupart de ses membres, ou se tromper avec eux.\n\n**Ces deux questions restent ouvertes. Une troisième, plus récente, est le sujet de la leçon 1 : une machine peut-elle être intelligente ?**",
+        steps: [
+          {
+            label: "Autres civilisations",
+            title: "L'intelligence dans les autres civilisations",
+            intro: "La leçon 0 suit l'idée d'intelligence d'Aristote au QI. Cette page regarde ailleurs, en trois étapes : d'autres civilisations, les animaux, puis les groupes.\n\nD'autres civilisations de l'Antiquité décrivent l'intelligence par une image : une oreille, un cœur, un cocher, une pousse.",
+          },
+          {
+            label: "Animaux",
+            title: "L'intelligence chez les animaux",
+            intro: "On ne dit pas seulement d'une personne qu'elle est intelligente : on le dit aussi d'un animal. Or le QI situe une personne parmi les autres humains : il ne dit rien d'un poulpe.\n\nDes chercheurs ont donc observé autrement : ce qu'un animal fait devant un problème.",
+            open: "Peut-on mesurer l'intelligence sans prendre l'humain pour repère ? Chez l'animal, on compare une capacité à la fois : il n'existe pas de [QI animal](https://pubmed.ncbi.nlm.nih.gov/32630788/).\n\n**Cette question reste ouverte.**",
+          },
+          {
+            label: "Intelligence collective",
+            title: "L'intelligence collective",
+            intro: "On dit aussi d'une équipe qu'elle est intelligente. Or le QI situe une personne parmi les autres humains : il ne dit rien d'un groupe.\n\nDes chercheurs ont donc comparé ce qu'un groupe réussit à ce que réussissent ses membres.",
+            open: "L'intelligence d'un groupe se résume-t-elle à celle de ses membres ? Ces expériences répondent non, dans les deux sens : un groupe peut dépasser la plupart de ses membres, ou se tromper avec eux.\n\n**Cette question reste ouverte, comme celle de la mesure chez l'animal. Une troisième, plus récente, est le sujet de la leçon 1 : une machine peut-elle être intelligente ?**",
+          },
+        ],
       },
       params: {},
     },
@@ -220,8 +240,25 @@ export const lesson: LessonModule = {
       ideas: [],
       cases: [],
       history: {
-        problem: "Lesson 0 follows the idea of intelligence from Aristotle to IQ. This page looks elsewhere.\n\nOther ancient civilizations describe intelligence with an image: an ear, a heart, a charioteer, a sprout.\n\nWe do not only say that a person is intelligent: we also say it of an animal, or of a team. Yet IQ places a person among other humans: it says nothing about an octopus, or about a group.\n\nSo researchers observed in another way: what an animal does in front of a problem, then what a group achieves, compared with its members.",
-        open: "Can intelligence be measured without taking humans as the reference? In animals, one ability is compared at a time: there is no [animal IQ](https://pubmed.ncbi.nlm.nih.gov/32630788/).\n\nDoes the intelligence of a group come down to that of its members? These experiments answer no, both ways: a group can do better than most of its members, or be wrong along with them.\n\n**These two questions remain open. A third, more recent one is the subject of lesson 1: can a machine be intelligent?**",
+        steps: [
+          {
+            label: "Other civilizations",
+            title: "Intelligence in other civilizations",
+            intro: "Lesson 0 follows the idea of intelligence from Aristotle to IQ. This page looks elsewhere, in three steps: other civilizations, animals, then groups.\n\nOther ancient civilizations describe intelligence with an image: an ear, a heart, a charioteer, a sprout.",
+          },
+          {
+            label: "Animals",
+            title: "Intelligence in animals",
+            intro: "We do not only say that a person is intelligent: we also say it of an animal. Yet IQ places a person among other humans: it says nothing about an octopus.\n\nSo researchers observed in another way: what an animal does in front of a problem.",
+            open: "Can intelligence be measured without taking humans as the reference? In animals, one ability is compared at a time: there is no [animal IQ](https://pubmed.ncbi.nlm.nih.gov/32630788/).\n\n**This question remains open.**",
+          },
+          {
+            label: "Collective intelligence",
+            title: "Collective intelligence",
+            intro: "We also say that a team is intelligent. Yet IQ places a person among other humans: it says nothing about a group.\n\nSo researchers compared what a group achieves with what its members achieve.",
+            open: "Does the intelligence of a group come down to that of its members? These experiments answer no, both ways: a group can do better than most of its members, or be wrong along with them.\n\n**This question remains open, like that of measurement in animals. A third, more recent one is the subject of lesson 1: can a machine be intelligent?**",
+          },
+        ],
       },
       params: {},
     },

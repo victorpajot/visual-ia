@@ -36,7 +36,7 @@ pytest -q          # scripts des leçons, parité avec le moteur TypeScript, con
 - `src/engine/` : les petits modèles en TypeScript qui font tourner les schémas et les démos. `images.ts` : les images 8 x 8 du fil rouge.
 - `src/lessons/` : une leçon = un dossier `src/lessons/<nn>-<id>/index.ts` (contrat dans `types.ts`), découvert automatiquement.
   - `plan.ts` : le sommaire (parties, chapitres et leçons, prêtes ou à venir).
-  - Un complément (`complementOf: '<id de sa leçon>'`, ex. `00b-animals-groups`) est une page hors numérotation : Histoire et quiz seulement. Sa leçon y renvoie à la fin de son Histoire ; le sommaire et le menu Chapitre le listent tout en bas, sous « Pour aller plus loin », et « leçon suivante » ne passe pas par lui.
+  - Un complément (`complementOf: '<id de sa leçon>'`, ex. `00b-animals-groups`) est une page hors numérotation : Histoire et quiz seulement. Elle peut découper son Histoire en plusieurs étapes du menu « Étape », une par période (`texts.history.steps` : `label`, `title`, `intro`, `open` ; les repères d'une étape sont ceux de la période de même rang). Sa leçon y renvoie à la fin de son Histoire ; le sommaire et le menu Chapitre le listent tout en bas, sous « Pour aller plus loin », et « leçon suivante » ne passe pas par lui.
   - `blocks.ts` : les schémas qu'une leçon déclare dans son module (`figures`, `worked`, `controls`). `src/app/figures/Blocks.svelte` les dessine.
   - `lexicon.ts` : le lexique, source unique des définitions ; les leçons citent ses entrées par id.
 - `src/app/` : le shell (Svelte 5) : routes `/fr` et `/en`, en-tête « Chapitre › Étape », onglets, panneau de réglages.

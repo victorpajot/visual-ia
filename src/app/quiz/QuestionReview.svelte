@@ -9,7 +9,8 @@
   import { numberOf } from '../../lessons/plan';
   import { uiText } from '../i18n.svelte';
   import { routeUrl } from '../router.svelte';
-  import { TAB_KEYS } from '../tabs';
+  import { sourceTab } from '../tabs';
+  import { tabLabel } from '../tabLabel';
   import Prose from '../Prose.svelte';
   import PyCode from './PyCode.svelte';
   import type { Given } from './QuizRunner.svelte';
@@ -47,7 +48,8 @@
   /** À l'envers, chaque phrase dit ce qu'elle est : un ✓ devant une phrase fausse se lirait de travers. */
   const truthTag = (c: Choice) => (c.kind === 'truth' ? tx.tagTrue : c.kind === 'falsehood' ? tx.tagFalse : '');
   const pickedMain = $derived(typeof given?.main === 'number' ? presentation.choices[given.main] : undefined);
-  const sourceTab = $derived((question.source in TAB_KEYS ? question.source : 'concept') as keyof typeof TAB_KEYS);
+  /** L'étape de la leçon où se relit la question : celle de son repère, si la page découpe son Histoire. */
+  const sourceStep = $derived(lesson ? sourceTab(lesson, question.source, question.figure) : 'concept');
 </script>
 
 {#snippet choiceList(choices: Choice[], picked: number | undefined)}
@@ -106,7 +108,7 @@
     <section>
       <h4>{tx.source}</h4>
       <p class="source">
-        <a href={`${routeUrl(locale, lesson.id)}#tab-${sourceTab}`} target="_blank" rel="noopener">{tx.sourceLesson(numberOf(lesson.id), lesson.texts[locale].title, uiText(locale, TAB_KEYS[sourceTab]))}</a>
+        <a href={`${routeUrl(locale, lesson.id)}#tab-${sourceStep}`} target="_blank" rel="noopener">{tx.sourceLesson(numberOf(lesson.id), lesson.texts[locale].title, tabLabel(lesson, sourceStep, locale))}</a>
       </p>
       {#if wallNote}<p class="wall-note">{wallNote}</p>{/if}
     </section>

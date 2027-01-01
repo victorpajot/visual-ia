@@ -11,7 +11,8 @@
   import { uiText, type UiKey } from './i18n.svelte';
   import { navigate, routeUrl, LEXICON } from './router.svelte';
   import { lessonUi } from './ui.svelte';
-  import { FIRST_TAB, tabsOf, TAB_KEYS } from './tabs';
+  import { FIRST_TAB, historyStepOf, historySteps, stepEntries, tabsOf } from './tabs';
+  import { tabLabel } from './tabLabel';
   import { typo } from './typo';
   import { figureOf, type FigureDef } from './figures';
   import { CASE_DEMOS, DEMOS } from './demos';
@@ -26,13 +27,19 @@
   const t = (k: UiKey) => uiText(locale, k);
   const tx = $derived(lesson.texts[locale]);
   const tabs = $derived(tabsOf(lesson));
-  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : FIRST_TAB);
+  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : (tabs[0] ?? FIRST_TAB));
+  // Une page qui découpe son Histoire : l'étape ouverte, son texte et ses repères.
+  const stepRank = $derived(historyStepOf(tab));
+  const step = $derived(stepRank === undefined ? undefined : historySteps(lesson, locale)[stepRank]);
+  const story = $derived('steps' in tx.history ? undefined : tx.history);
   const prevTab = $derived(tabs[tabs.indexOf(tab) - 1]);
   const nextTab = $derived(tabs[tabs.indexOf(tab) + 1]);
   const Demo = $derived(DEMOS[lesson.id]);
   // Un complément dit de quelle leçon il vient ; sa leçon y renvoie à la fin de son Histoire.
   const parentNumber = $derived(lesson.complementOf ? numberOf(lesson.complementOf) : undefined);
   const complements = $derived(lessons.filter((l) => l.complementOf === lesson.id));
+  /** Au-dessus du titre d'une étape : la page dont elle fait partie (« Complément de la leçon 0 : Autres regards sur l'intelligence »). */
+  const stepKicker = $derived((parentNumber !== undefined ? `${t('complementOf')} ${parentNumber}${t('colon')} ` : '') + tx.title);
   /** « 1. L'intelligence des machines » : une leçon voisine, dans le pied de page. */
   const lessonName = (l: LessonModule) => typo(`${numberOf(l.id)}. ${l.texts[locale].title}`);
   // Le quiz retient les onglets ouverts : Idée et Cas pratiques font de la leçon une leçon lue.
@@ -129,9 +136,20 @@
         {#if parentNumber !== undefined}<p class="kicker">{t('complementOf')} {parentNumber}</p>{/if}
         <h1>{typo(tx.title)}</h1>
       </div>
-      <section class="story"><h3>{t('historyProblem')}</h3><Prose text={tx.history.problem} />{#if historyFig}{@render figure(historyFig, true)}{/if}</section>
-      <HistoryList {lesson} {locale} />
-      <section class="story"><h3>{t('historyOpen')}</h3><Prose text={tx.history.open} /></section>
+      {#if story}
+        <section class="story"><h3>{t('historyProblem')}</h3><Prose text={story.problem} />{#if historyFig}{@render figure(historyFig, true)}{/if}</section>
+        <HistoryList {lesson} {locale} />
+        <section class="story"><h3>{t('historyOpen')}</h3><Prose text={story.open} /></section>
+      {/if}
+    {:else if step && stepRank !== undefined}
+      <!-- Une étape de l'Histoire découpée : la page d'où elle vient, son titre entier, son problème de départ, ses repères. -->
+      <div class="head">
+        <p class="kicker">{typo(stepKicker)}</p>
+        <h1>{typo(step.title)}</h1>
+      </div>
+      <section class="story"><h3>{t('historyProblem')}</h3><Prose text={step.intro} /></section>
+      <HistoryList {lesson} {locale} entries={stepEntries(lesson, stepRank)} />
+      {#if step.open}<section class="story"><h3>{t('historyOpenNow')}</h3><Prose text={step.open} /></section>{/if}
     {:else if tab === 'quiz'}
       <QuizTab lessonId={lesson.id} {locale} />
     {/if}
@@ -140,12 +158,12 @@
     <nav class="nav">
       {#if prevTab || nextTab}
         <div class="row tabs">
-          {#if prevTab}<button class="nav-btn left" onclick={() => onTab(prevTab)}>←&nbsp;<span class="pfx">{t('prev')}{t('colon')}&nbsp;</span>{t(TAB_KEYS[prevTab])}</button>{/if}
+          {#if prevTab}<button class="nav-btn left" onclick={() => onTab(prevTab)}>←&nbsp;<span class="pfx">{t('prev')}{t('colon')}&nbsp;</span>{typo(tabLabel(lesson, prevTab, locale))}</button>{/if}
           {#if nextTab}
             <!-- La suite du parcours : le bouton le plus visible du pied de page, placé avant tout lien annexe (Victor, 2026-12-31). -->
             <button class={['nav-btn right primary', { solo: !prevTab }]} onclick={() => onTab(nextTab)}>
               <span class="kicker">{t('nextStep')}</span>
-              <span class="name">{t(TAB_KEYS[nextTab])}&nbsp;→</span>
+              <span class="name">{typo(tabLabel(lesson, nextTab, locale))}&nbsp;→</span>
             </button>
           {/if}
         </div>

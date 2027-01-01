@@ -11,7 +11,26 @@ export type Locale = 'fr' | 'en';
 export const LOCALES: Locale[] = ['fr', 'en'];
 
 /** Les onglets d'une leçon : Histoire, Idée, Formule (si utile), Cas pratiques, Python, puis Quiz (optionnel). */
-export type Tab = 'concept' | 'formula' | 'practice' | 'code' | 'history' | 'quiz';
+export type FixedTab = 'concept' | 'formula' | 'practice' | 'code' | 'history' | 'quiz';
+/** Une étape de l'Histoire, quand une page la découpe en plusieurs (`history-0`, `history-1`…). */
+export type HistoryStepTab = `history-${number}`;
+export type Tab = FixedTab | HistoryStepTab;
+
+/**
+ * Une étape de l'Histoire d'une page qui la découpe (Victor, 2027-01-01, pour le complément de la leçon 0) : elle
+ * prend la place de l'étape Histoire dans le menu « Étape ». Ses repères sont ceux de la période de même rang
+ * (`HistoryEntry.period`).
+ */
+export interface HistoryStep {
+  /** Le nom court, dans le menu « Étape » et sur le bouton de l'étape suivante. */
+  label: string;
+  /** Le titre entier, en tête de l'étape. */
+  title: string;
+  /** Avant les repères : le problème de départ de cette étape. */
+  intro: string;
+  /** Après les repères : ce qui reste ouvert. */
+  open?: string;
+}
 
 interface ParamBase {
   id: string;
@@ -71,7 +90,7 @@ export interface LessonTexts {
   /** Ce que raconte un complément, en une phrase : sa ligne en bas du sommaire et le lien depuis sa leçon. */
   teaser?: string;
   /** L'onglet Histoire, le premier : il se comprend sans avoir lu l'Idée. Autour des repères : le problème que l'on cherchait à résoudre, puis ce qui restait bloqué. */
-  history: { problem: string; open: string };
+  history: { problem: string; open: string } | { steps: HistoryStep[] };
   /** Libellés des réglages, par id ; `<id>.<option>` pour le libellé d'une option. */
   params: Record<string, string>;
 }
@@ -85,7 +104,7 @@ export interface HistoryEntry {
   source: { label: string; url: string };
   /** Un dessin sous le texte : une entrée de `figures`. */
   figure?: string;
-  /** La période qui commence à ce repère : un intertitre dans la frise. */
+  /** La période qui commence à ce repère : un intertitre dans la frise, ou le début d'une étape quand la page découpe son Histoire. */
   period?: Record<Locale, string>;
   texts: Record<Locale, { title: string; text: string }>;
 }

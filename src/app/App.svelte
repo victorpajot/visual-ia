@@ -4,7 +4,9 @@
   import { neighbours, parts, plan } from '../lessons/plan';
   import { route, navigate, routeUrl, HOME, LEXICON, METHOD, PART_PAGES, QUIZ } from './router.svelte';
   import { uiText } from './i18n.svelte';
-  import { FIRST_TAB, tabsOf, TAB_KEYS } from './tabs';
+  import { FIRST_TAB, tabsOf } from './tabs';
+  import { tabLabel } from './tabLabel';
+  import { typo } from './typo';
   import { lessonUi } from './ui.svelte';
   import { swipe } from './swipe';
   import Menu, { type MenuItem } from './Menu.svelte';
@@ -43,7 +45,7 @@
 
   // Les deux menus de l'en-tête : le chapitre (la leçon) et l'étape (l'onglet). Le menu Chapitre finit par le quiz, le lexique et les compléments.
   const tabs = $derived(lesson ? tabsOf(lesson) : []);
-  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : FIRST_TAB);
+  const tab = $derived(tabs.includes(lessonUi.tab) ? lessonUi.tab : (tabs[0] ?? FIRST_TAB));
   const chapterItems = $derived<MenuItem[]>([
     { id: HOME, label: `⌂ ${t('home')}` },
     ...plan.flatMap((c) => [
@@ -61,7 +63,7 @@
     { id: LEXICON, label: `Aa ${t('lexicon')}`, hint: t('lexiconHint') },
     ...plan.flatMap((c) => c.entries.flatMap((e) => e.complements)).map((m) => ({ id: m.id, label: `+ ${m.texts[route.locale].title}`, hint: t('complement') })),
   ]);
-  const tabItems = $derived<MenuItem[]>(tabs.map((k, n) => ({ id: k, label: `${n + 1}. ${t(TAB_KEYS[k])}` })));
+  const tabItems = $derived<MenuItem[]>(lesson ? tabs.map((k, n) => ({ id: k, label: typo(`${n + 1}. ${tabLabel(lesson, k, route.locale)}`) })) : []);
   const otherLocale = $derived(LOCALES.find((l) => l !== route.locale) ?? route.locale);
 
   // Balayage sur l'en-tête (téléphone) : onglet suivant / précédent, puis leçon suivante / précédente.
@@ -106,7 +108,7 @@
       {#if lesson}
         <span class="sep" aria-hidden="true">›</span>
         <div class="crumb">
-          <Menu kicker={t('stepMenu')} label={t(TAB_KEYS[tab])} items={tabItems} current={tab} onpick={(id) => goTab(id as Tab)} align="right" />
+          <Menu kicker={t('stepMenu')} label={typo(tabLabel(lesson, tab, route.locale))} items={tabItems} current={tab} onpick={(id) => goTab(id as Tab)} align="right" />
         </div>
       {/if}
       <a class="signature" href="https://victorpajot.com/" aria-label={t('signatureLabel')}>Victor <b>Pajot</b></a>

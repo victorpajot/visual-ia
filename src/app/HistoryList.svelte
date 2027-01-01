@@ -1,14 +1,15 @@
 <script lang="ts">
   /** Les repères historiques d'une leçon : la date, le fait, et la publication où il se vérifie. */
-  import { defaultValues, type LessonModule, type Locale } from '../lessons/types';
+  import { defaultValues, type HistoryEntry, type LessonModule, type Locale } from '../lessons/types';
   import { uiText } from './i18n.svelte';
   import { typo } from './typo';
   import { figureOf } from './figures';
   import Prose from './Prose.svelte';
 
-  let { lesson, locale }: { lesson: LessonModule; locale: Locale } = $props();
+  let { lesson, locale, entries }: { lesson: LessonModule; locale: Locale; /** Les repères d'une seule étape, quand la page découpe son Histoire : ni sommaire ni intertitre. */ entries?: HistoryEntry[] } = $props();
+  const shown = $derived(entries ?? lesson.history);
   /** Les périodes de la frise, s'il y en a : un sommaire en tête y mène. */
-  const periods = $derived(lesson.history.filter((e) => e.period));
+  const periods = $derived(entries ? [] : lesson.history.filter((e) => e.period));
   const periodId = (date: string) => `period-${lesson.id}-${date}`;
   const go = (date: string) => document.getElementById(periodId(date))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 </script>
@@ -19,9 +20,9 @@
     <p class="periods">{#each periods as p (p.date)}<button onclick={() => go(p.date)}>{typo(p.period![locale])}</button>{/each}</p>
   {/if}
   <ol>
-    {#each lesson.history as e (e.date + e.source.url)}
+    {#each shown as e (e.date + e.source.url)}
       {const fig = $derived(figureOf(lesson, e.figure))}
-      {#if e.period}<li class="period" id={periodId(e.date)}>{typo(e.period[locale])}</li>{/if}
+      {#if e.period && !entries}<li class="period" id={periodId(e.date)}>{typo(e.period[locale])}</li>{/if}
       <li>
         {const date = $derived(e.dateText?.[locale] ?? e.date)}
         <span class={['date', date.length > 5 && 'long']}>{typo(date)}</span>

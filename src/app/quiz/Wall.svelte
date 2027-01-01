@@ -3,13 +3,13 @@
    * Le mur de révision : les questions ratées, chacune avec sa fiche (ce qu'il faut retenir, l'explication)
    * et le schéma de la leçon. Une question revient dès le lendemain, et la réussir l'efface.
    */
-  import type { Locale } from '../../lessons/types';
+  import type { Locale, Tab } from '../../lessons/types';
   import { findLesson } from '../../lessons/registry';
   import { numberOf } from '../../lessons/plan';
-  import { uiText } from '../i18n.svelte';
   import { navigate, routeUrl } from '../router.svelte';
   import { lessonUi } from '../ui.svelte';
-  import { TAB_KEYS } from '../tabs';
+  import { sourceTab } from '../tabs';
+  import { tabLabel } from '../tabLabel';
   import Prose from '../Prose.svelte';
   import { findQuestion } from './content';
   import { today as currentDay } from './clock';
@@ -28,11 +28,13 @@
       .filter((e) => !!e.question && (!lessonId || e.entry.lesson === lessonId))
       .sort((a, b) => a.entry.dueDay - b.entry.dueDay || a.entry.addedDay - b.entry.addedDay || a.id.localeCompare(b.id)),
   );
-  const tabOf = (source: string) => (source in TAB_KEYS ? source : 'concept') as keyof typeof TAB_KEYS;
-  function openSource(ev: MouseEvent, lesson: string, source: string) {
+  /** L'étape de la leçon où se relit une question : celle de son repère, si la page découpe son Histoire. */
+  const tabOf = (lesson: string, q: { source: string; figure: string }): Tab => { const l = findLesson(lesson); return l ? sourceTab(l, q.source, q.figure) : 'concept'; };
+  const tabName = (lesson: string, q: { source: string; figure: string }) => { const l = findLesson(lesson); return l ? tabLabel(l, tabOf(lesson, q), locale) : ''; };
+  function openSource(ev: MouseEvent, lesson: string, q: { source: string; figure: string }) {
     ev.preventDefault();
     navigate({ lessonId: lesson });
-    lessonUi.tab = tabOf(source);
+    lessonUi.tab = tabOf(lesson, q);
   }
 </script>
 
@@ -52,8 +54,8 @@
             {#if e.question!.explanationCode}<PyCode source={e.question!.explanationCode} />{/if}
             <LessonFigure lessonId={e.entry.lesson} figure={e.question!.figure} {locale} />
             <p class="source">
-              <a href={`${routeUrl(locale, e.entry.lesson)}#tab-${tabOf(e.question!.source)}`} onclick={(ev) => openSource(ev, e.entry.lesson, e.question!.source)}>
-                {tx.sourceLesson(numberOf(e.entry.lesson), findLesson(e.entry.lesson)?.texts[locale].title ?? '', uiText(locale, TAB_KEYS[tabOf(e.question!.source)]))}
+              <a href={`${routeUrl(locale, e.entry.lesson)}#tab-${tabOf(e.entry.lesson, e.question!)}`} onclick={(ev) => openSource(ev, e.entry.lesson, e.question!)}>
+                {tx.sourceLesson(numberOf(e.entry.lesson), findLesson(e.entry.lesson)?.texts[locale].title ?? '', tabName(e.entry.lesson, e.question!))}
               </a>
             </p>
           </div>
