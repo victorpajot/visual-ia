@@ -403,6 +403,29 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "ReLU", what: "An activation function: it keeps a positive sum as it is and replaces a negative sum by 0. The name is short for rectified linear unit.", prod: "A Clamp with only its minimum active, set to 0." },
     },
   },
+  {
+    id: 'backpropagation',
+    api: "backward(network)",
+    texts: {
+      fr: { term: "rétropropagation", what: "La méthode qui calcule le gradient de tous les réglages d'un réseau de neurones en deux passes : une passe avant, qui garde le résultat de chaque neurone, puis une passe arrière, qui part de l'erreur et remonte couche par couche. Elle fournit les gradients ; la descente de gradient s'en sert pour corriger. En anglais : backpropagation.", prod: "Remonter un graphe de nodes depuis l'image finale pour savoir de combien chaque réglage en amont la fait changer." },
+      en: { term: "backpropagation", what: "The method that computes the gradient of all the settings of a neural network in two passes: a forward pass, which keeps the result of each neuron, then a backward pass, which starts from the error and goes back layer by layer. It supplies the gradients; gradient descent uses them to correct.", prod: "Going back up a node graph from the final image to find out by how much each upstream setting makes it change." },
+    },
+  },
+  {
+    id: 'forward-pass',
+    api: "forward(network, inputs)",
+    texts: {
+      fr: { term: "passe avant", what: "Le calcul d'un réseau de l'entrée vers la sortie, couche après couche. Pour la rétropropagation, le résultat de chaque neurone est gardé. Le calcul inverse, de l'erreur vers l'entrée, est la passe arrière. En anglais : forward pass, backward pass.", prod: "L'évaluation d'un graphe de nodes, du plate jusqu'au Write." },
+      en: { term: "forward pass", what: "The computation of a network from the input to the output, layer after layer. For backpropagation, the result of each neuron is kept. The reverse computation, from the error to the input, is the backward pass.", prod: "The evaluation of a node graph, from the plate down to the Write." },
+    },
+  },
+  {
+    id: 'chain-rule',
+    texts: {
+      fr: { term: "chain rule", what: "La règle des calculs à la suite : quand un nombre passe par plusieurs opérations, l'effet d'une petite variation de départ sur le résultat final est le produit des effets de chaque opération. En français : règle de dérivation en chaîne.", prod: "Deux Multiply à la suite, de gain 2 puis 3 : toute variation de l'entrée est multipliée par 6 en sortie." },
+      en: { term: "chain rule", what: "The rule for computations in a row: when a number goes through several operations, the effect of a small change at the start on the final result is the product of the effects of each operation.", prod: "Two Multiply nodes in a row, with gain 2 then 3: any change of the input is multiplied by 6 at the output." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {

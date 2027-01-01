@@ -13,6 +13,7 @@ import LossDemo from './LossDemo.svelte';
 import GradientDemo from './GradientDemo.svelte';
 import OverfittingDemo from './OverfittingDemo.svelte';
 import HiddenDemo from './HiddenDemo.svelte';
+import BackpropDemo from './BackpropDemo.svelte';
 import NeuronDemo from './NeuronDemo.svelte';
 import PerceptronDemo from './PerceptronDemo.svelte';
 import RepresentationDemo from './RepresentationDemo.svelte';
@@ -32,6 +33,7 @@ export const DEMOS: Record<string, Demo> = {
   gradient: GradientDemo,
   overfitting: OverfittingDemo,
   hidden: HiddenDemo,
+  backprop: BackpropDemo,
 };
 
 export const CASE_DEMOS: Record<string, Demo> = {

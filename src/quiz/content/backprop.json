@@ -1,0 +1,1136 @@
+{
+  "format": 1,
+  "lesson": "backprop",
+  "questions": [
+    {
+      "id": "backprop-leibniz",
+      "level": 1,
+      "source": "history",
+      "figure": "leibniz",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Quelle règle Leibniz écrit-il en 1676 ?",
+            "Quelle règle, écrite par Leibniz en 1676, la rétropropagation applique-t-elle ?"
+          ],
+          "answers": [
+            "La chain rule des calculs à la suite"
+          ],
+          "decoys": [
+            "La descente de gradient pour une loss",
+            "La règle de correction du perceptron",
+            "Le théorème d'approximation universelle",
+            "La méthode des moindres carrés",
+            "La règle d'apprentissage de Hebb",
+            "Le test de Turing pour les machines"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1676 : Leibniz écrit la chain rule. Quand des calculs se suivent, l'effet du premier nombre sur le dernier est le produit des effets.",
+          "explanation": "En 1676, Leibniz écrit la règle appelée aujourd'hui chain rule : quand des grandeurs dépendent l'une de l'autre à la suite, les effets se multiplient. La rétropropagation est une façon efficace d'appliquer cette règle à un réseau."
+        },
+        "en": {
+          "prompts": [
+            "Which rule does Leibniz write down in 1676?",
+            "Which rule, written down by Leibniz in 1676, does backpropagation apply?"
+          ],
+          "answers": [
+            "The chain rule for computations in a row"
+          ],
+          "decoys": [
+            "The gradient descent for lowering a loss value",
+            "The correction rule of the perceptron machine",
+            "The universal approximation theorem",
+            "The method of least squares",
+            "The learning rule of Hebb",
+            "The Turing test for machines"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1676: Leibniz writes down the chain rule. When computations follow one another, the effect of the first number on the last is the product of the effects.",
+          "explanation": "In 1676, Leibniz writes down the rule now called the chain rule: when quantities depend on one another in a row, the effects are multiplied. Backpropagation is an efficient way of applying this rule to a network."
+        }
+      }
+    },
+    {
+      "id": "backprop-linnainmaa-sens",
+      "level": 1,
+      "source": "history",
+      "figure": "linnainmaa",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans quel sens la méthode de Linnainmaa, en 1970, parcourt-elle un long calcul ?",
+            "En 1970, dans quel sens Linnainmaa remonte-t-il un long calcul pour peser chaque étape ?"
+          ],
+          "answers": [
+            "De la fin vers le début"
+          ],
+          "decoys": [
+            "Du début vers la fin d'un trait",
+            "Dans les deux sens en même temps",
+            "Au hasard d'une étape à l'autre",
+            "Du milieu vers la fin",
+            "En sautant une étape sur deux",
+            "Par l'étape la plus lente"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1970 : la méthode de Linnainmaa remonte un calcul de la fin vers le début, en appliquant la chain rule à chaque étape.",
+          "explanation": "Le mémoire de Seppo Linnainmaa porte sur les erreurs d'arrondi d'un long calcul. Sa méthode remonte le calcul de la fin vers le début, en appliquant la chain rule à chaque étape : c'est le sens de la passe arrière."
+        },
+        "en": {
+          "prompts": [
+            "In which direction does the 1970 method of Linnainmaa go through a long computation?",
+            "In 1970, in which direction does Linnainmaa go through a long computation to weigh each stage?"
+          ],
+          "answers": [
+            "From the end to the start"
+          ],
+          "decoys": [
+            "From the start to the end in one go",
+            "In both directions at the same time",
+            "At random from one stage to the next",
+            "From middle to end",
+            "By skipping one stage in two",
+            "By the slowest stage first"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1970: the method of Linnainmaa goes back through a computation from the end to the start, applying the chain rule at each stage.",
+          "explanation": "The thesis of Seppo Linnainmaa is about the rounding errors of a long computation. His method goes back through the computation from the end to the start, applying the chain rule at each stage: it is the direction of the backward pass."
+        }
+      }
+    },
+    {
+      "id": "backprop-werbos",
+      "level": 1,
+      "source": "history",
+      "figure": "werbos",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que décrit pour la première fois la thèse de Werbos en 1974 ?",
+            "En 1974, qu'est-ce que la thèse de Werbos est la première à décrire ?"
+          ],
+          "answers": [
+            "L'entraînement d'un réseau par rétropropagation de l'erreur"
+          ],
+          "decoys": [
+            "La démonstration qu'un perceptron ne calcule pas le OU exclusif",
+            "Le théorème d'approximation universelle à une couche cachée",
+            "La fonction d'activation ReLU pour les neurones cachés",
+            "La règle de correction du perceptron à chaque erreur",
+            "Le premier programme qui joue aux dames",
+            "La chain rule des calculs à la suite"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1974 : la thèse de Paul Werbos est la première à décrire l'entraînement d'un réseau de neurones par rétropropagation de l'erreur.",
+          "explanation": "Dans sa thèse à Harvard, Paul Werbos est le premier à décrire l'entraînement d'un réseau de neurones par rétropropagation de l'erreur. Il peine à faire publier ce travail et n'y parvient qu'en 1981."
+        },
+        "en": {
+          "prompts": [
+            "What does the 1974 dissertation of Werbos describe for the first time?",
+            "In 1974, what is the dissertation of Werbos the first to describe?"
+          ],
+          "answers": [
+            "The training of a network by backpropagation of the error"
+          ],
+          "decoys": [
+            "The proof that a perceptron cannot compute the XOR function",
+            "The universal approximation theorem for a single hidden layer",
+            "The ReLU activation function for the hidden neurons",
+            "The correction rule of the perceptron at each error",
+            "The first program that plays checkers",
+            "The chain rule for computations in a row"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1974: the dissertation of Paul Werbos is the first to describe the training of a neural network by backpropagation of the error.",
+          "explanation": "In his dissertation at Harvard, Paul Werbos is the first to describe the training of a neural network by backpropagation of the error. He struggles to get this work published and does not manage until 1981."
+        }
+      }
+    },
+    {
+      "id": "backprop-rumelhart",
+      "level": 2,
+      "source": "history",
+      "figure": "rumelhart",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Quel effet a l'article de Rumelhart, Hinton et Williams paru dans Nature en 1986 ?",
+            "Que change l'article que Rumelhart, Hinton et Williams publient dans Nature en 1986 ?"
+          ],
+          "answers": [
+            "Il fait connaître la rétropropagation"
+          ],
+          "decoys": [
+            "Il invente la chain rule des calculs à la suite",
+            "Il prouve qu'une couche cachée suffit en théorie",
+            "Il arrête les financements des réseaux",
+            "Il décrit le premier neurone artificiel",
+            "Il présente le mot machine learning",
+            "Il lance le premier hiver de l'IA"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1986 : l'article de Rumelhart, Hinton et Williams dans Nature fait connaître la rétropropagation. La méthode existait déjà.",
+          "explanation": "La méthode existait depuis Linnainmaa et Werbos. L'article de 1986 l'étudie par l'expérience, montre des couches cachées qui apprennent leur représentation, et la fait connaître au moment où l'intérêt pour les réseaux de neurones revient."
+        },
+        "en": {
+          "prompts": [
+            "What effect does the article by Rumelhart, Hinton and Williams in Nature have in 1986?",
+            "What does the article that Rumelhart, Hinton and Williams publish in Nature in 1986 change?"
+          ],
+          "answers": [
+            "It makes backpropagation widely known"
+          ],
+          "decoys": [
+            "It invents the chain rule for computations in a row",
+            "It proves that one hidden layer is enough in theory",
+            "It stops the funding of neural networks",
+            "It describes the first artificial neuron",
+            "It introduces the words machine learning",
+            "It starts the first AI winter"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1986: the article by Rumelhart, Hinton and Williams in Nature makes backpropagation widely known. The method already existed.",
+          "explanation": "The method had existed since Linnainmaa and Werbos. The 1986 article studies it by experiment, shows hidden layers that learn their representation, and makes it known at the time when interest in neural networks is coming back."
+        }
+      }
+    },
+    {
+      "id": "backprop-pas-de-label",
+      "level": 2,
+      "source": "history",
+      "figure": "who",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pourquoi l'erreur de la sortie ne dit-elle pas directement comment corriger un poids caché ?",
+            "Qu'est-ce qui empêche de corriger un poids caché comme un poids de la sortie ?"
+          ],
+          "answers": [
+            "Un neurone caché n'a pas de label à atteindre"
+          ],
+          "decoys": [
+            "Un neurone caché ne reçoit pas les entrées du réseau",
+            "Un poids caché ne change pas la sortie du réseau",
+            "Un neurone caché a trop de poids à corriger",
+            "Un poids caché est fixé au hasard pour de bon",
+            "Un neurone caché calcule sans biais",
+            "Un poids caché vaut zéro au départ"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un label dit ce que la sortie doit valoir. Rien ne dit ce qu'un neurone caché aurait dû répondre : il faut faire remonter l'erreur jusqu'à lui.",
+          "explanation": "Le label dit ce que la sortie aurait dû valoir, d'où l'erreur. Pour un neurone caché, rien ne dit ce qu'il aurait dû répondre. La rétropropagation fait remonter l'erreur de la sortie jusqu'à lui."
+        },
+        "en": {
+          "prompts": [
+            "Why does the error of the output not say directly how to correct a hidden weight?",
+            "What prevents a hidden weight from being corrected like a weight of the output?"
+          ],
+          "answers": [
+            "A hidden neuron has no label to reach"
+          ],
+          "decoys": [
+            "A hidden neuron does not get the inputs",
+            "A hidden weight does not change the output",
+            "A hidden neuron has too many weights",
+            "A hidden weight is fixed at random",
+            "A hidden neuron has no bias",
+            "A hidden weight starts at zero"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A label says what the output should be. Nothing says what a hidden neuron should have answered: the error has to be sent back to it.",
+          "explanation": "The label says what the output should have been, hence the error. For a hidden neuron, nothing says what it should have answered. Backpropagation sends the error of the output back to it."
+        }
+      }
+    },
+    {
+      "id": "backprop-deux-passes",
+      "level": 1,
+      "source": "concept",
+      "figure": "passes",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que garde la passe avant pour que la passe arrière puisse s'en servir ?",
+            "Dans la rétropropagation, que met de côté la passe avant pour la passe arrière ?"
+          ],
+          "answers": [
+            "Le résultat de chaque neurone"
+          ],
+          "decoys": [
+            "Le gradient de chaque réglage",
+            "Le label de chaque exemple vu",
+            "La loss de chaque pas passé",
+            "Le tirage de départ des poids",
+            "Le learning rate du pas",
+            "Le nombre de couches"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La passe avant calcule la sortie et garde le résultat de chaque neurone. La passe arrière s'en sert pour calculer les gradients.",
+          "explanation": "La passe avant calcule la sortie, couche après couche, et garde le résultat de chaque neurone. La passe arrière en a besoin : le gradient d'un poids dépend de ce qui est entré par ce poids."
+        },
+        "en": {
+          "prompts": [
+            "What does the forward pass keep so that the backward pass can use it?",
+            "In backpropagation, what does the forward pass set aside for the backward pass?"
+          ],
+          "answers": [
+            "The result of each neuron"
+          ],
+          "decoys": [
+            "The gradient of each setting",
+            "The label of each example",
+            "The loss of each step",
+            "The draw of the weights",
+            "The learning rate",
+            "The number of layers"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The forward pass computes the output and keeps the result of each neuron. The backward pass uses them to compute the gradients.",
+          "explanation": "The forward pass computes the output, layer after layer, and keeps the result of each neuron. The backward pass needs them: the gradient of a weight depends on what came in through this weight."
+        }
+      }
+    },
+    {
+      "id": "backprop-velo",
+      "level": 2,
+      "source": "concept",
+      "figure": "links",
+      "texts": {
+        "fr": {
+          "context": "Sur un vélo, un tour de pédalier fait faire 3 tours à la roue, et un tour de roue fait avancer de 2 mètres.",
+          "prompts": [
+            "D'après la chain rule, de combien le vélo avance-t-il pour un tour de pédalier ?",
+            "En appliquant la chain rule, quelle distance le vélo parcourt-il pour un tour de pédalier ?"
+          ],
+          "answers": [
+            "6 mètres"
+          ],
+          "decoys": [
+            "5 mètres",
+            "9 mètres",
+            "3 mètres",
+            "2 mètres",
+            "1,5 mètre",
+            "1 mètre"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Chain rule : les effets de maillons à la suite se multiplient. 3 tours de roue par tour de pédalier, 2 mètres par tour de roue : 3 × 2 = 6 mètres.",
+          "explanation": "Deux maillons se suivent : du pédalier à la roue, l'effet est × 3 ; de la roue à la distance, × 2. La chain rule multiplie les effets : 3 × 2 = 6 mètres par tour de pédalier."
+        },
+        "en": {
+          "context": "On a bike, one turn of the cranks turns the wheel 3 times, and one turn of the wheel moves the bike 2 metres forward.",
+          "prompts": [
+            "By the chain rule, how far does the bike go for one turn of the cranks?",
+            "Applying the chain rule, what distance does the bike cover for one turn of the cranks?"
+          ],
+          "answers": [
+            "6 metres"
+          ],
+          "decoys": [
+            "5 metres",
+            "9 metres",
+            "3 metres",
+            "2 metres",
+            "1.5 metres",
+            "1 metre"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Chain rule: the effects of links in a row are multiplied. 3 turns of the wheel per turn of the cranks, 2 metres per turn of the wheel: 3 × 2 = 6 metres.",
+          "explanation": "Two links follow each other: from the cranks to the wheel, the effect is × 3; from the wheel to the distance, × 2. The chain rule multiplies the effects: 3 × 2 = 6 metres per turn of the cranks."
+        }
+      }
+    },
+    {
+      "id": "backprop-produit",
+      "level": 1,
+      "source": "concept",
+      "figure": "links",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Selon la chain rule, comment se combinent les effets des maillons d'une chaîne de calculs ?",
+            "Que fait la chain rule des effets de chaque maillon d'une chaîne de calculs ?"
+          ],
+          "answers": [
+            "Ils se multiplient entre eux"
+          ],
+          "decoys": [
+            "Ils s'additionnent entre eux",
+            "Ils se compensent deux à deux",
+            "Le plus grand l'emporte",
+            "Le dernier compte seul",
+            "Ils s'annulent à la fin",
+            "Le premier compte seul"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Chain rule : le long d'une chaîne de calculs, l'effet d'un réglage sur le résultat final est le produit des effets de chaque maillon.",
+          "explanation": "Le long d'une chaîne de calculs, l'effet d'un réglage sur le résultat final est le produit des effets de chaque maillon. Deux gains à la suite, de deux puis de trois, multiplient par six."
+        },
+        "en": {
+          "prompts": [
+            "According to the chain rule, how do the effects of the links of a chain of computations combine?",
+            "What does the chain rule do with the effects of each link of a chain of computations?"
+          ],
+          "answers": [
+            "They are multiplied together"
+          ],
+          "decoys": [
+            "They are added up one by one",
+            "They balance each other out in pairs",
+            "The largest one wins",
+            "The last one counts alone",
+            "They cancel out at the end",
+            "The first one counts alone"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Chain rule: along a chain of computations, the effect of a setting on the final result is the product of the effects of each link.",
+          "explanation": "Along a chain of computations, the effect of a setting on the final result is the product of the effects of each link. Two gains in a row, of two then three, multiply by six."
+        }
+      }
+    },
+    {
+      "id": "backprop-gradient-poids",
+      "level": 2,
+      "source": "concept",
+      "figure": "who",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "De quels deux nombres le gradient d'un poids est-il le produit ?",
+            "Quels sont les deux nombres que la rétropropagation multiplie pour obtenir le gradient d'un poids ?"
+          ],
+          "answers": [
+            "Ce qui entre par ce poids et le signal d'erreur du neurone d'arrivée"
+          ],
+          "decoys": [
+            "La valeur actuelle de ce poids et le learning rate choisi pour le pas",
+            "Le label de l'exemple et la sortie que donne le réseau pour cet exemple",
+            "Le nombre de couches et le nombre de neurones par couche",
+            "La loss du pas d'avant et la loss du pas en cours",
+            "Le biais du neurone et la somme de ses poids",
+            "L'entrée du réseau et le label de l'exemple"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gradient d'un poids = ce qui entre par ce poids × le signal d'erreur (δ) du neurone où il arrive.",
+          "explanation": "Un poids multiplie ce qui entre par lui, et son résultat va dans la somme d'un neurone. Son gradient est donc ce nombre entré, multiplié par le signal d'erreur (δ) de ce neurone."
+        },
+        "en": {
+          "prompts": [
+            "Of which two numbers is the gradient of a weight the product?",
+            "Which two numbers does backpropagation multiply to get the gradient of a weight?"
+          ],
+          "answers": [
+            "What comes in through this weight and the error signal of the neuron it reaches"
+          ],
+          "decoys": [
+            "The current value of this weight and the learning rate chosen for the coming step",
+            "The label of the example and the output that the network gives for that example",
+            "The number of layers and the number of neurons in each layer",
+            "The loss of the step before and the loss of the current step",
+            "The bias of the neuron and the sum of its weights",
+            "The input of the network and the label of the example"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gradient of a weight = what comes in through this weight × the error signal (δ) of the neuron it arrives at.",
+          "explanation": "A weight multiplies what comes in through it, and its result goes into the sum of a neuron. Its gradient is therefore that incoming number, multiplied by the error signal (δ) of this neuron."
+        }
+      }
+    },
+    {
+      "id": "backprop-relu-coupe",
+      "level": 2,
+      "source": "concept",
+      "figure": "who",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que vaut le signal d'erreur d'un neurone caché que ReLU a coupé ?",
+            "ReLU a coupé un neurone caché pour un exemple. Que vaut le signal d'erreur de ce neurone ?"
+          ],
+          "answers": [
+            "Il vaut zéro"
+          ],
+          "decoys": [
+            "Il vaut le label",
+            "Il vaut l'erreur",
+            "Il vaut son biais",
+            "Il vaut un",
+            "Il vaut son poids",
+            "Il double"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un neurone caché coupé par ReLU envoie 0 : changer un peu sa somme ne change pas la sortie. Son signal d'erreur vaut zéro.",
+          "explanation": "Quand ReLU coupe, le neurone envoie 0, et changer un peu sa somme n'y change rien : la sortie ne bouge pas, la loss non plus. Son signal d'erreur vaut zéro, et ses poids ne reçoivent pas de correction pour cet exemple."
+        },
+        "en": {
+          "prompts": [
+            "What is the error signal of a hidden neuron that ReLU has cut?",
+            "ReLU has cut a hidden neuron for one example. What is the error signal of this neuron?"
+          ],
+          "answers": [
+            "It is zero"
+          ],
+          "decoys": [
+            "It is the label",
+            "It is the error",
+            "It is its bias",
+            "It is one",
+            "It is its weight",
+            "It doubles"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A hidden neuron cut by ReLU sends 0: changing its sum a little does not change the output. Its error signal is zero.",
+          "explanation": "When ReLU cuts, the neuron sends 0, and changing its sum a little changes nothing: the output does not move, and neither does the loss. Its error signal is zero, and its weights get no correction for this example."
+        }
+      }
+    },
+    {
+      "id": "backprop-cout",
+      "level": 2,
+      "source": "concept",
+      "figure": "cost",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Quelles passes la rétropropagation demande-t-elle pour calculer les gradients d'un réseau d'un million de réglages ?",
+            "Un réseau a un million de réglages. De quelles passes la rétropropagation a-t-elle besoin pour leurs gradients ?"
+          ],
+          "answers": [
+            "Une avant et une arrière"
+          ],
+          "decoys": [
+            "Une par réglage du réseau",
+            "Une par exemple à classer",
+            "Une par neurone caché",
+            "Une par couche et par pas",
+            "Dix avant et dix arrière",
+            "Un millier en tout"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Rétropropagation : une passe avant et une passe arrière donnent les gradients, quel que soit le nombre de réglages.",
+          "explanation": "Une passe avant, puis une passe arrière qui coûte à peu près autant : les gradients sont calculés, quel que soit le nombre de réglages. Les mesurer en essayant demanderait une passe avant de plus par réglage."
+        },
+        "en": {
+          "prompts": [
+            "Which passes does backpropagation take to compute the gradients of a network with a million settings?",
+            "A network has a million settings. Which passes does backpropagation need for their gradients?"
+          ],
+          "answers": [
+            "One forward and one backward"
+          ],
+          "decoys": [
+            "One for each setting of the network",
+            "One for each example to classify",
+            "One per hidden neuron",
+            "One per layer and per step",
+            "Ten forward and ten backward",
+            "A thousand in total"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Backpropagation: one forward pass and one backward pass give the gradients, whatever the number of settings.",
+          "explanation": "One forward pass, then a backward pass that costs about as much: the gradients are computed, whatever the number of settings. Measuring them by trying would take one more forward pass per setting."
+        }
+      }
+    },
+    {
+      "id": "backprop-essayer",
+      "level": 3,
+      "source": "concept",
+      "figure": "cost",
+      "texts": {
+        "fr": {
+          "context": "Une table de mixage a 40 curseurs. On écoute une fois le réglage de départ, puis on bouge un curseur à la fois et on réécoute.",
+          "prompts": [
+            "Combien d'écoutes faut-il pour mesurer ainsi l'effet de chacun des curseurs sur le son ?",
+            "En mesurant l'effet de chaque curseur par un essai, combien d'écoutes sont nécessaires ?"
+          ],
+          "answers": [
+            "41 écoutes"
+          ],
+          "decoys": [
+            "80 écoutes",
+            "400 écoutes",
+            "20 écoutes",
+            "2 écoutes",
+            "4 écoutes",
+            "1 600 écoutes"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Mesurer en essayant : une écoute de départ, puis une par réglage. Pour 40 curseurs, 41 écoutes. La rétropropagation évite ce coût.",
+          "explanation": "Mesurer en essayant demande le résultat de départ, puis un essai par réglage : 1 + 40 = 41 écoutes. Pour un réseau, c'est une passe avant par réglage, ce que la rétropropagation remplace par deux passes."
+        },
+        "en": {
+          "context": "A mixing desk has 40 faders. You listen once to the starting setting, then move one fader at a time and listen again.",
+          "prompts": [
+            "How many listens does it take to measure in this way the effect of each fader on the sound?",
+            "Measuring the effect of each fader by a trial, how many listens are needed?"
+          ],
+          "answers": [
+            "41 listens"
+          ],
+          "decoys": [
+            "80 listens",
+            "400 listens",
+            "20 listens",
+            "2 listens",
+            "4 listens",
+            "1,600 listens"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Measuring by trying: one starting listen, then one per setting. For 40 faders, 41 listens. Backpropagation avoids this cost.",
+          "explanation": "Measuring by trying takes the starting result, then one trial per setting: 1 + 40 = 41 listens. For a network, that is one forward pass per setting, which backpropagation replaces by two passes."
+        }
+      }
+    },
+    {
+      "id": "backprop-delta-sortie",
+      "level": 2,
+      "source": "formula",
+      "figure": "byline",
+      "texts": {
+        "fr": {
+          "context": "Un réseau sort 3 alors que le label vaut 1.",
+          "prompts": [
+            "Que vaut le δ de la sortie, c'est-à-dire −2 × erreur ?",
+            "Combien vaut le signal d'erreur δ de la sortie, égal à −2 × erreur ?"
+          ],
+          "answers": [
+            "4"
+          ],
+          "decoys": [
+            "−4",
+            "2",
+            "−2",
+            "6",
+            "1",
+            "0"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "δ de la sortie = −2 × erreur, avec erreur = label − sortie. Label 1, sortie 3 : erreur −2, δ = 4.",
+          "explanation": "L'erreur est le label moins la sortie : 1 − 3 = −2. Le δ de la sortie vaut −2 × erreur, soit −2 × (−2) = 4. Il est positif : augmenter la sortie ferait monter la loss."
+        },
+        "en": {
+          "context": "A network outputs 3 while the label is 1.",
+          "prompts": [
+            "What is the δ of the output, that is −2 × error?",
+            "How much is the error signal δ of the output, equal to −2 × error?"
+          ],
+          "answers": [
+            "4"
+          ],
+          "decoys": [
+            "−4",
+            "2",
+            "−2",
+            "6",
+            "1",
+            "0"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "δ of the output = −2 × error, with error = label − output. Label 1, output 3: error −2, δ = 4.",
+          "explanation": "The error is the label minus the output: 1 − 3 = −2. The δ of the output is −2 × error, that is −2 × (−2) = 4. It is positive: raising the output would make the loss go up."
+        }
+      }
+    },
+    {
+      "id": "backprop-delta-cache",
+      "level": 3,
+      "source": "formula",
+      "figure": "byline",
+      "texts": {
+        "fr": {
+          "context": "Le δ de la sortie vaut 4. Le poids v qui relie le neurone caché à la sortie vaut 0,5, et ReLU a laissé passer la somme de ce neurone.",
+          "prompts": [
+            "Que vaut le δ du neurone caché ?",
+            "Combien vaut le signal d'erreur δ de ce neurone caché ?"
+          ],
+          "answers": [
+            "2"
+          ],
+          "decoys": [
+            "8",
+            "4,5",
+            "3,5",
+            "0",
+            "4",
+            "0,5"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "δ d'un neurone caché = δ de la sortie × v, si ReLU a laissé passer. Avec δ = 4 et v = 0,5 : 2.",
+          "explanation": "Le signal remonte par le poids qui relie le neurone caché à la sortie : δ du neurone caché = δ de la sortie × v = 4 × 0,5 = 2. ReLU a laissé passer la somme, il laisse aussi passer le signal."
+        },
+        "en": {
+          "context": "The δ of the output is 4. The weight v that joins the hidden neuron to the output is 0.5, and ReLU let the sum of this neuron through.",
+          "prompts": [
+            "What is the δ of the hidden neuron?",
+            "How much is the error signal δ of this hidden neuron?"
+          ],
+          "answers": [
+            "2"
+          ],
+          "decoys": [
+            "8",
+            "4.5",
+            "3.5",
+            "0",
+            "4",
+            "0.5"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "δ of a hidden neuron = δ of the output × v, if ReLU let it through. With δ = 4 and v = 0.5: 2.",
+          "explanation": "The signal goes back through the weight that joins the hidden neuron to the output: δ of the hidden neuron = δ of the output × v = 4 × 0.5 = 2. ReLU let the sum through, it lets the signal through as well."
+        }
+      }
+    },
+    {
+      "id": "backprop-biais",
+      "level": 2,
+      "source": "formula",
+      "figure": "who",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que vaut le gradient du biais d'un neurone ?",
+            "À quoi est égal le gradient du biais d'un neurone, dans la rétropropagation ?"
+          ],
+          "answers": [
+            "Le δ de ce neurone"
+          ],
+          "decoys": [
+            "Le δ multiplié par l'entrée",
+            "Le poids de ce neurone",
+            "La sortie du réseau",
+            "Le label de l'exemple",
+            "Le learning rate",
+            "La loss du pas"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gradient d'un biais = le δ de son neurone. Le biais s'ajoute tel quel à la somme : ce qui entre par lui vaut 1.",
+          "explanation": "Le gradient d'un réglage est le δ de son neurone multiplié par ce qui entre par ce réglage. Un biais s'ajoute tel quel à la somme : ce qui entre vaut 1, et son gradient est le δ du neurone."
+        },
+        "en": {
+          "prompts": [
+            "What is the gradient of the bias of a neuron?",
+            "What is the gradient of the bias of a neuron equal to, in backpropagation?"
+          ],
+          "answers": [
+            "The δ of this neuron"
+          ],
+          "decoys": [
+            "The δ multiplied by the input",
+            "The weight of this neuron",
+            "The output of the network",
+            "The label of the example",
+            "The learning rate",
+            "The loss of the step"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gradient of a bias = the δ of its neuron. The bias is added as it is to the sum: what comes in through it is 1.",
+          "explanation": "The gradient of a setting is the δ of its neuron multiplied by what comes in through this setting. A bias is added as it is to the sum: what comes in is 1, and its gradient is the δ of the neuron."
+        }
+      }
+    },
+    {
+      "id": "backprop-verifier",
+      "level": 2,
+      "source": "practice",
+      "figure": "byline",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le cas pratique, pourquoi mesurer le gradient du poids w en essayant, après l'avoir calculé ?",
+            "À quoi sert de mesurer en essayant un gradient que la rétropropagation vient de calculer ?"
+          ],
+          "answers": [
+            "Pour vérifier que le calcul tombe juste"
+          ],
+          "decoys": [
+            "Pour remplacer le calcul par cette mesure",
+            "Pour choisir le learning rate du prochain pas",
+            "Pour tirer au hasard un poids de départ",
+            "Pour compter les neurones cachés",
+            "Pour rendre le réseau plus rapide",
+            "Pour trouver le label de l'exemple"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Mesurer un gradient en essayant sert à vérifier le calcul de la rétropropagation : les deux nombres doivent être presque égaux.",
+          "explanation": "Changer un peu le poids et regarder la loss donne une pente mesurée, proche de la pente exacte. Si elle est presque égale au gradient calculé, la passe arrière est juste. C'est une vérification courante d'un code de rétropropagation."
+        },
+        "en": {
+          "prompts": [
+            "In the worked case, why measure the gradient of the weight w by trying, after computing it?",
+            "What is the point of measuring by trying a gradient that backpropagation has just computed?"
+          ],
+          "answers": [
+            "To check that the computation is right"
+          ],
+          "decoys": [
+            "To replace the computation by this measure",
+            "To choose the learning rate of the next step",
+            "To draw a starting weight at random",
+            "To count the hidden neurons",
+            "To make the network faster",
+            "To find the label of the example"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Measuring a gradient by trying serves to check the computation of backpropagation: the two numbers should be almost equal.",
+          "explanation": "Changing the weight a little and looking at the loss gives a measured slope, close to the exact slope. If it is almost equal to the computed gradient, the backward pass is right. It is a common check of backpropagation code."
+        }
+      }
+    },
+    {
+      "id": "backprop-coupe-reste",
+      "level": 3,
+      "source": "practice",
+      "figure": "who",
+      "texts": {
+        "fr": {
+          "context": "Un réseau a une entrée, un neurone caché et une sortie. Pour un exemple, ReLU coupe le neurone caché, et la sortie manque le label.",
+          "prompts": [
+            "Quel réglage reçoit encore une correction pour cet exemple ?",
+            "Pour cet exemple, lequel des réglages du réseau a un gradient qui n'est pas nul ?"
+          ],
+          "answers": [
+            "Le biais de la sortie"
+          ],
+          "decoys": [
+            "Le poids du neurone caché",
+            "Le biais du neurone caché",
+            "Le poids de la sortie",
+            "Le learning rate",
+            "L'entrée du réseau",
+            "Le label de l'exemple"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Neurone caché coupé : son δ vaut 0, donc rien pour son poids ni son biais ; le poids de la sortie multiplie un 0. Seul le biais de la sortie bouge.",
+          "explanation": "Le neurone caché envoie 0 : son δ vaut 0, donc son poids et son biais ne reçoivent rien. Le poids de la sortie multiplie ce 0, son gradient est nul aussi. Le biais de la sortie reçoit le δ de la sortie tel quel."
+        },
+        "en": {
+          "context": "A network has one input, one hidden neuron and one output. For one example, ReLU cuts the hidden neuron, and the output misses the label.",
+          "prompts": [
+            "Which setting still gets a correction for this example?",
+            "For this example, which of the settings of the network has a gradient that is not zero?"
+          ],
+          "answers": [
+            "The bias of the output"
+          ],
+          "decoys": [
+            "The weight of the hidden neuron",
+            "The bias of the hidden neuron",
+            "The weight of the output",
+            "The learning rate",
+            "The input of the network",
+            "The label of the example"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Hidden neuron cut: its δ is 0, so nothing for its weight or its bias; the weight of the output multiplies a 0. The bias of the output alone moves.",
+          "explanation": "The hidden neuron sends 0: its δ is 0, so its weight and its bias get nothing. The weight of the output multiplies this 0, its gradient is zero as well. The bias of the output gets the δ of the output as it is."
+        }
+      }
+    },
+    {
+      "id": "backprop-xor-depart",
+      "level": 2,
+      "source": "practice",
+      "figure": "rumelhart",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le cas pratique, d'où partent les poids du réseau qui apprend le OU exclusif ?",
+            "Avant l'entraînement sur le OU exclusif, comment sont fixés les poids du réseau du cas pratique ?"
+          ],
+          "answers": [
+            "D'un tirage au hasard"
+          ],
+          "decoys": [
+            "Des poids écrits à la main",
+            "De zéro pour chaque poids",
+            "Des labels des exemples",
+            "D'un réseau déjà entraîné",
+            "De la valeur un",
+            "Des entrées du réseau"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "OU exclusif appris : les poids partent d'un tirage au hasard. La rétropropagation fournit les gradients, la descente fait le reste.",
+          "explanation": "À la leçon 10, les poids du réseau du OU exclusif étaient écrits à la main. Ici ils partent d'un tirage au hasard : la rétropropagation fournit les gradients, et la descente de gradient retrouve un réseau du même genre."
+        },
+        "en": {
+          "prompts": [
+            "In the worked case, where do the weights of the network that learns the XOR start from?",
+            "Before the training on the XOR, how are the weights of the network of the worked case set?"
+          ],
+          "answers": [
+            "From a random draw"
+          ],
+          "decoys": [
+            "From weights written by hand",
+            "From zero for each weight",
+            "From the labels",
+            "From a trained network",
+            "From the value one",
+            "From the inputs"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "XOR learned: the weights start from a random draw. Backpropagation supplies the gradients, the descent does the rest.",
+          "explanation": "In lesson 10, the weights of the XOR network were written by hand. Here they start from a random draw: backpropagation supplies the gradients, and gradient descent finds a network of the same kind again."
+        }
+      }
+    },
+    {
+      "id": "backprop-forward-chain",
+      "level": 1,
+      "source": "code",
+      "figure": "passes",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, que renvoie la fonction forward_chain ?",
+            "Que rend la fonction forward_chain du script de la leçon ?"
+          ],
+          "answers": [
+            "Chaque résultat de la passe avant"
+          ],
+          "decoys": [
+            "Le gradient de chacun des réglages",
+            "Les réglages après un pas de descente",
+            "Le gradient mesuré en essayant",
+            "Le tirage de départ des poids",
+            "Le nombre de passes faites",
+            "Le label de l'exemple"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "forward_chain fait la passe avant et renvoie chaque résultat : somme, neurone caché, sortie, loss. backward_chain s'en sert.",
+          "explanation": "forward_chain fait la passe avant du plus petit réseau et renvoie chaque résultat : la somme, la sortie du neurone caché, la sortie et la loss. backward_chain en a besoin pour la passe arrière."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what does the forward_chain function return?",
+            "What does the forward_chain function of the lesson script give back?"
+          ],
+          "answers": [
+            "Each result of the forward pass"
+          ],
+          "decoys": [
+            "The gradient of each of the settings",
+            "The settings after one step of descent",
+            "The gradient measured by trying",
+            "The starting draw of the weights",
+            "The number of passes made",
+            "The label of the example"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "forward_chain runs the forward pass and returns each result: sum, hidden neuron, output, loss. backward_chain uses them.",
+          "explanation": "forward_chain runs the forward pass of the smallest network and returns each result: the sum, the output of the hidden neuron, the output and the loss. backward_chain needs them for the backward pass."
+        }
+      }
+    },
+    {
+      "id": "backprop-measure",
+      "level": 2,
+      "source": "code",
+      "figure": "cost",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, à quoi sert la fonction measure ?",
+            "Que fait la fonction measure du script, appliquée au réseau du OU exclusif ?"
+          ],
+          "answers": [
+            "À mesurer les neuf gradients en essayant"
+          ],
+          "decoys": [
+            "À calculer les gradients par la passe arrière",
+            "À entraîner le réseau pendant trois cents pas",
+            "À tirer au hasard les poids de départ",
+            "À compter les réglages du réseau",
+            "À afficher la loss à chaque pas",
+            "À faire la passe avant du réseau"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "measure mesure les neuf gradients en essayant : chaque réglage augmente un peu à son tour. backward les calcule par la passe arrière.",
+          "explanation": "measure augmente un peu chaque réglage à son tour et regarde de combien la loss change : neuf gradients mesurés, pour dix passes avant. Le script les compare à ceux de backward, calculés par la passe arrière."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what is the measure function for?",
+            "What does the measure function of the script do, applied to the XOR network?"
+          ],
+          "answers": [
+            "To measure the nine gradients by trying"
+          ],
+          "decoys": [
+            "To compute the gradients by the backward pass",
+            "To train the network for three hundred steps",
+            "To draw the starting weights at random",
+            "To count the settings of the network",
+            "To print the loss at each step",
+            "To run the forward pass of the network"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "measure measures the nine gradients by trying: each setting goes up a little in turn. backward computes them by the backward pass.",
+          "explanation": "measure raises each setting a little in turn and looks at how much the loss changes: nine gradients measured, for ten forward passes. The script compares them with those of backward, computed by the backward pass."
+        }
+      }
+    }
+  ]
+}
