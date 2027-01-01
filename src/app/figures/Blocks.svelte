@@ -13,7 +13,7 @@
 <div class="blocks">
   {#each blocks as b, n (n)}
     {#if b.kind === 'pictures'}
-      <div class={['pictures', { large: b.large }]}>
+      <div class={['pictures', { large: b.large, even: b.even }]}>
         {#each b.items as p, k (k)}
           <figure>
             <PixelGrid image={p.image} alt={p.alt} mark={p.mark} numbers={p.numbers} signed={p.signed} />
@@ -66,6 +66,9 @@
   .pictures { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .pictures figure { flex: 1 1 0; min-width: 84px; max-width: 150px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
   .pictures.large figure { max-width: 300px; }
+  .pictures.even { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; max-width: 520px; margin: 0 auto; }
+  .pictures.even figure { min-width: 0; max-width: none; }
+  .pictures.even figcaption { font-size: 0.8rem; line-height: 1.3; }
   .pictures figcaption { color: var(--sourd); font-size: 0.86rem; line-height: 1.4; text-align: center; }
   .table { display: flex; flex-direction: column; gap: 6px; }
   .cap { color: var(--text-dim); font-size: 0.85rem; }

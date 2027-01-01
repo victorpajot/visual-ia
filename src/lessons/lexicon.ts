@@ -197,6 +197,40 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "output", what: "The number the neuron gives back: here 1 for yes, 0 for no.", prod: "The matte of a hard-edged key: 1 where the pixel is kept, 0 elsewhere." },
     },
   },
+  {
+    id: 'perceptron',
+    api: "train(examples, size)",
+    texts: {
+      fr: { term: "perceptron", what: "Un neurone artificiel qui règle lui-même ses poids et son seuil : il les corrige à chaque erreur, d'après des exemples. Décrit par Frank Rosenblatt en 1958 ; dans ce parcours, sa forme la plus simple, un seul neurone.", prod: "Pas d'équivalent exact : aucun node ne règle seul ses coefficients d'après des images d'exemple." },
+      en: { term: "perceptron", what: "An artificial neuron that sets its own weights and threshold: it corrects them at each error, from examples. Described by Frank Rosenblatt in 1958; in this course, its simplest form, a single neuron.", prod: "No exact equivalent: no node sets its own coefficients from example images." },
+    },
+  },
+  {
+    id: 'label',
+    color: 'rose',
+    api: "label",
+    texts: {
+      fr: { term: "label", what: "La réponse attendue, donnée avec un exemple : ici 1 pour Crate, 0 pour Ball. En français : étiquette.", prod: "Le nom de l'objet rangé avec une image de référence." },
+      en: { term: "label", what: "The expected answer, given with an example: here 1 for Crate, 0 for Ball.", prod: "The name of the object stored with a reference image." },
+    },
+  },
+  {
+    id: 'error',
+    color: 'rouge',
+    api: "error = label - neuron(inputs, weights, threshold)",
+    texts: {
+      fr: { term: "erreur", what: "La différence entre le label et la sortie : 0 quand la réponse est juste, +1 quand le perceptron a dit non à tort, −1 quand il a dit oui à tort.", prod: "L'écart entre un rendu et sa référence, réduit ici à trois valeurs." },
+      en: { term: "error", what: "The difference between the label and the output: 0 when the answer is right, +1 when the perceptron wrongly said no, −1 when it wrongly said yes.", prod: "The gap between a render and its reference, reduced here to three values." },
+    },
+  },
+  {
+    id: 'training',
+    api: "train(examples, size)",
+    texts: {
+      fr: { term: "entraînement", what: "Le réglage des poids à partir d'exemples : le programme repasse sur les exemples et se corrige à chaque erreur, jusqu'à ne plus se tromper.", prod: "Pas d'équivalent exact : c'est le programme qui règle ses valeurs, pas un opérateur." },
+      en: { term: "training", what: "Setting the weights from examples: the program goes over the examples again and corrects itself at each error, until it makes no more mistakes.", prod: "No exact equivalent: the program sets its own values, not an operator." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {
