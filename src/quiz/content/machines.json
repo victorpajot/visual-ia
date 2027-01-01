@@ -3,278 +3,116 @@
   "lesson": "machines",
   "questions": [
     {
-      "id": "machines-tache",
-      "level": 1,
-      "source": "concept",
-      "figure": "task",
-      "texts": {
-        "fr": {
-          "context": "Dans ce parcours, « intelligence artificielle » désigne un programme qui réussit une tâche demandant de l'intelligence à un humain.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Cette définition regarde le résultat.",
-            "Elle ne dit pas si le programme comprend.",
-            "Elle ne dit pas si le programme sait s'adapter.",
-            "Gagner aux échecs suffit pour y répondre."
-          ],
-          "decoys": [
-            "Cette définition regarde la méthode employée.",
-            "Elle exige que le programme comprenne.",
-            "Elle exige que le programme apprenne vite.",
-            "Gagner aux échecs ne suffit pas pour y répondre.",
-            "Elle demande un corps au programme.",
-            "Elle vaut pour les animaux comme pour les machines."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Cette définition regarde le résultat.",
-              "Elle ne dit pas si le programme comprend.",
-              "Elle ne dit pas si le programme sait s'adapter.",
-              "Gagner aux échecs suffit pour y répondre."
-            ],
-            "falsehoods": [
-              "Cette définition regarde la méthode employée.",
-              "Elle exige que le programme comprenne.",
-              "Elle exige que le programme apprenne vite.",
-              "Gagner aux échecs ne suffit pas pour y répondre.",
-              "Elle demande un corps au programme.",
-              "Elle vaut pour les animaux comme pour les machines."
-            ]
-          },
-          "card": "« Intelligence artificielle » : un programme qui réussit une tâche d'humain. La définition regarde le résultat, pas la compréhension ni l'adaptation.",
-          "explanation": "La définition rapportée à Minsky juge une compétence : un résultat, quelle que soit la méthode. Un programme qui gagne aux échecs y répond. Elle laisse deux questions de côté : le programme comprend-il ce qu'il fait, et saurait-il apprendre une tâche nouvelle ?"
-        },
-        "en": {
-          "context": "In this course, “artificial intelligence” means a program that succeeds at a task requiring intelligence from a human.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "This definition looks at the result.",
-            "It does not say whether the program understands.",
-            "It does not say whether the program can adapt.",
-            "Winning at chess is enough to meet it."
-          ],
-          "decoys": [
-            "This definition looks at the method that the program uses.",
-            "It requires the program to understand.",
-            "It requires the program to learn fast.",
-            "Winning at chess is not enough to meet it.",
-            "It requires the program to have a body.",
-            "It applies to animals in the same way as to machines."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "This definition looks at the result.",
-              "It does not say whether the program understands.",
-              "It does not say whether the program can adapt.",
-              "Winning at chess is enough to meet it."
-            ],
-            "falsehoods": [
-              "This definition looks at the method that the program uses.",
-              "It requires the program to understand.",
-              "It requires the program to learn fast.",
-              "Winning at chess is not enough to meet it.",
-              "It requires the program to have a body.",
-              "It applies to animals in the same way as to machines."
-            ]
-          },
-          "card": "“Artificial intelligence”: a program that succeeds at a human task. The definition looks at the result, not at understanding or adaptation.",
-          "explanation": "The definition attributed to Minsky judges a skill: a result, whatever the method. A program that wins at chess meets it. It leaves two questions aside: does the program understand what it does, and could it learn a new task?"
-        }
-      }
-    },
-    {
       "id": "machines-histoire",
-      "level": 3,
+      "level": 1,
       "source": "history",
       "figure": "imitation",
       "texts": {
         "fr": {
-          "context": "En 1950, Alan Turing propose un jeu : par écrit, un interrogateur doit distinguer une machine d'un humain.",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "En 1950, Alan Turing remplace la question « une machine peut-elle penser ? » par un jeu. Que doit y faire l'interrogateur ?",
+            "Dans le test de Turing, quelle est la tâche de l'interrogateur ?"
           ],
           "answers": [
-            "Le jeu juge la machine sur ses réponses.",
-            "Le jeu ne regarde pas comment la machine est faite.",
-            "Le jeu remplace une question jugée trop vague.",
-            "Le jeu prend l'humain comme point de comparaison."
+            "Distinguer la machine d'un humain"
           ],
           "decoys": [
-            "Le jeu juge la machine sur son apparence physique et sa voix.",
-            "Le jeu compte les exemples montrés à la machine.",
-            "Le jeu donne une définition exacte du mot penser.",
-            "Le jeu consiste en une partie d'échecs.",
-            "Le jeu demande de lire le code qui fait tourner la machine.",
-            "Le jeu se joue entre deux machines."
+            "Lire le code de la machine",
+            "Battre la machine aux échecs",
+            "Compter les erreurs de la machine",
+            "Mesurer la vitesse de la machine",
+            "Apprendre une règle à la machine",
+            "Noter la machine sur cent questions",
+            "Vérifier que la machine comprend"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Le jeu juge la machine sur ses réponses.",
-              "Le jeu ne regarde pas comment la machine est faite.",
-              "Le jeu remplace une question jugée trop vague.",
-              "Le jeu prend l'humain comme point de comparaison."
-            ],
-            "falsehoods": [
-              "Le jeu juge la machine sur son apparence physique et sa voix.",
-              "Le jeu compte les exemples montrés à la machine.",
-              "Le jeu donne une définition exacte du mot penser.",
-              "Le jeu consiste en une partie d'échecs.",
-              "Le jeu demande de lire le code qui fait tourner la machine.",
-              "Le jeu se joue entre deux machines."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Turing remplace « une machine peut-elle penser ? » par une épreuve que l'on peut observer.",
-          "explanation": "Turing juge la question « une machine peut-elle penser ? » trop vague, et la remplace par une épreuve. L'interrogateur ne voit que des réponses écrites : il ne sait pas comment la machine les produit, ni comment elle a appris. Le résultat compte, avec l'humain pour repère."
+          "card": "Test de Turing : par écrit, un interrogateur doit distinguer la machine d'un humain. Seules les réponses comptent.",
+          "explanation": "Turing juge la question « une machine peut-elle penser ? » trop vague, et la remplace par un jeu. Par écrit, un interrogateur doit distinguer la machine d'un humain. Seules les réponses comptent, pas la façon dont la machine est faite."
         },
         "en": {
-          "context": "In 1950, Alan Turing proposes a game: in writing, an interrogator has to tell a machine from a human.",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "In 1950, Alan Turing replaces the question “can machines think?” with a game. What does the interrogator have to do in it?",
+            "In the Turing test, what is the interrogator's task?"
           ],
           "answers": [
-            "The game judges the machine by its answers.",
-            "The game does not look at how the machine is made.",
-            "The game replaces a question seen as too vague.",
-            "The game takes the human as a point of comparison."
+            "Tell the machine from a human"
           ],
           "decoys": [
-            "The game judges the machine by its appearance.",
-            "The game counts the examples shown to the machine.",
-            "The game gives an exact definition of thinking.",
-            "The game asks the machine to play chess.",
-            "The game compares two machines without any human.",
-            "The game requires reading the code of the machine."
+            "Read the machine's code",
+            "Beat the machine at chess",
+            "Count the machine's mistakes",
+            "Measure the machine's speed",
+            "Teach the machine a rule",
+            "Mark the machine on a hundred questions",
+            "Check that the machine understands"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "The game judges the machine by its answers.",
-              "The game does not look at how the machine is made.",
-              "The game replaces a question seen as too vague.",
-              "The game takes the human as a point of comparison."
-            ],
-            "falsehoods": [
-              "The game judges the machine by its appearance.",
-              "The game counts the examples shown to the machine.",
-              "The game gives an exact definition of thinking.",
-              "The game asks the machine to play chess.",
-              "The game compares two machines without any human.",
-              "The game requires reading the code of the machine."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Turing replaces “can machines think?” with a test that can be observed.",
-          "explanation": "Turing finds the question “can machines think?” too vague, and replaces it with a test. The interrogator only sees written answers, without knowing how the machine produces them or how it learned. The result counts, with the human as the reference."
+          "card": "Turing test: in writing, an interrogator has to tell the machine from a human. Only the answers count.",
+          "explanation": "Turing finds the question “can machines think?” too vague, and replaces it with a game. In writing, an interrogator has to tell the machine from a human. Only the answers count, not the way the machine is built."
         }
       }
     },
     {
-      "id": "machines-reussir",
-      "level": 2,
+      "id": "machines-nom",
+      "level": 1,
       "source": "history",
-      "figure": "learn",
+      "figure": "proposal",
       "texts": {
         "fr": {
-          "context": "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu. Trois définitions de la leçon le jugent.",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "Dans quel texte le terme « intelligence artificielle » apparaît-il pour la première fois ?",
+            "Quel texte de 1955 emploie le premier le terme « intelligence artificielle » ?"
           ],
           "answers": [
-            "Il répond à la définition de Minsky.",
-            "Il ne répond pas à celle de Chollet.",
-            "Legg et Hutter lui reprocheraient son domaine étroit.",
-            "Sa victoire montre une compétence."
+            "La proposition d'un atelier à Dartmouth"
           ],
           "decoys": [
-            "Il répond à la définition de Chollet.",
-            "Il ne répond pas à celle de Minsky.",
-            "Legg et Hutter le jugeraient à l'aise partout.",
-            "Sa victoire montre une adaptation.",
-            "Les quatre auteurs l'accepteraient sans réserve.",
-            "Sa victoire prouve qu'il apprendrait vite un métier."
+            "L'article d'Alan Turing sur son jeu écrit",
+            "La définition donnée par Marvin Minsky",
+            "L'argument de la chambre chinoise",
+            "Le test ARC de François Chollet",
+            "Le compte rendu de la victoire de Deep Blue",
+            "Le manuel d'un des premiers ordinateurs"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Il répond à la définition de Minsky.",
-              "Il ne répond pas à celle de Chollet.",
-              "Legg et Hutter lui reprocheraient son domaine étroit.",
-              "Sa victoire montre une compétence."
-            ],
-            "falsehoods": [
-              "Il répond à la définition de Chollet.",
-              "Il ne répond pas à celle de Minsky.",
-              "Legg et Hutter le jugeraient à l'aise partout.",
-              "Sa victoire montre une adaptation.",
-              "Les quatre auteurs l'accepteraient sans réserve.",
-              "Sa victoire prouve qu'il apprendrait vite un métier."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Réussir une tâche difficile ne dit pas si l'on saurait en apprendre une autre.",
-          "explanation": "Battre un champion demande de l'intelligence à un humain : au sens de Minsky, la tâche est réussie. Legg et Hutter demandent des buts atteints dans beaucoup de situations, et Chollet regarde l'apprentissage du nouveau : pour eux, un programme limité aux échecs ne convient pas."
+          "card": "1955 : la proposition d'un atelier à Dartmouth emploie la première le terme « intelligence artificielle ».",
+          "explanation": "John McCarthy, Marvin Minsky, Nathaniel Rochester et Claude Shannon proposent un atelier de recherche au Dartmouth College pour l'été 1956. Leur texte, daté du 31 août 1955, est le premier à employer le terme « intelligence artificielle »."
         },
         "en": {
-          "context": "Deep Blue beats the world chess champion. It can do nothing outside this game. Three definitions from the lesson judge it.",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "In which text does the term “artificial intelligence” appear for the first time?",
+            "Which text from 1955 is the first to use the term “artificial intelligence”?"
           ],
           "answers": [
-            "It fits the definition of Minsky.",
-            "It does not fit that of Chollet.",
-            "Legg and Hutter would point out its narrow field.",
-            "Its victory shows a skill."
+            "The proposal for a workshop at Dartmouth"
           ],
           "decoys": [
-            "It fits the definition of Chollet.",
-            "It does not fit that of Minsky.",
-            "Legg and Hutter would find it at ease in any field.",
-            "Its victory shows adaptation.",
-            "The four authors would accept it without reserve.",
-            "Its victory proves it would learn a job fast."
+            "Alan Turing's article about his written game",
+            "The definition given by Marvin Minsky",
+            "The Chinese room argument",
+            "François Chollet's ARC test",
+            "The report on Deep Blue's victory at chess",
+            "The manual of an early computer"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "It fits the definition of Minsky.",
-              "It does not fit that of Chollet.",
-              "Legg and Hutter would point out its narrow field.",
-              "Its victory shows a skill."
-            ],
-            "falsehoods": [
-              "It fits the definition of Chollet.",
-              "It does not fit that of Minsky.",
-              "Legg and Hutter would find it at ease in any field.",
-              "Its victory shows adaptation.",
-              "The four authors would accept it without reserve.",
-              "Its victory proves it would learn a job fast."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Succeeding at a hard task does not say whether one could learn another.",
-          "explanation": "Beating a champion requires intelligence from a human: in the sense of Minsky, the task is done. Legg and Hutter ask for goals reached in many situations, and Chollet looks at learning something new: for them, a program limited to chess does not fit."
+          "card": "1955: the proposal for a workshop at Dartmouth is the first to use the term “artificial intelligence”.",
+          "explanation": "John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon propose a research workshop at Dartmouth College for the summer of 1956. Their text, dated 31 August 1955, is the first to use the term “artificial intelligence”."
         }
       }
     },
@@ -285,180 +123,228 @@
       "figure": "room",
       "texts": {
         "fr": {
-          "context": "Dans la chambre chinoise, une personne répond en chinois grâce à un livre de règles.",
+          "context": "Dans la chambre chinoise, une personne répond en chinois grâce à un livre de règles, sans comprendre un mot.",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "Que veut montrer John Searle avec cette expérience de pensée ?",
+            "Quelle conclusion John Searle tire-t-il de cette pièce ?"
           ],
           "answers": [
-            "Vues du dehors, ses réponses sont justes.",
-            "Elle ne comprend pas ce qu'elle écrit.",
-            "Searle y voit une objection au test de Turing.",
-            "Pour certains, l'ensemble de la pièce répond."
+            "Bien répondre ne prouve pas que l'on comprend."
           ],
           "decoys": [
-            "Vues du dehors, ses réponses sont absurdes.",
-            "Elle finit par apprendre le chinois en lisant les règles.",
-            "Searle y voit une preuve en faveur du test de Turing.",
-            "Tous les philosophes ont accepté l'argument de Searle.",
-            "Elle échoue parce que le livre a des erreurs.",
-            "Elle traduit d'abord chaque question."
+            "Suivre des règles suffit pour comprendre.",
+            "Une machine ne peut pas bien répondre en chinois.",
+            "Le chinois est trop difficile pour une machine.",
+            "Le test de Turing est impossible à réussir.",
+            "Comprendre ne sert à rien pour bien répondre.",
+            "Une machine apprend plus vite qu'un humain.",
+            "Il faut un corps pour parler une langue."
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Vues du dehors, ses réponses sont justes.",
-              "Elle ne comprend pas ce qu'elle écrit.",
-              "Searle y voit une objection au test de Turing.",
-              "Pour certains, l'ensemble de la pièce répond."
-            ],
-            "falsehoods": [
-              "Vues du dehors, ses réponses sont absurdes.",
-              "Elle finit par apprendre le chinois en lisant les règles.",
-              "Searle y voit une preuve en faveur du test de Turing.",
-              "Tous les philosophes ont accepté l'argument de Searle.",
-              "Elle échoue parce que le livre a des erreurs.",
-              "Elle traduit d'abord chaque question."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "Searle : suivre des règles et bien répondre ne prouve pas que l'on comprend.",
-          "explanation": "Vue du dehors, la pièce semble comprendre le chinois ; dedans, une personne suit des règles sans saisir le sens. Searle en conclut qu'un programme peut réussir le test de Turing sans rien comprendre. D'autres lui répondent que ce qui répond, c'est l'ensemble de la pièce : la personne, le livre de règles et ses notes. Ce serait cet ensemble qui comprend."
+          "explanation": "Vue du dehors, la pièce semble comprendre le chinois ; dedans, une personne suit des règles sans saisir le sens. Searle en conclut qu'un programme peut réussir le test de Turing sans rien comprendre : bien répondre ne prouve pas que l'on comprend."
         },
         "en": {
-          "context": "In the Chinese room, a person answers in Chinese thanks to a rule book.",
+          "context": "In the Chinese room, a person answers in Chinese thanks to a rule book, without understanding a word.",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "What does John Searle want to show with this thought experiment?",
+            "Which conclusion does John Searle draw from this room?"
           ],
           "answers": [
-            "Seen from outside, the answers are right.",
-            "The person does not understand what they write.",
-            "Searle uses it as an objection to the Turing test.",
-            "Some reply that the room as a whole answers."
+            "Answering well does not prove understanding."
           ],
           "decoys": [
-            "Seen from outside, the answers are absurd.",
-            "The person learns Chinese by reading the rules.",
-            "Searle uses it as a proof in favour of the Turing test.",
-            "All philosophers have accepted the argument of Searle.",
-            "The person fails because the book has errors.",
-            "The person translates each question first."
+            "Following rules is enough to understand.",
+            "A machine cannot answer well in Chinese.",
+            "Chinese is too difficult for a machine to handle.",
+            "The Turing test is impossible to pass.",
+            "Understanding is useless for answering well.",
+            "A machine learns faster than a human.",
+            "A body is needed to speak a language."
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "Seen from outside, the answers are right.",
-              "The person does not understand what they write.",
-              "Searle uses it as an objection to the Turing test.",
-              "Some reply that the room as a whole answers."
-            ],
-            "falsehoods": [
-              "Seen from outside, the answers are absurd.",
-              "The person learns Chinese by reading the rules.",
-              "Searle uses it as a proof in favour of the Turing test.",
-              "All philosophers have accepted the argument of Searle.",
-              "The person fails because the book has errors.",
-              "The person translates each question first."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "Searle: following rules and answering well does not prove understanding.",
-          "explanation": "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything. Others reply that what answers is the room as a whole: the person, the rule book and the notes. That whole would be what understands."
+          "explanation": "Seen from outside, the room seems to understand Chinese; inside, a person follows rules without grasping the meaning. Searle concludes that a program can pass the Turing test without understanding anything: answering well does not prove understanding."
         }
       }
     },
     {
-      "id": "machines-passe",
-      "level": 2,
+      "id": "machines-systeme",
+      "level": 3,
       "source": "history",
-      "figure": "passed",
+      "figure": "room",
       "texts": {
         "fr": {
-          "context": "En 2025, dans des échanges écrits de cinq minutes, un programme est pris pour l'humain plus de sept fois sur dix.",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "Des philosophes répondent à Searle. Pour eux, qu'est-ce qui répond en chinois dans la chambre chinoise ?",
+            "Dans la chambre chinoise, qu'est-ce qui répond en chinois selon les philosophes qui contredisent Searle ?"
           ],
           "answers": [
-            "Le programme réussit le test de Turing.",
-            "Ce résultat ne dit pas si le programme comprend.",
-            "L'objection de Searle reste entière.",
-            "Le test juge des réponses écrites."
+            "L'ensemble de la pièce"
           ],
           "decoys": [
-            "Le programme échoue au test de Turing.",
-            "Ce résultat prouve que le programme comprend.",
-            "L'objection de Searle est réfutée.",
-            "Le test juge la façon dont le programme est fait.",
-            "Ce résultat prouve que le programme est une AGI.",
-            "Au hasard il aurait obtenu le même score."
+            "La personne seule",
+            "Le livre de règles seul",
+            "Les notes de la personne",
+            "Celui qui pose les questions",
+            "L'auteur du livre de règles",
+            "Personne dans la pièce"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Le programme réussit le test de Turing.",
-              "Ce résultat ne dit pas si le programme comprend.",
-              "L'objection de Searle reste entière.",
-              "Le test juge des réponses écrites."
-            ],
-            "falsehoods": [
-              "Le programme échoue au test de Turing.",
-              "Ce résultat prouve que le programme comprend.",
-              "L'objection de Searle est réfutée.",
-              "Le test juge la façon dont le programme est fait.",
-              "Ce résultat prouve que le programme est une AGI.",
-              "Au hasard il aurait obtenu le même score."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Réussir le test de Turing montre que les réponses trompent un humain, pas que le programme comprend.",
-          "explanation": "En 2025, GPT-4.5 est pris pour l'humain 73 % du temps, bien plus que les 50 % du hasard : le test de Turing est réussi. Mais ce test ne juge que des réponses écrites. L'objection de Searle reste entière : bien répondre ne prouve pas que l'on comprend."
+          "card": "Réponse à Searle : ce qui répond en chinois, c'est l'ensemble de la pièce, pas la personne seule.",
+          "explanation": "D'autres philosophes répondent à Searle que ce qui répond en chinois, c'est l'ensemble de la pièce : la personne, le livre de règles et ses notes. Ce serait cet ensemble qui comprend, pas la personne seule."
         },
         "en": {
-          "context": "In 2025, in five-minute written exchanges, a program is taken for the human more than seven times out of ten.",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "Some philosophers reply to Searle. For them, what answers in Chinese in the Chinese room?",
+            "In the Chinese room, what answers in Chinese according to the philosophers who contradict Searle?"
           ],
           "answers": [
-            "The program passes the Turing test.",
-            "This result does not say whether the program understands.",
-            "The objection of Searle still stands.",
-            "The test judges written answers."
+            "The room as a whole"
           ],
           "decoys": [
-            "The program fails the Turing test.",
-            "This result proves that the program understands what it writes.",
-            "The objection of Searle is refuted.",
-            "The test judges the way in which the program has been built.",
-            "This result proves that the program is an AGI.",
-            "By chance it would have got the same score."
+            "The person alone",
+            "The rule book alone",
+            "The person's notes",
+            "Whoever asks the questions",
+            "The author of the rule book",
+            "Nobody in the room"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "The program passes the Turing test.",
-              "This result does not say whether the program understands.",
-              "The objection of Searle still stands.",
-              "The test judges written answers."
-            ],
-            "falsehoods": [
-              "The program fails the Turing test.",
-              "This result proves that the program understands what it writes.",
-              "The objection of Searle is refuted.",
-              "The test judges the way in which the program has been built.",
-              "This result proves that the program is an AGI.",
-              "By chance it would have got the same score."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Passing the Turing test shows that the answers fool a human, not that the program understands.",
-          "explanation": "In 2025, GPT-4.5 is taken for the human 73% of the time, far more than the 50% of chance: the Turing test is passed. But this test judges written answers and nothing else. The objection of Searle still stands: answering well does not prove understanding."
+          "card": "Reply to Searle: what answers in Chinese is the room as a whole, not the person alone.",
+          "explanation": "Other philosophers reply to Searle that what answers in Chinese is the room as a whole: the person, the rule book and the notes. That whole would be what understands, not the person alone."
+        }
+      }
+    },
+    {
+      "id": "machines-reussir",
+      "level": 2,
+      "source": "history",
+      "figure": "range",
+      "texts": {
+        "fr": {
+          "context": "Deep Blue bat le champion du monde d'échecs. Il ne sait rien faire en dehors de ce jeu.",
+          "prompts": [
+            "Que lui reprocheraient Shane Legg et Marcus Hutter ?",
+            "Pourquoi Deep Blue ne convient-il pas à la définition de Legg et Hutter ?"
+          ],
+          "answers": [
+            "Il ne réussit que dans un seul environnement."
+          ],
+          "decoys": [
+            "Il ne comprend pas le sens de ce qu'il fait aux échecs.",
+            "Il a eu besoin de beaucoup trop d'exemples pour apprendre.",
+            "Il ne ressemble pas à un humain.",
+            "Il a gagné son match grâce au hasard.",
+            "Il ne sait pas expliquer ses coups.",
+            "Il joue plus lentement qu'un humain."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Legg et Hutter : l'intelligence est la capacité d'atteindre des buts dans un large éventail d'environnements.",
+          "explanation": "Legg et Hutter résument l'intelligence ainsi : la capacité d'un agent à atteindre des buts dans un large éventail d'environnements. Deep Blue ne réussit que dans un seul, la partie d'échecs. Sa victoire montre une compétence, pas cette capacité."
+        },
+        "en": {
+          "context": "Deep Blue beats the world chess champion. It can do nothing outside this game.",
+          "prompts": [
+            "What would Shane Legg and Marcus Hutter hold against it?",
+            "Why does Deep Blue not fit the definition of Legg and Hutter?"
+          ],
+          "answers": [
+            "It succeeds in a single environment."
+          ],
+          "decoys": [
+            "It does not understand the meaning of what it does.",
+            "It needed far too many examples to learn.",
+            "It does not look like a human.",
+            "It won its match by chance.",
+            "It cannot explain its moves.",
+            "It plays more slowly than a human."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Legg and Hutter: intelligence is the ability to achieve goals in a wide range of environments.",
+          "explanation": "Legg and Hutter sum intelligence up as the ability of an agent to achieve goals in a wide range of environments. Deep Blue succeeds in a single one, the game of chess. Its victory shows a skill, not that ability."
+        }
+      }
+    },
+    {
+      "id": "machines-chollet",
+      "level": 1,
+      "source": "history",
+      "figure": "arctask",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que propose de mesurer François Chollet, en 2019 ?",
+            "Avec son test ARC, que veut mesurer François Chollet ?"
+          ],
+          "answers": [
+            "L'efficacité à acquérir de nouvelles compétences"
+          ],
+          "decoys": [
+            "Le score obtenu sur une tâche connue",
+            "Le nombre de tâches déjà réussies",
+            "La ressemblance avec un humain par écrit",
+            "La quantité de données déjà vues",
+            "La vitesse de calcul d'un programme",
+            "Le nombre de règles écrites à la main par les auteurs",
+            "La capacité à retenir un très grand nombre d'exemples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Chollet : mesurer l'efficacité avec laquelle un système acquiert de nouvelles compétences, pas un score.",
+          "explanation": "Un score élevé peut « s'acheter » avec des règles ou beaucoup de données. François Chollet propose donc de mesurer l'efficacité avec laquelle un système acquiert de nouvelles compétences. Son test ARC est fait de petites tâches inédites."
+        },
+        "en": {
+          "prompts": [
+            "What does François Chollet propose to measure, in 2019?",
+            "With his ARC test, what does François Chollet want to measure?"
+          ],
+          "answers": [
+            "How efficiently new skills are acquired"
+          ],
+          "decoys": [
+            "The score obtained on a known task",
+            "The number of tasks already passed",
+            "The likeness to a human in writing",
+            "The amount of data already seen",
+            "The computing speed of a program",
+            "The number of rules written by hand by the authors",
+            "The ability to retain a very large number of examples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Chollet: measure how efficiently a system acquires new skills, not a score.",
+          "explanation": "A high score can be “bought” with rules or a lot of data. So François Chollet proposes to measure how efficiently a system acquires new skills. His ARC test is made of small, brand-new tasks."
         }
       }
     },
@@ -469,88 +355,508 @@
       "figure": "agi",
       "texts": {
         "fr": {
-          "context": "Une entreprise annonce qu'elle est proche de l'AGI.",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "Que désigne le mot AGI ?",
+            "Le mot AGI se répand au début des années 2000. Que désigne-t-il ?"
           ],
           "answers": [
-            "Il faut demander sa définition du mot.",
-            "Plusieurs définitions de l'AGI existent.",
-            "Réussir un test ne suffit pas à le prouver.",
-            "Le mot parle d'un très large éventail de tâches différentes."
+            "Une IA capable d'un très large éventail de tâches"
           ],
           "decoys": [
-            "Le mot a le même sens pour tous les chercheurs.",
-            "Une seule définition de l'AGI existe à ce jour.",
-            "Réussir un test suffit à le prouver.",
-            "Le mot parle d'une seule tâche, très difficile.",
-            "Le mot désigne un robot dont la forme imite celle d'un humain.",
-            "Le mot veut dire que la machine est devenue consciente d'elle-même."
+            "Une IA qui réussit le test de Turing",
+            "Une IA qui bat les humains aux échecs",
+            "Un test fait de petites tâches inédites",
+            "Un examen que l'on fait passer aux IA",
+            "Une IA qui comprend le sens de chacune de ses réponses",
+            "Un programme qui écrit du texte à partir d'une question"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Il faut demander sa définition du mot.",
-              "Plusieurs définitions de l'AGI existent.",
-              "Réussir un test ne suffit pas à le prouver.",
-              "Le mot parle d'un très large éventail de tâches différentes."
-            ],
-            "falsehoods": [
-              "Le mot a le même sens pour tous les chercheurs.",
-              "Une seule définition de l'AGI existe à ce jour.",
-              "Réussir un test suffit à le prouver.",
-              "Le mot parle d'une seule tâche, très difficile.",
-              "Le mot désigne un robot dont la forme imite celle d'un humain.",
-              "Le mot veut dire que la machine est devenue consciente d'elle-même."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "L'AGI n'a pas de définition commune : demande toujours laquelle est employée.",
-          "explanation": "Meredith Morris et ses collègues comparent neuf définitions de l'AGI : le même mot recouvre des exigences différentes. Un test réussi ne tranche pas non plus : quand un modèle dépasse 60 % à ARC-AGI-3, les auteurs du test précisent que ce n'est pas une AGI."
+          "card": "AGI, « artificial general intelligence » : une IA capable d'un très large éventail de tâches. Le mot a plusieurs définitions.",
+          "explanation": "Le mot AGI, « artificial general intelligence », désigne une IA capable d'un très large éventail de tâches. Meredith Morris et ses collègues en comparent neuf définitions : devant ce mot, il faut demander laquelle est employée."
         },
         "en": {
-          "context": "A company announces that it is close to AGI.",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "What does the word AGI refer to?",
+            "The word AGI spreads in the early 2000s. What does it refer to?"
           ],
           "answers": [
-            "We should ask how it defines the word.",
-            "Several definitions of AGI exist.",
-            "Passing one test is not enough to prove it.",
-            "The word is about a wide range of tasks."
+            "An AI capable of a very wide range of tasks"
           ],
           "decoys": [
-            "The word has the same meaning for everyone.",
-            "A single definition of AGI exists.",
-            "Passing one test is enough to prove it.",
-            "The word is about one very hard task.",
-            "The word refers to a robot that looks like a human.",
-            "The word means the machine is conscious."
+            "An AI that passes the Turing test",
+            "An AI that beats humans at chess",
+            "A test made of small, new tasks",
+            "An exam that is given to AIs",
+            "An AI that understands the meaning of each of its answers",
+            "A program that writes text in reply to a question"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "We should ask how it defines the word.",
-              "Several definitions of AGI exist.",
-              "Passing one test is not enough to prove it.",
-              "The word is about a wide range of tasks."
-            ],
-            "falsehoods": [
-              "The word has the same meaning for everyone.",
-              "A single definition of AGI exists.",
-              "Passing one test is enough to prove it.",
-              "The word is about one very hard task.",
-              "The word refers to a robot that looks like a human.",
-              "The word means the machine is conscious."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "AGI has no shared definition: always ask which one is used.",
-          "explanation": "Meredith Morris and her colleagues compare nine definitions of AGI: the same word covers different requirements. Passing a test does not settle it either: when a model goes above 60% on ARC-AGI-3, the authors of the test state that it is not an AGI."
+          "card": "AGI, “artificial general intelligence”: an AI capable of a very wide range of tasks. The word has several definitions.",
+          "explanation": "The word AGI, “artificial general intelligence”, refers to an AI capable of a very wide range of tasks. Meredith Morris and her colleagues compare nine definitions of it: when the word comes up, ask which one is meant."
+        }
+      }
+    },
+    {
+      "id": "machines-passe",
+      "level": 2,
+      "source": "history",
+      "figure": "passed",
+      "texts": {
+        "fr": {
+          "context": "En 2025, dans le jeu de Turing, le programme GPT-4.5 est pris pour l'humain 73 % du temps.",
+          "prompts": [
+            "Que montre ce résultat ?",
+            "Que peut-on conclure de ce résultat ?"
+          ],
+          "answers": [
+            "Ses réponses écrites trompent un humain."
+          ],
+          "decoys": [
+            "Il comprend ce qu'il écrit.",
+            "Il a atteint le niveau d'une AGI.",
+            "L'objection de Searle est réfutée.",
+            "Il apprend avec peu d'exemples.",
+            "Il réussit dans un large éventail de tâches.",
+            "Il raisonne de la même façon qu'un humain."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Réussir le test de Turing montre que les réponses trompent un humain, pas que le programme comprend.",
+          "explanation": "GPT-4.5 est pris pour l'humain 73 % du temps, bien plus que les 50 % du hasard : le test de Turing est réussi. Mais ce test ne juge que des réponses écrites. L'objection de Searle reste entière : bien répondre ne prouve pas que l'on comprend."
+        },
+        "en": {
+          "context": "In 2025, in the game of Turing, the program GPT-4.5 is taken for the human 73% of the time.",
+          "prompts": [
+            "What does this result show?",
+            "What can be concluded from this result?"
+          ],
+          "answers": [
+            "Its written answers fool a human."
+          ],
+          "decoys": [
+            "It understands what it writes.",
+            "It has reached the level of an AGI.",
+            "Searle's objection is refuted.",
+            "It learns from few examples.",
+            "It succeeds across a wide range of tasks.",
+            "It reasons in the same way as a human."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Passing the Turing test shows that the answers fool a human, not that the program understands.",
+          "explanation": "GPT-4.5 is taken for the human 73% of the time, far more than the 50% of chance: the Turing test is passed. But this test only judges written answers. Searle's objection stands: answering well does not prove understanding."
+        }
+      }
+    },
+    {
+      "id": "machines-arc3",
+      "level": 3,
+      "source": "history",
+      "figure": "arc3",
+      "texts": {
+        "fr": {
+          "context": "En septembre 2026, un modèle dépasse 60 % à ARC-AGI-3, un test que les humains réussissent en entier.",
+          "prompts": [
+            "Qu'en disent les auteurs du test ?",
+            "Comment les auteurs du test jugent-ils ce modèle ?"
+          ],
+          "answers": [
+            "Ce modèle n'est pas une AGI."
+          ],
+          "decoys": [
+            "Ce modèle est la première AGI.",
+            "Le test était trop facile.",
+            "Le modèle a triché.",
+            "Le test de Turing est dépassé.",
+            "Le modèle comprend les jeux.",
+            "Les humains font moins bien."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un test réussi ne tranche pas : à plus de 60 % sur ARC-AGI-3, les auteurs précisent que ce n'est pas une AGI.",
+          "explanation": "ARC-AGI-3 est un test fait de jeux sans mode d'emploi. Les humains le réussissent en entier ; en mars 2026, les meilleures IA obtiennent moins de 1 %, et en septembre un modèle dépasse 60 %. Les auteurs du test précisent que ce n'est pas une AGI."
+        },
+        "en": {
+          "context": "In September 2026, a model exceeds 60% on ARC-AGI-3, a test that humans pass in full.",
+          "prompts": [
+            "What do the authors of the test say about it?",
+            "How do the authors of the test judge this model?"
+          ],
+          "answers": [
+            "This model is not an AGI."
+          ],
+          "decoys": [
+            "This model is the first AGI.",
+            "The test was too easy.",
+            "The model cheated.",
+            "The Turing test is outdated.",
+            "The model understands the games.",
+            "Humans do less well."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A passed test does not settle it: above 60% on ARC-AGI-3, the authors state that it is not an AGI.",
+          "explanation": "ARC-AGI-3 is a test made of games without instructions. Humans pass it in full; in March 2026 the best AIs score less than 1%, and in September one model exceeds 60%. The authors of the test state that it is not an AGI."
+        }
+      }
+    },
+    {
+      "id": "machines-tache",
+      "level": 1,
+      "source": "concept",
+      "figure": "task",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "La définition de l'IA retenue par ce parcours regarde une seule chose. Laquelle ?",
+            "Dans ce parcours, sur quoi juge-t-on qu'un programme est une « intelligence artificielle » ?"
+          ],
+          "answers": [
+            "Le résultat d'une tâche"
+          ],
+          "decoys": [
+            "La méthode employée",
+            "La compréhension du sens",
+            "La vitesse d'apprentissage",
+            "Le nombre d'exemples vus",
+            "La ressemblance avec un humain",
+            "La taille du programme"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "« Intelligence artificielle » : un programme qui réussit une tâche demandant de l'intelligence à un humain. On regarde le résultat.",
+          "explanation": "Dans ce parcours, « intelligence artificielle » désigne un programme qui réussit une tâche demandant de l'intelligence à un humain. Gagner aux échecs, résumer un texte : on regarde le résultat, quelle que soit la méthode."
+        },
+        "en": {
+          "prompts": [
+            "The definition of AI kept by this course looks at one thing. Which one?",
+            "In this course, what is a program judged on to be called “artificial intelligence”?"
+          ],
+          "answers": [
+            "The result of a task"
+          ],
+          "decoys": [
+            "The method used",
+            "The grasp of meaning",
+            "The speed of learning",
+            "The number of examples seen",
+            "The likeness to a human",
+            "The size of the program"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "“Artificial intelligence”: a program that succeeds at a task requiring intelligence from a human. We look at the result.",
+          "explanation": "In this course, “artificial intelligence” refers to a program that succeeds at a task requiring intelligence from a human. Winning at chess, summarising a text: we look at the result, whatever the method."
+        }
+      }
+    },
+    {
+      "id": "machines-cote",
+      "level": 2,
+      "source": "concept",
+      "figure": "task",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "La définition de l'IA retenue par ce parcours laisse deux questions de côté. Sur quoi portent-elles ?",
+            "Qu'est-ce que la définition de l'IA retenue par ce parcours ne dit pas d'un programme ?"
+          ],
+          "answers": [
+            "La compréhension et l'adaptation"
+          ],
+          "decoys": [
+            "La vitesse de calcul et la mémoire",
+            "Le résultat et la méthode",
+            "Le score et le classement",
+            "La tâche et son résultat",
+            "La compétence et la tâche réussie",
+            "Le nombre de règles et leur ordre"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La définition regarde un résultat. Elle ne dit pas si le programme comprend, ni s'il sait s'adapter.",
+          "explanation": "La définition du parcours regarde un résultat. Elle laisse deux questions de côté : le programme comprend-il, et sait-il s'adapter ? Réussir une tâche ne répond ni à l'une ni à l'autre."
+        },
+        "en": {
+          "prompts": [
+            "The definition of AI kept by this course leaves two questions aside. What are they about?",
+            "What does the definition of AI kept by this course not say about a program?"
+          ],
+          "answers": [
+            "Understanding and adaptation"
+          ],
+          "decoys": [
+            "Computing speed and memory",
+            "Result and method",
+            "Score and ranking",
+            "The task and its result",
+            "The skill and the task passed",
+            "The number of rules and their order"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The definition looks at a result. It does not say whether the program understands, nor whether it can adapt.",
+          "explanation": "The definition of this course looks at a result. It leaves two questions aside: does the program understand, and can it adapt? Succeeding at a task answers neither of them."
+        }
+      }
+    },
+    {
+      "id": "machines-comprendre",
+      "level": 2,
+      "source": "concept",
+      "figure": "answer",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "« Réussir n'est pas comprendre » : quel exemple de la leçon porte cette objection ?",
+            "Un programme peut donner la bonne réponse sans saisir le sens de la question. Quel exemple de la leçon le montre ?"
+          ],
+          "answers": [
+            "La chambre chinoise"
+          ],
+          "decoys": [
+            "Le test de Turing",
+            "Le test ARC de Chollet",
+            "Le match de Deep Blue",
+            "L'atelier de Dartmouth",
+            "La grille des niveaux d'AGI",
+            "L'intelligence universelle"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Réussir n'est pas comprendre : c'est l'objection de la chambre chinoise.",
+          "explanation": "Un programme peut donner la bonne réponse en suivant des règles, sans saisir le sens de la question. C'est l'objection de la chambre chinoise : une personne y répond en chinois grâce à un livre de règles, sans comprendre un mot."
+        },
+        "en": {
+          "prompts": [
+            "“Succeeding is not understanding”: which example from the lesson carries this objection?",
+            "A program can give the right answer without grasping the meaning of the question. Which example from the lesson shows it?"
+          ],
+          "answers": [
+            "The Chinese room"
+          ],
+          "decoys": [
+            "The Turing test",
+            "Chollet's ARC test",
+            "The Deep Blue match",
+            "The Dartmouth workshop",
+            "The grid of AGI levels",
+            "Universal intelligence"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Succeeding is not understanding: this is the objection of the Chinese room.",
+          "explanation": "A program can give the right answer by following rules, without grasping the meaning of the question. This is the objection of the Chinese room: a person answers in Chinese there thanks to a rule book, without understanding a word."
+        }
+      }
+    },
+    {
+      "id": "machines-adapter",
+      "level": 2,
+      "source": "concept",
+      "figure": "learn",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pour juger si un programme s'adapte, que regarde-t-on ?",
+            "Sur quoi juge-t-on l'adaptation d'un programme ?"
+          ],
+          "answers": [
+            "Ce qu'il a fallu pour apprendre une tâche nouvelle"
+          ],
+          "decoys": [
+            "Son score sur une tâche qu'il connaît déjà",
+            "Le nombre de règles écrites à la main",
+            "La quantité d'exemples qu'il a retenus",
+            "Sa ressemblance avec un humain par écrit",
+            "Le temps qu'il met à répondre à une question connue",
+            "Le nombre de tâches qu'il réussissait déjà au départ"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Réussir n'est pas s'adapter : pour juger l'adaptation, on regarde ce qu'il a fallu pour apprendre une tâche nouvelle.",
+          "explanation": "Un score élevé peut venir de règles écrites à la main ou d'une énorme quantité d'exemples. Pour juger l'adaptation, on regarde donc ce qu'il a fallu pour apprendre une tâche nouvelle, et non le score sur une tâche déjà connue."
+        },
+        "en": {
+          "prompts": [
+            "To judge whether a program adapts, what do we look at?",
+            "What is the adaptation of a program judged on?"
+          ],
+          "answers": [
+            "What it took to learn a new task"
+          ],
+          "decoys": [
+            "Its score on a known task",
+            "The number of rules written by hand",
+            "How many examples it retained",
+            "Its likeness to a human in writing",
+            "The time it takes to answer a familiar question",
+            "The number of tasks it already passed at the start"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Succeeding is not adapting: to judge adaptation, we look at what it took to learn a new task.",
+          "explanation": "A high score can come from rules written by hand or from a huge amount of examples. So to judge adaptation, we look at what it took to learn a new task, not at the score on a task already known."
+        }
+      }
+    },
+    {
+      "id": "machines-score",
+      "level": 3,
+      "source": "concept",
+      "figure": "learn",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Un programme obtient un score élevé. Pourquoi ce score seul ne prouve-t-il pas qu'il s'adapte ?",
+            "Pourquoi un score élevé ne suffit-il pas à montrer qu'un programme s'adapte ?"
+          ],
+          "answers": [
+            "Il peut venir de règles ou d'une masse d'exemples."
+          ],
+          "decoys": [
+            "Un score élevé est le fruit du hasard.",
+            "Les scores sont calculés par des humains.",
+            "Un score ne se compare pas à un autre.",
+            "Le programme ne comprend pas son score.",
+            "Un score élevé montre surtout que la tâche est facile.",
+            "Le score mesure la vitesse du programme et rien d'autre."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un score élevé peut venir de règles écrites à la main ou d'une énorme quantité d'exemples : il ne dit rien de l'adaptation.",
+          "explanation": "Un score élevé peut venir de règles écrites à la main ou d'une énorme quantité d'exemples. Dans les deux cas, le programme réussit sans avoir montré qu'il saurait apprendre une tâche nouvelle : réussir n'est pas s'adapter."
+        },
+        "en": {
+          "prompts": [
+            "A program gets a high score. Why does this score alone not prove that it adapts?",
+            "Why is a high score not enough to show that a program adapts?"
+          ],
+          "answers": [
+            "It can come from rules or from a mass of examples."
+          ],
+          "decoys": [
+            "A high score is the result of chance.",
+            "Scores are computed by humans.",
+            "One score cannot be compared with another.",
+            "The program does not understand its score.",
+            "A high score mostly shows that the task was too easy.",
+            "The score measures the speed of the program and nothing else."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A high score can come from rules written by hand or from a huge amount of examples: it says nothing about adaptation.",
+          "explanation": "A high score can come from rules written by hand or from a huge amount of examples. In both cases, the program succeeds without having shown that it could learn a new task: succeeding is not adapting."
+        }
+      }
+    },
+    {
+      "id": "machines-comparer",
+      "level": 3,
+      "source": "concept",
+      "figure": "learn",
+      "texts": {
+        "fr": {
+          "context": "Deux programmes partent sans rien savoir et apprennent la même tâche nouvelle. Au même score, le premier a eu besoin de dix exemples, le second de dix mille.",
+          "prompts": [
+            "Au sens de François Chollet, lequel s'adapte le mieux ?",
+            "Lequel de ces deux programmes montre la meilleure adaptation ?"
+          ],
+          "answers": [
+            "Le premier, car il lui a fallu moins d'exemples."
+          ],
+          "decoys": [
+            "Le second, car il a vu plus d'exemples.",
+            "Ni l'un ni l'autre, car ils ont obtenu le même score.",
+            "Le second, car il a travaillé bien plus longtemps.",
+            "Le premier, car il a été écrit à la main.",
+            "Les deux, car seul le score compte.",
+            "Le second, car ses données sont plus variées.",
+            "Le premier, car il a obtenu un meilleur score."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "À score égal et savoir de départ égal, celui qui a eu besoin de moins d'exemples s'adapte mieux.",
+          "explanation": "Les deux programmes réussissent aussi bien : une définition qui regarde la tâche accomplie ne les départage pas. Chollet tient compte des exemples nécessaires. Comme ils partent tous les deux sans rien savoir, celui qui a eu besoin de dix exemples s'est mieux adapté."
+        },
+        "en": {
+          "context": "Two programs start knowing nothing and learn the same new task. At the same score, the first needed ten examples, the second ten thousand.",
+          "prompts": [
+            "In François Chollet's sense, which one adapts better?",
+            "Which of these two programs shows the better adaptation?"
+          ],
+          "answers": [
+            "The first, because it needed fewer examples."
+          ],
+          "decoys": [
+            "The second, because it saw more examples.",
+            "Neither, because they reached the very same score.",
+            "The second, because it worked for much longer.",
+            "The first, because it was written by hand.",
+            "Both, because the score is what counts.",
+            "The second, because its data is more varied.",
+            "The first, because it reached a better score."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "At equal score and equal starting knowledge, the one that needed fewer examples adapts better.",
+          "explanation": "Both programs succeed equally well: a definition that looks at the task done does not tell them apart. Chollet takes the examples needed into account. As both start knowing nothing, the one that needed ten examples adapted better."
         }
       }
     },
@@ -561,180 +867,108 @@
       "figure": "benchmark",
       "texts": {
         "fr": {
-          "context": "Un benchmark fait passer le même examen à plusieurs IA.",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "Qu'est-ce qu'un benchmark ?",
+            "En IA, que désigne le mot « benchmark » ?"
           ],
           "answers": [
-            "Un score humain peut servir de repère.",
-            "Les benchmarks sont vite dépassés par les IA.",
-            "Un bon score ne garantit pas la réussite dans le monde réel.",
-            "Il permet de comparer des IA sur une même épreuve."
+            "Un même examen passé par plusieurs IA"
           ],
           "decoys": [
-            "Un bon score suffit à garantir la réussite dans le monde réel.",
-            "Un benchmark reste utile aux chercheurs pendant des dizaines d'années.",
-            "Un benchmark fait l'unanimité chez les chercheurs.",
-            "Chaque IA y passe son propre examen.",
-            "Un benchmark mesure la compréhension du programme.",
-            "Le score humain y est par définition le maximum."
+            "Un examen réservé aux humains",
+            "Une définition de l'intelligence",
+            "Un programme qui écrit du texte",
+            "Une IA capable de tâches variées",
+            "Une expérience de pensée sur la compréhension",
+            "Un atelier de recherche sur les machines"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Un score humain peut servir de repère.",
-              "Les benchmarks sont vite dépassés par les IA.",
-              "Un bon score ne garantit pas la réussite dans le monde réel.",
-              "Il permet de comparer des IA sur une même épreuve."
-            ],
-            "falsehoods": [
-              "Un bon score suffit à garantir la réussite dans le monde réel.",
-              "Un benchmark reste utile aux chercheurs pendant des dizaines d'années.",
-              "Un benchmark fait l'unanimité chez les chercheurs.",
-              "Chaque IA y passe son propre examen.",
-              "Un benchmark mesure la compréhension du programme.",
-              "Le score humain y est par définition le maximum."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Un benchmark : le même examen pour toutes les IA. Vite dépassé, et un bon score ne garantit pas la réussite dans le monde réel.",
-          "explanation": "Un benchmark fait passer le même examen à toutes les IA, souvent avec un score humain pour repère : il sert à les comparer. Aucun ne fait l'unanimité. Ils sont vite dépassés, et un bon score ne garantit pas la réussite dans le monde réel."
+          "card": "Un benchmark : le même examen pour les IA que l'on compare, souvent avec un score humain pour repère.",
+          "explanation": "Un benchmark fait passer le même examen aux IA que l'on veut comparer, souvent avec un score humain pour repère. Exemple de la leçon : lire l'heure sur un cadran, 90,1 % pour les humains et 50,6 % pour le meilleur modèle."
         },
         "en": {
-          "context": "A benchmark gives the same exam to several AIs.",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "What is a benchmark?",
+            "In AI, what does the word “benchmark” refer to?"
           ],
           "answers": [
-            "A human score can serve as the reference.",
-            "Benchmarks are soon outgrown.",
-            "A good score does not ensure success in the real world.",
-            "It makes it possible to compare AIs on the same test."
+            "The same exam taken by several AIs"
           ],
           "decoys": [
-            "A good score is enough to ensure success in the real world.",
-            "A benchmark stays useful to researchers for several decades.",
-            "A benchmark has the agreement of researchers.",
-            "Each AI takes a different exam.",
-            "A benchmark measures what the program understands.",
-            "The human score is by definition the maximum."
+            "An exam reserved for humans",
+            "A definition of intelligence",
+            "A program that writes text",
+            "An AI capable of varied tasks",
+            "A thought experiment about understanding",
+            "A research workshop about machines"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "A human score can serve as the reference.",
-              "Benchmarks are soon outgrown.",
-              "A good score does not ensure success in the real world.",
-              "It makes it possible to compare AIs on the same test."
-            ],
-            "falsehoods": [
-              "A good score is enough to ensure success in the real world.",
-              "A benchmark stays useful to researchers for several decades.",
-              "A benchmark has the agreement of researchers.",
-              "Each AI takes a different exam.",
-              "A benchmark measures what the program understands.",
-              "The human score is by definition the maximum."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "A benchmark: the same exam for all AIs. Soon outgrown, and a good score does not ensure success in the real world.",
-          "explanation": "A benchmark gives the same exam to all AIs, often with a human score as the reference: it is used to compare them. None has everyone's agreement. They are soon outgrown, and a good score does not ensure success in the real world."
+          "card": "A benchmark: the same exam for the AIs being compared, often with a human score as the reference.",
+          "explanation": "A benchmark gives the same exam to the AIs we want to compare, often with a human score as the reference. Example from the lesson: reading an analog clock, 90.1% for humans and 50.6% for the best model."
         }
       }
     },
     {
-      "id": "machines-comparer",
-      "level": 3,
-      "source": "history",
-      "figure": "learn",
+      "id": "machines-depasse",
+      "level": 2,
+      "source": "practice",
+      "figure": "benchmark",
       "texts": {
         "fr": {
-          "context": "Deux programmes partent sans rien savoir et apprennent la même tâche nouvelle. Au même score, le premier a eu besoin de 10 exemples, le second de 10 000.",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "Pourquoi un benchmark a-t-il une durée de vie courte ?",
+            "Pourquoi les benchmarks sont-ils vite dépassés ?"
           ],
           "answers": [
-            "Au sens de Chollet, le premier s'adapte mieux.",
-            "Au sens de Minsky, ils se valent sur cette tâche.",
-            "Le score seul ne les départage pas.",
-            "Leur écart se voit dans le nombre d'exemples qu'il a fallu."
+            "Il ne départage plus les IA proches du score maximal."
           ],
           "decoys": [
-            "Au sens de Chollet, le second s'adapte mieux.",
-            "Au sens de Chollet, ils se valent sur cette tâche.",
-            "Le score seul montre que le premier est meilleur que le second.",
-            "Avoir vu plus d'exemples prouve que l'on est plus intelligent.",
-            "Au sens de Minsky, le second a échoué.",
-            "Leur écart vient de la difficulté de la tâche."
+            "Les humains finissent par le réussir.",
+            "Ses questions deviennent trop difficiles.",
+            "Les IA refusent de le passer une seconde fois.",
+            "Son score humain change chaque année.",
+            "Il ne mesure plus que la vitesse de calcul des programmes.",
+            "Les entreprises cessent de publier les scores obtenus."
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Au sens de Chollet, le premier s'adapte mieux.",
-              "Au sens de Minsky, ils se valent sur cette tâche.",
-              "Le score seul ne les départage pas.",
-              "Leur écart se voit dans le nombre d'exemples qu'il a fallu."
-            ],
-            "falsehoods": [
-              "Au sens de Chollet, le second s'adapte mieux.",
-              "Au sens de Chollet, ils se valent sur cette tâche.",
-              "Le score seul montre que le premier est meilleur que le second.",
-              "Avoir vu plus d'exemples prouve que l'on est plus intelligent.",
-              "Au sens de Minsky, le second a échoué.",
-              "Leur écart vient de la difficulté de la tâche."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "À score égal et savoir de départ égal, celui qui a eu besoin de moins d'exemples s'adapte mieux.",
-          "explanation": "Les deux programmes réussissent aussi bien : Minsky, qui regarde la tâche accomplie, ne les départage pas. Chollet tient compte des exemples nécessaires. Comme ils partent tous les deux sans rien savoir, celui qui a eu besoin de 10 exemples s'est mieux adapté que l'autre."
+          "card": "Un benchmark est vite dépassé : quand les IA approchent du score maximal, l'examen ne les départage plus.",
+          "explanation": "Les benchmarks sont vite dépassés : quand les IA approchent du score maximal, l'examen ne les départage plus, et il en faut un nouveau. Un bon score ne garantit pas non plus la réussite dans le monde réel."
         },
         "en": {
-          "context": "Two programs start without knowing anything and learn the same new task. For the same score, the first needed 10 examples, the second 10,000.",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "Why does a benchmark have a short lifespan?",
+            "Why are benchmarks soon outgrown?"
           ],
           "answers": [
-            "For Chollet, the first one adapts better.",
-            "For Minsky, they are equal on this task.",
-            "The score alone cannot separate them.",
-            "The gap shows in the number of examples that were needed."
+            "It no longer separates AIs close to the top score."
           ],
           "decoys": [
-            "For Chollet, the second one adapts better.",
-            "For Chollet, they are equal on this task.",
-            "The score alone shows that the first one is the better one.",
-            "Having seen more examples proves that it is more intelligent.",
-            "For Minsky, the second one failed.",
-            "The gap comes from how hard the task is."
+            "Humans end up passing it in full as well.",
+            "Its questions become too difficult.",
+            "AIs refuse to take it a second time.",
+            "Its human score changes each year.",
+            "It ends up measuring the computing speed of programs.",
+            "Companies stop publishing the scores that they obtain."
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "For Chollet, the first one adapts better.",
-              "For Minsky, they are equal on this task.",
-              "The score alone cannot separate them.",
-              "The gap shows in the number of examples that were needed."
-            ],
-            "falsehoods": [
-              "For Chollet, the second one adapts better.",
-              "For Chollet, they are equal on this task.",
-              "The score alone shows that the first one is the better one.",
-              "Having seen more examples proves that it is more intelligent.",
-              "For Minsky, the second one failed.",
-              "The gap comes from how hard the task is."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "With the same score and the same starting knowledge, the one that needed fewer examples adapts better.",
-          "explanation": "Both programs succeed equally well: Minsky, who looks at the task that is done, does not separate them. Chollet takes into account the examples needed. As they both start without knowing anything, the one that needed 10 examples adapted better than the other."
+          "card": "A benchmark is soon outgrown: when AIs get close to the top score, the exam no longer tells them apart.",
+          "explanation": "Benchmarks are soon outgrown: when AIs get close to the top score, the exam no longer tells them apart, and a new one is needed. A good score does not ensure success in the real world either."
         }
       }
     },
@@ -747,86 +981,166 @@
         "fr": {
           "context": "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",
           "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
+            "Que montre cet examen réussi ?",
+            "Que prouve le programme en réussissant cet examen ?"
           ],
           "answers": [
-            "L'annonce juge le programme sur une tâche.",
-            "On ignore s'il avait déjà vu les questions.",
-            "Une épreuve inédite renseignerait sur son adaptation.",
-            "L'annonce ne dit rien du nombre d'exemples utilisés."
+            "Une compétence sur une tâche"
           ],
           "decoys": [
-            "L'annonce juge le programme sur son adaptation.",
-            "Le score prouve qu'il n'avait pas vu les questions.",
-            "Repasser le même examen mesurerait son adaptation.",
-            "Le score prouve qu'il réussirait un autre métier.",
-            "Minsky refuserait un examen comme tâche.",
-            "Le score prouve qu'il a tout compris."
+            "Une adaptation au nouveau",
+            "Une compréhension du sujet",
+            "Une AGI du premier niveau",
+            "Une intelligence générale",
+            "Une réussite dans le monde réel",
+            "Un apprentissage avec peu d'exemples"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "L'annonce juge le programme sur une tâche.",
-              "On ignore s'il avait déjà vu les questions.",
-              "Une épreuve inédite renseignerait sur son adaptation.",
-              "L'annonce ne dit rien du nombre d'exemples utilisés."
-            ],
-            "falsehoods": [
-              "L'annonce juge le programme sur son adaptation.",
-              "Le score prouve qu'il n'avait pas vu les questions.",
-              "Repasser le même examen mesurerait son adaptation.",
-              "Le score prouve qu'il réussirait un autre métier.",
-              "Minsky refuserait un examen comme tâche.",
-              "Le score prouve qu'il a tout compris."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "Devant un score annoncé, demande ce que le programme avait déjà vu.",
-          "explanation": "Un examen réussi montre une compétence. Pour juger l'adaptation, comme le demande Chollet, il manque deux informations : le programme avait-il déjà vu ces questions, et combien d'exemples lui a-t-il fallu ? Une épreuve inédite renseignerait mieux sur son adaptation."
+          "card": "Un examen réussi montre une compétence sur une tâche, pas la compréhension ni l'adaptation.",
+          "explanation": "Un examen est une seule tâche : le réussir montre une compétence. L'annonce ne dit pas si le programme comprend, ni s'il saurait s'adapter, et « intelligent » peut recouvrir ces trois exigences différentes."
         },
         "en": {
-          "context": "An announcement says: “Our program is intelligent, it does better at this exam than most candidates.”",
+          "context": "A claim says: “Our program is intelligent, it passes this exam better than most candidates.”",
           "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
+            "What does this passed exam show?",
+            "What does the program prove by passing this exam?"
           ],
           "answers": [
-            "The announcement judges the program by a task.",
-            "We do not know if it had seen the questions.",
-            "A brand-new test would tell us about its adaptation.",
-            "The announcement leaves out the number of examples."
+            "A skill on a single task"
           ],
           "decoys": [
-            "The announcement judges the program by its adaptation.",
-            "The score proves it had not seen the questions.",
-            "Taking the same exam again would measure adaptation.",
-            "The score proves it would succeed at another job.",
-            "Minsky would reject an exam as a task.",
-            "The score proves it understood everything."
+            "An adaptation to the new",
+            "A grasp of the subject",
+            "A first-level AGI",
+            "A general intelligence",
+            "A success in the real world",
+            "A learning from few examples"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "The announcement judges the program by a task.",
-              "We do not know if it had seen the questions.",
-              "A brand-new test would tell us about its adaptation.",
-              "The announcement leaves out the number of examples."
-            ],
-            "falsehoods": [
-              "The announcement judges the program by its adaptation.",
-              "The score proves it had not seen the questions.",
-              "Taking the same exam again would measure adaptation.",
-              "The score proves it would succeed at another job.",
-              "Minsky would reject an exam as a task.",
-              "The score proves it understood everything."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
-          "card": "When a score is announced, ask what the program had already seen.",
-          "explanation": "Passing an exam shows a skill. To judge adaptation, as Chollet asks, two pieces of information are missing: had the program already seen these questions, and how many examples did it take? A brand-new test would say more about its adaptation."
+          "card": "A passed exam shows a skill on one task, not understanding or adaptation.",
+          "explanation": "An exam is a single task: passing it shows a skill. The claim does not say whether the program understands, nor whether it could adapt, and “intelligent” can cover these three different requirements."
+        }
+      }
+    },
+    {
+      "id": "machines-vu",
+      "level": 2,
+      "source": "practice",
+      "figure": "benchmark",
+      "texts": {
+        "fr": {
+          "context": "Une annonce dit : « Notre programme est intelligent, il réussit cet examen mieux que la plupart des candidats. »",
+          "prompts": [
+            "Quelle question permet de savoir si le programme a pu retenir les réponses ?",
+            "Le programme a peut-être retenu les réponses. Quelle question faut-il poser pour le savoir ?"
+          ],
+          "answers": [
+            "Connaissait-il déjà ces questions ?"
+          ],
+          "decoys": [
+            "Sur quoi est-il jugé ?",
+            "Combien d'exemples pour apprendre ?",
+            "Intelligent selon quelle définition ?",
+            "Qui a écrit ce programme ?",
+            "Combien coûte ce programme ?",
+            "En quelle année a-t-il été écrit ?"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Devant un score annoncé, demande ce que le programme avait déjà vu.",
+          "explanation": "Si le programme connaissait déjà les questions de l'examen, il a pu retenir les réponses : son score ne dit alors rien de ce qu'il ferait devant des questions inédites. C'est une des quatre questions à poser devant une annonce."
+        },
+        "en": {
+          "context": "A claim says: “Our program is intelligent, it passes this exam better than most candidates.”",
+          "prompts": [
+            "Which question tells whether the program may have memorised the answers?",
+            "The program may have memorised the answers. Which question has to be asked to find out?"
+          ],
+          "answers": [
+            "Did it already know these questions?"
+          ],
+          "decoys": [
+            "What exactly is it judged on?",
+            "How many examples did it need to learn?",
+            "Intelligent according to which definition?",
+            "Who wrote this program?",
+            "How much does this program cost?",
+            "In which year was it written?"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Faced with an announced score, ask what the program had already seen.",
+          "explanation": "If the program already knew the questions of the exam, it may have memorised the answers: its score then says nothing about what it would do with brand-new questions. This is one of the four questions to ask when reading a claim."
+        }
+      }
+    },
+    {
+      "id": "machines-jury",
+      "level": 2,
+      "source": "practice",
+      "figure": "jury",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Les façons de juger une machine ne regardent pas la même chose. Que regarde la chambre chinoise ?",
+            "Dans la grille « Qui est intelligent ? », sur quoi porte la chambre chinoise ?"
+          ],
+          "answers": [
+            "Si la machine comprend ce qu'elle fait"
+          ],
+          "decoys": [
+            "Si la machine apprend avec peu d'exemples",
+            "Si la machine réussit une tâche d'humain",
+            "Si on prend la machine pour un humain",
+            "Si la machine réussit partout",
+            "Si la machine calcule vite",
+            "Si la machine a déjà vu les questions"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Turing et Minsky regardent un résultat, Legg, Hutter et Chollet l'adaptation, Searle la compréhension.",
+          "explanation": "La chambre chinoise demande si la machine comprend ce qu'elle fait, au-delà de la bonne réponse. Le test de Turing et la définition de Minsky regardent un résultat ; Legg, Hutter et Chollet regardent l'adaptation à des situations nouvelles."
+        },
+        "en": {
+          "prompts": [
+            "The ways of judging a machine do not look at the same thing. What does the Chinese room look at?",
+            "In the grid “Who is intelligent?”, what is the Chinese room about?"
+          ],
+          "answers": [
+            "Whether the machine understands what it does"
+          ],
+          "decoys": [
+            "Whether the machine learns from few examples",
+            "Whether the machine succeeds at a human task",
+            "Whether the machine is taken for a human",
+            "Whether the machine succeeds anywhere",
+            "Whether the machine computes fast",
+            "Whether the machine has seen the questions before"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Turing and Minsky look at a result, Legg, Hutter and Chollet at adaptation, Searle at understanding.",
+          "explanation": "The Chinese room asks whether the machine understands what it does, beyond the right answer. The Turing test and Minsky's definition look at a result; Legg, Hutter and Chollet look at adaptation to new situations."
         }
       }
     }
