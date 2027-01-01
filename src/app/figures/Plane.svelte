@@ -26,7 +26,10 @@
     yesAt,
     noAt,
     caption = [],
-  }: { locale: Locale; alt: string; samples: Sample[]; /** Écrire le label de chaque exemple. */ labels?: boolean; lines?: Line[]; /** La droite qui classe les exemples. */ judge?: number; yesAt?: Point; noAt?: Point; caption?: string[] } = $props();
+    axes,
+    names,
+    zones,
+  }: { locale: Locale; alt: string; /** Le nom des deux axes, quand ce ne sont pas les entrées. */ axes?: [string, string]; /** Le nom de chaque point, à la place de ses deux valeurs. */ names?: string[]; /** Le nom des deux zones : celle de la sortie 1, puis l'autre. */ zones?: [string, string]; samples: Sample[]; /** Écrire le label de chaque exemple. */ labels?: boolean; lines?: Line[]; /** La droite qui classe les exemples. */ judge?: number; yesAt?: Point; noAt?: Point; caption?: string[] } = $props();
   const t = $derived((fr: string, en: string) => (locale === 'fr' ? fr : en));
 
   const BOX: Box = { left: -0.43, right: 1.57, bottom: -0.35, top: 1.35 };
@@ -57,16 +60,16 @@
     {#if cut}<path d={path(cut)} class={['border', { dash: line.dash }]} />{/if}
     {#if line.name && line.nameAt}<text x={X(line.nameAt[0])} y={Y(line.nameAt[1])} class="mid name">{line.name}</text>{/if}
   {/each}
-  {#if yesLabel}<text x={X(yesLabel[0])} y={Y(yesLabel[1]) + 4} class="mid out1">{t('sortie 1', 'output 1')}</text>{/if}
-  {#if noLabel}<text x={X(noLabel[0])} y={Y(noLabel[1]) + 4} class="mid out0">{t('sortie 0', 'output 0')}</text>{/if}
-  <text x="340" y="258" class="end axis">{t('entrée 1 →', 'input 1 →')}</text>
-  <text x="26" y="137" class="mid axis" transform="rotate(-90 26 137)">{t('entrée 2 →', 'input 2 →')}</text>
+  {#if yesLabel}<text x={X(yesLabel[0])} y={Y(yesLabel[1]) + 4} class="mid out1">{zones?.[0] ?? t('sortie 1', 'output 1')}</text>{/if}
+  {#if noLabel}<text x={X(noLabel[0])} y={Y(noLabel[1]) + 4} class="mid out0">{zones?.[1] ?? t('sortie 0', 'output 0')}</text>{/if}
+  <text x="340" y="258" class="end axis">{axes?.[0] ?? t('entrée 1', 'input 1')} →</text>
+  <text x="26" y="137" class="mid axis" transform="rotate(-90 26 137)">{axes?.[1] ?? t('entrée 2', 'input 2')} →</text>
   {#each samples as s, k (k)}
     {const x = $derived(X(s.inputs[0]))}
     {const y = $derived(Y(s.inputs[1]))}
-    {const up = $derived(s.inputs[1] === 1)}
+    {const up = $derived(s.inputs[1] > 0.5 && y > 48)}
     <circle cx={x} cy={y} r="5" class="dot" />
-    <text {x} y={up ? (labels ? y - 27 : y - 13) : y + 20} class="mid in">{s.inputs[0]} {t('et', 'and')} {s.inputs[1]}</text>
+    <text {x} y={up ? (labels ? y - 27 : y - 13) : y + 20} class="mid in">{names?.[k] ?? `${s.inputs[0]} ${t('et', 'and')} ${s.inputs[1]}`}</text>
     {#if labels}<text {x} y={up ? y - 12 : y + 35} class="mid lab">label {s.label}</text>{/if}
     {#if judged}
       {const right = $derived(predict(judged, s.inputs) === s.label)}

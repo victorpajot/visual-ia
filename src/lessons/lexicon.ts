@@ -372,6 +372,37 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "data bias", what: "A flaw of the collection of examples that the model learns with the rest: a detail that always comes with the same label, or cases that are too rare in the collection. Unrelated to the bias of the model, the number added to the weighted sum.", prod: "A library of references shot under a single light: everything drawn from it carries that light." },
     },
   },
+  {
+    id: 'hidden-layer',
+    color: 'violet',
+    api: "forward(network, inputs)",
+    texts: {
+      fr: { term: "couche cachée", what: "Une rangée de neurones placée entre les entrées et la sortie. Chaque neurone caché calcule sa somme pondérée des entrées ; le neurone de sortie lit les neurones cachés. « Cachée » : ses valeurs ne sont ni des entrées ni des sorties, et aucun label ne dit ce qu'elles devraient être. En anglais : hidden layer.", prod: "Un node intermédiaire d'un script de compositing : ni le plate, ni l'image rendue, un résultat dont la suite se sert." },
+      en: { term: "hidden layer", what: "A row of neurons placed between the inputs and the output. Each hidden neuron computes its weighted sum of the inputs; the output neuron reads the hidden neurons. “Hidden”: its values are neither inputs nor outputs, and no label says what they should be.", prod: "An intermediate node of a compositing script: neither the plate nor the rendered image, a result that what follows makes use of." },
+    },
+  },
+  {
+    id: 'neural-network',
+    texts: {
+      fr: { term: "réseau de neurones", what: "Des neurones artificiels rangés en couches, où chaque couche lit les sorties de la précédente. Avec des couches où chaque neurone lit tous ceux de la couche d'avant, on parle aussi de multilayer perceptron (MLP). En anglais : neural network.", prod: "Un graphe de nodes où chaque étage ne reçoit que le résultat de l'étage d'avant." },
+      en: { term: "neural network", what: "Artificial neurons arranged in layers, where each layer reads the outputs of the previous one. With layers in which each neuron reads all those of the layer before, it is also called a multilayer perceptron (MLP).", prod: "A node graph in which each stage only receives the result of the stage before." },
+    },
+  },
+  {
+    id: 'activation-function',
+    texts: {
+      fr: { term: "fonction d'activation", what: "La fonction qui transforme la somme pondérée d'un neurone avant de l'envoyer à la couche suivante. Sans elle, plusieurs couches à la suite valent une seule somme pondérée. En anglais : activation function.", prod: "Une courbe de transfert appliquée à chaque valeur, comme une lookup ou un Clamp." },
+      en: { term: "activation function", what: "The function that transforms the weighted sum of a neuron before sending it to the next layer. Without it, several layers in a row are worth a single weighted sum.", prod: "A transfer curve applied to each value, like a lookup or a Clamp." },
+    },
+  },
+  {
+    id: 'relu',
+    api: "relu(values)",
+    texts: {
+      fr: { term: "ReLU", what: "Une fonction d'activation : elle garde une somme positive telle quelle et remplace une somme négative par 0. Le nom abrège rectified linear unit.", prod: "Un Clamp dont seul le minimum est actif, réglé à 0." },
+      en: { term: "ReLU", what: "An activation function: it keeps a positive sum as it is and replaces a negative sum by 0. The name is short for rectified linear unit.", prod: "A Clamp with only its minimum active, set to 0." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {
