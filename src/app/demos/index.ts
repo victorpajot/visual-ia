@@ -8,6 +8,7 @@ import type { Locale, ParamValues } from '../../lessons/types';
 import CapacitiesDemo from './CapacitiesDemo.svelte';
 import ExamplesDemo from './ExamplesDemo.svelte';
 import JuryDemo from './JuryDemo.svelte';
+import NeuronDemo from './NeuronDemo.svelte';
 import RulesDemo from './RulesDemo.svelte';
 
 export type Demo = Component<{ locale: Locale; values: ParamValues }>;
@@ -16,6 +17,7 @@ export const DEMOS: Record<string, Demo> = {
   intelligence: CapacitiesDemo,
   machines: JuryDemo,
   rules: ExamplesDemo,
+  neuron: NeuronDemo,
 };
 
 export const CASE_DEMOS: Record<string, Demo> = {

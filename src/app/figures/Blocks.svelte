@@ -16,7 +16,7 @@
       <div class={['pictures', { large: b.large }]}>
         {#each b.items as p, k (k)}
           <figure>
-            <PixelGrid image={p.image} alt={p.alt} mark={p.mark} numbers={p.numbers} />
+            <PixelGrid image={p.image} alt={p.alt} mark={p.mark} numbers={p.numbers} signed={p.signed} />
             {#if p.caption}<figcaption><Prose text={p.caption} inline /></figcaption>{/if}
           </figure>
         {/each}
@@ -42,7 +42,7 @@
         {/each}
       </div>
     {:else if b.kind === 'stepper'}
-      <div class="ctl"><span>{b.label}</span><Stepper value={Number(ui[b.id])} min={b.min} max={b.max} step={b.step} label={b.label} onchange={(v) => (ui[b.id] = v)} /></div>
+      <div class="ctl"><span>{b.label}</span><Stepper value={Number(ui[b.id])} min={b.min} max={b.max} step={b.step} label={b.label} tone={b.tone} onchange={(v) => (ui[b.id] = v)} /></div>
     {:else if b.kind === 'choice'}
       <div class="ctl">
         <span>{b.label}</span>

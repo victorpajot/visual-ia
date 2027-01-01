@@ -1,0 +1,1136 @@
+{
+  "format": 1,
+  "lesson": "neuron",
+  "questions": [
+    {
+      "id": "neuron-cajal",
+      "level": 1,
+      "source": "history",
+      "figure": "cell",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'a montré Ramón y Cajal sur les cellules nerveuses ?",
+            "Selon les travaux de Cajal, comment sont faites les cellules nerveuses ?"
+          ],
+          "answers": [
+            "Ce sont des cellules séparées les unes des autres."
+          ],
+          "decoys": [
+            "Elles forment un seul réseau continu.",
+            "Elles valent chacune zéro ou un.",
+            "Elles ont chacune un poids que l'on règle à la main.",
+            "Elles apprennent à partir des exemples qu'on leur montre.",
+            "Elles suivent des règles écrites.",
+            "Elles font des sommes pondérées."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Cajal a montré que les cellules nerveuses sont des cellules séparées, les neurones, et non un réseau continu.",
+          "explanation": "Avec la coloration mise au point par Golgi, Cajal a montré que les cellules nerveuses ne forment pas un réseau continu : ce sont des cellules distinctes, les neurones. Golgi défendait l'idée inverse, et les deux ont partagé le prix Nobel de 1906."
+        },
+        "en": {
+          "prompts": [
+            "What did Ramón y Cajal show about nerve cells?",
+            "According to the work of Cajal, how are nerve cells made?"
+          ],
+          "answers": [
+            "They are cells separate from one another."
+          ],
+          "decoys": [
+            "They form a single continuous network.",
+            "They are each worth zero or one.",
+            "They each have a weight that is set by hand.",
+            "They learn from the examples they are shown.",
+            "They follow written rules.",
+            "They compute weighted sums."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Cajal showed that nerve cells are separate cells, the neurons, and not a continuous network.",
+          "explanation": "With the stain devised by Golgi, Cajal showed that nerve cells do not form a continuous network: they are distinct cells, the neurons. Golgi defended the opposite idea, and the two shared the 1906 Nobel Prize."
+        }
+      }
+    },
+    {
+      "id": "neuron-mcp",
+      "level": 1,
+      "source": "history",
+      "figure": "formal",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Quand le neurone de McCulloch et Pitts s'active-t-il ?",
+            "Dans le modèle de 1943, à quelle condition le neurone s'active-t-il ?"
+          ],
+          "answers": [
+            "Quand assez d'entrées sont actives"
+          ],
+          "decoys": [
+            "Quand une entrée inhibitrice est active",
+            "Quand ses poids ont été corrigés",
+            "Quand une règle s'applique à l'image",
+            "Quand ses entrées valent zéro",
+            "Quand il a vu assez d'exemples",
+            "Quand un humain le demande"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le neurone de McCulloch et Pitts s'active quand le nombre d'entrées actives atteint son seuil.",
+          "explanation": "Dans le modèle de 1943, chaque entrée vaut 0 ou 1. Le neurone s'active quand le nombre d'entrées actives atteint son seuil, à condition qu'aucune entrée inhibitrice ne soit active. Il n'a ni poids à corriger ni exemples à voir."
+        },
+        "en": {
+          "prompts": [
+            "When does the McCulloch and Pitts neuron fire?",
+            "In the 1943 model, on what condition does the neuron fire?"
+          ],
+          "answers": [
+            "When enough inputs are active"
+          ],
+          "decoys": [
+            "When an inhibitory input is active",
+            "When its weights have been corrected",
+            "When a rule applies to the image",
+            "When its inputs are zero",
+            "When it has seen examples",
+            "When a human asks for it"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The McCulloch and Pitts neuron fires when the number of active inputs reaches its threshold.",
+          "explanation": "In the 1943 model, each input is 0 or 1. The neuron fires when the number of active inputs reaches its threshold, provided that no inhibitory input is active. It has no weights to correct and no examples to see."
+        }
+      }
+    },
+    {
+      "id": "neuron-inhibitrice",
+      "level": 2,
+      "source": "history",
+      "figure": "formal",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le neurone de 1943, assez d'entrées sont actives pour atteindre le seuil, mais une entrée inhibitrice l'est aussi. Que vaut la sortie ?",
+            "Un neurone de McCulloch et Pitts atteint son seuil, avec une entrée inhibitrice active. Que vaut sa sortie ?"
+          ],
+          "answers": [
+            "Zéro : l'entrée inhibitrice bloque."
+          ],
+          "decoys": [
+            "Un : le seuil est atteint.",
+            "Un : les entrées actives l'emportent sur elle.",
+            "Zéro : le seuil est trop haut pour ces entrées.",
+            "Deux : une par entrée active.",
+            "Zéro : il manque un poids.",
+            "Un : l'inhibition est ignorée."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Dans le neurone de 1943, une seule entrée inhibitrice active suffit à bloquer la sortie.",
+          "explanation": "Dans le modèle de McCulloch et Pitts, une entrée inhibitrice active bloque le neurone, même si le seuil est atteint par les autres entrées. Une seule suffit : ce n'est pas un poids négatif que d'autres entrées pourraient compenser."
+        },
+        "en": {
+          "prompts": [
+            "In the 1943 neuron, enough inputs are active to reach the threshold, but an inhibitory input is active too. What is the output?",
+            "A McCulloch and Pitts neuron reaches its threshold, with an active inhibitory input. What is its output?"
+          ],
+          "answers": [
+            "Zero: the inhibitory input blocks."
+          ],
+          "decoys": [
+            "One: the threshold is reached.",
+            "One: the active inputs prevail over it.",
+            "Zero: the threshold is too high for these inputs.",
+            "Two: one per active input.",
+            "Zero: a weight is missing.",
+            "One: inhibition is ignored."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "In the 1943 neuron, a single active inhibitory input is enough to block the output.",
+          "explanation": "In the McCulloch and Pitts model, an active inhibitory input blocks the neuron, even if the threshold is reached by the other inputs. A single one is enough: it is not a negative weight that other inputs could make up for."
+        }
+      }
+    },
+    {
+      "id": "neuron-edvac",
+      "level": 1,
+      "source": "history",
+      "figure": "gates",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "À quoi John von Neumann emploie-t-il le modèle de McCulloch et Pitts en 1945 ?",
+            "En 1945, que décrit von Neumann avec des éléments calqués sur le neurone ?"
+          ],
+          "answers": [
+            "À décrire les circuits d'un ordinateur"
+          ],
+          "decoys": [
+            "À reconnaître des images de disques",
+            "À colorer des tissus nerveux au microscope",
+            "À écrire des règles pour un expert",
+            "À régler des poids par l'exemple",
+            "À mesurer le quotient intellectuel d'un enfant",
+            "À battre un champion d'échecs"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "En 1945, von Neumann décrit les circuits de l'ordinateur EDVAC avec des éléments calqués sur le neurone de McCulloch et Pitts.",
+          "explanation": "McCulloch et Pitts ont montré qu'en reliant leurs neurones on obtient n'importe quelle fonction logique. Deux ans plus tard, von Neumann décrit les circuits de l'ordinateur EDVAC avec des éléments calqués sur ce neurone, un modèle qu'il leur attribue."
+        },
+        "en": {
+          "prompts": [
+            "What does John von Neumann use the McCulloch and Pitts model for in 1945?",
+            "In 1945, what does von Neumann describe with elements modelled on the neuron?"
+          ],
+          "answers": [
+            "To describe the circuits of a computer"
+          ],
+          "decoys": [
+            "To recognize images of discs",
+            "To stain nerve tissue under a microscope",
+            "To write rules for an expert",
+            "To set weights from examples",
+            "To measure the intelligence quotient of a child",
+            "To beat a chess champion"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "In 1945, von Neumann describes the circuits of the EDVAC computer with elements modelled on the McCulloch and Pitts neuron.",
+          "explanation": "McCulloch and Pitts showed that by linking their neurons one gets any logical function. Two years later, von Neumann describes the circuits of the EDVAC computer with elements modelled on this neuron, a model he credits to them."
+        }
+      }
+    },
+    {
+      "id": "neuron-calcul",
+      "level": 1,
+      "source": "concept",
+      "figure": "unit",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'est-ce qu'un neurone artificiel ?",
+            "Comment décrire un neurone artificiel ?"
+          ],
+          "answers": [
+            "Un calcul qui rend un seul nombre"
+          ],
+          "decoys": [
+            "Une cellule copiée du cerveau",
+            "Une règle écrite par un expert",
+            "Une image rangée avec son nom",
+            "Un moteur qui enchaîne des règles écrites à la main",
+            "Une liste de faits que le programme tient pour vrais",
+            "Un ordinateur en miniature"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un neurone artificiel est un calcul : il reçoit plusieurs nombres et en rend un seul.",
+          "explanation": "Un neurone artificiel n'est pas une cellule : c'est un calcul. Il reçoit plusieurs nombres, ses entrées, et en rend un seul, sa sortie. Son nom vient du neurone du cerveau, dont il est un modèle très simplifié."
+        },
+        "en": {
+          "prompts": [
+            "What is an artificial neuron?",
+            "How can an artificial neuron be described?"
+          ],
+          "answers": [
+            "A computation giving a single number"
+          ],
+          "decoys": [
+            "A cell copied from the brain",
+            "A rule written by an expert",
+            "An image stored with its name",
+            "An engine that chains rules written by hand",
+            "A list of facts that the program holds as true",
+            "A computer in miniature"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "An artificial neuron is a computation: it takes several numbers and gives back a single one.",
+          "explanation": "An artificial neuron is not a cell: it is a computation. It takes several numbers, its inputs, and gives back a single one, its output. Its name comes from the neuron of the brain, of which it is a very simplified model."
+        }
+      }
+    },
+    {
+      "id": "neuron-poids-signe",
+      "level": 2,
+      "source": "concept",
+      "figure": "weights",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Un neurone décide s'il faut prendre un parapluie. Son entrée « ciel dégagé » doit pousser la réponse vers non. Quel poids lui donner ?",
+            "Pour décider de prendre un parapluie, l'entrée « ciel dégagé » doit pousser vers non. Quel poids lui faut-il ?"
+          ],
+          "answers": [
+            "Un poids négatif"
+          ],
+          "decoys": [
+            "Un poids positif",
+            "Un poids nul",
+            "Un seuil plus bas",
+            "Un seuil négatif",
+            "Une entrée de plus",
+            "Une sortie inversée"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Une entrée qui doit pousser la réponse vers non reçoit un poids négatif.",
+          "explanation": "Le signe du poids dit dans quel sens l'entrée compte. Avec un poids négatif, une entrée active retire de la somme pondérée, et pousse donc la réponse vers non. Un poids positif ferait l'inverse, et un poids nul ignorerait le ciel."
+        },
+        "en": {
+          "prompts": [
+            "A neuron decides whether to take an umbrella. Its input “clear sky” has to push the answer towards no. Which weight should it get?",
+            "To decide on taking an umbrella, the input “clear sky” has to push towards no. Which weight does it need?"
+          ],
+          "answers": [
+            "A negative weight"
+          ],
+          "decoys": [
+            "A positive weight",
+            "A zero weight",
+            "A lower threshold",
+            "A negative threshold",
+            "One more input",
+            "An inverted output"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "An input that has to push the answer towards no gets a negative weight.",
+          "explanation": "The sign of the weight says in which direction the input counts. With a negative weight, an active input takes away from the weighted sum, and so pushes the answer towards no. A positive weight would do the opposite, and a zero weight would ignore the sky."
+        }
+      }
+    },
+    {
+      "id": "neuron-poids-nul",
+      "level": 2,
+      "source": "concept",
+      "figure": "weights",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que devient une entrée dont le poids est nul ?",
+            "Un neurone donne un poids nul à l'une de ses entrées. Que devient cette entrée ?"
+          ],
+          "answers": [
+            "Elle est ignorée par le neurone."
+          ],
+          "decoys": [
+            "Elle pousse la réponse vers oui.",
+            "Elle pousse la réponse vers non.",
+            "Elle bloque la sortie.",
+            "Elle remplace le seuil du neurone.",
+            "Elle compte deux fois.",
+            "Elle vaut alors zéro."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Avec un poids nul, l'entrée est ignorée : elle ne change pas la somme pondérée.",
+          "explanation": "Le neurone multiplie chaque entrée par son poids. Multipliée par zéro, une entrée n'ajoute rien à la somme pondérée et n'en retire rien : quelle que soit sa valeur, elle ne change pas la réponse. L'entrée elle-même ne vaut pas zéro pour autant."
+        },
+        "en": {
+          "prompts": [
+            "What happens to an input whose weight is zero?",
+            "A neuron gives a zero weight to one of its inputs. What happens to this input?"
+          ],
+          "answers": [
+            "It is ignored by the neuron."
+          ],
+          "decoys": [
+            "It pushes the answer towards yes.",
+            "It pushes the answer towards no.",
+            "It blocks the output.",
+            "It replaces the threshold of the neuron.",
+            "It counts twice over.",
+            "It is then worth zero."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "With a zero weight, the input is ignored: it does not change the weighted sum.",
+          "explanation": "The neuron multiplies each input by its weight. Multiplied by zero, an input adds nothing to the weighted sum and takes nothing away: whatever its value, it does not change the answer. The input itself is not worth zero for all that."
+        }
+      }
+    },
+    {
+      "id": "neuron-somme",
+      "level": 1,
+      "source": "concept",
+      "figure": "sum",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Comment un neurone obtient-il sa somme pondérée ?",
+            "Quel calcul donne la somme pondérée d'un neurone ?"
+          ],
+          "answers": [
+            "Il multiplie chaque entrée par son poids, puis additionne."
+          ],
+          "decoys": [
+            "Il additionne ses entrées, puis multiplie le total par le seuil.",
+            "Il compare chaque entrée au seuil, puis additionne les résultats.",
+            "Il garde la plus grande de ses entrées.",
+            "Il compte les entrées qui dépassent zéro.",
+            "Il additionne les poids, puis retire le seuil.",
+            "Il applique chaque règle dont la condition est vraie."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La somme pondérée : chaque entrée multipliée par son poids, puis le tout additionné.",
+          "explanation": "La somme pondérée s'obtient en deux temps : un produit par entrée, l'entrée multipliée par son poids, puis l'addition de tous ces produits. Le seuil n'intervient qu'ensuite, quand le neurone compare cette somme au seuil pour donner sa sortie."
+        },
+        "en": {
+          "prompts": [
+            "How does a neuron get its weighted sum?",
+            "Which computation gives the weighted sum of a neuron?"
+          ],
+          "answers": [
+            "It multiplies each input by its weight, then adds up."
+          ],
+          "decoys": [
+            "It adds up its inputs, then multiplies the total by the threshold.",
+            "It compares each input with the threshold, then adds up the results.",
+            "It keeps the largest of its inputs.",
+            "It counts the inputs above zero.",
+            "It adds up the weights, then takes away the threshold.",
+            "It applies each rule whose condition is true."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The weighted sum: each input multiplied by its weight, then everything added up.",
+          "explanation": "The weighted sum is obtained in two steps: one product per input, the input multiplied by its weight, then the addition of all these products. The threshold comes in only afterwards, when the neuron compares this sum with the threshold to give its output."
+        }
+      }
+    },
+    {
+      "id": "neuron-luma",
+      "level": 2,
+      "source": "concept",
+      "figure": "sum",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "En quoi un luma key ressemble-t-il à un neurone artificiel ?",
+            "Un luma key pondère R, G et B, additionne, puis compare à un seuil. Qu'a-t-il de commun avec un neurone artificiel ?"
+          ],
+          "answers": [
+            "Il fait le même calcul sur trois entrées."
+          ],
+          "decoys": [
+            "Il apprend ses poids à partir d'exemples qu'on lui montre.",
+            "Il applique des règles écrites par un expert du métier.",
+            "Il copie une cellule du cerveau.",
+            "Il corrige son seuil à chaque erreur.",
+            "Il range chaque image avec son nom.",
+            "Il répond à une question sur un objet."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un luma key fait le calcul d'un neurone sur trois entrées : pondérer R, G et B, additionner, comparer à un seuil.",
+          "explanation": "Un luma key pondère R, G et B, additionne, puis compare à un seuil : c'est le calcul d'un neurone à trois entrées. La ressemblance s'arrête au calcul : ses poids sont fixés par une norme une fois pour toutes, et il n'apprend rien."
+        },
+        "en": {
+          "prompts": [
+            "In what way is a luma key like an artificial neuron?",
+            "A luma key weights R, G and B, adds up, then compares with a threshold. What does it have in common with an artificial neuron?"
+          ],
+          "answers": [
+            "It does the same computation on three inputs."
+          ],
+          "decoys": [
+            "It learns its weights from examples it is shown.",
+            "It applies rules written by an expert in the trade.",
+            "It copies a cell of the brain.",
+            "It corrects its threshold at each error.",
+            "It stores each image with its name.",
+            "It answers a question about an object."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A luma key does the computation of a neuron on three inputs: weight R, G and B, add up, compare with a threshold.",
+          "explanation": "A luma key weights R, G and B, adds up, then compares with a threshold: this is the computation of a neuron with three inputs. The likeness stops at the computation: its weights are fixed by a standard once and for all, and it learns nothing."
+        }
+      }
+    },
+    {
+      "id": "neuron-humain",
+      "level": 1,
+      "source": "concept",
+      "figure": "hand",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans cette leçon, qui fixe les poids et le seuil du neurone ?",
+            "D'où viennent les poids et le seuil du neurone de cette leçon ?"
+          ],
+          "answers": [
+            "Un humain, qui les choisit"
+          ],
+          "decoys": [
+            "Le neurone, par ses erreurs",
+            "Le programme, par l'exemple",
+            "Une norme de l'image",
+            "Le moteur d'inférence",
+            "Le hasard, au démarrage",
+            "L'image, par ses pixels"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Dans cette leçon, un humain choisit encore les poids et le seuil du neurone.",
+          "explanation": "Tout ce que sait le neurone tient dans ses poids et son seuil, et dans cette leçon un humain les choisit, comme il écrivait les règles dans la leçon précédente. Le programme qui les règle lui-même à partir d'exemples arrive à la leçon suivante."
+        },
+        "en": {
+          "prompts": [
+            "In this lesson, who sets the weights and the threshold of the neuron?",
+            "Where do the weights and the threshold of the neuron of this lesson come from?"
+          ],
+          "answers": [
+            "A human, who chooses them"
+          ],
+          "decoys": [
+            "The neuron, from its errors",
+            "The program, from examples",
+            "A standard of the image",
+            "The inference engine",
+            "Chance, at start-up",
+            "The image, from its pixels"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "In this lesson, a human still chooses the weights and the threshold of the neuron.",
+          "explanation": "Everything the neuron knows is held in its weights and its threshold, and in this lesson a human chooses them, just as a human wrote the rules in the previous lesson. The program that sets them by itself from examples comes in the next lesson."
+        }
+      }
+    },
+    {
+      "id": "neuron-et",
+      "level": 2,
+      "source": "practice",
+      "figure": "gates",
+      "texts": {
+        "fr": {
+          "context": "Un portail a deux entrées, « badge présenté » et « code tapé », qui valent zéro ou un. Leurs deux poids valent un, et le seuil vaut deux.",
+          "prompts": [
+            "Quand ce portail s'ouvre-t-il ?",
+            "Dans quel cas la sortie de ce portail vaut-elle un ?"
+          ],
+          "answers": [
+            "Avec le badge et le code ensemble"
+          ],
+          "decoys": [
+            "Avec le badge, sans le code",
+            "Avec le code, sans le badge",
+            "Avec le badge ou avec le code, au choix",
+            "Sans le badge et sans le code",
+            "Avec le badge présenté deux fois de suite",
+            "Quoi que l'on présente"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Deux entrées de poids un et un seuil de deux : la sortie vaut un quand les deux entrées valent un. C'est un ET.",
+          "explanation": "Avec deux poids de un, la somme pondérée compte les entrées actives : zéro, un ou deux. Un seuil de deux n'est atteint que si le badge et le code sont là tous les deux : le neurone calcule un ET. Avec un seuil de un, un seul des deux suffirait."
+        },
+        "en": {
+          "context": "A gate has two inputs, “badge shown” and “code typed”, worth zero or one. Their two weights are one, and the threshold is two.",
+          "prompts": [
+            "When does this gate open?",
+            "In which case is the output of this gate one?"
+          ],
+          "answers": [
+            "With the badge and the code together"
+          ],
+          "decoys": [
+            "With the badge, without the code",
+            "With the code, without the badge",
+            "With the badge or with the code, either one",
+            "Without the badge and without the code",
+            "With the badge shown two times in a row",
+            "Whatever gets shown to it"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Two inputs of weight one and a threshold of two: the output is one when both inputs are one. It is an AND.",
+          "explanation": "With two weights of one, the weighted sum counts the active inputs: zero, one or two. A threshold of two is reached when the badge and the code are both there: the neuron computes an AND. With a threshold of one, just one of the two would be enough."
+        }
+      }
+    },
+    {
+      "id": "neuron-ou",
+      "level": 2,
+      "source": "practice",
+      "figure": "gates",
+      "texts": {
+        "fr": {
+          "context": "Une alarme a deux entrées, « porte ouverte » et « fenêtre ouverte », qui valent zéro ou un. Leurs deux poids valent un, et le seuil vaut un.",
+          "prompts": [
+            "Quand cette alarme sonne-t-elle ?",
+            "Dans quel cas la sortie de cette alarme vaut-elle un ?"
+          ],
+          "answers": [
+            "Dès qu'une des deux est ouverte"
+          ],
+          "decoys": [
+            "Quand les deux sont ouvertes à la fois",
+            "Quand les deux sont fermées",
+            "Quand la porte est ouverte, pas la fenêtre",
+            "Quand la fenêtre est ouverte, pas la porte",
+            "Quoi que fassent les deux",
+            "Quand l'une s'ouvre après l'autre"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Deux entrées de poids un et un seuil de un : la sortie vaut un dès qu'une entrée vaut un. C'est un OU.",
+          "explanation": "Avec deux poids de un, la somme pondérée compte les entrées actives. Un seuil de un est atteint dès qu'une entrée vaut un : porte, fenêtre, ou les deux. Le neurone calcule un OU. Pour exiger les deux à la fois, il faudrait un seuil de deux."
+        },
+        "en": {
+          "context": "An alarm has two inputs, “door open” and “window open”, worth zero or one. Their two weights are one, and the threshold is one.",
+          "prompts": [
+            "When does this alarm ring?",
+            "In which case is the output of this alarm one?"
+          ],
+          "answers": [
+            "As soon as one of the two is open"
+          ],
+          "decoys": [
+            "When the two are open at once",
+            "When the two are closed",
+            "When the door is open, not the window",
+            "When the window is open, not the door",
+            "Whatever the two of them do",
+            "When one opens after the other"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Two inputs of weight one and a threshold of one: the output is one as soon as an input is one. It is an OR.",
+          "explanation": "With two weights of one, the weighted sum counts the active inputs. A threshold of one is reached as soon as an input is one: door, window, or both. The neuron computes an OR. To require both at once, a threshold of two would be needed."
+        }
+      }
+    },
+    {
+      "id": "neuron-somme-calcul",
+      "level": 2,
+      "source": "formula",
+      "figure": "formula",
+      "texts": {
+        "fr": {
+          "context": "Un neurone décide d'une sortie au cinéma. L'entrée « film attendu » vaut un et son poids vaut deux. L'entrée « salle loin » vaut un et son poids vaut moins trois.",
+          "prompts": [
+            "Que vaut la somme pondérée de ce neurone ?",
+            "Quel total ce neurone compare-t-il à son seuil ?"
+          ],
+          "answers": [
+            "La somme vaut moins un."
+          ],
+          "decoys": [
+            "La somme vaut un.",
+            "La somme vaut cinq.",
+            "La somme vaut moins cinq.",
+            "La somme vaut zéro.",
+            "La somme vaut moins trois.",
+            "La somme vaut deux."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La somme pondérée additionne les produits : un fois deux, plus un fois moins trois, donne moins un.",
+          "explanation": "Chaque entrée est multipliée par son poids : un fois deux donne deux, un fois moins trois donne moins trois. La somme des deux produits vaut moins un. Le poids négatif de « salle loin » retire plus que « film attendu » n'ajoute."
+        },
+        "en": {
+          "context": "A neuron decides on a trip to the cinema. The input “awaited film” is one and its weight is two. The input “cinema far away” is one and its weight is minus three.",
+          "prompts": [
+            "What is the weighted sum of this neuron?",
+            "Which total does this neuron compare with its threshold?"
+          ],
+          "answers": [
+            "The sum is minus one."
+          ],
+          "decoys": [
+            "The sum is one.",
+            "The sum is five.",
+            "The sum is minus five.",
+            "The sum is zero.",
+            "The sum is minus three.",
+            "The sum is two."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The weighted sum adds up the products: one times two, plus one times minus three, gives minus one.",
+          "explanation": "Each input is multiplied by its weight: one times two gives two, one times minus three gives minus three. The sum of the two products is minus one. The negative weight of “cinema far away” takes away more than “awaited film” adds."
+        }
+      }
+    },
+    {
+      "id": "neuron-seuil-sortie",
+      "level": 2,
+      "source": "formula",
+      "figure": "formula",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "La somme pondérée d'un neurone vaut quatre et son seuil vaut cinq. Que répond-il ?",
+            "Un neurone a un seuil de cinq et obtient une somme pondérée de quatre. Quelle est sa réponse ?"
+          ],
+          "answers": [
+            "Non : la somme n'atteint pas le seuil."
+          ],
+          "decoys": [
+            "Oui : la somme est positive, cela suffit.",
+            "Oui : le seuil dépasse la somme.",
+            "Non : le seuil est un nombre impair.",
+            "Oui : quatre est assez proche de cinq pour compter.",
+            "Non : il manque une entrée au neurone.",
+            "Rien : il faut une autre règle."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La sortie est oui quand la somme pondérée atteint le seuil ; en dessous, elle est non, même de peu.",
+          "explanation": "Le neurone compare sa somme pondérée au seuil : la sortie vaut un quand la somme vaut au moins le seuil, zéro sinon. Quatre est inférieur à cinq, donc la réponse est non. Être proche du seuil ne compte pas : la sortie n'a que deux valeurs."
+        },
+        "en": {
+          "prompts": [
+            "The weighted sum of a neuron is four and its threshold is five. What does it answer?",
+            "A neuron has a threshold of five and gets a weighted sum of four. What is its answer?"
+          ],
+          "answers": [
+            "No: the sum does not reach the threshold."
+          ],
+          "decoys": [
+            "Yes: the sum is positive, that is enough.",
+            "Yes: the threshold is above the sum.",
+            "No: the threshold is an odd number.",
+            "Yes: four is close enough to five to count.",
+            "No: the neuron is missing an input.",
+            "Nothing: another rule is needed."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The output is yes when the weighted sum reaches the threshold; below it, the output is no, even by a little.",
+          "explanation": "The neuron compares its weighted sum with the threshold: the output is one when the sum is at least the threshold, zero otherwise. Four is less than five, so the answer is no. Being close to the threshold does not count: the output has just two values."
+        }
+      }
+    },
+    {
+      "id": "neuron-coins",
+      "level": 3,
+      "source": "practice",
+      "figure": "weights",
+      "texts": {
+        "fr": {
+          "context": "Le neurone « est-ce Ball ? » a un poids de plus un au centre et de moins un à chacun des quatre coins du carré. Sur l'image de Crate, le centre et les quatre coins sont blancs.",
+          "prompts": [
+            "Pourquoi ce neurone répond-il non devant Crate ?",
+            "Qu'est-ce qui fait tomber la somme pondérée de Crate sous le seuil ?"
+          ],
+          "answers": [
+            "Les quatre coins retirent plus que le centre n'ajoute."
+          ],
+          "decoys": [
+            "Le centre de Crate est trop sombre pour compter.",
+            "Les coins de Crate sont ignorés par le neurone.",
+            "Le seuil est trop bas pour une image aussi claire que Crate.",
+            "Les poids positifs l'emportent sur les poids négatifs.",
+            "Le neurone ne connaît que l'image de Ball.",
+            "La somme pondérée de Crate vaut zéro."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Sur Crate, les quatre coins blancs, de poids négatif, retirent plus que le centre blanc n'ajoute : la somme passe sous le seuil.",
+          "explanation": "Le centre blanc de Crate ajoute à la somme, comme pour Ball. Mais ses quatre coins blancs ont un poids négatif : chacun retire autant que le centre ajoute. La somme pondérée devient négative, loin sous le seuil, et le neurone répond non."
+        },
+        "en": {
+          "context": "The neuron “is it Ball?” has a weight of plus one at the center and of minus one at each of the four corners of the square. On the image of Crate, the center and the four corners are white.",
+          "prompts": [
+            "Why does this neuron answer no when shown Crate?",
+            "What brings the weighted sum of Crate below the threshold?"
+          ],
+          "answers": [
+            "The four corners take away more than the center adds."
+          ],
+          "decoys": [
+            "The center of Crate is too dark to count.",
+            "The corners of Crate are ignored by the neuron.",
+            "The threshold is too low for an image as light as Crate.",
+            "The positive weights prevail over the negative weights.",
+            "The neuron knows just the image of Ball.",
+            "The weighted sum of Crate is zero."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "On Crate, the four white corners, of negative weight, take away more than the white center adds: the sum goes below the threshold.",
+          "explanation": "The white center of Crate adds to the sum, as for Ball. But its four white corners have a negative weight: each one takes away as much as the center adds. The weighted sum becomes negative, far below the threshold, and the neuron answers no."
+        }
+      }
+    },
+    {
+      "id": "neuron-autre-question",
+      "level": 3,
+      "source": "practice",
+      "figure": "hand",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "On veut qu'un neurone réponde à une autre question sur les mêmes entrées. Que change-t-on ?",
+            "Pour poser une autre question à un neurone, sans changer ses entrées, que faut-il modifier ?"
+          ],
+          "answers": [
+            "Ses poids et son seuil"
+          ],
+          "decoys": [
+            "Le calcul qu'il fait",
+            "Ses entrées une à une",
+            "Le nombre de ses entrées",
+            "La forme de sa sortie",
+            "Les règles du moteur",
+            "L'ordre de ses entrées"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Changer les poids et le seuil change la question posée au neurone ; le calcul reste le même.",
+          "explanation": "Le calcul d'un neurone ne change pas : multiplier, additionner, comparer. Ce qui décide de la question posée, ce sont les poids et le seuil. Avec d'autres poids sur les mêmes pixels, le même neurone demande « est-ce Crate ? » au lieu de « est-ce Ball ? »."
+        },
+        "en": {
+          "prompts": [
+            "We want a neuron to answer another question about the same inputs. What do we change?",
+            "To ask a neuron another question, without changing its inputs, what has to be modified?"
+          ],
+          "answers": [
+            "Its weights and threshold"
+          ],
+          "decoys": [
+            "The computation it does",
+            "Its inputs one by one",
+            "The number of inputs it has",
+            "The form of its output",
+            "The rules of the engine",
+            "The order of its own inputs"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Changing the weights and the threshold changes the question asked of the neuron; the computation stays the same.",
+          "explanation": "The computation of a neuron does not change: multiply, add up, compare. What decides the question asked is the weights and the threshold. With other weights on the same pixels, the same neuron asks “is it Crate?” instead of “is it Ball?”."
+        }
+      }
+    },
+    {
+      "id": "neuron-chaud-sec",
+      "level": 3,
+      "source": "practice",
+      "figure": "gates",
+      "texts": {
+        "fr": {
+          "context": "Un neurone doit dire oui quand il fait chaud et sec à la fois. Ses entrées « chaud » et « sec » valent zéro ou un, ses deux poids valent un. Or il dit oui dès qu'il fait chaud, même par temps humide.",
+          "prompts": [
+            "Que faut-il corriger dans ce neurone ?",
+            "Quel réglage donne à ce neurone la réponse voulue ?"
+          ],
+          "answers": [
+            "Monter le seuil à deux"
+          ],
+          "decoys": [
+            "Baisser le seuil à zéro",
+            "Mettre un poids à zéro",
+            "Rendre un poids négatif",
+            "Ajouter une entrée",
+            "Inverser la sortie",
+            "Monter les poids à deux"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un neurone qui dit oui avec une seule entrée active, alors qu'il en faut deux, a un seuil trop bas.",
+          "explanation": "Il dit oui avec une seule entrée active : la somme pondérée vaut alors un, donc son seuil vaut un au plus. Avec un seuil de deux, il faut que « chaud » et « sec » valent un tous les deux. Monter les deux poids à deux laisserait le défaut en place."
+        },
+        "en": {
+          "context": "A neuron has to say yes when it is both hot and dry. Its inputs “hot” and “dry” are worth zero or one, its two weights are one. Yet it says yes as soon as it is hot, even in damp weather.",
+          "prompts": [
+            "What has to be corrected in this neuron?",
+            "Which setting gives this neuron the wanted answer?"
+          ],
+          "answers": [
+            "Raise the threshold to two"
+          ],
+          "decoys": [
+            "Lower the threshold to zero",
+            "Set one weight to zero",
+            "Make one weight negative",
+            "Add a third input",
+            "Invert the output",
+            "Raise both weights up to two"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A neuron that says yes with a single active input, when two are needed, has too low a threshold.",
+          "explanation": "It says yes with a single active input: the weighted sum is then one, so its threshold is one at most. With a threshold of two, “hot” and “dry” both have to be one. Raising the two weights to two would leave the fault in place."
+        }
+      }
+    },
+    {
+      "id": "neuron-produit",
+      "level": 1,
+      "source": "code",
+      "figure": "sum",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans `np.sum(inputs * weights)`, que fait `inputs * weights` ?",
+            "Dans le script, à quoi sert l'expression `inputs * weights` ?"
+          ],
+          "answers": [
+            "Il multiplie chaque entrée par son poids."
+          ],
+          "decoys": [
+            "Il additionne les entrées avec les poids.",
+            "Il compare chaque entrée au seuil.",
+            "Il compte les entrées qui ne sont pas nulles.",
+            "Il range les poids par ordre croissant.",
+            "Il remplace les entrées par les poids.",
+            "Il répète les entrées autant de fois."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`inputs * weights` multiplie chaque entrée par son poids ; `np.sum` additionne ensuite les produits.",
+          "explanation": "Avec NumPy, `inputs * weights` multiplie les deux tableaux terme à terme : la première entrée par le premier poids, et ainsi de suite. On obtient un tableau de produits, que `np.sum` additionne pour donner la somme pondérée."
+        },
+        "en": {
+          "prompts": [
+            "In `np.sum(inputs * weights)`, what does `inputs * weights` do?",
+            "In the script, what is the expression `inputs * weights` for?"
+          ],
+          "answers": [
+            "It multiplies each input by its weight."
+          ],
+          "decoys": [
+            "It adds up the inputs with the weights.",
+            "It compares each input with the threshold.",
+            "It counts the inputs that are not zero.",
+            "It sorts the weights in increasing order.",
+            "It replaces the inputs with the weights.",
+            "It repeats the inputs as many times."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`inputs * weights` multiplies each input by its weight; `np.sum` then adds up the products.",
+          "explanation": "With NumPy, `inputs * weights` multiplies the two arrays term by term: the first input by the first weight, and so on. The result is an array of products, which `np.sum` adds up to give the weighted sum."
+        }
+      }
+    },
+    {
+      "id": "neuron-compare",
+      "level": 1,
+      "source": "code",
+      "figure": "sum",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, `return 1 if total >= threshold else 0` rend 1 dans quel cas ?",
+            "Quand la ligne `return 1 if total >= threshold else 0` rend-elle 1 ?"
+          ],
+          "answers": [
+            "Quand la somme atteint le seuil"
+          ],
+          "decoys": [
+            "Quand la somme dépasse zéro",
+            "Quand le seuil dépasse la somme",
+            "Quand les poids sont positifs",
+            "Quand une entrée vaut un",
+            "Quand l'image est claire",
+            "Quand la somme est un nombre pair"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`total >= threshold` : la fonction rend 1 quand la somme pondérée vaut au moins le seuil, sinon 0.",
+          "explanation": "`total` est la somme pondérée et `threshold` le seuil. `>=` veut dire « supérieur ou égal » : la fonction rend 1 quand la somme vaut au moins le seuil, et 0 dans les autres cas. Une somme égale au seuil donne donc 1."
+        },
+        "en": {
+          "prompts": [
+            "In the script, `return 1 if total >= threshold else 0` returns 1 in which case?",
+            "When does the line `return 1 if total >= threshold else 0` return 1?"
+          ],
+          "answers": [
+            "When the sum reaches the threshold"
+          ],
+          "decoys": [
+            "When the sum is above zero",
+            "When the threshold is above the sum",
+            "When the weights are positive",
+            "When one input is worth one",
+            "When the image is light",
+            "When the sum is an even whole number"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`total >= threshold`: the function returns 1 when the weighted sum is at least the threshold, otherwise 0.",
+          "explanation": "`total` is the weighted sum and `threshold` the threshold. `>=` means “greater than or equal”: the function returns 1 when the sum is at least the threshold, and 0 in the other cases. So a sum equal to the threshold gives 1."
+        }
+      }
+    },
+    {
+      "id": "neuron-ecrits",
+      "level": 3,
+      "source": "code",
+      "figure": "hand",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, l'auteur écrit lui-même `ball_weights[4, 4] = 1`. Qu'est-ce que cela dit de ce neurone ?",
+            "Que montre la ligne `ball_weights[4, 4] = 1`, écrite par l'auteur du script ?"
+          ],
+          "answers": [
+            "Ses poids sont choisis à la main."
+          ],
+          "decoys": [
+            "Ses poids viennent de l'image de Ball.",
+            "Ses poids se corrigent à chaque erreur.",
+            "Ses poids sont tirés au hasard.",
+            "Ses poids viennent d'une règle du moteur.",
+            "Ses poids suivent une norme.",
+            "Ses poids recopient le seuil."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Dans le script, chaque poids est écrit par l'auteur : ce neurone n'apprend rien.",
+          "explanation": "La ligne donne au poids du centre une valeur décidée par l'auteur du script, comme les autres poids et le seuil. Rien dans ce script ne regarde des exemples pour les régler : ce neurone calcule, mais il n'apprend pas. C'est l'objet de la leçon suivante."
+        },
+        "en": {
+          "prompts": [
+            "In the script, the author writes `ball_weights[4, 4] = 1` by hand. What does this say about this neuron?",
+            "What does the line `ball_weights[4, 4] = 1`, written by the author of the script, show?"
+          ],
+          "answers": [
+            "Its weights are chosen by hand."
+          ],
+          "decoys": [
+            "Its weights come from the image of Ball.",
+            "Its weights are corrected at each error.",
+            "Its weights are random.",
+            "Its weights come from a rule of the engine.",
+            "Its weights follow a standard.",
+            "Its weights copy the threshold."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "In the script, each weight is written by the author: this neuron learns nothing.",
+          "explanation": "The line gives the weight of the center a value decided by the author of the script, like the other weights and the threshold. Nothing in this script looks at examples to set them: this neuron computes, but it does not learn. That is the subject of the next lesson."
+        }
+      }
+    }
+  ]
+}

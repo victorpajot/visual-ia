@@ -155,6 +155,48 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "expert system", what: "A program that answers in a specific field, with the rules gathered from a specialist.", prod: "A tool that picks the render settings with the rules dictated by a lighting lead." },
     },
   },
+  {
+    id: 'neuron',
+    api: "neuron(inputs, weights, threshold)",
+    texts: {
+      fr: { term: "neurone artificiel", what: "Un calcul qui reçoit plusieurs nombres et en rend un seul : il multiplie chaque entrée par son poids, additionne, et compare la somme à un seuil. Son nom vient du neurone du cerveau, dont il est un modèle très simplifié.", prod: "Un luma key fait ce calcul sur trois entrées : il pondère R, G et B, additionne, et compare à un seuil." },
+      en: { term: "artificial neuron", what: "A computation that takes several numbers and gives back a single one: it multiplies each input by its weight, adds up, and compares the sum with a threshold. Its name comes from the neuron of the brain, of which it is a very simplified model.", prod: "A luma key does this computation on three inputs: it weights R, G and B, adds up, and compares with a threshold." },
+    },
+  },
+  {
+    id: 'input',
+    color: 'ciel',
+    api: "inputs",
+    texts: {
+      fr: { term: "entrée", what: "Un nombre donné au neurone. Pour une image, chaque pixel est une entrée.", prod: "Les canaux R, G et B d'un pixel, à l'entrée d'un node." },
+      en: { term: "input", what: "A number given to the neuron. For an image, each pixel is an input.", prod: "The R, G and B channels of a pixel, at the input of a node." },
+    },
+  },
+  {
+    id: 'weight',
+    color: 'or',
+    api: "weights",
+    texts: {
+      fr: { term: "poids", what: "Le nombre qui multiplie une entrée : il dit combien elle compte, et dans quel sens. Positif, il pousse la réponse vers oui ; négatif, vers non ; nul, l'entrée est ignorée.", prod: "Les coefficients de la luminance Rec. 709 : 0,2126 pour R, 0,7152 pour G, 0,0722 pour B." },
+      en: { term: "weight", what: "The number that multiplies an input: it says how much it counts, and in which direction. Positive, it pushes the answer towards yes; negative, towards no; zero, the input is ignored.", prod: "The coefficients of Rec. 709 luminance: 0.2126 for R, 0.7152 for G, 0.0722 for B." },
+    },
+  },
+  {
+    id: 'weighted-sum',
+    api: "np.sum(inputs * weights)",
+    texts: {
+      fr: { term: "somme pondérée", what: "Le total obtenu en multipliant chaque entrée par son poids, puis en additionnant tous les produits.", prod: "La luminance Rec. 709 : 0,2126 × R + 0,7152 × G + 0,0722 × B." },
+      en: { term: "weighted sum", what: "The total obtained by multiplying each input by its weight, then adding up all the products.", prod: "Rec. 709 luminance: 0.2126 × R + 0.7152 × G + 0.0722 × B." },
+    },
+  },
+  {
+    id: 'output',
+    color: 'vert',
+    texts: {
+      fr: { term: "sortie", what: "Le nombre que rend le neurone : ici 1 pour oui, 0 pour non.", prod: "Le matte d'un key à bord dur : 1 là où le pixel est gardé, 0 ailleurs." },
+      en: { term: "output", what: "The number the neuron gives back: here 1 for yes, 0 for no.", prod: "The matte of a hard-edged key: 1 where the pixel is kept, 0 elsewhere." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {
