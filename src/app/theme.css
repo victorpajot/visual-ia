@@ -26,7 +26,7 @@
   --ciel: #8fd3ff;
   /* Code couleur des notions, le même dans les textes et les schémas (jamais dans le code) :
      entrée (pixel, donnée) = ciel, poids et seuil = or, sortie et prédiction = vert, label = rose,
-     erreur et loss = rouge, gradient = orange, token = turquoise, embedding et espace latent = violet,
+     erreur et loss = rouge, gradient = orange, token = turquoise, couche cachée, embedding et espace latent = violet,
      attention = lime. */
   --turquoise: #4fd8cf;
   --vert: #5ad38a;
