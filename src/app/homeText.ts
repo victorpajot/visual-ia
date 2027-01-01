@@ -8,6 +8,9 @@ export interface HomeText {
   title: string;
   lead: string;
   start: string;
+  /** À la place de « Commencer », quand le lecteur a déjà ouvert une leçon : le bouton ramène à sa dernière étape. */
+  resume: string;
+  restart: string;
   /** Le lien du bandeau de la méthode, sous la bannière. */
   methodBand: string;
   lessons: string;
@@ -26,6 +29,8 @@ export const homeText: Record<Locale, HomeText> = {
     title: "L'IA, une notion à la fois",
     lead: "Ce qu'est l'IA et comment elle fonctionne, pour les graphistes et les gens de production. Chaque leçon explique une notion, dans l'ordre de son histoire, avec des schémas à manipuler et du Python.",
     start: 'Commencer',
+    resume: 'Continuer',
+    restart: 'Reprendre au début',
     methodBand: 'Comment lire une leçon',
     lessons: 'leçons',
     outOf: 'sur',
@@ -62,6 +67,8 @@ export const homeText: Record<Locale, HomeText> = {
     title: 'AI, one notion at a time',
     lead: 'What AI is and how it works, for CG artists and production people. Each lesson explains one notion, in the order of its history, with diagrams to play with and Python code.',
     start: 'Start',
+    resume: 'Continue',
+    restart: 'Start from the beginning',
     methodBand: 'How to read a lesson',
     lessons: 'lessons',
     outOf: 'of',
