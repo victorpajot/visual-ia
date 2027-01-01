@@ -48,7 +48,7 @@ export interface FlowStep {
 }
 
 export type Block =
-  | { kind: 'pictures'; items: Picture[]; /** Une grande image seule. */ large?: boolean }
+  | { kind: 'pictures'; items: Picture[]; /** Une grande image seule. */ large?: boolean; /** Une série d'images de même taille, quatre par ligne. */ even?: boolean }
   | { kind: 'rows'; rows: Row[]; title?: string }
   | { kind: 'flow'; steps: FlowStep[]; vertical?: boolean }
   | { kind: 'stepper'; id: string; label: string; min: number; max: number; step?: number; /** La couleur de la notion réglée ; rose par défaut. */ tone?: Tone }
