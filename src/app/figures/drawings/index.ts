@@ -54,6 +54,7 @@ import LossCurve from './LossCurve.svelte';
 import Slope from './Slope.svelte';
 import StepSize from './StepSize.svelte';
 import Descent from './Descent.svelte';
+import UCurve from './UCurve.svelte';
 import Mark from './Mark.svelte';
 import LineOr from './LineOr.svelte';
 import LineMove from './LineMove.svelte';
@@ -61,4 +62,4 @@ import LineXor from './LineXor.svelte';
 
 export type Drawing = Component<{ locale: Locale; ui: Record<string, number | string>; alt: string }>;
 
-export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team, five: Five, grades: Grades, quotient: Quotient, onereason: Reason, vote: Vote, swarm: Swarm, proposal: Proposal, ear: Ear, heart: Heart, chariot: Chariot, sprouts: Sprouts, hans: Hans, boxes: Boxes, mirror: Mirror, hook: Hook, coconut: Coconut, cell: Cell, formal: Formal, gates: Gates, hebb: Hebb, mark: Mark, lineor: LineOr, linemove: LineMove, linexor: LineXor, hog: Hog, fit: FitBest, fitsweep: FitSweep, losscurve: LossCurve, orbit: Orbit, slope: Slope, stepsize: StepSize, descent: Descent };
+export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team, five: Five, grades: Grades, quotient: Quotient, onereason: Reason, vote: Vote, swarm: Swarm, proposal: Proposal, ear: Ear, heart: Heart, chariot: Chariot, sprouts: Sprouts, hans: Hans, boxes: Boxes, mirror: Mirror, hook: Hook, coconut: Coconut, cell: Cell, formal: Formal, gates: Gates, hebb: Hebb, mark: Mark, lineor: LineOr, linemove: LineMove, linexor: LineXor, hog: Hog, fit: FitBest, fitsweep: FitSweep, losscurve: LossCurve, orbit: Orbit, slope: Slope, stepsize: StepSize, descent: Descent, ucurve: UCurve };
