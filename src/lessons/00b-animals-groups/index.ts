@@ -29,6 +29,11 @@ export const lesson: LessonModule = {
     heart: ({ t }) => [{ kind: 'drawing', name: 'heart', alt: t("Une silhouette : le cerveau est retiré et jeté, le cœur reste dans le corps comme siège de l'intelligence", "A figure: the brain is removed and thrown away, the heart stays in the body as the seat of intelligence") }],
     chariot: ({ t }) => [{ kind: 'drawing', name: 'chariot', alt: t("Un char : les sens sont les chevaux, le mental les rênes, l'intelligence le cocher, le soi le maître du char, le corps le char", "A chariot: the senses are the horses, the mind the reins, intelligence the charioteer, the self the lord of the chariot, the body the chariot") }],
     sprouts: ({ t }) => [{ kind: 'drawing', name: 'sprouts', alt: t("Quatre pousses pour quatre vertus : bienveillance, droiture, rites et sagesse ; la sagesse part du sentiment d'approuver ou de désapprouver", "Four sprouts for four virtues: benevolence, righteousness, propriety and wisdom; wisdom starts from the feeling of approving or disapproving") }],
+    hans: ({ t }) => [{ kind: 'drawing', name: 'hans', alt: t("Deux barres : Hans répond juste à 98 % des questions quand la personne qui l'interroge connaît la réponse, à 8 % quand elle l'ignore", "Two bars: Hans answers 98% of the questions right when the person asking knows the answer, 8% when the person does not know it") }],
+    boxes: ({ t }) => [{ kind: 'drawing', name: 'boxes', alt: t("Un fruit suspendu hors de portée : sans caisse, le chimpanzé ne l'atteint pas ; monté sur des caisses empilées, il l'atteint", "A fruit hung out of reach: with no box, the chimpanzee cannot reach it; standing on stacked boxes, it reaches it") }],
+    mirror: ({ t }) => [{ kind: 'drawing', name: 'mirror', alt: t("Un chimpanzé devant un miroir : il porte la main à la marque rouge peinte au-dessus de son œil, qu'il ne peut voir que dans le miroir", "A chimpanzee in front of a mirror: it brings its hand to the red mark painted above its eye, which it can see in the mirror only") }],
+    hook: ({ t }) => [{ kind: 'drawing', name: 'hook', alt: t("Un petit seau au fond d'un tube : avec le fil de fer droit il reste au fond, avec le fil plié en crochet il remonte", "A small bucket at the bottom of a tube: with the straight wire it stays down, with the wire bent into a hook it comes up") }],
+    coconut: ({ t }) => [{ kind: 'drawing', name: 'coconut', alt: t("Un poulpe marche sur ses bras en portant deux demi-noix de coco sous son corps ; plus tard, il s'abrite entre les deux", "An octopus walks on its arms carrying two coconut shell halves under its body; later, it shelters between the two") }],
     swarm: ({ t }) => [{ kind: 'drawing', name: 'swarm', alt: t("Trois sites visités par des éclaireuses : à l'un d'eux, une quinzaine d'éclaireuses sont réunies et l'essaim se prépare à partir", "Three sites visited by scouts: at one of them, about fifteen scouts are gathered and the swarm gets ready to leave") }],
   },
   worked: {},
@@ -76,12 +81,48 @@ export const lesson: LessonModule = {
       },
     },
     {
+      date: '1904',
+      source: S.pfungst,
+      figure: 'hans',
+      period: { fr: "L'intelligence chez les animaux", en: "Intelligence in animals" },
+      texts: {
+        fr: { title: "Hans, le cheval qui semblait compter", text: "Un cheval, Hans, semble calculer : il donne la réponse en frappant du sabot. Le psychologue Oskar Pfungst compare deux cas. Quand la personne qui interroge connaît la réponse, Hans répond juste à 98 % des questions sur les nombres ; quand elle l'ignore, à 8 %. Hans ne calcule pas : il voit cette personne se pencher, puis relever un peu la tête au bon nombre de coups, sans qu'elle s'en rende compte. Avant de conclure qu'un animal raisonne, il faut écarter ce genre d'indice." },
+        en: { title: "Hans, the horse that seemed to count", text: "A horse, Hans, seems to calculate: it gives the answer by tapping its hoof. The psychologist Oskar Pfungst compares two cases. When the person asking knows the answer, Hans is right on 98% of the questions about numbers; when the person does not know it, on 8%. Hans does not calculate: it sees this person lean forward, then raise the head slightly at the right number of taps, without the person being aware of it. Before concluding that an animal reasons, this kind of cue has to be ruled out." },
+      },
+    },
+    {
+      date: '1917',
+      source: S.kohler,
+      figure: 'boxes',
+      texts: {
+        fr: { title: "Des chimpanzés empilent des caisses", text: "Sur l'île de Tenerife, Wolfgang Köhler place un fruit hors de portée de chimpanzés. Ils se servent d'un bâton, ou empilent des caisses pour grimper. Köhler note que la solution vient après un temps où l'animal regarde autour de lui : pour lui, le chimpanzé ne tâtonne pas au hasard, il comprend la situation." },
+        en: { title: "Chimpanzees stack boxes", text: "On the island of Tenerife, Wolfgang Köhler puts fruit out of reach of chimpanzees. They use a stick, or stack boxes to climb. Köhler notes that the solution comes after a moment when the animal looks around: for him, the chimpanzee does not grope at random, it grasps the situation." },
+      },
+    },
+    {
       date: '1960',
       source: S.goodall,
-      period: { fr: "L'intelligence chez les animaux", en: "Intelligence in animals" },
       texts: {
         fr: { title: "Un chimpanzé fabrique un outil", text: "En Tanzanie, Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites. On croyait les outils réservés à l'humain." },
         en: { title: "A chimpanzee makes a tool", text: "In Tanzania, Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites. Tools were thought to be reserved for humans." },
+      },
+    },
+    {
+      date: '1970',
+      source: S.gallup,
+      figure: 'mirror',
+      texts: {
+        fr: { title: "Se reconnaître dans un miroir", text: "Gordon Gallup laisse un miroir dix jours devant des chimpanzés. Il les endort ensuite et leur peint une marque rouge, sans odeur, au-dessus d'un œil et sur une oreille. Au réveil, devant le miroir, ils portent les doigts à la marque, sur leur propre visage. Pour Gallup, ils se reconnaissent. Les macaques testés de la même façon ne le font pas." },
+        en: { title: "Recognizing oneself in a mirror", text: "Gordon Gallup leaves a mirror in front of chimpanzees for ten days. He then puts them to sleep and paints an odourless red mark above one eye and on one ear. When they wake up, in front of the mirror, they bring their fingers to the mark, on their own face. For Gallup, they recognize themselves. The macaques tested in the same way do not do it." },
+      },
+    },
+    {
+      date: '2002',
+      source: S.betty,
+      figure: 'hook',
+      texts: {
+        fr: { title: "Un corbeau plie un crochet", text: "À Oxford, de la viande est placée dans un petit seau, au fond d'un tube. Betty, un corbeau de Nouvelle-Calédonie, n'a qu'un fil de fer droit. Elle le plie en crochet et remonte le seau : neuf fois sur dix essais. Personne ne lui avait montré comment plier un fil." },
+        en: { title: "A crow bends a hook", text: "In Oxford, meat is placed in a small bucket, at the bottom of a tube. Betty, a New Caledonian crow, only has a straight wire. She bends it into a hook and lifts the bucket: nine times out of ten trials. No one had shown her how to bend a wire." },
       },
     },
     {
@@ -91,6 +132,15 @@ export const lesson: LessonModule = {
       texts: {
         fr: { title: "Elle est apparue plusieurs fois", text: "Gerhard Roth et Ursula Dicke comparent les vertébrés : l'intelligence y a évolué plusieurs fois, séparément. Le nombre de neurones du cortex l'explique mieux que la taille du cerveau. Plus loin de nous encore, le [poulpe](https://scientificamerican.com/article/the-mind-of-an-octopus), dont la lignée s'est séparée de la nôtre il y a environ 600 millions d'années, apprend à ouvrir un bocal." },
         en: { title: "It appeared several times", text: "Gerhard Roth and Ursula Dicke compare vertebrates: intelligence evolved there several times, separately. The number of neurons in the cortex explains it better than the size of the brain. Even further from us, the [octopus](https://scientificamerican.com/article/the-mind-of-an-octopus), whose lineage split from ours about 600 million years ago, learns to open a jar." },
+      },
+    },
+    {
+      date: '2009',
+      source: S.coconut,
+      figure: 'coconut',
+      texts: {
+        fr: { title: "Un poulpe emporte son abri", text: "Au large de l'Indonésie, des plongeurs observent vingt poulpes veinés. Certains empilent deux demi-noix de coco et les emportent sous leur corps, en marchant sur leurs bras raidis, jusqu'à vingt mètres. Pendant le trajet, les coquilles ne leur servent à rien : elles deviendront un abri plus tard. Pour les auteurs, c'est ce qui en fait un outil, le premier décrit chez un animal sans colonne vertébrale." },
+        en: { title: "An octopus carries its shelter", text: "Off Indonesia, divers observe twenty veined octopuses. Some stack two coconut shell halves and carry them under their body, walking on their stiffened arms, for up to twenty metres. During the trip, the shells are of no use to them: they will become a shelter later. For the authors, this is what makes them a tool, the first described in an animal without a backbone." },
       },
     },
     {
@@ -155,7 +205,7 @@ export const lesson: LessonModule = {
   texts: {
     fr: {
       title: "Autres regards sur l'intelligence",
-      teaser: "Quatre civilisations antiques, puis les animaux et les groupes : douze repères.",
+      teaser: "Quatre civilisations antiques, puis les animaux et les groupes : dix-sept repères.",
       ideas: [],
       cases: [],
       history: {
@@ -166,7 +216,7 @@ export const lesson: LessonModule = {
     },
     en: {
       title: "Other views of intelligence",
-      teaser: "Four ancient civilizations, then animals and groups: twelve milestones.",
+      teaser: "Four ancient civilizations, then animals and groups: seventeen milestones.",
       ideas: [],
       cases: [],
       history: {

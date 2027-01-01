@@ -37,7 +37,12 @@ import Chariot from './Chariot.svelte';
 import Sprouts from './Sprouts.svelte';
 import Vote from './Vote.svelte';
 import Word from './Word.svelte';
+import Hans from './Hans.svelte';
+import Boxes from './Boxes.svelte';
+import Mirror from './Mirror.svelte';
+import Hook from './Hook.svelte';
+import Coconut from './Coconut.svelte';
 
 export type Drawing = Component<{ locale: Locale; ui: Record<string, number | string>; alt: string }>;
 
-export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team, five: Five, grades: Grades, quotient: Quotient, onereason: Reason, vote: Vote, swarm: Swarm, proposal: Proposal, ear: Ear, heart: Heart, chariot: Chariot, sprouts: Sprouts };
+export const DRAWINGS: Record<string, Drawing> = { word: Word, gfactor: GFactor, fluid: Fluid, multiple: Multiple, animals: Animals, group: Group, influence: Influence, learn: Learn, room: Room, agi: Agi, comprehend: Comprehend, improve: Improve, adapt: Adapt, iq: Iq, cylinder: Cylinder, benchmark: Benchmark, jury: Jury, arc3: Arc3, arctask: ArcTask, imitation: Imitation, passed: Passed, range: Range, scale: Scale, task: Task, team: Team, five: Five, grades: Grades, quotient: Quotient, onereason: Reason, vote: Vote, swarm: Swarm, proposal: Proposal, ear: Ear, heart: Heart, chariot: Chariot, sprouts: Sprouts, hans: Hans, boxes: Boxes, mirror: Mirror, hook: Hook, coconut: Coconut };
