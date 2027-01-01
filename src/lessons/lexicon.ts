@@ -426,6 +426,45 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "chain rule", what: "The rule for computations in a row: when a number goes through several operations, the effect of a small change at the start on the final result is the product of the effects of each operation.", prod: "Two Multiply nodes in a row, with gain 2 then 3: any change of the input is multiplied by 6 at the output." },
     },
   },
+  {
+    id: 'convolution',
+    api: "convolve(pixels, weights, bias)",
+    texts: {
+      fr: { term: "convolution", what: "L'opération qui fait glisser un petit filtre sur une image : à chaque position, la somme pondérée des pixels que le filtre recouvre. Les poids du filtre sont les mêmes à toutes les positions.", prod: "Un node Matrix, où l'on tape les poids du filtre. Un Blur, un Sharpen et un EdgeDetect sont des convolutions." },
+      en: { term: "convolution", what: "The operation that slides a small filter over an image: at each position, the weighted sum of the pixels the filter covers. The weights of the filter are the same at all the positions.", prod: "A Matrix node, where the weights of the filter are typed in. A Blur, a Sharpen and an EdgeDetect are convolutions." },
+    },
+  },
+  {
+    id: 'filter',
+    color: 'or',
+    texts: {
+      fr: { term: "filtre", what: "Le petit carré de poids d'une convolution, ici de trois pixels de côté. Il répond fort là où l'image présente son motif : un bord, un coin. Dans un CNN, ses poids sont appris. En anglais : filter, ou kernel.", prod: "Les neuf valeurs tapées dans un node Matrix, ou le noyau d'un Blur." },
+      en: { term: "filter", what: "The small square of weights of a convolution, here three pixels wide. It responds strongly where the image shows its pattern: an edge, a corner. In a CNN, its weights are learned. Also called a kernel.", prod: "The nine values typed into a Matrix node, or the kernel of a Blur." },
+    },
+  },
+  {
+    id: 'feature-map',
+    color: 'violet',
+    texts: {
+      fr: { term: "feature map", what: "L'image que produit un filtre : une valeur par position, forte là où le motif du filtre est présent. Un objet déplacé dans l'image déplace de la même façon ses réponses dans la feature map.", prod: "La sortie d'un EdgeDetect : une image qui n'est claire que là où il y a un bord." },
+      en: { term: "feature map", what: "The image a filter produces: one value per position, strong where the pattern of the filter is present. An object moved in the image moves its answers in the feature map in the same way.", prod: "The output of an EdgeDetect: an image that is light where there is an edge, and nowhere else." },
+    },
+  },
+  {
+    id: 'max-pooling',
+    api: "strongest_of(feature_map)",
+    texts: {
+      fr: { term: "max pooling", what: "Garder la plus grande valeur d'une zone de la feature map. Dans cette leçon, la zone est la carte entière : il reste un seul nombre, qui dit si le motif est présent quelque part, sans dire où.", prod: "Lire la valeur maximale d'une image, comme le fait un outil d'analyse sur une zone." },
+      en: { term: "max pooling", what: "Keeping the largest value of a region of the feature map. In this lesson, the region is the whole map: a single number is left, which says whether the pattern is present somewhere, without saying where.", prod: "Reading the maximum value of an image, as an analysis tool does over a region." },
+    },
+  },
+  {
+    id: 'cnn',
+    texts: {
+      fr: { term: "CNN", what: "Convolutional neural network : un réseau de neurones dont les premières couches sont des convolutions aux filtres appris. En français : réseau de neurones convolutif.", prod: "Une suite de nodes Matrix dont personne n'a tapé les valeurs : l'entraînement les a réglées." },
+      en: { term: "CNN", what: "Convolutional neural network: a neural network whose first layers are convolutions with learned filters.", prod: "A chain of Matrix nodes whose values nobody typed in: the training set them." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {

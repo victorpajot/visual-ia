@@ -573,7 +573,7 @@
         "fr": {
           "prompts": [
             "Quelles passes la rétropropagation demande-t-elle pour calculer les gradients d'un réseau d'un million de réglages ?",
-            "Un réseau a un million de réglages. De quelles passes la rétropropagation a-t-elle besoin pour leurs gradients ?"
+            "Un réseau a un million de réglages. Quelles passes la rétropropagation fait-elle pour calculer leurs gradients ?"
           ],
           "answers": [
             "Une avant et une arrière"
@@ -803,7 +803,7 @@
         "fr": {
           "prompts": [
             "Que vaut le gradient du biais d'un neurone ?",
-            "À quoi est égal le gradient du biais d'un neurone, dans la rétropropagation ?"
+            "Dans la rétropropagation, quel nombre le gradient du biais d'un neurone vaut-il ?"
           ],
           "answers": [
             "Le δ de ce neurone"
@@ -973,7 +973,7 @@
         "fr": {
           "prompts": [
             "Dans le cas pratique, d'où partent les poids du réseau qui apprend le OU exclusif ?",
-            "Avant l'entraînement sur le OU exclusif, comment sont fixés les poids du réseau du cas pratique ?"
+            "Avant l'entraînement sur le OU exclusif, d'où viennent les poids du réseau du cas pratique ?"
           ],
           "answers": [
             "D'un tirage au hasard"
@@ -997,7 +997,7 @@
         "en": {
           "prompts": [
             "In the worked case, where do the weights of the network that learns the XOR start from?",
-            "Before the training on the XOR, how are the weights of the network of the worked case set?"
+            "Before the training on the XOR, where do the weights of the network of the worked case come from?"
           ],
           "answers": [
             "From a random draw"

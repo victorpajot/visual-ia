@@ -315,7 +315,7 @@ QUESTIONS = [
     )),
     ask("cout", 2, "concept", "cost", (
         None,
-        ["Quelles passes la rétropropagation demande-t-elle pour calculer les gradients d'un réseau d'un million de réglages ?", "Un réseau a un million de réglages. De quelles passes la rétropropagation a-t-elle besoin pour leurs gradients ?"],
+        ["Quelles passes la rétropropagation demande-t-elle pour calculer les gradients d'un réseau d'un million de réglages ?", "Un réseau a un million de réglages. Quelles passes la rétropropagation fait-elle pour calculer leurs gradients ?"],
         "Une avant et une arrière",
         [
             "Une par réglage du réseau",
@@ -431,7 +431,7 @@ QUESTIONS = [
     )),
     ask("biais", 2, "formula", "who", (
         None,
-        ["Que vaut le gradient du biais d'un neurone ?", "À quoi est égal le gradient du biais d'un neurone, dans la rétropropagation ?"],
+        ["Que vaut le gradient du biais d'un neurone ?", "Dans la rétropropagation, quel nombre le gradient du biais d'un neurone vaut-il ?"],
         "Le δ de ce neurone",
         [
             "Le δ multiplié par l'entrée",
@@ -518,7 +518,7 @@ QUESTIONS = [
     )),
     ask("xor-depart", 2, "practice", "rumelhart", (
         None,
-        ["Dans le cas pratique, d'où partent les poids du réseau qui apprend le OU exclusif ?", "Avant l'entraînement sur le OU exclusif, comment sont fixés les poids du réseau du cas pratique ?"],
+        ["Dans le cas pratique, d'où partent les poids du réseau qui apprend le OU exclusif ?", "Avant l'entraînement sur le OU exclusif, d'où viennent les poids du réseau du cas pratique ?"],
         "D'un tirage au hasard",
         [
             "Des poids écrits à la main",
@@ -532,7 +532,7 @@ QUESTIONS = [
         "À la leçon 10, les poids du réseau du OU exclusif étaient écrits à la main. Ici ils partent d'un tirage au hasard : la rétropropagation fournit les gradients, et la descente de gradient retrouve un réseau du même genre.",
     ), (
         None,
-        ["In the worked case, where do the weights of the network that learns the XOR start from?", "Before the training on the XOR, how are the weights of the network of the worked case set?"],
+        ["In the worked case, where do the weights of the network that learns the XOR start from?", "Before the training on the XOR, where do the weights of the network of the worked case come from?"],
         "From a random draw",
         [
             "From weights written by hand",
