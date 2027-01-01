@@ -9,6 +9,7 @@ import CapacitiesDemo from './CapacitiesDemo.svelte';
 import ExamplesDemo from './ExamplesDemo.svelte';
 import JuryDemo from './JuryDemo.svelte';
 import LimitDemo from './LimitDemo.svelte';
+import LossDemo from './LossDemo.svelte';
 import NeuronDemo from './NeuronDemo.svelte';
 import PerceptronDemo from './PerceptronDemo.svelte';
 import RepresentationDemo from './RepresentationDemo.svelte';
@@ -24,6 +25,7 @@ export const DEMOS: Record<string, Demo> = {
   perceptron: PerceptronDemo,
   limit: LimitDemo,
   representation: RepresentationDemo,
+  loss: LossDemo,
 };
 
 export const CASE_DEMOS: Record<string, Demo> = {
