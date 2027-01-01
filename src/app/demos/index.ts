@@ -11,6 +11,7 @@ import JuryDemo from './JuryDemo.svelte';
 import LimitDemo from './LimitDemo.svelte';
 import NeuronDemo from './NeuronDemo.svelte';
 import PerceptronDemo from './PerceptronDemo.svelte';
+import RepresentationDemo from './RepresentationDemo.svelte';
 import RulesDemo from './RulesDemo.svelte';
 
 export type Demo = Component<{ locale: Locale; values: ParamValues }>;
@@ -22,6 +23,7 @@ export const DEMOS: Record<string, Demo> = {
   neuron: NeuronDemo,
   perceptron: PerceptronDemo,
   limit: LimitDemo,
+  representation: RepresentationDemo,
 };
 
 export const CASE_DEMOS: Record<string, Demo> = {

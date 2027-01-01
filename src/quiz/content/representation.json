@@ -1,0 +1,1130 @@
+{
+  "format": 1,
+  "lesson": "representation",
+  "questions": [
+    {
+      "id": "representation-iris",
+      "level": 1,
+      "source": "history",
+      "figure": "iris",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Par quoi une fleur est-elle décrite dans le calcul de Fisher, en 1936 ?",
+            "En 1936, que reçoit le calcul de Fisher pour chaque iris ?"
+          ],
+          "answers": [
+            "Quatre mesures en centimètres"
+          ],
+          "decoys": [
+            "Une photo en noir et blanc",
+            "La valeur de chacun de ses pixels",
+            "L'orientation de ses contours",
+            "Le nom de son espèce",
+            "Sa teinte dans l'espace HSV",
+            "Un seul nombre par fleur"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1936 : chaque iris est décrit par quatre mesures en centimètres, la longueur et la largeur de ses sépales et de ses pétales.",
+          "explanation": "Le botaniste Edgar Anderson a mesuré la longueur et la largeur des sépales et des pétales de 150 iris. Le calcul de Fisher ne reçoit que ces quatre nombres par fleur : la fleur elle-même n'y entre pas."
+        },
+        "en": {
+          "prompts": [
+            "What is a flower described by in Fisher's computation, in 1936?",
+            "In 1936, what does Fisher's computation receive for each iris?"
+          ],
+          "answers": [
+            "Four measurements in centimetres"
+          ],
+          "decoys": [
+            "A black-and-white photograph",
+            "The value of each one of its pixels",
+            "The orientations of its contours",
+            "The name of its species",
+            "Its hue in the HSV space",
+            "A single number per flower"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1936: each iris is described by four measurements in centimetres, the length and the width of its sepals and of its petals.",
+          "explanation": "The botanist Edgar Anderson measured the length and the width of the sepals and of the petals of 150 irises. Fisher's computation receives just these four numbers per flower: the flower itself does not enter it."
+        }
+      }
+    },
+    {
+      "id": "representation-origine",
+      "level": 2,
+      "source": "history",
+      "figure": "iris",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "D'où vient la représentation des fleurs dans le calcul de Fisher ?",
+            "Dans le calcul de 1936 sur les iris, qui fixe la représentation des fleurs ?"
+          ],
+          "answers": [
+            "Un botaniste l'a choisie."
+          ],
+          "decoys": [
+            "Le calcul l'a apprise seul.",
+            "Une table l'a tirée au hasard.",
+            "Un perceptron l'a corrigée.",
+            "Une photo l'a donnée.",
+            "Un seuil l'a fixée.",
+            "Elle est en HSV."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Les quatre mesures des iris ont été choisies par un botaniste, Edgar Anderson, avant tout calcul.",
+          "explanation": "Les mesures sont celles du botaniste Edgar Anderson : longueur et largeur des sépales et des pétales. Fisher construit sa règle à partir de ces nombres. La représentation est donc choisie par un humain, avant le calcul."
+        },
+        "en": {
+          "prompts": [
+            "Where does the representation of the flowers come from in Fisher's computation?",
+            "In the 1936 computation on irises, who sets the representation of the flowers?"
+          ],
+          "answers": [
+            "A botanist chose it."
+          ],
+          "decoys": [
+            "The computation learned it.",
+            "A table drew it at random.",
+            "A perceptron corrected it.",
+            "A photo gave it.",
+            "A threshold set it.",
+            "It is in HSV."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The four measurements of the irises were chosen by a botanist, Edgar Anderson, before any computation.",
+          "explanation": "The measurements are those of the botanist Edgar Anderson: length and width of the sepals and of the petals. Fisher builds his rule from these numbers. So the representation is chosen by a human, before the computation."
+        }
+      }
+    },
+    {
+      "id": "representation-mark",
+      "level": 2,
+      "source": "history",
+      "figure": "random",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le Mark I Perceptron, à quoi les poids appris sont-ils reliés ?",
+            "Sur quoi portent les poids que le Mark I Perceptron corrige ?"
+          ],
+          "answers": [
+            "À des unités câblées au hasard"
+          ],
+          "decoys": [
+            "Aux cellules photoélectriques de la grille",
+            "À des mesures en centimètres",
+            "À l'orientation des contours",
+            "Aux unités de sortie de la machine",
+            "À un canal de teinte",
+            "À un seul pixel de l'image"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Mark I Perceptron : les poids appris viennent après des unités intermédiaires, câblées au hasard aux cellules photoélectriques.",
+          "explanation": "Les 400 cellules photoélectriques passent d'abord par 512 unités intermédiaires, câblées au hasard, et ce câblage reste fixe. Les poids corrigés pendant l'apprentissage sont placés après ces unités, pas sur les cellules."
+        },
+        "en": {
+          "prompts": [
+            "In the Mark I Perceptron, what are the learned weights connected to?",
+            "What do the weights corrected by the Mark I Perceptron bear on?"
+          ],
+          "answers": [
+            "To units wired at random"
+          ],
+          "decoys": [
+            "To the photocells of the grid",
+            "To measures in centimetres",
+            "To contour orientations",
+            "To the output units of the machine",
+            "To a hue channel",
+            "To a single pixel"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Mark I Perceptron: the learned weights come after intermediate units, wired at random to the photocells.",
+          "explanation": "The 400 photocells first go through 512 intermediate units, wired at random, and this wiring stays fixed. The weights corrected during learning are placed after these units, not on the photocells."
+        }
+      }
+    },
+    {
+      "id": "representation-hog",
+      "level": 1,
+      "source": "history",
+      "figure": "hog",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que compte le descripteur HOG dans chaque case d'une photo ?",
+            "Avec le descripteur HOG, par quoi chaque case d'une photo est-elle décrite ?"
+          ],
+          "answers": [
+            "Les orientations des contours"
+          ],
+          "decoys": [
+            "Les pixels plus clairs que le fond",
+            "Les erreurs faites par le classifieur",
+            "Les teintes entre 20° et 40°",
+            "Les piétons déjà trouvés",
+            "Les poids déjà appris",
+            "Les labels des photos"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "HOG, 2005 : la photo est découpée en petites cases, et chaque case est décrite par les orientations de ses contours.",
+          "explanation": "Dalal et Triggs découpent l'image en petites cases et comptent, dans chacune, les orientations des contours. Cette description, et non la valeur des pixels, est donnée au classifieur qui détecte les piétons."
+        },
+        "en": {
+          "prompts": [
+            "What does the HOG descriptor count in each cell of a photo?",
+            "With the HOG descriptor, what is each cell of a photo described by?"
+          ],
+          "answers": [
+            "The orientations of the contours"
+          ],
+          "decoys": [
+            "The pixels lighter than the background",
+            "The errors made by the classifier",
+            "The hues between 20° and 40°",
+            "The pedestrians already found",
+            "The weights already learned",
+            "The labels of the photos"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "HOG, 2005: the photo is cut into small cells, and each cell is described by the orientations of its contours.",
+          "explanation": "Dalal and Triggs cut the image into small cells and count, in each one, the orientations of the contours. This description, and not the value of the pixels, is given to the classifier that detects pedestrians."
+        }
+      }
+    },
+    {
+      "id": "representation-hog-modele",
+      "level": 2,
+      "source": "history",
+      "figure": "hog",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "En 2005, quel modèle Dalal et Triggs entraînent-ils sur la description HOG ?",
+            "Quel modèle reçoit la description HOG pour détecter les piétons, en 2005 ?"
+          ],
+          "answers": [
+            "Un classifieur linéaire"
+          ],
+          "decoys": [
+            "Un réseau à plusieurs couches",
+            "Une table de nombres aléatoires",
+            "Un système de règles écrites",
+            "Un Mark I Perceptron",
+            "Un neurone de 1943",
+            "Un luma key à un seuil"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "2005 : un classifieur linéaire entraîné sur la description HOG dépasse les méthodes de détection existantes.",
+          "explanation": "Le modèle reste simple : un classifieur linéaire, qui sépare par une frontière droite. Le travail des chercheurs porte sur la représentation, conçue à la main, et c'est elle qui permet de dépasser les méthodes existantes."
+        },
+        "en": {
+          "prompts": [
+            "In 2005, which model do Dalal and Triggs train on the HOG description?",
+            "Which model receives the HOG description to detect pedestrians, in 2005?"
+          ],
+          "answers": [
+            "A linear classifier"
+          ],
+          "decoys": [
+            "A network with several layers",
+            "A table of random numbers",
+            "A system of written rules",
+            "A Mark I machine",
+            "A 1943 neuron",
+            "A luma key node"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "2005: a linear classifier trained on the HOG description outperforms the existing detection methods.",
+          "explanation": "The model stays simple: a linear classifier, which separates with a straight boundary. The work of the researchers bears on the representation, designed by hand, and this is what makes it possible to outperform the existing methods."
+        }
+      }
+    },
+    {
+      "id": "representation-representation",
+      "level": 1,
+      "source": "concept",
+      "figure": "describe",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'est-ce que la représentation d'un exemple, pour un modèle ?",
+            "Qu'appelle-t-on la représentation d'un exemple donné à un modèle ?"
+          ],
+          "answers": [
+            "Les nombres qui le décrivent"
+          ],
+          "decoys": [
+            "Les poids qui servent à le classer",
+            "La réponse attendue pour lui",
+            "Le seuil qui le sépare des autres",
+            "Les erreurs faites sur lui",
+            "Son rang dans la liste",
+            "Le nom de son auteur"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La représentation d'un exemple : les nombres donnés au modèle pour le décrire.",
+          "explanation": "Un modèle ne reçoit pas un objet mais des nombres qui le décrivent : c'est sa représentation. Les poids et le seuil appartiennent au modèle ; la réponse attendue est le label."
+        },
+        "en": {
+          "prompts": [
+            "What is the representation of an example, for a model?",
+            "What is called the representation of an example given to a model?"
+          ],
+          "answers": [
+            "The numbers that describe it"
+          ],
+          "decoys": [
+            "The weights used to classify it",
+            "The answer that is expected for it",
+            "The threshold that separates it",
+            "The errors made on it",
+            "Its rank in the list",
+            "The name of its author"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The representation of an example: the numbers given to the model to describe it.",
+          "explanation": "A model does not receive an object but numbers that describe it: this is its representation. The weights and the threshold belong to the model; the expected answer is the label."
+        }
+      }
+    },
+    {
+      "id": "representation-feature",
+      "level": 1,
+      "source": "concept",
+      "figure": "describe",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'appelle-t-on une feature ?",
+            "Que désigne le mot feature ?"
+          ],
+          "answers": [
+            "Un des nombres qui décrivent un exemple"
+          ],
+          "decoys": [
+            "Un des poids réglés pendant l'entraînement",
+            "La réponse attendue pour chaque exemple",
+            "Une erreur faite pendant un passage",
+            "Un exemple que le modèle classe mal",
+            "Le seuil d'un neurone artificiel",
+            "Un passage sur les exemples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Une feature : un des nombres qui décrivent un exemple.",
+          "explanation": "Chaque nombre de la représentation d'un exemple est une feature. Pour une image décrite par ses pixels, chaque pixel en est une ; pour un iris de 1936, chacune des quatre mesures."
+        },
+        "en": {
+          "prompts": [
+            "What is called a feature?",
+            "What does the word feature refer to?"
+          ],
+          "answers": [
+            "One of the numbers that describe an example"
+          ],
+          "decoys": [
+            "One of the weights adjusted during training",
+            "The answer that is expected for each example",
+            "An error made during a pass",
+            "An example the model misclassifies",
+            "The threshold of an artificial neuron",
+            "A whole pass over the examples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A feature: one of the numbers that describe an example.",
+          "explanation": "Each number of the representation of an example is a feature. For an image described by its pixels, each pixel is one; for an iris of 1936, each of the four measurements."
+        }
+      }
+    },
+    {
+      "id": "representation-hsv",
+      "level": 2,
+      "source": "concept",
+      "figure": "hsv",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'est-ce qui change quand une image passe de RGB à HSV ?",
+            "Que modifie le passage d'une image de RGB à HSV ?"
+          ],
+          "answers": [
+            "Les nombres qui décrivent chaque pixel"
+          ],
+          "decoys": [
+            "Les couleurs que l'on voit sur l'écran",
+            "Les objets que l'on reconnaît dans l'image",
+            "Le nombre de pixels de l'image",
+            "La netteté des contours de l'image",
+            "Le label donné à l'image",
+            "Le cadrage choisi pour l'image"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "De RGB à HSV : l'image ne change pas, seulement les nombres qui décrivent chaque pixel.",
+          "explanation": "Passer de RGB à HSV est un changement de représentation : la couleur de chaque pixel reste la même, mais elle est décrite par trois autres nombres. Isoler une teinte tient alors sur un seul canal."
+        },
+        "en": {
+          "prompts": [
+            "What changes when an image goes from RGB to HSV?",
+            "What does going from RGB to HSV modify in an image?"
+          ],
+          "answers": [
+            "The numbers that describe each pixel"
+          ],
+          "decoys": [
+            "The colours that are seen on the screen",
+            "The objects that are recognized in the image",
+            "The number of pixels of the image",
+            "The sharpness of the image",
+            "The label of the image",
+            "The framing of the image"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "From RGB to HSV: the image does not change, only the numbers that describe each pixel.",
+          "explanation": "Going from RGB to HSV is a change of representation: the colour of each pixel stays the same, but it is described by three other numbers. Isolating a hue then fits on a single channel."
+        }
+      }
+    },
+    {
+      "id": "representation-efface",
+      "level": 2,
+      "source": "concept",
+      "figure": "same",
+      "texts": {
+        "fr": {
+          "context": "Un modèle doit lire des chiffres écrits à l'encre noire sur du papier blanc, ou à la craie blanche sur un tableau noir.",
+          "prompts": [
+            "Quelle représentation donne la même description au chiffre à l'encre et au chiffre à la craie ?",
+            "Quelle représentation efface la différence entre l'encre et la craie ?"
+          ],
+          "answers": [
+            "L'écart de chaque pixel avec le fond"
+          ],
+          "decoys": [
+            "La valeur de chaque pixel telle quelle",
+            "La valeur de chaque pixel divisée par deux",
+            "La moyenne des pixels de la photo",
+            "Le nombre de pixels de la photo",
+            "La taille de l'image en pixels",
+            "Le nom de l'auteur du chiffre"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Décrits par l'écart de chaque pixel avec le fond, un tracé sombre sur fond clair et le même tracé clair sur fond sombre ont la même description.",
+          "explanation": "Le trait s'écarte du fond dans les deux cas, que le fond soit blanc ou noir. L'écart de chaque pixel avec le fond efface donc ce qui ne compte pas ici : savoir lequel des deux est le plus clair."
+        },
+        "en": {
+          "context": "A model has to read digits written in black ink on white paper, or in white chalk on a blackboard.",
+          "prompts": [
+            "Which representation gives the same description to the digit in ink and to the digit in chalk?",
+            "Which representation erases the difference between ink and chalk?"
+          ],
+          "answers": [
+            "The gap of each pixel to the background"
+          ],
+          "decoys": [
+            "The value of each pixel exactly as it is",
+            "The value of each pixel once divided by two",
+            "The mean of the pixels of the photo",
+            "The number of pixels of the photo",
+            "The size of the image in pixels",
+            "The name of the author of the digit"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Described by the gap of each pixel to the background, a dark stroke on a light background and the same light stroke on a dark background have the same description.",
+          "explanation": "The stroke differs from the background in both cases, whether the background is white or black. The gap of each pixel to the background thus erases what does not matter here: knowing which of the two is lighter."
+        }
+      }
+    },
+    {
+      "id": "representation-separable",
+      "level": 2,
+      "source": "concept",
+      "figure": "separable",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que change une bonne représentation pour un perceptron dont l'entraînement ne s'arrête pas ?",
+            "Qu'apporte une bonne représentation à un perceptron qui n'arrive pas à finir son entraînement ?"
+          ],
+          "answers": [
+            "Le problème devient linéairement séparable."
+          ],
+          "decoys": [
+            "Le perceptron reçoit une seconde couche de poids.",
+            "La règle de correction fait des pas plus grands.",
+            "Les labels des exemples sont corrigés.",
+            "Le seuil du perceptron devient inutile.",
+            "Les exemples sont triés par label.",
+            "Les poids du perceptron restent à zéro."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Avec la bonne représentation, le même problème devient linéairement séparable : une frontière droite range les exemples.",
+          "explanation": "Le perceptron ne change pas : il sépare encore par une frontière droite. C'est la description des exemples qui change, et avec elle leur position : une frontière droite peut alors les ranger, et l'entraînement se termine."
+        },
+        "en": {
+          "prompts": [
+            "What does a good representation change for a perceptron whose training does not stop?",
+            "What does a good representation bring to a perceptron that cannot finish its training?"
+          ],
+          "answers": [
+            "The problem becomes linearly separable."
+          ],
+          "decoys": [
+            "The perceptron receives a second layer of weights.",
+            "The correction rule takes larger steps.",
+            "The labels of the examples are corrected.",
+            "The threshold becomes useless.",
+            "The examples are sorted by label.",
+            "The weights stay at zero."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "With the right representation, the same problem becomes linearly separable: a straight boundary sorts the examples.",
+          "explanation": "The perceptron does not change: it still separates with a straight boundary. It is the description of the examples that changes, and with it their position: a straight boundary can then sort them, and training ends."
+        }
+      }
+    },
+    {
+      "id": "representation-regle",
+      "level": 2,
+      "source": "concept",
+      "figure": "separable",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Quand la représentation change, que devient la règle de correction du perceptron ?",
+            "Que devient la règle de correction du perceptron après un changement de représentation ?"
+          ],
+          "answers": [
+            "Elle reste la même."
+          ],
+          "decoys": [
+            "Elle gagne un second seuil.",
+            "Elle corrige les entrées.",
+            "Elle ne sert plus à rien.",
+            "Elle change les labels.",
+            "Elle va plus vite.",
+            "Elle s'arrête là."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Changer de représentation ne touche ni au perceptron ni à sa règle de correction : seuls changent les nombres qu'il reçoit.",
+          "explanation": "Les exemples, leurs labels, le perceptron et sa règle de correction restent les mêmes. Seuls changent les nombres donnés en entrée. C'est ce qui permet de dire que la représentation, et elle seule, a débloqué le problème."
+        },
+        "en": {
+          "prompts": [
+            "When the representation changes, what happens to the correction rule of the perceptron?",
+            "What happens to the correction rule of the perceptron after a change of representation?"
+          ],
+          "answers": [
+            "It stays the same."
+          ],
+          "decoys": [
+            "It gains a second threshold.",
+            "It also corrects the inputs.",
+            "It is no longer of any use.",
+            "It changes the labels.",
+            "It goes faster.",
+            "It stops there."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Changing the representation touches neither the perceptron nor its correction rule: just the numbers it receives change.",
+          "explanation": "The examples, their labels, the perceptron and its correction rule stay the same. Just the numbers given as inputs change. This is what makes it possible to say that the representation, and nothing else, unblocked the problem."
+        }
+      }
+    },
+    {
+      "id": "representation-engineering",
+      "level": 1,
+      "source": "concept",
+      "figure": "separable",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Comment appelle-t-on le travail de trouver à la main une bonne représentation ?",
+            "Quel nom porte la recherche à la main d'une représentation qui simplifie un problème ?"
+          ],
+          "answers": [
+            "Le feature engineering"
+          ],
+          "decoys": [
+            "La frontière de décision",
+            "La règle de correction",
+            "Le test de Turing",
+            "L'IA symbolique",
+            "L'entraînement",
+            "Le OU exclusif"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Feature engineering : trouver à la main une représentation qui rend un problème simple pour le modèle.",
+          "explanation": "Le feature engineering est le travail d'un humain : il cherche quels nombres donner au modèle pour que le problème devienne simple. L'entraînement, lui, règle les poids ; il ne change pas la représentation."
+        },
+        "en": {
+          "prompts": [
+            "What is the work of finding a good representation by hand called?",
+            "What name is given to the search by hand for a representation that simplifies a problem?"
+          ],
+          "answers": [
+            "Feature engineering"
+          ],
+          "decoys": [
+            "The decision boundary",
+            "The correction rule",
+            "The Turing test",
+            "Rule-based AI",
+            "Model training",
+            "The XOR function"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Feature engineering: finding by hand a representation that makes a problem simple for the model.",
+          "explanation": "Feature engineering is the work of a human, who looks for which numbers to give the model so that the problem becomes simple. Training, for its part, sets the weights; it does not change the representation."
+        }
+      }
+    },
+    {
+      "id": "representation-imprevu",
+      "level": 3,
+      "source": "concept",
+      "figure": "separable",
+      "texts": {
+        "fr": {
+          "context": "Pour trier des fruits, une machine décrit chaque fruit par deux nombres : son poids et sa couleur. Un jour arrivent des fruits abîmés à l'intérieur, de poids et de couleur normaux.",
+          "prompts": [
+            "Pourquoi la machine ne peut-elle pas écarter les fruits abîmés à l'intérieur ?",
+            "Qu'est-ce qui empêche la machine de repérer les fruits abîmés à l'intérieur ?"
+          ],
+          "answers": [
+            "Sa représentation ne décrit pas ce défaut."
+          ],
+          "decoys": [
+            "Son entraînement a duré trop peu de passages.",
+            "Sa règle de correction ne s'arrête pas à temps.",
+            "Son seuil est réglé trop haut.",
+            "Ses poids sont trop grands.",
+            "Ses labels d'exemple sont faux.",
+            "Son tapis roulant va trop vite."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Une représentation trouvée à la main ne répond qu'aux difficultés que son auteur a prévues.",
+          "explanation": "Deux fruits de même poids et de même couleur ont la même description, abîmés ou non : aucun réglage des poids ne peut les distinguer. La représentation a été choisie pour d'autres défauts ; celui-ci n'y figure pas."
+        },
+        "en": {
+          "context": "To sort fruit, a machine describes each fruit by two numbers: its weight and its colour. One day fruit arrives that is damaged inside, with normal weight and colour.",
+          "prompts": [
+            "Why can the machine not set aside the fruit damaged inside?",
+            "What prevents the machine from spotting the fruit damaged inside?"
+          ],
+          "answers": [
+            "Its representation does not describe this defect."
+          ],
+          "decoys": [
+            "Its training lasted too few passes over the fruit.",
+            "Its correction rule does not come to a stop in time.",
+            "Its threshold is set too high.",
+            "Its weights have grown too large.",
+            "Its example labels are mistaken.",
+            "Its conveyor belt runs too fast."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A representation found by hand answers just the difficulties that its author foresaw.",
+          "explanation": "Two fruits of the same weight and the same colour have the same description, damaged or not: no setting of the weights can tell them apart. The representation was chosen for other defects; this one is not in it."
+        }
+      }
+    },
+    {
+      "id": "representation-troisieme",
+      "level": 2,
+      "source": "practice",
+      "figure": "separable",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le cas du OU exclusif, quand la troisième entrée ajoutée à la main est-elle active ?",
+            "Quand la troisième entrée ajoutée au OU exclusif est-elle active ?"
+          ],
+          "answers": [
+            "Quand les deux entrées sont actives"
+          ],
+          "decoys": [
+            "Quand une seule des deux entrées est active",
+            "Quand les deux entrées sont inactives",
+            "Quand le label de l'exemple est faux",
+            "Quand le seuil est atteint",
+            "Quand le modèle se trompe",
+            "Quand un passage se termine"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "OU exclusif : la troisième entrée est le produit des deux premières, active quand les deux sont actives.",
+          "explanation": "La troisième entrée est le produit des deux premières : c'est le ET de la leçon 3, calculé avant le perceptron. Elle signale le seul cas que deux poids ne savaient pas traiter, celui où les deux entrées sont actives."
+        },
+        "en": {
+          "prompts": [
+            "In the XOR case, when is the third input added by hand active?",
+            "When is the third input added to the XOR active?"
+          ],
+          "answers": [
+            "When both inputs are active"
+          ],
+          "decoys": [
+            "When just one of the two inputs is active",
+            "When both inputs are inactive",
+            "When the label of the example is wrong",
+            "When the threshold is met",
+            "When the model is wrong",
+            "When a pass is over"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "XOR: the third input is the product of the first two, active when both are active.",
+          "explanation": "The third input is the product of the first two: it is the AND of lesson 3, computed before the perceptron. It flags the one case that two weights could not handle, the one where both inputs are active."
+        }
+      }
+    },
+    {
+      "id": "representation-negatif",
+      "level": 3,
+      "source": "practice",
+      "figure": "separable",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pourquoi le perceptron donne-t-il un poids négatif à la troisième entrée du OU exclusif ?",
+            "À quoi sert le poids négatif appris pour la troisième entrée du OU exclusif ?"
+          ],
+          "answers": [
+            "Pour répondre non quand les deux entrées sont actives"
+          ],
+          "decoys": [
+            "Pour répondre oui quand les deux entrées sont actives",
+            "Pour répondre non quand une seule des entrées est active",
+            "Pour répondre non quand les entrées sont à zéro",
+            "Pour ramener le seuil du perceptron à zéro",
+            "Pour corriger les labels des quatre exemples",
+            "Pour finir l'entraînement plus vite"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "OU exclusif à trois entrées : les deux premiers poids calculent un OU, le poids négatif de la troisième retire le cas où les deux entrées sont actives.",
+          "explanation": "Les deux premiers poids font un OU : la somme atteint le seuil dès qu'une entrée est active. Quand les deux le sont, la troisième entrée s'active aussi, et son poids négatif fait repasser la somme sous le seuil."
+        },
+        "en": {
+          "prompts": [
+            "Why does the perceptron give a negative weight to the third input of the XOR?",
+            "What is the negative weight learned for the third input of the XOR for?"
+          ],
+          "answers": [
+            "To answer no when both inputs are active"
+          ],
+          "decoys": [
+            "To answer yes when both inputs are active",
+            "To answer no when just one of the inputs is active",
+            "To answer no when the inputs are at zero",
+            "To bring the threshold back to zero",
+            "To correct the labels of the examples",
+            "To finish the training faster"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "XOR with three inputs: the first two weights compute an OR, the negative weight of the third removes the case where both inputs are active.",
+          "explanation": "The first two weights make an OR: the sum reaches the threshold as soon as one input is active. When both are, the third input becomes active too, and its negative weight brings the sum back under the threshold."
+        }
+      }
+    },
+    {
+      "id": "representation-fond",
+      "level": 1,
+      "source": "practice",
+      "figure": "same",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le cas des images inversées, où la valeur du fond est-elle lue ?",
+            "Pour calculer l'écart avec le fond, où la valeur du fond est-elle prise ?"
+          ],
+          "answers": [
+            "Sur le pixel en haut à gauche"
+          ],
+          "decoys": [
+            "Sur le pixel au centre de l'image",
+            "Sur la moyenne des pixels de l'image",
+            "Sur le pixel le plus clair",
+            "Sur le label de l'image",
+            "Sur le seuil appris",
+            "Sur les poids appris"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "L'écart avec le fond : le fond est lu sur le pixel en haut à gauche de l'image.",
+          "explanation": "Le fond est lu sur un seul pixel, celui du coin en haut à gauche. L'écart de chaque pixel est ensuite sa différence avec cette valeur, sans son signe. C'est simple, et c'est aussi le point faible de cette représentation."
+        },
+        "en": {
+          "prompts": [
+            "In the case of the inverted images, where is the value of the background read?",
+            "To compute the gap to the background, where is the value of the background taken?"
+          ],
+          "answers": [
+            "On the top-left pixel"
+          ],
+          "decoys": [
+            "On the pixel at the centre",
+            "On the mean of the pixels",
+            "On the lightest pixel",
+            "On the image label",
+            "On the threshold",
+            "On the weights"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The gap to the background: the background is read on the top-left pixel of the image.",
+          "explanation": "The background is read on a single pixel, the one in the top-left corner. The gap of each pixel is then its difference from this value, without its sign. It is simple, and it is also the weak point of this representation."
+        }
+      }
+    },
+    {
+      "id": "representation-coin",
+      "level": 3,
+      "source": "practice",
+      "figure": "same",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pourquoi un seul pixel clair dans le coin fait-il répondre Crate devant l'image de Ball ?",
+            "Devant Ball, pourquoi le perceptron répond-il Crate dès qu'un pixel clair occupe le coin ?"
+          ],
+          "answers": [
+            "Le fond est lu sur ce pixel."
+          ],
+          "decoys": [
+            "Le poids de ce pixel est le plus grand.",
+            "Le label est rangé dans ce pixel.",
+            "Le seuil est lu sur ce pixel.",
+            "Ce pixel efface le disque.",
+            "Ce pixel compte double.",
+            "Le disque se décale d'un pixel."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un pixel clair dans le coin : le fond est mal lu, et toute la description de l'image devient fausse.",
+          "explanation": "L'écart de chaque pixel est calculé par rapport au pixel du coin. S'il est clair alors que le fond est sombre, le fond paraît s'écarter et le disque paraît se confondre avec lui : Ball est décrite comme une image inversée."
+        },
+        "en": {
+          "prompts": [
+            "Why does a single light pixel in the corner make the perceptron answer Crate in front of the image of Ball?",
+            "In front of Ball, why does the perceptron answer Crate as soon as a light pixel sits in the corner?"
+          ],
+          "answers": [
+            "The background is read on this pixel."
+          ],
+          "decoys": [
+            "The weight of this pixel is the largest one.",
+            "The label of the image is stored in this pixel.",
+            "The threshold is read on this pixel.",
+            "This pixel erases the disc.",
+            "This pixel counts twice.",
+            "The disc shifts by one pixel."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A light pixel in the corner: the background is read wrong, and the whole description of the image becomes wrong.",
+          "explanation": "The gap of each pixel is computed against the corner pixel. If it is light while the background is dark, the background seems to stand out and the disc seems to merge with it: Ball is described like an inverted image."
+        }
+      }
+    },
+    {
+      "id": "representation-deux-passages",
+      "level": 3,
+      "source": "practice",
+      "figure": "same",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Avec l'écart au fond, pourquoi ajouter les images inversées ne complique-t-il pas l'entraînement ?",
+            "Pourquoi les images inversées ne gênent-elles plus l'entraînement avec l'écart au fond ?"
+          ],
+          "answers": [
+            "Une image et son inverse ont la même description."
+          ],
+          "decoys": [
+            "Le perceptron a reçu une seconde couche de poids.",
+            "Les images inversées sont retirées de la liste des exemples.",
+            "Le seuil des images inversées est réglé à part.",
+            "Les labels ont été inversés aussi.",
+            "Les poids partent d'une autre valeur.",
+            "Les passages sur les exemples sont plus longs."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Décrites par l'écart avec le fond, une image et son inverse donnent la même liste de nombres.",
+          "explanation": "L'écart ne garde pas le signe de la différence : que l'objet soit plus clair ou plus sombre que le fond, la description est la même. Pour le perceptron, les images inversées sont donc des exemples qu'il a déjà, montrés une seconde fois."
+        },
+        "en": {
+          "prompts": [
+            "With the gap to the background, why does adding the inverted images not make training harder?",
+            "Why do the inverted images no longer hinder training with the gap to the background?"
+          ],
+          "answers": [
+            "An image and its inverse have the same description."
+          ],
+          "decoys": [
+            "The perceptron has received a second layer of weights.",
+            "The inverted images are removed from the list of examples.",
+            "The threshold of the inverted images is set apart.",
+            "The labels of the images were inverted too.",
+            "The weights start from another value.",
+            "The passes over the examples are longer."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Described by the gap to the background, an image and its inverse give the same list of numbers.",
+          "explanation": "The gap does not keep the sign of the difference: whether the object is lighter or darker than the background, the description is the same. For the perceptron, the inverted images are thus examples it already has, shown a second time."
+        }
+      }
+    },
+    {
+      "id": "representation-gap",
+      "level": 1,
+      "source": "code",
+      "figure": "same",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, que calcule la fonction gap pour chaque pixel d'une image ?",
+            "Que rend la fonction gap du script pour chaque pixel ?"
+          ],
+          "answers": [
+            "Son écart avec le fond"
+          ],
+          "decoys": [
+            "Sa valeur divisée par deux",
+            "Son poids après correction",
+            "Sa valeur inversée",
+            "Son rang dans l'image",
+            "Sa valeur au carré",
+            "Sa teinte en HSV"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`gap(image)` : pour chaque pixel, la valeur absolue de sa différence avec le pixel en haut à gauche.",
+          "explanation": "`gap` soustrait à chaque pixel la valeur du pixel en haut à gauche, puis garde la valeur absolue du résultat. Diviser par deux est le travail de `darken`, inverser celui de `invert`."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what does the function gap compute for each pixel of an image?",
+            "What does the function gap of the script return for each pixel?"
+          ],
+          "answers": [
+            "Its gap to the background"
+          ],
+          "decoys": [
+            "Its value once divided by two",
+            "Its weight after correction",
+            "Its inverted value",
+            "Its rank in the image",
+            "Its squared value",
+            "Its hue in HSV space"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`gap(image)`: for each pixel, the absolute value of its difference from the top-left pixel.",
+          "explanation": "`gap` subtracts from each pixel the value of the top-left pixel, then keeps the absolute value of the result. Dividing by two is the job of `darken`, inverting that of `invert`."
+        }
+      }
+    },
+    {
+      "id": "representation-learn",
+      "level": 2,
+      "source": "code",
+      "figure": "separable",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, qu'est-ce qui diffère entre les deux appels à la fonction learn ?",
+            "Entre learn(pixels) et learn(gap), qu'est-ce qui change dans le script ?"
+          ],
+          "answers": [
+            "La fonction qui décrit chaque image"
+          ],
+          "decoys": [
+            "La règle qui corrige les poids du perceptron",
+            "Les images données en exemple au perceptron",
+            "Le nombre de passages permis",
+            "La taille du perceptron",
+            "Le seuil de départ du perceptron",
+            "Les labels des images"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`learn(describe)` : même perceptron, mêmes exemples, mêmes labels ; seule la fonction qui décrit l'image change.",
+          "explanation": "`learn` reçoit une fonction, `pixels` ou `gap`, et s'en sert pour décrire chaque image. Tout le reste est identique : les seize exemples, leurs labels, `train` et sa limite de passages."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what differs between the two calls to the function learn?",
+            "Between learn(pixels) and learn(gap), what changes in the script?"
+          ],
+          "answers": [
+            "The function that describes each image"
+          ],
+          "decoys": [
+            "The rule that corrects the weights of the perceptron",
+            "The images given as examples to the perceptron",
+            "The number of passes allowed",
+            "The size of the perceptron",
+            "The starting threshold of the perceptron",
+            "The labels of the images"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`learn(describe)`: same perceptron, same examples, same labels; the function that describes the image is what changes.",
+          "explanation": "`learn` receives a function, `pixels` or `gap`, and uses it to describe each image. Everything else is identical: the sixteen examples, their labels, `train` and its limit of passes."
+        }
+      }
+    }
+  ]
+}
