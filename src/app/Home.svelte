@@ -5,7 +5,7 @@
    * (PartPage.svelte). Les images sont dessinées par tools/home-images.
    */
   import type { Locale } from '../lessons/types';
-  import { parts, planEntries, type PlanPart } from '../lessons/plan';
+  import { numberOf, parts, planEntries, type PlanPart } from '../lessons/plan';
   import { agenda } from '../quiz';
   import { today } from './quiz/clock';
   import { quizzes } from './quiz/content';
@@ -15,14 +15,29 @@
   import { uiText } from './i18n.svelte';
   import { homeText } from './homeText';
   import { LEXICON, METHOD, PART_PAGES, QUIZ } from './router.svelte';
-  import { TAB_KEYS } from './tabs';
+  import { TAB_KEYS, tabsOf } from './tabs';
   import Credits from './Credits.svelte';
   import PageLink from './PageLink.svelte';
+  import { lastRead } from './lastRead.svelte';
+  import { tabLabel } from './tabLabel';
+  import { typo } from './typo';
 
   let { locale }: { locale: Locale } = $props();
   const t = (k: Parameters<typeof uiText>[1]) => uiText(locale, k);
   const tx = $derived(typoDeep(homeText[locale]));
   const first = planEntries.find((e) => e.lesson)?.lesson;
+  /** La dernière étape ouverte : « Commencer » devient « Continuer » et y ramène (Victor, 2027-01-01). */
+  const last = $derived(lastRead.page);
+  /** Où mène « Continuer » : « Leçon 2, Cas pratiques » ; pour un complément, son titre à la place du numéro. */
+  const lastWhere = $derived.by(() => {
+    if (!last) return '';
+    const n = numberOf(last.lesson.id);
+    return typo(`${n === undefined ? last.lesson.texts[locale].title : `${t('lessonWord')} ${n}`}, ${tabLabel(last.lesson, last.tab, locale)}`);
+  });
+  /** Déjà au début du parcours : « Reprendre au début » ne mènerait nulle part ailleurs. */
+  const atStart = $derived(!!last && !!first && last.lesson.id === first.id && last.tab === tabsOf(first)[0]);
+  /** Les rappels de quiz à faire aujourd'hui : un bouton à côté du premier, seulement s'il y en a. */
+  const recalls = $derived(agenda(quizzes, progress.save, today()).recalls.length);
 
   /** « 6 leçons » si tout est en ligne, sinon ce qui l'est déjà. */
   function lessonCount(part: PlanPart): string {
@@ -52,7 +67,17 @@
     <div class="words">
       <h1>{tx.title}</h1>
       <p class="lead">{tx.lead}</p>
-      {#if first}<PageLink {locale} to={first.id} class="start">{tx.start} →</PageLink>{/if}
+      <div class="actions">
+        {#if last}
+          <PageLink {locale} to={last.lesson.id} tab={last.tab} class="start">{tx.resume} →</PageLink>
+        {:else if first}
+          <PageLink {locale} to={first.id} class="start">{tx.start} →</PageLink>
+        {/if}
+        {#if recalls}<PageLink {locale} to={QUIZ} class="recalls">{typo(quizTexts(locale).homeRecalls(recalls))} →</PageLink>{/if}
+      </div>
+      {#if last}
+        <p class="where"><span>{lastWhere}</span>{#if first && !atStart}<span class="dot" aria-hidden="true">·</span><PageLink {locale} to={first.id} class="restart">{tx.restart}</PageLink>{/if}</p>
+      {/if}
     </div>
   </section>
 
@@ -90,6 +115,14 @@
   .lead { margin: 0 0 22px; font-size: 1.05rem; }
   .words :global(.start) { display: inline-block; padding: 11px 20px; border-radius: var(--radius); background: var(--accent); color: var(--encre); font-weight: 700; text-decoration: none; }
   .words :global(.start:hover) { filter: brightness(1.08); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  /* Les rappels de quiz : un bouton au contour or, à côté du bouton plein. */
+  .words :global(.recalls) { display: inline-block; padding: 10px 18px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); font-weight: 700; text-decoration: none; }
+  .words :global(.recalls:hover) { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .where { margin: 12px 0 0; color: var(--text-dim); font-size: 0.9rem; }
+  .dot { margin: 0 8px; }
+  .words :global(.restart) { color: var(--link); text-decoration: none; }
+  .words :global(.restart:hover) { text-decoration: underline; }
 
   /* Entre deux filets, centré, comme une cimaise : la page respire, les images portent le reste. */
   .method { align-self: center; width: min(100%, 760px); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border: solid color-mix(in srgb, var(--ciel) 45%, transparent); border-width: 1px 0; }
@@ -118,6 +151,7 @@
     .banner::after { content: none; }
     .words { max-width: none; padding: 16px 6px 0; text-align: center; }
     .lead { margin-bottom: 16px; font-size: 0.98rem; }
+    .actions { justify-content: center; }
     .tabs { gap: 4px 14px; }
     .tab { font-size: 0.9rem; }
     .tiles { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }

@@ -72,6 +72,11 @@ Une bannière, le bandeau des onglets, quatre tuiles (trois parties et le quiz) 
 regroupent les chapitres du sommaire (`parts` dans `src/lessons/plan.ts`) ; chacune a sa page, `/fr/partie-1`.
 Les images (`public/home/*.webp`) sont dessinées par `tools/home-images/draw.py`.
 
+Le bouton de la bannière dit « Commencer » à la première visite, puis « Continuer » : il rouvre la dernière
+leçon et la dernière étape lues, gardées dans le navigateur (`localStorage`, clé `visual-ia:last`,
+`src/app/lastRead.ts`). Le lexique, la méthode et la page des quiz ne comptent pas. Un second bouton
+apparaît quand des rappels de quiz sont à faire aujourd'hui ; il ouvre la page des quiz.
+
 ## Écrire une leçon
 
 Onglets : Histoire, Idée, Formule (si utile), Cas pratiques, Python, puis le quiz.

@@ -22,6 +22,7 @@
   import SettingsDrawer, { visibleParams } from './SettingsDrawer.svelte';
   import QuizTab from './quiz/QuizTab.svelte';
   import { noteTab } from './quiz/progress.svelte';
+  import { noteRead } from './lastRead.svelte';
 
   let { lesson, locale, next, prev, onLesson, onTab }: { lesson: LessonModule; locale: Locale; /** Les leçons voisines dans le parcours. */ next?: LessonModule; prev?: LessonModule; onLesson: (id: string) => void; onTab: (tab: Tab) => void } = $props();
   const t = (k: UiKey) => uiText(locale, k);
@@ -44,6 +45,8 @@
   const lessonName = (l: LessonModule) => typo(`${numberOf(l.id)}. ${l.texts[locale].title}`);
   // Le quiz retient les onglets ouverts : Idée et Cas pratiques font de la leçon une leçon lue.
   $effect(() => noteTab(lesson.id, tab));
+  // L'accueil propose de continuer à la dernière étape ouverte.
+  $effect(() => noteRead(lesson.id, tab));
 
   // svelte-ignore state_referenced_locally -- la leçon ne change pas pendant la vie du composant ({#key} dans App).
   let values = $state(defaultValues(lesson));
