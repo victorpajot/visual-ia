@@ -253,6 +253,30 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "XOR", what: "The logical function that answers 1 when exactly one of its two inputs is 1. Short for exclusive OR. It is the simplest problem that a perceptron cannot learn.", prod: "A Merge in difference mode between two black-and-white mattes: white where just one of the two is white." },
     },
   },
+  {
+    id: 'representation',
+    color: 'ciel',
+    api: "pixels(image), gap(image)",
+    texts: {
+      fr: { term: "représentation", what: "Les nombres donnés à un modèle pour décrire un exemple. Le même exemple a plusieurs représentations possibles : pour une image, la valeur de ses pixels, ou d'autres nombres calculés à partir d'eux.", prod: "Le même pixel en RGB ou en HSV : une seule couleur, deux listes de nombres." },
+      en: { term: "representation", what: "The numbers given to a model to describe an example. The same example has several possible representations: for an image, the value of its pixels, or other numbers computed from them.", prod: "The same pixel in RGB or in HSV: one colour, two lists of numbers." },
+    },
+  },
+  {
+    id: 'feature',
+    color: 'ciel',
+    texts: {
+      fr: { term: "feature", what: "Un des nombres qui décrivent un exemple. Pour une image décrite par ses pixels, chaque pixel est une feature. En français : caractéristique.", prod: "Un canal d'un pixel : un des nombres qui le décrivent." },
+      en: { term: "feature", what: "One of the numbers that describe an example. For an image described by its pixels, each pixel is a feature.", prod: "A channel of a pixel: one of the numbers that describe it." },
+    },
+  },
+  {
+    id: 'feature-engineering',
+    texts: {
+      fr: { term: "feature engineering", what: "Le travail de trouver à la main une représentation qui rend un problème simple pour le modèle. La représentation ne répond qu'aux difficultés que son auteur a prévues.", prod: "Choisir dans quel espace tirer une clé : HSV pour une teinte, la luminance pour les hautes lumières." },
+      en: { term: "feature engineering", what: "The work of finding by hand a representation that makes a problem simple for the model. The representation answers only the difficulties its author foresaw.", prod: "Choosing in which space to pull a key: HSV for a hue, luminance for the highlights." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {
