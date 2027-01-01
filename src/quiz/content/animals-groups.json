@@ -175,64 +175,6 @@
       }
     },
     {
-      "id": "animals-groups-sens",
-      "level": 2,
-      "source": "history",
-      "figure": "chariot",
-      "texts": {
-        "fr": {
-          "prompts": [
-            "Dans le char de la Katha Upanishad, que représentent les chevaux ?",
-            "La Katha Upanishad compare l'être humain à un char. À quoi correspondent les chevaux ?"
-          ],
-          "answers": [
-            "Les sens"
-          ],
-          "decoys": [
-            "Le mental",
-            "L'intelligence",
-            "Le corps",
-            "Le soi",
-            "Les vertus",
-            "Les désirs",
-            "La sagesse"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Katha Upanishad : les sens sont les chevaux du char, que l'intelligence dirige par les rênes du mental.",
-          "explanation": "Dans la Katha Upanishad, le corps est le char et les sens sont les chevaux. Le mental (« manas ») sert de rênes, et l'intelligence (« buddhi ») est le cocher : c'est elle qui dirige. Le maître du char est le soi (« atman »)."
-        },
-        "en": {
-          "prompts": [
-            "In the chariot of the Katha Upanishad, what do the horses stand for?",
-            "The Katha Upanishad compares the human being to a chariot. What do the horses correspond to?"
-          ],
-          "answers": [
-            "The senses"
-          ],
-          "decoys": [
-            "The mind",
-            "Intelligence",
-            "The body",
-            "The self",
-            "The virtues",
-            "The desires",
-            "Wisdom"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Katha Upanishad: the senses are the horses of the chariot, which intelligence steers through the reins of the mind.",
-          "explanation": "In the Katha Upanishad, the body is the chariot and the senses are the horses. The mind (“manas”) is the reins, and intelligence (“buddhi”) is the charioteer: it is the one that steers. The lord of the chariot is the self (“atman”)."
-        }
-      }
-    },
-    {
       "id": "animals-groups-pousse",
       "level": 2,
       "source": "history",
@@ -405,64 +347,6 @@
       }
     },
     {
-      "id": "animals-groups-poulpe",
-      "level": 1,
-      "source": "history",
-      "figure": "animals",
-      "texts": {
-        "fr": {
-          "prompts": [
-            "Le poulpe est un mollusque, dont la lignée est très éloignée de la nôtre. Que sait-il apprendre ?",
-            "Quel apprentissage du poulpe la page cite-t-elle ?"
-          ],
-          "answers": [
-            "À ouvrir un bocal"
-          ],
-          "decoys": [
-            "À fabriquer un outil",
-            "À contourner un cylindre",
-            "À danser pour l'essaim",
-            "À compter des fruits",
-            "À estimer un poids",
-            "À dire bonjour",
-            "À siffler un air"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Le poulpe, un mollusque très éloigné de nous, apprend à ouvrir un bocal.",
-          "explanation": "Le poulpe est un mollusque : sa lignée s'est séparée de la nôtre il y a environ 600 millions d'années. Il apprend pourtant à ouvrir un bocal. Chez les vertébrés aussi, l'intelligence a évolué plusieurs fois, séparément."
-        },
-        "en": {
-          "prompts": [
-            "The octopus is a mollusc, whose lineage is very far from ours. What can it learn?",
-            "Which thing learned by the octopus does the page mention?"
-          ],
-          "answers": [
-            "To open a jar"
-          ],
-          "decoys": [
-            "To make a tool",
-            "To bypass a cylinder",
-            "To dance for a swarm",
-            "To count fruit",
-            "To estimate a weight",
-            "To say hello",
-            "To whistle"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "The octopus, a mollusc very far from us, learns to open a jar.",
-          "explanation": "The octopus is a mollusc: its lineage split from ours about 600 million years ago. Yet it learns to open a jar. Among vertebrates too, intelligence evolved several times, separately."
-        }
-      }
-    },
-    {
       "id": "animals-groups-animaux",
       "level": 2,
       "source": "history",
@@ -517,64 +401,6 @@
           },
           "card": "Intelligence evolved several times, separately; the number of neurons matters more than brain size.",
           "explanation": "Roth and Dicke show that intelligence evolved several times among vertebrates, separately, and that the number of neurons in the cortex explains it better than brain size. The octopus, a mollusc whose lineage split from ours about 600 million years ago, learns to open a jar."
-        }
-      }
-    },
-    {
-      "id": "animals-groups-cylindre",
-      "level": 1,
-      "source": "history",
-      "figure": "cylinder",
-      "texts": {
-        "fr": {
-          "prompts": [
-            "Dans l'épreuve du cylindre transparent, comment l'animal atteint-il la nourriture ?",
-            "De la nourriture est visible dans un cylindre transparent. Comment l'animal réussit-il l'épreuve ?"
-          ],
-          "answers": [
-            "En passant par le côté"
-          ],
-          "decoys": [
-            "En allant droit dessus",
-            "En imitant un autre animal",
-            "En renversant le cylindre",
-            "En attendant un signal",
-            "En fabriquant un outil",
-            "En cassant la paroi",
-            "En sautant dessus"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Épreuve du cylindre : la nourriture est visible, mais il faut passer par le côté au lieu d'aller droit dessus.",
-          "explanation": "La nourriture est visible dans un cylindre transparent. Aller droit dessus échoue : il faut passer par le côté ouvert. L'épreuve mesure la maîtrise de soi, et Evan MacLean et ses collègues l'ont fait passer à 32 espèces de mammifères et d'oiseaux."
-        },
-        "en": {
-          "prompts": [
-            "In the transparent cylinder test, how does the animal reach the food?",
-            "Food is visible inside a transparent cylinder. How does the animal pass the test?"
-          ],
-          "answers": [
-            "By going round to the side"
-          ],
-          "decoys": [
-            "By going straight at it",
-            "By imitating another animal",
-            "By knocking the cylinder over",
-            "By waiting for a signal",
-            "By making a tool",
-            "By breaking the wall",
-            "By jumping on it"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Cylinder test: the food is visible, but the animal has to go round to the side instead of straight at it.",
-          "explanation": "The food is visible inside a transparent cylinder. Going straight at it fails: the animal has to go round to the open side. The test measures self-control, and Evan MacLean and his colleagues gave it to 32 species of mammals and birds."
         }
       }
     },
@@ -635,6 +461,300 @@
           },
           "card": "The cylinder test compares species on self-control, and not their whole intelligence.",
           "explanation": "The cylinder test measures self-control: going round to the side, instead of straight at the food. It compares species on this precise point, and not their whole intelligence. So it does not allow saying that one species is “more intelligent” than another."
+        }
+      }
+    },
+    {
+      "id": "animals-groups-hans",
+      "level": 3,
+      "source": "history",
+      "figure": "hans",
+      "texts": {
+        "fr": {
+          "context": "Le cheval Hans répond juste quand la personne qui l'interroge connaît la réponse, et presque plus quand elle l'ignore.",
+          "prompts": [
+            "Qu'en conclut le psychologue Oskar Pfungst ?",
+            "Comment Oskar Pfungst explique-t-il ces résultats ?"
+          ],
+          "answers": [
+            "Hans lit les gestes de cette personne."
+          ],
+          "decoys": [
+            "Hans calcule mieux les questions simples.",
+            "Hans retient les réponses par cœur.",
+            "Hans entend la réponse chuchotée.",
+            "Hans frappe du sabot au hasard.",
+            "Hans reconnaît la voix de son maître.",
+            "Hans se fatigue au fil des questions.",
+            "Hans comprend les mots mais pas les nombres."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Hans le Malin : le cheval ne calculait pas, il lisait les gestes involontaires de la personne qui l'interrogeait.",
+          "explanation": "Oskar Pfungst compare deux cas. Quand la personne qui interroge connaît la réponse, Hans répond juste à 98 % des questions sur les nombres ; quand elle l'ignore, à 8 %. Hans ne calcule pas : il voit cette personne se pencher, puis relever un peu la tête au bon nombre de coups, sans qu'elle s'en rende compte."
+        },
+        "en": {
+          "context": "The horse Hans answers right when the person asking knows the answer, and hardly ever when the person does not know it.",
+          "prompts": [
+            "What does the psychologist Oskar Pfungst conclude from it?",
+            "How does Oskar Pfungst explain these results?"
+          ],
+          "answers": [
+            "Hans reads this person's movements."
+          ],
+          "decoys": [
+            "Hans calculates simple questions better.",
+            "Hans knows the answers by heart.",
+            "Hans hears the answer whispered.",
+            "Hans taps its hoof at random.",
+            "Hans recognizes its owner's voice.",
+            "Hans gets tired as questions go on.",
+            "Hans understands words but not numbers."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Clever Hans: the horse did not calculate, it read the involuntary movements of the person asking.",
+          "explanation": "Oskar Pfungst compares two cases. When the person asking knows the answer, Hans is right on 98% of the questions about numbers; when the person does not know it, on 8%. Hans does not calculate: it sees this person lean forward, then raise the head slightly at the right number of taps, without the person being aware of it."
+        }
+      }
+    },
+    {
+      "id": "animals-groups-kohler",
+      "level": 1,
+      "source": "history",
+      "figure": "boxes",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Chez Wolfgang Köhler, à Tenerife, comment des chimpanzés atteignent-ils un fruit placé trop haut ?",
+            "Un fruit est hors de portée. Que font les chimpanzés observés par Wolfgang Köhler ?"
+          ],
+          "answers": [
+            "Ils empilent des caisses."
+          ],
+          "decoys": [
+            "Ils plient un fil de fer.",
+            "Ils effeuillent une tige.",
+            "Ils attendent qu'il tombe.",
+            "Ils appellent leur gardien.",
+            "Ils passent par le côté.",
+            "Ils y renoncent vite.",
+            "Ils copient un humain."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Köhler, Tenerife : pour atteindre un fruit hors de portée, des chimpanzés empilent des caisses ou prennent un bâton.",
+          "explanation": "Sur l'île de Tenerife, Wolfgang Köhler place un fruit hors de portée de chimpanzés. Ils se servent d'un bâton, ou empilent des caisses pour grimper. Pour Köhler, le chimpanzé ne tâtonne pas au hasard : il comprend la situation."
+        },
+        "en": {
+          "prompts": [
+            "With Wolfgang Köhler, on Tenerife, how do chimpanzees reach a fruit placed too high?",
+            "A fruit is out of reach. What do the chimpanzees observed by Wolfgang Köhler do?"
+          ],
+          "answers": [
+            "They stack boxes."
+          ],
+          "decoys": [
+            "They bend a wire.",
+            "They strip a stem.",
+            "They wait for it to fall.",
+            "They call out.",
+            "They go round the side.",
+            "They give up.",
+            "They copy a human."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Köhler, Tenerife: to reach a fruit out of reach, chimpanzees stack boxes or take a stick.",
+          "explanation": "On the island of Tenerife, Wolfgang Köhler puts fruit out of reach of chimpanzees. They use a stick, or stack boxes to climb. For Köhler, the chimpanzee does not grope at random: it grasps the situation."
+        }
+      }
+    },
+    {
+      "id": "animals-groups-miroir",
+      "level": 1,
+      "source": "history",
+      "figure": "mirror",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le test du miroir de Gordon Gallup, que fait un chimpanzé qui porte une marque rouge sur le visage ?",
+            "Un chimpanzé a une marque rouge sur le visage, qu'il ne peut voir que dans un miroir. Que fait-il devant ce miroir ?"
+          ],
+          "answers": [
+            "Il touche la marque sur son visage."
+          ],
+          "decoys": [
+            "Il tend le miroir à un autre chimpanzé.",
+            "Il se détourne du miroir sans regarder.",
+            "Il touche la marque sur le miroir.",
+            "Il cherche derrière le miroir.",
+            "Il imite les gestes de son reflet.",
+            "Il attaque son reflet.",
+            "Il recouvre le miroir."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Test du miroir (Gallup, 1970) : le chimpanzé porte la main à une marque qu'il ne voit que dans le miroir.",
+          "explanation": "Gordon Gallup laisse un miroir dix jours devant des chimpanzés, puis leur peint une marque rouge pendant qu'ils dorment. Au réveil, devant le miroir, ils portent les doigts à la marque, sur leur propre visage. Pour Gallup, ils se reconnaissent. Les macaques testés de la même façon ne le font pas."
+        },
+        "en": {
+          "prompts": [
+            "In the mirror test of Gordon Gallup, what does a chimpanzee with a red mark on its face do?",
+            "A chimpanzee has a red mark on its face, which it can see in a mirror and nowhere else. What does it do in front of this mirror?"
+          ],
+          "answers": [
+            "It touches the mark on its own face."
+          ],
+          "decoys": [
+            "It hands the mirror to another chimpanzee.",
+            "It turns away from the mirror without looking.",
+            "It touches the mark on the mirror.",
+            "It looks behind the mirror.",
+            "It copies the gestures of its reflection.",
+            "It attacks its reflection.",
+            "It covers up the mirror."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Mirror test (Gallup, 1970): the chimpanzee brings its hand to a mark that it sees in the mirror and nowhere else.",
+          "explanation": "Gordon Gallup leaves a mirror in front of chimpanzees for ten days, then paints a red mark on them while they sleep. When they wake up, in front of the mirror, they bring their fingers to the mark, on their own face. For Gallup, they recognize themselves. The macaques tested in the same way do not do it."
+        }
+      }
+    },
+    {
+      "id": "animals-groups-betty",
+      "level": 1,
+      "source": "history",
+      "figure": "hook",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Betty, un corbeau de Nouvelle-Calédonie, n'a qu'un fil de fer droit pour remonter un petit seau du fond d'un tube. Que fait-elle ?",
+            "Comment le corbeau Betty remonte-t-il un petit seau du fond d'un tube, avec un fil de fer droit ?"
+          ],
+          "answers": [
+            "Elle plie le fil en crochet."
+          ],
+          "decoys": [
+            "Elle casse le tube avec son bec.",
+            "Elle coupe le fil en deux morceaux.",
+            "Elle lâche des cailloux dans le tube.",
+            "Elle tire le seau avec une ficelle.",
+            "Elle attend l'autre corbeau.",
+            "Elle renverse le tube.",
+            "Elle abandonne le seau."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Betty, corbeau de Nouvelle-Calédonie : elle plie un fil de fer droit en crochet pour remonter un seau.",
+          "explanation": "De la viande est placée dans un petit seau, au fond d'un tube. Betty n'a qu'un fil de fer droit : elle le plie en crochet et remonte le seau, neuf fois sur dix essais. Personne ne lui avait montré comment plier un fil."
+        },
+        "en": {
+          "prompts": [
+            "Betty, a New Caledonian crow, only has a straight wire to lift a small bucket from the bottom of a tube. What does she do?",
+            "How does the crow Betty lift a small bucket from the bottom of a tube, with a straight wire?"
+          ],
+          "answers": [
+            "She bends the wire into a hook."
+          ],
+          "decoys": [
+            "She breaks the tube with her beak.",
+            "She cuts the wire into two pieces.",
+            "She drops pebbles into the tube.",
+            "She pulls the bucket with a string.",
+            "She waits for the other crow.",
+            "She tips the tube over.",
+            "She gives up on the bucket."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Betty, a New Caledonian crow: she bends a straight wire into a hook to lift a bucket.",
+          "explanation": "Meat is placed in a small bucket, at the bottom of a tube. Betty only has a straight wire: she bends it into a hook and lifts the bucket, nine times out of ten trials. No one had shown her how to bend a wire."
+        }
+      }
+    },
+    {
+      "id": "animals-groups-coco",
+      "level": 2,
+      "source": "history",
+      "figure": "coconut",
+      "texts": {
+        "fr": {
+          "context": "Un poulpe veiné emporte deux demi-noix de coco sous son corps, parfois sur vingt mètres, et s'en fait un abri plus tard.",
+          "prompts": [
+            "Pourquoi les chercheurs y voient-ils l'usage d'un outil ?",
+            "Qu'est-ce qui fait de ces coquilles un outil, pour les chercheurs ?"
+          ],
+          "answers": [
+            "Il les emporte pour s'en servir plus tard."
+          ],
+          "decoys": [
+            "Il les fabrique lui-même à partir d'une noix.",
+            "Il les a reçues d'un plongeur qui l'observait.",
+            "Il les trouve par hasard sur son chemin.",
+            "Il les échange avec d'autres poulpes.",
+            "Il les mange une fois arrivé à l'abri.",
+            "Il s'y cache pendant le trajet.",
+            "Il s'en sert comme d'une arme."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Poulpe veiné : il emporte des demi-noix de coco qui ne lui serviront d'abri que plus tard. C'est ce qui en fait un outil.",
+          "explanation": "Pendant le trajet, les coquilles ne servent à rien au poulpe : elles deviendront un abri plus tard. Pour les auteurs, c'est ce qui en fait un outil, le premier décrit chez un animal sans colonne vertébrale."
+        },
+        "en": {
+          "context": "A veined octopus carries two coconut shell halves under its body, sometimes for twenty metres, and makes a shelter of them later.",
+          "prompts": [
+            "Why do the researchers see the use of a tool in it?",
+            "What makes these shells a tool, for the researchers?"
+          ],
+          "answers": [
+            "It carries them to use them later."
+          ],
+          "decoys": [
+            "It makes them itself from a whole nut.",
+            "It got them from a diver watching it.",
+            "It finds them by chance on its way.",
+            "It trades them with other octopuses.",
+            "It eats them once at the shelter.",
+            "It hides in them during the trip.",
+            "It uses them as a weapon."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Veined octopus: it carries coconut shell halves that will shelter it later, not now. This is what makes them a tool.",
+          "explanation": "During the trip, the shells are of no use to the octopus: they will become a shelter later. For the authors, this is what makes them a tool, the first described in an animal without a backbone."
         }
       }
     },
@@ -811,122 +931,6 @@
           },
           "card": "Scouts dance for the good sites; about fifteen gathered at the same place start the departure.",
           "explanation": "Scouts visit several sites and dance all the more when the site is good. When about fifteen of them meet at the same site, the swarm gets ready to leave. The choice comes from their dances, and not from a single bee."
-        }
-      }
-    },
-    {
-      "id": "animals-groups-quorum",
-      "level": 1,
-      "source": "history",
-      "figure": "swarm",
-      "texts": {
-        "fr": {
-          "prompts": [
-            "Combien d'éclaireuses doivent se retrouver au même site pour que l'essaim d'abeilles se prépare à partir ?",
-            "L'essaim d'abeilles se prépare à partir quand des éclaireuses se retrouvent au même site. Combien ?"
-          ],
-          "answers": [
-            "Une quinzaine"
-          ],
-          "decoys": [
-            "Deux ou trois",
-            "Un tiers de l'essaim",
-            "La reine et sa suite",
-            "Près de dix mille",
-            "Une centaine",
-            "Un millier",
-            "Une seule"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Quand une quinzaine d'éclaireuses se retrouvent au même site, l'essaim se prépare à partir.",
-          "explanation": "Des éclaireuses visitent plusieurs sites et dansent d'autant plus que le site est bon. Quand une quinzaine d'entre elles se retrouvent au même site, l'essaim d'environ dix mille abeilles se prépare à partir. Le choix vient des danses des éclaireuses, et non d'une seule abeille."
-        },
-        "en": {
-          "prompts": [
-            "How many scouts have to meet at the same site for the swarm of bees to get ready to leave?",
-            "The swarm of bees gets ready to leave when scouts meet at the same site. How many?"
-          ],
-          "answers": [
-            "About fifteen"
-          ],
-          "decoys": [
-            "Two or three",
-            "A third of the swarm",
-            "The queen and court",
-            "Nearly ten thousand",
-            "A hundred",
-            "A thousand",
-            "Just one"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "When about fifteen scouts meet at the same site, the swarm gets ready to leave.",
-          "explanation": "Scouts visit several sites and dance all the more when the site is good. When about fifteen of them meet at the same site, the swarm of about ten thousand bees gets ready to leave. The choice comes from the dances of the scouts, and not from a single bee."
-        }
-      }
-    },
-    {
-      "id": "animals-groups-collective",
-      "level": 1,
-      "source": "history",
-      "figure": "team",
-      "texts": {
-        "fr": {
-          "prompts": [
-            "Un groupe qui réussit une épreuve réussit souvent les autres. Quel nom Anita Woolley et ses collègues donnent-ils à cette capacité ?",
-            "Comment appelle-t-on la capacité d'un groupe à réussir des épreuves variées ?"
-          ],
-          "answers": [
-            "L'intelligence collective"
-          ],
-          "decoys": [
-            "L'intelligence cristallisée",
-            "L'intelligence individuelle",
-            "L'intelligence générale",
-            "L'intelligence fluide",
-            "La mémoire de travail",
-            "La cohésion du groupe",
-            "Le QI moyen du groupe"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Intelligence collective : un groupe qui réussit une épreuve réussit souvent les autres.",
-          "explanation": "Anita Woolley et ses collègues font passer plusieurs épreuves à des groupes de deux à cinq personnes. Un groupe qui réussit une épreuve réussit souvent les autres : c'est son intelligence collective. Le QI de ses membres l'explique peu."
-        },
-        "en": {
-          "prompts": [
-            "A group that succeeds on one test often succeeds on the others. Which name do Anita Woolley and her colleagues give to this ability?",
-            "What do we call the ability of a group to succeed on varied tests?"
-          ],
-          "answers": [
-            "Collective intelligence"
-          ],
-          "decoys": [
-            "Crystallized intelligence",
-            "Individual intelligence",
-            "General intelligence",
-            "Fluid intelligence",
-            "Working memory",
-            "The group's cohesion",
-            "The group's average IQ"
-          ],
-          "reverse": {
-            "prompts": [],
-            "truths": [],
-            "falsehoods": []
-          },
-          "card": "Collective intelligence: a group that succeeds on one test often succeeds on the others.",
-          "explanation": "Anita Woolley and her colleagues give several tests to groups of two to five people. A group that succeeds on one test often succeeds on the others: this is its collective intelligence. The IQ of its members explains little of it."
         }
       }
     },
