@@ -39,7 +39,7 @@ export const lesson: LessonModule = {
       dateText: { fr: 'XVIIIe s. av. J.-C.', en: '18th c. BC' },
       source: S.panayotov,
       figure: 'ear',
-      period: { fr: "Dans d'autres civilisations antiques", en: "In other ancient civilizations" },
+      period: { fr: "L'intelligence dans les autres civilisations", en: "Intelligence in other civilizations" },
       texts: {
         fr: { title: "En Mésopotamie, l'oreille", text: "En akkadien, la langue de Babylone, un même mot, « uznu », désigne [l'oreille et la sagesse](https://assyrianlanguages.org/akkadian/dosearch.php?language=id&searchkey=91). Une personne « à l'oreille large » est une personne intelligente : comprendre, c'est d'abord bien entendre. Dans l'épopée d'Atrahasis, les dieux façonnent les humains avec de l'argile et la chair d'un dieu [« qui avait l'intelligence »](https://en.wikipedia.org/wiki/Geshtu-E)." },
         en: { title: "In Mesopotamia, the ear", text: "In Akkadian, the language of Babylon, one word, “uznu”, means both [the ear and wisdom](https://assyrianlanguages.org/akkadian/dosearch.php?language=id&searchkey=91). A person “large of ear” is an intelligent person: to understand is first to hear well. In the Atrahasis epic, the gods shape humans out of clay and the flesh of a god [“who had intelligence”](https://en.wikipedia.org/wiki/Geshtu-E)." },
@@ -78,7 +78,7 @@ export const lesson: LessonModule = {
     {
       date: '1960',
       source: S.goodall,
-      period: { fr: "Chez l'animal", en: "In animals" },
+      period: { fr: "L'intelligence chez les animaux", en: "Intelligence in animals" },
       texts: {
         fr: { title: "Un chimpanzé fabrique un outil", text: "En Tanzanie, Jane Goodall voit un chimpanzé effeuiller une tige pour attraper des termites. On croyait les outils réservés à l'humain." },
         en: { title: "A chimpanzee makes a tool", text: "In Tanzania, Jane Goodall sees a chimpanzee strip a stem of its leaves to catch termites. Tools were thought to be reserved for humans." },
@@ -106,7 +106,7 @@ export const lesson: LessonModule = {
       date: '1907',
       source: S.galton,
       figure: 'group',
-      period: { fr: "Dans un groupe", en: "In a group" },
+      period: { fr: "L'intelligence collective", en: "Collective intelligence" },
       texts: {
         fr: { title: "Le poids d'un bœuf", text: "À une foire, près de 800 personnes estiment le poids de viande d'un bœuf. Francis Galton retient la médiane, qui laisse autant de réponses au-dessus qu'en dessous : 1 207 livres, pour un poids réel de 1 198. L'écart est de moins de 1 %." },
         en: { title: "The weight of an ox", text: "At a fair, nearly 800 people estimate the dressed weight of an ox. Francis Galton takes the median, with as many answers above as below: 1,207 pounds, for a real weight of 1,198. The gap is less than 1%." },
