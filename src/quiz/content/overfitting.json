@@ -1,0 +1,1130 @@
+{
+  "format": 1,
+  "lesson": "overfitting",
+  "questions": [
+    {
+      "id": "overfitting-elephant",
+      "level": 1,
+      "source": "history",
+      "figure": "elephant",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Selon von Neumann, que peut-on ajuster avec quatre paramètres libres ?",
+            "D'après la phrase de von Neumann citée par Fermi, que permet d'ajuster un calcul à quatre paramètres ?"
+          ],
+          "answers": [
+            "Un éléphant"
+          ],
+          "decoys": [
+            "Une baleine",
+            "Un rhinocéros",
+            "Un cheval",
+            "Un tigre",
+            "Un chien",
+            "Un singe"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Von Neumann, cité par Fermi en 1953 : « Avec quatre paramètres, je peux ajuster un éléphant, et avec cinq, lui faire remuer la trompe. »",
+          "explanation": "En 1953, Fermi cite à Dyson une phrase de John von Neumann : « Avec quatre paramètres, je peux ajuster un éléphant, et avec cinq, lui faire remuer la trompe. » Le calcul de Dyson avait justement quatre paramètres libres."
+        },
+        "en": {
+          "prompts": [
+            "According to von Neumann, what can be fitted with four free parameters?",
+            "In the sentence of von Neumann quoted by Fermi, what can a computation with four parameters fit?"
+          ],
+          "answers": [
+            "An elephant"
+          ],
+          "decoys": [
+            "A rhinoceros",
+            "A blue whale",
+            "A giraffe",
+            "A donkey",
+            "A monkey",
+            "A parrot"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Von Neumann, quoted by Fermi in 1953: “With four parameters I can fit an elephant, and with five I can make him wiggle his trunk.”",
+          "explanation": "In 1953, Fermi quotes to Dyson a sentence of John von Neumann: “With four parameters I can fit an elephant, and with five I can make him wiggle his trunk.” The computation of Dyson had precisely four free parameters."
+        }
+      }
+    },
+    {
+      "id": "overfitting-elephant-sens",
+      "level": 2,
+      "source": "history",
+      "figure": "elephant",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que veut dire Fermi en citant l'éléphant de von Neumann devant le calcul de Dyson ?",
+            "Quelle critique Fermi adresse-t-il au calcul de Dyson avec l'éléphant de von Neumann ?"
+          ],
+          "answers": [
+            "Un calcul assez souple colle à n'importe quelles mesures"
+          ],
+          "decoys": [
+            "Un calcul à quatre paramètres est trop lent pour être utile",
+            "Un calcul juste doit contenir au moins cinq paramètres libres",
+            "Un calcul sans paramètre colle mal à ses mesures",
+            "Les mesures de Fermi étaient sans doute fausses",
+            "Les éléphants se prêtent mal aux calculs",
+            "Dyson avait oublié un paramètre libre"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un calcul qui a assez de paramètres libres colle à n'importe quelles mesures : cet accord ne prouve pas qu'il dit vrai.",
+          "explanation": "Le calcul de Dyson collait aux mesures de Fermi, mais avec quatre paramètres libres. Pour Fermi, un calcul aussi souple peut coller à n'importe quelles mesures : son accord avec elles ne prouve donc pas qu'il dit vrai."
+        },
+        "en": {
+          "prompts": [
+            "What does Fermi mean by quoting the elephant of von Neumann in front of the computation of Dyson?",
+            "Which criticism does Fermi make of the computation of Dyson with the elephant of von Neumann?"
+          ],
+          "answers": [
+            "A computation flexible enough matches any measurements"
+          ],
+          "decoys": [
+            "A computation with four parameters is too slow to be useful",
+            "A correct computation needs at least five free parameters",
+            "A computation with no parameter fits its data badly",
+            "The measurements of Fermi were probably wrong",
+            "Elephants do not lend themselves to maths",
+            "Dyson had forgotten one free parameter"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A computation that has enough free parameters matches any measurements: this agreement does not prove that it is right.",
+          "explanation": "The computation of Dyson matched the measurements of Fermi, but with four free parameters. For Fermi, a computation that flexible can match any measurements: its agreement with them therefore does not prove that it is right."
+        }
+      }
+    },
+    {
+      "id": "overfitting-hasard",
+      "level": 2,
+      "source": "history",
+      "figure": "random",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "En 2017, qu'observent Zhang et ses collègues quand ils remplacent les labels d'entraînement par des labels tirés au hasard ?",
+            "Que font les modèles d'images de l'expérience de 2017 devant des labels tirés au hasard ?"
+          ],
+          "answers": [
+            "Les modèles apprennent ces labels sans peine"
+          ],
+          "decoys": [
+            "Les modèles n'arrivent pas à apprendre ces labels",
+            "Les modèles corrigent d'eux-mêmes les labels faux",
+            "Les modèles ne font plus baisser la loss",
+            "Les modèles répondent le même label",
+            "Les modèles perdent leurs poids",
+            "Les modèles effacent les images"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "2017 : des modèles courants de classification d'images apprennent sans peine des labels tirés au hasard.",
+          "explanation": "Zhang et ses collègues remplacent les labels par des labels tirés au hasard : les modèles les apprennent sans peine, alors que plus rien dans une image ne la relie au sien. Réussir à l'entraînement ne dit donc pas si un modèle a appris."
+        },
+        "en": {
+          "prompts": [
+            "In 2017, what do Zhang and his colleagues observe when they replace the training labels with labels drawn at random?",
+            "What do the image models of the 2017 experiment do with labels drawn at random?"
+          ],
+          "answers": [
+            "The models fit these labels easily"
+          ],
+          "decoys": [
+            "The models fail to fit these labels",
+            "The models correct the wrong labels by themselves",
+            "The models stop lowering the loss",
+            "The models answer the same label",
+            "The models lose their weights",
+            "The models erase the images"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "2017: common image classification models easily fit labels drawn at random.",
+          "explanation": "Zhang and his colleagues replace the labels with labels drawn at random: the models fit them easily, although nothing in an image links it to its own any more. Succeeding in training therefore does not say whether a model has learned."
+        }
+      }
+    },
+    {
+      "id": "overfitting-shades",
+      "level": 2,
+      "source": "history",
+      "figure": "shades",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans l'étude Gender Shades de 2018, pour quel groupe le taux d'erreur des logiciels est-il le plus élevé ?",
+            "Quel groupe les trois logiciels testés par l'étude Gender Shades classent-ils le plus mal ?"
+          ],
+          "answers": [
+            "Les femmes à la peau foncée"
+          ],
+          "decoys": [
+            "Les femmes à la peau claire",
+            "Les enfants de moins de dix ans",
+            "Les hommes à la peau foncée",
+            "Les hommes à la peau claire",
+            "Les personnes à lunettes",
+            "Les hommes portant la barbe"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gender Shades, 2018 : jusqu'à 34,7 % d'erreurs pour les femmes à la peau foncée, 0,8 % au plus pour les hommes à la peau claire.",
+          "explanation": "Buolamwini et Gebru mesurent un taux d'erreur qui monte jusqu'à 34,7 % pour les femmes à la peau foncée et ne dépasse pas 0,8 % pour les hommes à la peau claire. Les collections de référence contenaient surtout des visages à la peau claire."
+        },
+        "en": {
+          "prompts": [
+            "In the Gender Shades study of 2018, for which group is the error rate of the programs the highest?",
+            "Which group do the three programs tested by the Gender Shades study classify the worst?"
+          ],
+          "answers": [
+            "Darker-skinned women"
+          ],
+          "decoys": [
+            "Lighter-skinned women",
+            "Children under ten years",
+            "Darker-skinned men",
+            "Lighter-skinned men",
+            "People with glasses",
+            "Men with a beard"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gender Shades, 2018: up to 34.7% of errors for darker-skinned women, 0.8% at most for lighter-skinned men.",
+          "explanation": "Buolamwini and Gebru measure an error rate that goes up to 34.7% for darker-skinned women and does not exceed 0.8% for lighter-skinned men. The benchmark collections contained mostly lighter-skinned faces."
+        }
+      }
+    },
+    {
+      "id": "overfitting-overfitting",
+      "level": 1,
+      "source": "concept",
+      "figure": "memorise",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'est-ce que l'overfitting ?",
+            "Que désigne le mot overfitting ?"
+          ],
+          "answers": [
+            "Un modèle qui a retenu ses exemples un par un"
+          ],
+          "decoys": [
+            "Un modèle qui a trop peu de poids pour apprendre",
+            "Un modèle dont le learning rate est trop grand",
+            "Un modèle qui n'a pas encore été entraîné",
+            "Un modèle entraîné sur trop d'exemples",
+            "Un modèle qui classe sans erreur",
+            "Un modèle dont la loss remonte vite"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Overfitting : un modèle qui a retenu ses exemples un par un, sans apprendre ce qui distingue une réponse de l'autre.",
+          "explanation": "L'overfitting désigne un modèle qui a assez de réglages pour retenir ses exemples un par un. Sa loss d'entraînement tombe à zéro, mais il se trompe devant des exemples nouveaux, parce qu'il n'a pas appris ce qui distingue une réponse de l'autre."
+        },
+        "en": {
+          "prompts": [
+            "What is overfitting?",
+            "What does the word overfitting refer to?"
+          ],
+          "answers": [
+            "A model that has retained its examples one by one"
+          ],
+          "decoys": [
+            "A model that has too few weights to be able to learn",
+            "A model whose learning rate is far too large to work",
+            "A model that has not been trained yet",
+            "A model trained on too many examples",
+            "A model that classifies with no error",
+            "A model whose loss goes up very fast"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Overfitting: a model that has retained its examples one by one, without learning what tells one answer from the other.",
+          "explanation": "Overfitting refers to a model that has enough settings to retain its examples one by one. Its training loss drops to zero, but it is wrong on new examples, because it has not learned what tells one answer from the other."
+        }
+      }
+    },
+    {
+      "id": "overfitting-signe",
+      "level": 2,
+      "source": "concept",
+      "figure": "memorise",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "À quoi reconnaît-on un modèle qui a mémorisé ses exemples au lieu d'apprendre ?",
+            "Quel constat montre qu'un modèle a mémorisé ses exemples au lieu d'apprendre ?"
+          ],
+          "answers": [
+            "Il réussit à l'entraînement et échoue en validation"
+          ],
+          "decoys": [
+            "Il échoue à l'entraînement et réussit en validation",
+            "Il réussit aussi bien à l'entraînement qu'en validation",
+            "Il échoue à l'entraînement comme en validation",
+            "Sa loss d'entraînement ne baisse plus",
+            "Ses poids restent bloqués près de zéro",
+            "Son learning rate est devenu négatif"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un modèle qui a mémorisé : tout juste sur ses exemples d'entraînement, des erreurs sur les exemples mis de côté.",
+          "explanation": "Un modèle qui a mémorisé répond juste sur les exemples qu'il a retenus et se trompe sur ceux qu'il n'a jamais vus. C'est l'écart entre l'entraînement et la validation qui le montre ; réussir aux deux est le signe d'un modèle qui a appris."
+        },
+        "en": {
+          "prompts": [
+            "How can a model that has memorised its examples instead of learning be recognised?",
+            "Which observation shows that a model has memorised its examples instead of learning?"
+          ],
+          "answers": [
+            "It succeeds in training and fails in validation"
+          ],
+          "decoys": [
+            "It fails in training and succeeds in validation",
+            "It succeeds as well in training as in validation",
+            "It fails in training as in validation",
+            "Its training loss stops going down",
+            "Its weights stay stuck near zero",
+            "Its learning rate turns negative"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A model that has memorised: all right on its training examples, errors on the examples set aside.",
+          "explanation": "A model that has memorised answers right on the examples it has retained and is wrong on those it has never seen. The gap between training and validation shows it; succeeding in both is the sign of a model that has learned."
+        }
+      }
+    },
+    {
+      "id": "overfitting-validation",
+      "level": 1,
+      "source": "concept",
+      "figure": "sets",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "À quoi sert le jeu de validation ?",
+            "À quoi le jeu de validation sert-il pendant la mise au point d'un modèle ?"
+          ],
+          "answers": [
+            "À choisir le nombre de pas ou le modèle"
+          ],
+          "decoys": [
+            "À régler les poids par descente de gradient",
+            "À annoncer une seule fois le résultat final",
+            "À fabriquer de nouveaux exemples",
+            "À corriger les labels faux",
+            "À ajouter du grain aux images",
+            "À calculer chaque gradient"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Validation : des exemples mis de côté qui servent à choisir le learning rate, le nombre de pas, le modèle.",
+          "explanation": "Le jeu de validation sert à choisir pendant la mise au point : le learning rate, le nombre de pas, le modèle. Régler les poids est le rôle du jeu d'entraînement, et annoncer le résultat final celui du jeu de test."
+        },
+        "en": {
+          "prompts": [
+            "What is the validation set used for?",
+            "What is the validation set used for while a model is being developed?"
+          ],
+          "answers": [
+            "Choosing the number of steps or the model"
+          ],
+          "decoys": [
+            "Setting the weights by means of gradient descent",
+            "Announcing the final result a single time",
+            "Making new examples to train on",
+            "Correcting the wrong labels",
+            "Adding some grain to the images",
+            "Computing each of the gradients"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Validation: examples set aside that are used to choose the learning rate, the number of steps, the model.",
+          "explanation": "The validation set is used to choose during development: the learning rate, the number of steps, the model. Setting the weights is the role of the training set, and announcing the final result that of the test set."
+        }
+      }
+    },
+    {
+      "id": "overfitting-test",
+      "level": 2,
+      "source": "concept",
+      "figure": "sets",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que devient le jeu de test s'il sert à choisir les réglages ?",
+            "Que se passe-t-il pour le jeu de test quand on choisit le nombre de pas d'après lui ?"
+          ],
+          "answers": [
+            "Il devient un second jeu de validation"
+          ],
+          "decoys": [
+            "Il devient un second jeu d'entraînement",
+            "Il donne un résultat plus fiable qu'avant",
+            "Il perd la moitié de ses exemples",
+            "Il change les labels du modèle",
+            "Il fait remonter le gradient",
+            "Il remplace le learning rate"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le jeu de test sert une seule fois, à la fin. S'il sert à choisir, il devient un second jeu de validation.",
+          "explanation": "Le résultat du test n'est fiable que si le test n'a rien décidé. Dès qu'il sert à choisir un réglage, le modèle retenu est celui qui réussit le mieux sur ces exemples-là : le jeu de test est devenu un second jeu de validation."
+        },
+        "en": {
+          "prompts": [
+            "What does the test set become if it is used to choose the settings?",
+            "What happens to the test set when the number of steps is chosen from it?"
+          ],
+          "answers": [
+            "It becomes a second validation set"
+          ],
+          "decoys": [
+            "It becomes a second set for training",
+            "It gives a more reliable result than before",
+            "It loses half of its examples",
+            "It changes the labels of the model",
+            "It makes the gradient go up",
+            "It replaces the learning rate"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The test set is used only once, at the end. If it is used to choose, it becomes a second validation set.",
+          "explanation": "The result of the test is reliable only if the test has decided nothing. As soon as it is used to choose a setting, the model kept is the one that does best on those examples: the test set has become a second validation set."
+        }
+      }
+    },
+    {
+      "id": "overfitting-arret",
+      "level": 2,
+      "source": "concept",
+      "figure": "curve",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Quand faut-il arrêter l'entraînement d'après les deux loss ?",
+            "D'après la loss d'entraînement et la loss de validation, à quel moment arrêter l'entraînement ?"
+          ],
+          "answers": [
+            "Quand la loss de validation commence à remonter"
+          ],
+          "decoys": [
+            "Quand la loss d'entraînement commence à remonter",
+            "Quand la loss d'entraînement est enfin tombée à zéro",
+            "Quand les deux loss sont devenues égales",
+            "Quand le gradient change de signe",
+            "Quand le jeu de test est épuisé",
+            "Quand les poids sont devenus grands"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La loss de validation baisse d'abord avec la loss d'entraînement, puis remonte : c'est là qu'il faut arrêter.",
+          "explanation": "La loss de validation baisse d'abord avec la loss d'entraînement, puis remonte pendant que l'autre continue de baisser. À partir de là, le modèle ne fait plus que retenir ses exemples. Attendre une loss d'entraînement à zéro va trop loin."
+        },
+        "en": {
+          "prompts": [
+            "When should training be stopped according to the two losses?",
+            "According to the training loss and the validation loss, at which moment should training stop?"
+          ],
+          "answers": [
+            "When the validation loss starts going up again"
+          ],
+          "decoys": [
+            "When the training loss starts going up once more",
+            "When the training loss has at last dropped to zero",
+            "When the two losses have become equal",
+            "When the gradient changes its sign",
+            "When the test set has been used up",
+            "When the weights have grown large"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The validation loss first goes down with the training loss, then goes up again: this is where to stop.",
+          "explanation": "The validation loss first goes down with the training loss, then goes up again while the other keeps going down. From there on, the model only retains its examples. Waiting for a training loss of zero goes too far."
+        }
+      }
+    },
+    {
+      "id": "overfitting-biais-donnees",
+      "level": 1,
+      "source": "concept",
+      "figure": "bias",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'appelle-t-on le biais des données ?",
+            "Que désigne l'expression biais des données ?"
+          ],
+          "answers": [
+            "Un défaut de la collection que le modèle apprend"
+          ],
+          "decoys": [
+            "Le nombre que le modèle ajoute à sa somme pondérée",
+            "Une erreur de calcul dans la descente de gradient",
+            "Un learning rate choisi trop grand",
+            "Le grain ajouté à chacune des photos",
+            "Un poids qui reste bloqué à zéro",
+            "Une loss qui a cessé de baisser"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Biais des données : un défaut de la collection d'exemples, que le modèle apprend avec le reste.",
+          "explanation": "Le biais des données est un défaut de la collection d'exemples que le modèle apprend avec le reste, comme un détail qui accompagne toujours le même label. Le nombre ajouté à la somme pondérée est le biais du modèle, une autre notion."
+        },
+        "en": {
+          "prompts": [
+            "What is called data bias?",
+            "What does the expression data bias refer to?"
+          ],
+          "answers": [
+            "A flaw of the collection that the model learns"
+          ],
+          "decoys": [
+            "The number that the model adds to its weighted sum",
+            "A computing mistake made during gradient descent",
+            "A learning rate chosen too large",
+            "The grain added to each of the photos",
+            "A weight that stays stuck at zero",
+            "A loss that has stopped going down"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Data bias: a flaw of the collection of examples, which the model learns with the rest.",
+          "explanation": "Data bias is a flaw of the collection of examples that the model learns with the rest, such as a detail that always comes with the same label. The number added to the weighted sum is the bias of the model, a different notion."
+        }
+      }
+    },
+    {
+      "id": "overfitting-meme-collection",
+      "level": 3,
+      "source": "concept",
+      "figure": "bias",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pourquoi un jeu de validation tiré de la même collection ne révèle-t-il pas un biais des données ?",
+            "Qu'est-ce qui empêche un jeu de validation de la même collection de montrer un biais des données ?"
+          ],
+          "answers": [
+            "Ses exemples portent le même défaut"
+          ],
+          "decoys": [
+            "Ses exemples sont trop peu nombreux",
+            "Ses exemples ont servi à régler les poids",
+            "Ses labels sont tirés au hasard",
+            "Son grain est trop fort",
+            "Ses images sont trop petites",
+            "Sa loss reste bloquée à zéro"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Des exemples de validation tirés de la même collection portent le même défaut : ils ne le révèlent pas.",
+          "explanation": "Si un détail accompagne toujours le même label dans la collection, il l'accompagne aussi dans les exemples de validation qui en sont tirés. Le modèle y répond donc juste pour la mauvaise raison, et rien ne signale le défaut."
+        },
+        "en": {
+          "prompts": [
+            "Why does a validation set drawn from the same collection not reveal a data bias?",
+            "What prevents a validation set from the same collection from showing a data bias?"
+          ],
+          "answers": [
+            "Its examples carry the same flaw"
+          ],
+          "decoys": [
+            "Its examples are far too few for that",
+            "Its examples were used to set the weights",
+            "Its labels are drawn at random",
+            "Its grain is too strong",
+            "Its images are too small",
+            "Its loss stays stuck at zero"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Validation examples drawn from the same collection carry the same flaw: they do not reveal it.",
+          "explanation": "If a detail always comes with the same label in the collection, it also comes with it in the validation examples drawn from it. The model therefore answers right there for the wrong reason, and nothing signals the flaw."
+        }
+      }
+    },
+    {
+      "id": "overfitting-pile-face",
+      "level": 2,
+      "source": "practice",
+      "figure": "random",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Sur quoi un modèle s'appuie-t-il pour apprendre sans erreur des labels tirés à pile ou face ?",
+            "Un modèle apprend sans erreur des labels tirés à pile ou face. Sur quoi s'appuie-t-il ?"
+          ],
+          "answers": [
+            "Sur le grain propre à chaque photo"
+          ],
+          "decoys": [
+            "Sur la forme de l'objet photographié",
+            "Sur la clarté moyenne de chaque photo",
+            "Sur les photos de validation",
+            "Sur le jeu de test caché",
+            "Sur le learning rate choisi",
+            "Sur le label de la photo voisine"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Avec 65 réglages pour 8 photos, le grain suffit à reconnaître chaque photo et à lui attacher n'importe quel label.",
+          "explanation": "Des labels tirés à pile ou face n'ont plus de lien avec la forme photographiée. Il reste au modèle ce qui rend chaque photo unique, son grain : avec 65 réglages pour 8 photos, cela suffit à attacher à chacune n'importe quel label."
+        },
+        "en": {
+          "prompts": [
+            "What does a model rely on to learn without error labels drawn by coin toss?",
+            "A model learns without error labels drawn by coin toss. What does it rely on?"
+          ],
+          "answers": [
+            "On the grain specific to each photo"
+          ],
+          "decoys": [
+            "On the shape of the object in the photo",
+            "On the mean brightness of each photo",
+            "On the validation photos",
+            "On the hidden test set itself",
+            "On the chosen learning rate",
+            "On the label of the next photo"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "With 65 settings for 8 photos, the grain is enough to recognise each photo and attach any label to it.",
+          "explanation": "Labels drawn by coin toss no longer have any link with the shape photographed. What is left to the model is what makes each photo unique, its grain: with 65 settings for 8 photos, that is enough to attach any label to each one."
+        }
+      }
+    },
+    {
+      "id": "overfitting-hasard-validation",
+      "level": 2,
+      "source": "practice",
+      "figure": "memorise",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Un modèle a retenu par cœur des photos dont les labels étaient tirés au hasard. Sur 16 photos nouvelles, environ combien en classe-t-il juste ?",
+            "Entraîné sur des labels tirés au hasard, un modèle est essayé sur 16 photos nouvelles. Environ combien de réponses justes donne-t-il ?"
+          ],
+          "answers": [
+            "8"
+          ],
+          "decoys": [
+            "16",
+            "12",
+            "0",
+            "4",
+            "2",
+            "1"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Labels tirés à pile ou face : 8 sur 8 à l'entraînement, 8 sur 16 en validation, autant qu'en répondant au hasard.",
+          "explanation": "Le modèle n'a rien appris de ce qui distingue les deux objets : devant une photo nouvelle, il répond comme au hasard, soit environ une fois sur deux juste. Sur 16 photos, cela fait environ 8, le résultat obtenu dans la leçon."
+        },
+        "en": {
+          "prompts": [
+            "A model has retained by heart photos whose labels were drawn at random. Out of 16 new photos, about how many does it classify right?",
+            "Trained on labels drawn at random, a model is tried on 16 new photos. About how many right answers does it give?"
+          ],
+          "answers": [
+            "8"
+          ],
+          "decoys": [
+            "16",
+            "12",
+            "0",
+            "4",
+            "2",
+            "1"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Labels drawn by coin toss: 8 out of 8 in training, 8 out of 16 in validation, as many as by answering at random.",
+          "explanation": "The model has learned nothing of what tells the two objects apart: in front of a new photo, it answers as if at random, that is right about one time out of two. Out of 16 photos, that makes about 8, the result obtained in the lesson."
+        }
+      }
+    },
+    {
+      "id": "overfitting-lecture-courbe",
+      "level": 3,
+      "source": "practice",
+      "figure": "curve",
+      "texts": {
+        "fr": {
+          "context": "Après 100 pas : loss d'entraînement 0,03 et loss de validation 0,09. Après 2 000 pas : loss d'entraînement 0 et loss de validation 0,14.",
+          "prompts": [
+            "Quel modèle faut-il garder d'après ces deux relevés ?",
+            "D'après ces deux relevés, lequel des modèles faut-il garder ?"
+          ],
+          "answers": [
+            "Celui arrêté après 100 pas"
+          ],
+          "decoys": [
+            "Celui arrêté après 2 000 pas",
+            "Celui arrêté après 1 000 pas",
+            "Celui arrêté après 1 pas",
+            "Celui arrêté après 10 pas",
+            "Celui d'avant le pas 1",
+            "Les 2 modèles ensemble"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le modèle à garder est celui dont la loss de validation est la plus basse, pas celui dont la loss d'entraînement est à zéro.",
+          "explanation": "Le choix se fait sur la loss de validation : 0,09 après 100 pas, 0,14 après 2 000 pas. Le modèle arrêté à 100 pas répond mieux sur des photos qu'il n'a pas vues, même si sa loss d'entraînement est plus haute."
+        },
+        "en": {
+          "context": "After 100 steps: training loss 0.03 and validation loss 0.09. After 2,000 steps: training loss 0 and validation loss 0.14.",
+          "prompts": [
+            "Which model should be kept according to these two readings?",
+            "According to these two readings, which of the models should be kept?"
+          ],
+          "answers": [
+            "The one stopped after 100 steps"
+          ],
+          "decoys": [
+            "The one stopped after 2,000 steps",
+            "The one stopped after 1,000 steps",
+            "The one stopped after 1 step",
+            "The one stopped after 10 steps",
+            "The one before step 1",
+            "The 2 models together"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The model to keep is the one whose validation loss is lowest, not the one whose training loss is at zero.",
+          "explanation": "The choice is made on the validation loss: 0.09 after 100 steps, 0.14 after 2,000 steps. The model stopped at 100 steps answers better on photos it has not seen, even though its training loss is higher."
+        }
+      }
+    },
+    {
+      "id": "overfitting-mal-etiquete",
+      "level": 3,
+      "source": "practice",
+      "figure": "curve",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans un jeu d'entraînement, une photo porte un label faux. Que fait le modèle de cette photo si l'entraînement dure très longtemps ?",
+            "Une photo d'entraînement porte un label faux et l'entraînement dure très longtemps. Que fait le modèle de cette photo ?"
+          ],
+          "answers": [
+            "Il finit par retenir son label faux"
+          ],
+          "decoys": [
+            "Il finit par corriger son label faux",
+            "Il la retire lui-même du jeu d'entraînement",
+            "Il la déplace dans le jeu de test",
+            "Il lui donne un poids nul",
+            "Il en efface peu à peu le grain",
+            "Il la recopie en validation"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Passé un certain pas, le modèle réduit sa loss d'entraînement en retenant la photo mal étiquetée, au prix de ses réponses sur les autres.",
+          "explanation": "La descente de gradient réduit la loss d'entraînement, label faux compris. Avec assez de pas, le modèle finit par retenir ce label, au prix de ses réponses sur les autres photos : c'est là que la loss de validation remonte."
+        },
+        "en": {
+          "prompts": [
+            "In a training set, one photo carries a wrong label. What does the model do with this photo if training lasts very long?",
+            "One training photo has a wrong label and training goes on for a very long time. What does the model do with this photo?"
+          ],
+          "answers": [
+            "It ends up retaining its wrong label"
+          ],
+          "decoys": [
+            "It ends up correcting its wrong label",
+            "It removes it from the training set by itself",
+            "It moves it into the test set",
+            "It gives it a weight of zero",
+            "It erases its grain bit by bit",
+            "It copies it into validation"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Past a certain step, the model lowers its training loss by retaining the wrongly labelled photo, at the cost of its answers on the others.",
+          "explanation": "Gradient descent lowers the training loss, wrong label included. With enough steps, the model ends up retaining this label, at the cost of its answers on the other photos: this is where the validation loss goes up again."
+        }
+      }
+    },
+    {
+      "id": "overfitting-collection",
+      "level": 3,
+      "source": "practice",
+      "figure": "bias",
+      "texts": {
+        "fr": {
+          "context": "Un modèle apprend à reconnaître les chiens sur des photos toutes prises dans l'herbe, et les chats sur des photos toutes prises en intérieur.",
+          "prompts": [
+            "Devant la photo d'un chat dans l'herbe, que risque de répondre ce modèle ?",
+            "Quelle réponse ce modèle risque-t-il de donner devant la photo d'un chat dans l'herbe ?"
+          ],
+          "answers": [
+            "Chien"
+          ],
+          "decoys": [
+            "Herbe",
+            "Intérieur",
+            "Chat",
+            "Lapin",
+            "Loup",
+            "Rien"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Si un détail sans rapport accompagne toujours le même label, le modèle s'en sert : ici, l'herbe pour « chien ».",
+          "explanation": "Dans cette collection, l'herbe accompagne toujours le label chien. Le modèle a pu s'appuyer sur ce détail plutôt que sur l'animal : devant un chat dans l'herbe, il risque de répondre chien. C'est un biais des données."
+        },
+        "en": {
+          "context": "A model learns to recognise dogs on photos that were each taken on grass, and cats on photos that were each taken indoors.",
+          "prompts": [
+            "In front of the photo of a cat on grass, what is this model likely to answer?",
+            "Which answer is this model likely to give in front of the photo of a cat on grass?"
+          ],
+          "answers": [
+            "Dog"
+          ],
+          "decoys": [
+            "Grass",
+            "Indoors",
+            "Cat",
+            "Fox",
+            "Pig",
+            "Cow"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "If an unrelated detail always comes with the same label, the model uses it: here, grass for “dog”.",
+          "explanation": "In this collection, grass always comes with the label dog. The model may have relied on this detail rather than on the animal: in front of a cat on grass, it is likely to answer dog. This is a data bias."
+        }
+      }
+    },
+    {
+      "id": "overfitting-ailleurs",
+      "level": 3,
+      "source": "practice",
+      "figure": "bias",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Comment découvre-t-on un biais présent dans toute une collection d'exemples ?",
+            "Par quel moyen un biais porté par tous les exemples d'une collection se révèle-t-il ?"
+          ],
+          "answers": [
+            "En testant des exemples recueillis autrement"
+          ],
+          "decoys": [
+            "En entraînant le modèle beaucoup plus longtemps",
+            "En tirant plus d'exemples de la même collection",
+            "En baissant fortement le learning rate",
+            "En ajoutant des poids au modèle",
+            "En relisant la loss d'entraînement",
+            "En retirant le jeu de validation"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Entraînement, validation et test tirés de la même collection portent le même biais : il ne se révèle que sur des exemples recueillis autrement.",
+          "explanation": "Un biais présent dans toute la collection touche aussi ses jeux de validation et de test : le modèle y réussit. Il ne se révèle que devant des exemples recueillis autrement, où le détail trompeur n'accompagne plus le même label."
+        },
+        "en": {
+          "prompts": [
+            "How is a bias present in a whole collection of examples discovered?",
+            "By what means does a bias carried by the examples of a whole collection show itself?"
+          ],
+          "answers": [
+            "By testing examples gathered differently"
+          ],
+          "decoys": [
+            "By training the model for a much longer time",
+            "By drawing more examples from the same collection",
+            "By lowering the learning rate a lot",
+            "By adding weights to the model",
+            "By reading the training loss again",
+            "By removing the validation set"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Training, validation and test drawn from the same collection carry the same bias: it only shows on examples gathered differently.",
+          "explanation": "A bias present in the whole collection also affects its validation and test sets: the model succeeds on them. It only shows in front of examples gathered differently, where the misleading detail no longer comes with the same label."
+        }
+      }
+    },
+    {
+      "id": "overfitting-meme-loss",
+      "level": 2,
+      "source": "practice",
+      "figure": "memorise",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Deux modèles ont une loss d'entraînement de zéro : l'un a appris, l'autre a mémorisé. Qu'est-ce qui permet de les distinguer ?",
+            "Un modèle a appris, un autre a mémorisé, et leur loss d'entraînement est la même. Qu'est-ce qui les distingue ?"
+          ],
+          "answers": [
+            "Leurs réponses sur des photos mises de côté"
+          ],
+          "decoys": [
+            "Leur loss sur les photos du jeu d'entraînement",
+            "Le nombre de pas de leur descente de gradient",
+            "Le learning rate de leur entraînement",
+            "Le nombre total de leurs poids",
+            "La valeur exacte de leur biais",
+            "La taille en pixels de leurs images"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Vrais labels ou labels tirés au hasard : la même loss d'entraînement. Seules les photos mises de côté distinguent les deux modèles.",
+          "explanation": "Avec de vrais labels comme avec des labels tirés au hasard, la loss d'entraînement tombe à zéro : elle ne distingue pas les deux modèles. Sur les photos mises de côté, le premier répond juste et le second au hasard."
+        },
+        "en": {
+          "prompts": [
+            "Two models have a training loss of zero: one has learned, the other has memorised. What makes it possible to tell them apart?",
+            "One model has learned, another has memorised, and their training loss is the same. What tells them apart?"
+          ],
+          "answers": [
+            "Their answers on photos that were set aside"
+          ],
+          "decoys": [
+            "Their loss on the photos of the training set",
+            "The number of steps of their gradient descent",
+            "The learning rate of their training",
+            "The total number of their weights",
+            "The exact value of their bias",
+            "The size in pixels of their images"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "True labels or labels drawn at random: the same training loss. Only the photos set aside tell the two models apart.",
+          "explanation": "With true labels as with labels drawn at random, the training loss drops to zero: it does not tell the two models apart. On the photos set aside, the first answers right and the second at random."
+        }
+      }
+    },
+    {
+      "id": "overfitting-code-grain",
+      "level": 1,
+      "source": "code",
+      "figure": "memorise",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, que renvoie `grain` quand on lui redonne le même numéro ?",
+            "Que produit la fonction `grain` du script pour un même numéro donné deux fois ?"
+          ],
+          "answers": [
+            "Le même grain que la première fois"
+          ],
+          "decoys": [
+            "Un grain différent à chacun des appels",
+            "Un grain deux fois plus fort qu'avant",
+            "Le label de la photo suivante",
+            "La loss du jeu de validation",
+            "Une image lisse et sans grain",
+            "Les poids du modèle entraîné"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`grain` fabrique le grain d'une photo à partir d'un numéro : le même numéro redonne le même grain.",
+          "explanation": "`grain` calcule ses 64 valeurs à partir du numéro reçu, par la même suite d'opérations. Le même numéro redonne donc le même grain : c'est ce qui permet au script et à la démo de travailler sur les mêmes photos."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what does `grain` return when it is given the same number again?",
+            "What does the `grain` function of the script produce for the same number given twice?"
+          ],
+          "answers": [
+            "The same grain as the first time"
+          ],
+          "decoys": [
+            "A different grain at each of the calls",
+            "A grain twice as strong as before",
+            "The label of the next photo",
+            "The loss of the validation set",
+            "A smooth image with no grain",
+            "The weights of the trained model"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`grain` makes the grain of a photo from a number: the same number gives the same grain back.",
+          "explanation": "`grain` computes its 64 values from the number received, through the same sequence of operations. The same number therefore gives the same grain back: this is what lets the script and the demo work on the same photos."
+        }
+      }
+    },
+    {
+      "id": "overfitting-code-argmin",
+      "level": 2,
+      "source": "code",
+      "figure": "curve",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, que cherche la partie 6 dans la loss de validation relevée après chaque pas ?",
+            "Dans le script, quel pas la partie 6 retient-elle d'après la loss de validation ?"
+          ],
+          "answers": [
+            "Le pas où elle est la plus basse"
+          ],
+          "decoys": [
+            "Le pas où elle est la plus haute",
+            "Le pas où elle devient égale à zéro",
+            "Le pas où elle dépasse un",
+            "Le premier pas relevé",
+            "Le dernier pas relevé",
+            "Le pas situé au milieu"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La partie 6 relève la loss de validation après chaque pas, puis cherche le pas où elle est la plus basse : 95.",
+          "explanation": "`train` relève la loss de validation après chaque pas, et `np.argmin` donne la place de la plus basse valeur de cette liste. C'est le pas où arrêter : 95 ici, alors que l'entraînement en compte 2 000."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what does part 6 look for in the validation loss recorded after each step?",
+            "In the script, which step does part 6 keep according to the validation loss?"
+          ],
+          "answers": [
+            "The step where it is lowest"
+          ],
+          "decoys": [
+            "The step where it is highest",
+            "The step where it becomes equal to zero",
+            "The step where it is one",
+            "The first step recorded",
+            "The last step recorded",
+            "The step in the middle"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Part 6 records the validation loss after each step, then looks for the step where it is lowest: 95.",
+          "explanation": "`train` records the validation loss after each step, and `np.argmin` gives the position of the lowest value of this list. This is the step at which to stop: 95 here, while the training has 2,000 of them."
+        }
+      }
+    }
+  ]
+}

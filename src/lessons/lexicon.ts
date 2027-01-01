@@ -337,6 +337,41 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "learning rate", what: "The number that sets the size of each step of gradient descent. Too small, training is slow; too large, the loss goes up. It is chosen before training, not learned.", prod: "The increment of a setting refined by trial: too fine, no progress; too coarse, the value sought is overshot." },
     },
   },
+  {
+    id: 'overfitting',
+    texts: {
+      fr: { term: "overfitting", what: "Un modèle qui a retenu ses exemples d'entraînement un par un au lieu d'apprendre ce qui les distingue : sa loss d'entraînement est très basse, et il se trompe devant des exemples nouveaux. En français : surapprentissage.", prod: "Un réglage poussé jusqu'à être parfait sur une seule image de référence, et qui ne tient plus sur les autres." },
+      en: { term: "overfitting", what: "A model that has retained its training examples one by one instead of learning what tells them apart: its training loss is very low, and it is wrong on new examples.", prod: "A setting pushed until it is perfect on a single reference image, and that no longer holds on the others." },
+    },
+  },
+  {
+    id: 'training-set',
+    texts: {
+      fr: { term: "jeu d'entraînement", what: "Les exemples sur lesquels la descente de gradient règle les poids. La loss calculée dessus est la loss d'entraînement. En anglais : training set.", prod: "Pas d'équivalent exact." },
+      en: { term: "training set", what: "The examples on which gradient descent sets the weights. The loss computed on them is the training loss.", prod: "No exact equivalent." },
+    },
+  },
+  {
+    id: 'validation-set',
+    texts: {
+      fr: { term: "jeu de validation", what: "Des exemples mis de côté, sur lesquels le modèle ne s'entraîne jamais. Ils servent à choisir pendant la mise au point : le learning rate, le nombre de pas, le modèle. En anglais : validation set.", prod: "Pas d'équivalent exact." },
+      en: { term: "validation set", what: "Examples set aside, on which the model never trains. They are used to choose during development: the learning rate, the number of steps, the model.", prod: "No exact equivalent." },
+    },
+  },
+  {
+    id: 'test-set',
+    texts: {
+      fr: { term: "jeu de test", what: "Des exemples mis de côté et utilisés une seule fois, à la fin, pour mesurer le modèle retenu. S'ils servent à choisir, ils deviennent un second jeu de validation et leur résultat n'est plus fiable. En anglais : test set.", prod: "Pas d'équivalent exact." },
+      en: { term: "test set", what: "Examples set aside and used only once, at the end, to measure the model that was kept. If they are used to choose, they become a second validation set and their result is no longer reliable.", prod: "No exact equivalent." },
+    },
+  },
+  {
+    id: 'data-bias',
+    texts: {
+      fr: { term: "biais des données", what: "Un défaut de la collection d'exemples que le modèle apprend avec le reste : un détail qui accompagne toujours le même label, ou des cas trop rares dans la collection. Sans rapport avec le biais du modèle, le nombre ajouté à la somme pondérée. En anglais : data bias.", prod: "Une bibliothèque de références prise dans une seule lumière : tout ce qui en est tiré porte cette lumière." },
+      en: { term: "data bias", what: "A flaw of the collection of examples that the model learns with the rest: a detail that always comes with the same label, or cases that are too rare in the collection. Unrelated to the bias of the model, the number added to the weighted sum.", prod: "A library of references shot under a single light: everything drawn from it carries that light." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {
