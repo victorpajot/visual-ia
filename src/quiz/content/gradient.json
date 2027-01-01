@@ -1,0 +1,1130 @@
+{
+  "format": 1,
+  "lesson": "gradient",
+  "questions": [
+    {
+      "id": "gradient-cauchy-but",
+      "level": 1,
+      "source": "history",
+      "figure": "cauchy",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que veut calculer Cauchy quand il présente sa méthode en 1847 ?",
+            "Pour quel calcul Cauchy propose-t-il sa méthode en 1847 ?"
+          ],
+          "answers": [
+            "L'orbite d'un astre"
+          ],
+          "decoys": [
+            "La vitesse de la lumière",
+            "Le poids de la Terre",
+            "L'âge du Soleil",
+            "Une marée haute",
+            "Un tir de canon",
+            "La date de Pâques"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1847 : Cauchy veut calculer l'orbite d'un astre, six inconnues liées par des équations qu'il ne sait pas résoudre directement.",
+          "explanation": "La note que Cauchy présente à l'Académie des sciences le 18 octobre 1847 part d'un calcul d'astronomie : l'orbite d'un astre, soit six inconnues liées par des équations trop compliquées pour être résolues directement."
+        },
+        "en": {
+          "prompts": [
+            "What does Cauchy want to compute when he presents his method in 1847?",
+            "For which computation does Cauchy propose his method in 1847?"
+          ],
+          "answers": [
+            "The orbit of a heavenly body"
+          ],
+          "decoys": [
+            "The speed of light in a vacuum",
+            "The weight of the whole Earth",
+            "The exact age of the Sun",
+            "The height of a high tide",
+            "The range of a cannon shot",
+            "The date of Easter Sunday"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1847: Cauchy wants to compute the orbit of a heavenly body, six unknowns tied by equations he cannot solve directly.",
+          "explanation": "The note that Cauchy presents to the Académie des sciences on 18 October 1847 starts from a computation in astronomy: the orbit of a heavenly body, that is six unknowns tied by equations too complicated to be solved directly."
+        }
+      }
+    },
+    {
+      "id": "gradient-cauchy-methode",
+      "level": 2,
+      "source": "history",
+      "figure": "cauchy",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Comment la méthode de Cauchy cherche-t-elle la solution de ses équations ?",
+            "Par quel moyen la méthode de Cauchy approche-t-elle la solution ?"
+          ],
+          "answers": [
+            "En faisant baisser une fonction pas après pas"
+          ],
+          "decoys": [
+            "En essayant chaque valeur possible des inconnues",
+            "En éliminant les inconnues les unes après les autres",
+            "En traçant la courbe de chaque équation",
+            "En tirant des valeurs au hasard",
+            "En recopiant la solution d'un autre",
+            "En supprimant la moitié des équations"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Cauchy réunit ses équations en une fonction jamais négative, nulle quand elles sont résolues, et la fait baisser pas après pas.",
+          "explanation": "Cauchy réunit les équations en une fonction qui n'est jamais négative et vaut zéro quand elles sont résolues. Il la fait ensuite baisser pas après pas, en déplaçant chaque inconnue dans le sens qui la réduit."
+        },
+        "en": {
+          "prompts": [
+            "How does the method of Cauchy look for the solution of his equations?",
+            "By what means does the method of Cauchy approach the solution?"
+          ],
+          "answers": [
+            "By lowering a function step after step"
+          ],
+          "decoys": [
+            "By trying each possible value of the unknowns",
+            "By eliminating the unknowns one after the other",
+            "By drawing the curve of each equation",
+            "By drawing values at random",
+            "By copying the solution of another",
+            "By removing half of the equations"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Cauchy gathers his equations into a function that is never negative, zero when they are solved, and lowers it step after step.",
+          "explanation": "Cauchy gathers the equations into a function that is never negative and is zero when they are solved. He then lowers it step after step, moving each unknown in the direction that reduces it."
+        }
+      }
+    },
+    {
+      "id": "gradient-adaline",
+      "level": 2,
+      "source": "history",
+      "figure": "widrow",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans quel sens Widrow et Hoff corrigent-ils les poids d'ADALINE en 1960 ?",
+            "En 1960, comment la règle de Widrow et Hoff corrige-t-elle les poids d'ADALINE ?"
+          ],
+          "answers": [
+            "Dans le sens qui réduit le carré de l'erreur"
+          ],
+          "decoys": [
+            "Dans le sens qui augmente le carré de l'erreur",
+            "En essayant chaque valeur possible de chaque poids",
+            "En remettant chaque poids à zéro",
+            "En doublant les poids trop petits",
+            "En recopiant les poids du perceptron",
+            "En tirant de nouveaux poids au hasard"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1960 : ADALINE est entraînée par descente de gradient. Après chaque exemple, chaque poids bouge dans le sens qui réduit le carré de l'erreur.",
+          "explanation": "Widrow et Hoff entraînent ADALINE par une descente de gradient : après chaque exemple, chaque poids est corrigé dans le sens qui réduit le carré de l'erreur, d'une taille fixée par une constante."
+        },
+        "en": {
+          "prompts": [
+            "In which direction do Widrow and Hoff correct the weights of ADALINE in 1960?",
+            "In 1960, how does the rule of Widrow and Hoff correct the weights of ADALINE?"
+          ],
+          "answers": [
+            "In the direction that lowers the squared error"
+          ],
+          "decoys": [
+            "In the direction that raises the squared error",
+            "By trying each possible value of each single weight",
+            "By setting each weight back to zero",
+            "By doubling the weights that are small",
+            "By copying the weights of the perceptron",
+            "By drawing new weights at random"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "1960: ADALINE is trained by gradient descent. After each example, each weight moves in the direction that lowers the squared error.",
+          "explanation": "Widrow and Hoff train ADALINE by gradient descent: after each example, each weight is corrected in the direction that lowers the square of the error, by a size set by a constant."
+        }
+      }
+    },
+    {
+      "id": "gradient-constante",
+      "level": 2,
+      "source": "history",
+      "figure": "widrow",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que font les poids d'ADALINE quand la constante qui fixe la taille de la correction est trop grande ?",
+            "Quel défaut apparaît dans ADALINE quand la constante de correction est trop grande ?"
+          ],
+          "answers": [
+            "Les poids oscillent autour du bon réglage"
+          ],
+          "decoys": [
+            "Les poids restent bloqués sur leur valeur de départ",
+            "Les poids avancent trop lentement vers le bon réglage",
+            "Les poids deviennent égaux entre eux",
+            "Les poids reviennent vite à zéro",
+            "Les poids cessent de compter",
+            "Les poids perdent leur entrée"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Constante de correction trop grande : les poids oscillent autour du bon réglage ou s'en éloignent. Trop petite : l'apprentissage traîne.",
+          "explanation": "Avec une constante trop grande, chaque correction dépasse le bon réglage : les poids oscillent autour de lui, ou s'en éloignent. Avancer trop lentement est le défaut inverse, celui d'une constante trop petite."
+        },
+        "en": {
+          "prompts": [
+            "What do the weights of ADALINE do when the constant that sets the size of the correction is too large?",
+            "Which flaw appears in ADALINE when the correction constant is too large?"
+          ],
+          "answers": [
+            "The weights oscillate around the right setting"
+          ],
+          "decoys": [
+            "The weights stay stuck on their starting value",
+            "The weights move too slowly towards the right setting",
+            "The weights become equal to each other",
+            "The weights quickly return to zero",
+            "The weights stop counting at once",
+            "The weights lose their own input"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Correction constant too large: the weights oscillate around the right setting or move away from it. Too small: the learning drags on.",
+          "explanation": "With a constant that is too large, each correction overshoots the right setting: the weights oscillate around it, or move away from it. Moving too slowly is the opposite flaw, that of a constant that is too small."
+        }
+      }
+    },
+    {
+      "id": "gradient-gradient",
+      "level": 1,
+      "source": "concept",
+      "figure": "slope",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que dit le gradient d'un réglage ?",
+            "Quelle information le gradient d'un réglage donne-t-il ?"
+          ],
+          "answers": [
+            "Comment la loss change quand ce réglage augmente"
+          ],
+          "decoys": [
+            "Combien d'exemples le modèle classe correctement",
+            "Quelle valeur ce réglage avait au début de l'entraînement",
+            "Combien de pas la descente a déjà faits",
+            "Quel label porte chaque exemple",
+            "Combien de poids le modèle contient",
+            "Quelle taille de pas il faut choisir"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le gradient d'un réglage : dans quel sens, et de combien, la loss change quand ce réglage augmente un peu.",
+          "explanation": "Le gradient d'un réglage dit dans quel sens, et de combien, la loss change quand ce réglage augmente un peu. Négatif, augmenter le réglage fait baisser la loss ; positif, c'est le diminuer qui la fait baisser."
+        },
+        "en": {
+          "prompts": [
+            "What does the gradient of a setting say?",
+            "Which information does the gradient of a setting give?"
+          ],
+          "answers": [
+            "How the loss changes when this setting goes up"
+          ],
+          "decoys": [
+            "How many examples the model classifies correctly",
+            "What value this setting had at the start of training",
+            "How many steps the descent has taken",
+            "What label each example carries",
+            "How many weights the model holds",
+            "What size of step should be chosen"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The gradient of a setting: in which direction, and by how much, the loss changes when this setting goes up a little.",
+          "explanation": "The gradient of a setting says in which direction, and by how much, the loss changes when this setting goes up a little. Negative, raising the setting lowers the loss; positive, it is lowering it that lowers the loss."
+        }
+      }
+    },
+    {
+      "id": "gradient-negatif",
+      "level": 2,
+      "source": "concept",
+      "figure": "slope",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Le gradient d'un poids est négatif. Que faut-il faire de ce poids pour que la loss baisse ?",
+            "Que faire d'un poids dont le gradient est négatif, pour faire baisser la loss ?"
+          ],
+          "answers": [
+            "L'augmenter un peu"
+          ],
+          "decoys": [
+            "Le diminuer un peu",
+            "Le remettre à zéro",
+            "Le laisser ainsi",
+            "Le mettre à un",
+            "Le supprimer",
+            "Le multiplier"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gradient négatif : augmenter le réglage fait baisser la loss. Gradient positif : c'est le diminuer qui la fait baisser.",
+          "explanation": "Un gradient négatif veut dire que la loss baisse quand le poids augmente. Le pas va dans le sens opposé au gradient : ici vers le haut, donc le poids augmente un peu."
+        },
+        "en": {
+          "prompts": [
+            "The gradient of a weight is negative. What should be done with this weight for the loss to go down?",
+            "What should be done with a weight whose gradient is negative, to lower the loss?"
+          ],
+          "answers": [
+            "Raise it a little"
+          ],
+          "decoys": [
+            "Lower it a little",
+            "Set it back to zero",
+            "Leave it as is",
+            "Set it to one",
+            "Delete it fully",
+            "Multiply it"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Negative gradient: raising the setting lowers the loss. Positive gradient: it is lowering it that lowers the loss.",
+          "explanation": "A negative gradient means that the loss goes down when the weight goes up. The step goes the opposite way to the gradient: here upwards, so the weight goes up a little."
+        }
+      }
+    },
+    {
+      "id": "gradient-sens",
+      "level": 1,
+      "source": "concept",
+      "figure": "loop",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans quel sens la descente de gradient déplace-t-elle chaque réglage ?",
+            "Vers où la descente de gradient pousse-t-elle chaque réglage à chaque pas ?"
+          ],
+          "answers": [
+            "Dans le sens opposé à son gradient"
+          ],
+          "decoys": [
+            "Dans le même sens que son gradient",
+            "Vers la valeur moyenne des autres réglages",
+            "Vers sa valeur de départ",
+            "Vers le label de l'exemple",
+            "Dans un sens tiré au hasard",
+            "Vers le plus grand des poids"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La descente de gradient déplace chaque réglage d'un petit pas dans le sens opposé à son gradient, puis recommence.",
+          "explanation": "Le gradient donne le sens qui fait monter la loss. Pour la faire baisser, la descente déplace chaque réglage d'un petit pas dans le sens opposé, puis recalcule les gradients et recommence."
+        },
+        "en": {
+          "prompts": [
+            "In which direction does gradient descent move each setting?",
+            "Where does gradient descent push each setting at each step?"
+          ],
+          "answers": [
+            "In the direction opposite to its gradient"
+          ],
+          "decoys": [
+            "In the same direction as its own gradient",
+            "Towards the mean value of the other settings",
+            "Towards its own starting value",
+            "Towards the label of the example",
+            "In a direction drawn at random",
+            "Towards the largest of the weights"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Gradient descent moves each setting by a small step in the direction opposite to its gradient, then starts again.",
+          "explanation": "The gradient gives the direction that raises the loss. To lower it, the descent moves each setting by a small step the opposite way, then computes the gradients again and starts over."
+        }
+      }
+    },
+    {
+      "id": "gradient-recalcul",
+      "level": 2,
+      "source": "concept",
+      "figure": "loop",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pourquoi les gradients sont-ils recalculés après chaque pas de la descente ?",
+            "Pourquoi un seul calcul des gradients ne suffit-il pas pour toute la descente ?"
+          ],
+          "answers": [
+            "Les erreurs ont changé avec les réglages"
+          ],
+          "decoys": [
+            "Les labels des exemples ont changé entre-temps",
+            "Le learning rate a été appris pendant le pas",
+            "Les exemples ont été remplacés",
+            "Le modèle a gagné un poids",
+            "Les entrées ont été inversées",
+            "La loss est revenue à zéro"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Après chaque pas, les réglages ont bougé, donc les sorties et les erreurs aussi : les gradients sont recalculés.",
+          "explanation": "Le gradient se calcule à partir des erreurs. Après un pas, les réglages ont bougé, donc les sorties et les erreurs ne sont plus les mêmes : les gradients d'avant ne valent plus, il faut les recalculer."
+        },
+        "en": {
+          "prompts": [
+            "Why are the gradients computed again after each step of the descent?",
+            "Why is a single computation of the gradients not enough for the whole descent?"
+          ],
+          "answers": [
+            "The errors have changed with the settings"
+          ],
+          "decoys": [
+            "The labels of the examples have changed meanwhile",
+            "The learning rate was learned during the step",
+            "The examples have been replaced",
+            "The model has gained a weight",
+            "The inputs have been inverted",
+            "The loss has gone back to zero"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "After each step, the settings have moved, so the outputs and the errors have too: the gradients are computed again.",
+          "explanation": "The gradient is computed from the errors. After a step, the settings have moved, so the outputs and the errors are no longer the same: the earlier gradients no longer hold and have to be computed again."
+        }
+      }
+    },
+    {
+      "id": "gradient-learning-rate",
+      "level": 1,
+      "source": "concept",
+      "figure": "stepsize",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que fixe le learning rate dans une descente de gradient ?",
+            "Dans une descente de gradient, que décide le learning rate ?"
+          ],
+          "answers": [
+            "La taille de chaque pas"
+          ],
+          "decoys": [
+            "Le nombre de poids du modèle",
+            "Le signe de chaque gradient",
+            "Le label des exemples",
+            "Le nombre d'exemples",
+            "La valeur du biais",
+            "Le sens de la pente"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le learning rate fixe la taille du pas : chaque réglage recule de learning rate × son gradient.",
+          "explanation": "Le learning rate fixe la taille du pas : chaque réglage recule de learning rate × son gradient. Le sens, lui, vient du signe du gradient. Le learning rate est choisi avant l'entraînement, le modèle ne l'apprend pas."
+        },
+        "en": {
+          "prompts": [
+            "What does the learning rate set in a gradient descent?",
+            "In a gradient descent, what does the learning rate decide?"
+          ],
+          "answers": [
+            "The size of each step"
+          ],
+          "decoys": [
+            "The number of model weights",
+            "The sign of each gradient",
+            "The example labels",
+            "The example count",
+            "The bias value",
+            "The slope direction"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The learning rate sets the size of the step: each setting moves back by learning rate × its gradient.",
+          "explanation": "The learning rate sets the size of the step: each setting moves back by learning rate × its gradient. The direction comes from the sign of the gradient. The learning rate is chosen before training, the model does not learn it."
+        }
+      }
+    },
+    {
+      "id": "gradient-trop-petit",
+      "level": 2,
+      "source": "concept",
+      "figure": "stepsize",
+      "texts": {
+        "fr": {
+          "context": "Pour régler l'eau de la douche, quelqu'un tourne le robinet d'un millimètre à chaque essai.",
+          "prompts": [
+            "Quel réglage du learning rate cette façon de faire reproduit-elle ?",
+            "À quel learning rate ces tout petits gestes correspondent-ils ?"
+          ],
+          "answers": [
+            "Un learning rate trop petit"
+          ],
+          "decoys": [
+            "Un learning rate trop grand",
+            "Un learning rate égal à zéro",
+            "Un gradient trop grand",
+            "Un biais trop petit",
+            "Une loss trop basse",
+            "Un label mal choisi"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Learning rate trop petit : chaque pas change à peine les réglages, la descente demande des milliers de pas.",
+          "explanation": "Chaque geste va dans le bon sens mais change à peine la température : il en faudra beaucoup pour arriver. C'est un learning rate trop petit, avec lequel la loss baisse à chaque pas, très lentement."
+        },
+        "en": {
+          "context": "To set the water of the shower, someone turns the tap by one millimetre at each try.",
+          "prompts": [
+            "Which setting of the learning rate does this way of doing reproduce?",
+            "Which learning rate do these tiny moves correspond to?"
+          ],
+          "answers": [
+            "A learning rate that is too small"
+          ],
+          "decoys": [
+            "A learning rate that is too large",
+            "A learning rate that is equal to zero",
+            "A gradient that is too large",
+            "A bias that is too small",
+            "A loss that is too low",
+            "A label that is badly chosen"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Learning rate too small: each step hardly changes the settings, the descent takes thousands of steps.",
+          "explanation": "Each move goes the right way but hardly changes the temperature: it will take many of them to get there. This is a learning rate that is too small, with which the loss goes down at each step, very slowly."
+        }
+      }
+    },
+    {
+      "id": "gradient-trop-grand",
+      "level": 2,
+      "source": "concept",
+      "figure": "stepsize",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que fait la loss quand le learning rate est trop grand ?",
+            "Quel effet un learning rate trop grand a-t-il sur la loss ?"
+          ],
+          "answers": [
+            "Elle monte au lieu de baisser"
+          ],
+          "decoys": [
+            "Elle baisse plus vite que prévu",
+            "Elle tombe à zéro en un seul pas",
+            "Elle garde la même valeur",
+            "Elle baisse très lentement",
+            "Elle devient un label",
+            "Elle cesse d'exister"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Learning rate trop grand : chaque pas saute par-dessus le creux et arrive plus haut de l'autre côté, la loss monte.",
+          "explanation": "Avec un learning rate trop grand, chaque pas saute par-dessus le creux de la loss et arrive plus haut de l'autre côté. La loss monte à chaque pas au lieu de baisser. Baisser lentement est le défaut inverse."
+        },
+        "en": {
+          "prompts": [
+            "What does the loss do when the learning rate is too large?",
+            "Which effect does a learning rate that is too large have on the loss?"
+          ],
+          "answers": [
+            "It goes up instead of down"
+          ],
+          "decoys": [
+            "It goes down faster than expected",
+            "It drops to zero in a single step",
+            "It keeps the same value",
+            "It goes down very slowly",
+            "It becomes a label",
+            "It stops existing"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Learning rate too large: each step jumps over the hollow and lands higher on the other side, the loss goes up.",
+          "explanation": "With a learning rate that is too large, each step jumps over the hollow of the loss and lands higher on the other side. The loss goes up at each step instead of down. Going down slowly is the opposite flaw."
+        }
+      }
+    },
+    {
+      "id": "gradient-calcul-pas",
+      "level": 2,
+      "source": "formula",
+      "figure": "products",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Un poids vaut 3, son gradient vaut 4 et le learning rate 0,5. Que vaut le poids après un pas ?",
+            "Avec un poids de 3, un gradient de 4 et un learning rate de 0,5, quel est le nouveau poids après un pas ?"
+          ],
+          "answers": [
+            "1"
+          ],
+          "decoys": [
+            "5",
+            "2",
+            "7",
+            "−1",
+            "4",
+            "6"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un pas : réglage ← réglage − learning rate × gradient. Ici 3 − 0,5 × 4 = 1.",
+          "explanation": "Le pas retire du poids le produit learning rate × gradient : 0,5 × 4 = 2, puis 3 − 2 = 1. Le gradient est positif, donc le poids diminue. Trouver 5 revient à ajouter le produit au lieu de le retirer."
+        },
+        "en": {
+          "prompts": [
+            "A weight is 3, its gradient is 4 and the learning rate 0.5. What is the weight after one step?",
+            "With a weight of 3, a gradient of 4 and a learning rate of 0.5, what is the new weight after one step?"
+          ],
+          "answers": [
+            "1"
+          ],
+          "decoys": [
+            "5",
+            "2",
+            "7",
+            "−1",
+            "4",
+            "6"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "One step: setting ← setting − learning rate × gradient. Here 3 − 0.5 × 4 = 1.",
+          "explanation": "The step takes the product learning rate × gradient away from the weight: 0.5 × 4 = 2, then 3 − 2 = 1. The gradient is positive, so the weight goes down. Finding 5 means adding the product instead of taking it away."
+        }
+      }
+    },
+    {
+      "id": "gradient-calcul-produit",
+      "level": 2,
+      "source": "formula",
+      "figure": "products",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pour un exemple, l'erreur vaut 3 et l'entrée 2. Que vaut le produit −2 × erreur × entrée de cet exemple ?",
+            "Un exemple a une erreur de 3 et une entrée de 2. Combien vaut son produit −2 × erreur × entrée ?"
+          ],
+          "answers": [
+            "−12"
+          ],
+          "decoys": [
+            "−10",
+            "−24",
+            "12",
+            "−6",
+            "6",
+            "−7"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Pour chaque exemple : −2 × erreur × entrée. Ici −2 × 3 × 2 = −12.",
+          "explanation": "Le produit de l'exemple est −2 × erreur × entrée : −2 × 3 = −6, puis −6 × 2 = −12. Le gradient du poids est la moyenne de ces produits sur tous les exemples."
+        },
+        "en": {
+          "prompts": [
+            "For one example, the error is 3 and the input 2. What is the product −2 × error × input of this example?",
+            "An example has an error of 3 and an input of 2. How much is its product −2 × error × input?"
+          ],
+          "answers": [
+            "−12"
+          ],
+          "decoys": [
+            "−10",
+            "−24",
+            "12",
+            "−6",
+            "6",
+            "−7"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "For each example: −2 × error × input. Here −2 × 3 × 2 = −12.",
+          "explanation": "The product of the example is −2 × error × input: −2 × 3 = −6, then −6 × 2 = −12. The gradient of the weight is the mean of these products over all the examples."
+        }
+      }
+    },
+    {
+      "id": "gradient-calcul-moyenne",
+      "level": 3,
+      "source": "formula",
+      "figure": "products",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Les produits −2 × erreur × entrée de quatre exemples valent −4, −2, 0 et 2. Que vaut le gradient du poids ?",
+            "Quatre exemples donnent les produits −4, −2, 0 et 2. Quel est le gradient du poids ?"
+          ],
+          "answers": [
+            "−1"
+          ],
+          "decoys": [
+            "−4",
+            "1",
+            "0",
+            "−2",
+            "4",
+            "2"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le gradient d'un poids est la moyenne des produits −2 × erreur × entrée de tous les exemples.",
+          "explanation": "Le gradient du poids est la moyenne des produits : leur somme vaut −4 − 2 + 0 + 2 = −4, et −4 divisé par 4 exemples donne −1. Répondre −4 revient à oublier de diviser par le nombre d'exemples."
+        },
+        "en": {
+          "prompts": [
+            "The products −2 × error × input of four examples are −4, −2, 0 and 2. What is the gradient of the weight?",
+            "Four examples give the products −4, −2, 0 and 2. What is the gradient of the weight?"
+          ],
+          "answers": [
+            "−1"
+          ],
+          "decoys": [
+            "−4",
+            "1",
+            "0",
+            "−2",
+            "4",
+            "2"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The gradient of a weight is the mean of the products −2 × error × input of all the examples.",
+          "explanation": "The gradient of the weight is the mean of the products: their sum is −4 − 2 + 0 + 2 = −4, and −4 divided by 4 examples gives −1. Answering −4 means forgetting to divide by the number of examples."
+        }
+      }
+    },
+    {
+      "id": "gradient-entree-nulle",
+      "level": 3,
+      "source": "formula",
+      "figure": "products",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pour un exemple, l'entrée d'un poids vaut 0. Que pèse cet exemple dans le gradient de ce poids ?",
+            "Quelle part un exemple prend-il dans le gradient d'un poids dont l'entrée vaut 0 pour lui ?"
+          ],
+          "answers": [
+            "Il n'y compte pas du tout"
+          ],
+          "decoys": [
+            "Il y compte deux fois plus",
+            "Il y compte autant que les autres",
+            "Il en change le signe",
+            "Il en fixe la valeur",
+            "Il le rend positif",
+            "Il le rend négatif"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un poids dont l'entrée vaut 0 pour un exemple ne change rien à sa sortie : cet exemple ne compte pas dans son gradient.",
+          "explanation": "Le produit de l'exemple est −2 × erreur × entrée. Avec une entrée de 0, ce produit vaut 0 quelle que soit l'erreur : ce poids n'a rien changé à la sortie de cet exemple, donc l'exemple ne pèse pas dans son gradient."
+        },
+        "en": {
+          "prompts": [
+            "For one example, the input of a weight is 0. How much does this example weigh in the gradient of this weight?",
+            "Which share does an example take in the gradient of a weight whose input is 0 for it?"
+          ],
+          "answers": [
+            "It does not count in it"
+          ],
+          "decoys": [
+            "It counts twice as much in it",
+            "It counts as much as the others",
+            "It changes its sign",
+            "It sets its value",
+            "It makes it positive",
+            "It makes it negative"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A weight whose input is 0 for an example changes nothing in its output: this example does not count in its gradient.",
+          "explanation": "The product of the example is −2 × error × input. With an input of 0, this product is 0 whatever the error: this weight changed nothing in the output of this example, so the example does not weigh in its gradient."
+        }
+      }
+    },
+    {
+      "id": "gradient-mesure",
+      "level": 2,
+      "source": "practice",
+      "figure": "slope",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "La loss vaut 10. Un réglage augmente de 1 et la loss passe à 8. Quelle pente cette mesure donne-t-elle ?",
+            "Un réglage augmente de 1 et la loss passe de 10 à 8. Quelle est la pente mesurée ?"
+          ],
+          "answers": [
+            "−2"
+          ],
+          "decoys": [
+            "2",
+            "−8",
+            "8",
+            "18",
+            "−10",
+            "1"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Mesurer la pente en essayant : le changement de la loss divisé par le changement du réglage.",
+          "explanation": "La pente est le changement de la loss divisé par le changement du réglage : la loss change de 8 − 10 = −2 pour un réglage qui augmente de 1, soit −2. Elle est négative : augmenter ce réglage fait baisser la loss."
+        },
+        "en": {
+          "prompts": [
+            "The loss is 10. A setting goes up by 1 and the loss becomes 8. Which slope does this measurement give?",
+            "A setting goes up by 1 and the loss goes from 10 to 8. What is the measured slope?"
+          ],
+          "answers": [
+            "−2"
+          ],
+          "decoys": [
+            "2",
+            "−8",
+            "8",
+            "18",
+            "−10",
+            "1"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Measuring the slope by trying: the change of the loss divided by the change of the setting.",
+          "explanation": "The slope is the change of the loss divided by the change of the setting: the loss changes by 8 − 10 = −2 for a setting that goes up by 1, that is −2. It is negative: raising this setting lowers the loss."
+        }
+      }
+    },
+    {
+      "id": "gradient-grille",
+      "level": 2,
+      "source": "practice",
+      "figure": "loop",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pourquoi une grille d'essais ne convient-elle plus à un modèle qui a un poids par pixel ?",
+            "Qu'est-ce qui empêche d'essayer un par un les réglages d'un modèle à un poids par pixel ?"
+          ],
+          "answers": [
+            "Le nombre d'essais devient trop grand"
+          ],
+          "decoys": [
+            "Les pixels changent pendant les essais",
+            "La loss ne se calcule plus sur des pixels",
+            "Les labels ne sont plus connus",
+            "Le biais ne peut plus bouger",
+            "Les poids deviennent négatifs",
+            "Les images sont trop sombres"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Une grille de 21 valeurs par réglage : 441 essais pour 2 réglages, un nombre d'essais à 86 chiffres pour 65 réglages.",
+          "explanation": "Le nombre d'essais d'une grille se multiplie à chaque réglage ajouté. Avec 64 poids et un biais, une grille de 21 valeurs par réglage demanderait un nombre d'essais à 86 chiffres. La descente, elle, fait le même calcul pour chaque poids."
+        },
+        "en": {
+          "prompts": [
+            "Why does a grid of tries no longer suit a model that has one weight per pixel?",
+            "What prevents trying one by one the settings of a model with one weight per pixel?"
+          ],
+          "answers": [
+            "The number of tries becomes too large"
+          ],
+          "decoys": [
+            "The pixels keep changing during the tries",
+            "The loss can no longer be computed on pixels",
+            "The labels are no longer known",
+            "The bias can no longer move",
+            "The weights become negative",
+            "The images are far too dark"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A grid of 21 values per setting: 441 tries for 2 settings, a number of tries with 86 digits for 65 settings.",
+          "explanation": "The number of tries of a grid is multiplied with each setting added. With 64 weights and a bias, a grid of 21 values per setting would take a number of tries with 86 digits. The descent, though, runs the same computation for each weight."
+        }
+      }
+    },
+    {
+      "id": "gradient-par-modele",
+      "level": 3,
+      "source": "practice",
+      "figure": "stepsize",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Un même learning rate fait baisser la loss d'un modèle à deux réglages et monter celle d'un modèle à 65 réglages. Qu'en conclure sur le learning rate ?",
+            "Un learning rate convient à un modèle à deux réglages et fait monter la loss d'un modèle à 65 réglages. Que montre cette différence ?"
+          ],
+          "answers": [
+            "Il se choisit pour chaque modèle"
+          ],
+          "decoys": [
+            "Il se calcule à partir des labels",
+            "Il doit grandir avec le nombre de poids",
+            "Il est appris par le modèle",
+            "Il vaut le gradient moyen",
+            "Il dépend du biais seul",
+            "Il ne sert qu'au départ"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le learning rate se choisit pour chaque modèle, en essayant : celui qui convient à l'un peut faire monter la loss d'un autre.",
+          "explanation": "Le learning rate de 0,5 fait descendre la loss du modèle à une feature et monter celle du modèle à 64 poids, qui demande 0,05. Il n'existe pas de valeur bonne partout : il se choisit pour chaque modèle, en essayant."
+        },
+        "en": {
+          "prompts": [
+            "The same learning rate lowers the loss of a model with two settings and raises that of a model with 65 settings. What does it show about the learning rate?",
+            "A learning rate suits a model with two settings and raises the loss of a model with 65 settings. What does this difference show?"
+          ],
+          "answers": [
+            "It is chosen for each model"
+          ],
+          "decoys": [
+            "It is computed from the labels",
+            "It has to grow with the number of weights",
+            "It is learned by the model",
+            "It is the mean gradient",
+            "It depends on the bias",
+            "It is used at the start"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The learning rate is chosen for each model, by trying: the one that suits one model can raise the loss of another.",
+          "explanation": "The learning rate of 0.5 lowers the loss of the one-feature model and raises that of the model with 64 weights, which takes 0.05. No value is good everywhere: it is chosen for each model, by trying."
+        }
+      }
+    },
+    {
+      "id": "gradient-douche",
+      "level": 3,
+      "source": "practice",
+      "figure": "stepsize",
+      "texts": {
+        "fr": {
+          "context": "Sous la douche, l'eau est trop froide. À chaque essai, le robinet est tourné si fort que l'eau passe de glacée à brûlante, puis de brûlante à plus glacée encore.",
+          "prompts": [
+            "Avec les mots de la descente de gradient, que faut-il changer dans cette façon de régler ?",
+            "Avec les mots de la descente de gradient, quelle correction cette façon de régler demande-t-elle ?"
+          ],
+          "answers": [
+            "Baisser le learning rate"
+          ],
+          "decoys": [
+            "Augmenter le learning rate",
+            "Inverser le signe du gradient",
+            "Ajouter des exemples",
+            "Changer les labels",
+            "Retirer le biais",
+            "Doubler les poids"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Quand chaque pas saute par-dessus le creux et arrive plus loin de l'autre côté, le learning rate est trop grand : il faut le baisser.",
+          "explanation": "Chaque geste va dans le bon sens, mais il est si grand qu'il dépasse la bonne température et arrive plus loin de l'autre côté. Le sens du pas est juste, c'est sa taille qui ne va pas : il faut baisser le learning rate."
+        },
+        "en": {
+          "context": "In the shower, the water is too cold. At each try, the tap is turned so hard that the water goes from freezing to scalding, then from scalding to even more freezing.",
+          "prompts": [
+            "In the words of gradient descent, what has to change in this way of setting?",
+            "In the words of gradient descent, which correction does this way of setting call for?"
+          ],
+          "answers": [
+            "Lower the learning rate"
+          ],
+          "decoys": [
+            "Raise the learning rate",
+            "Flip the sign of the gradient",
+            "Add more examples",
+            "Change the labels",
+            "Remove the bias",
+            "Double the weights"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "When each step jumps over the hollow and lands further on the other side, the learning rate is too large: it has to be lowered.",
+          "explanation": "Each move goes the right way, but it is so large that it overshoots the right temperature and lands further on the other side. The direction of the step is right, its size is wrong: the learning rate has to be lowered."
+        }
+      }
+    },
+    {
+      "id": "gradient-code-descend",
+      "level": 2,
+      "source": "code",
+      "figure": "loop",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que répète la fonction `descend` du script ?",
+            "Dans le script, quel calcul la fonction `descend` répète-t-elle ?"
+          ],
+          "answers": [
+            "Le pas de la descente de gradient"
+          ],
+          "decoys": [
+            "Le calcul de la loss sur une grille",
+            "Le tirage au hasard de nouveaux poids",
+            "Le classement des huit exemples",
+            "La lecture des huit images",
+            "Le décalage d'une image",
+            "La mesure de la feature"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`descend` part d'un poids et d'un biais à 0 et répète le pas : calculer les deux gradients, puis reculer chaque réglage de learning rate × gradient.",
+          "explanation": "`descend` part d'un poids et d'un biais à 0, puis répète le même pas autant de fois que demandé : calculer les deux gradients, et reculer chaque réglage de learning rate × son gradient."
+        },
+        "en": {
+          "prompts": [
+            "What does the `descend` function of the script repeat?",
+            "In the script, which computation does the `descend` function repeat?"
+          ],
+          "answers": [
+            "The step of gradient descent"
+          ],
+          "decoys": [
+            "The computation of the loss on a grid",
+            "The random draw of new weights",
+            "The ranking of the examples",
+            "The reading of the images",
+            "The shift of an image",
+            "The measure of a feature"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`descend` starts from a weight and a bias at 0 and repeats the step: compute the two gradients, then move each setting back by learning rate × gradient.",
+          "explanation": "`descend` starts from a weight and a bias at 0, then repeats the same step as many times as asked: compute the two gradients, and move each setting back by learning rate × its gradient."
+        }
+      }
+    }
+  ]
+}

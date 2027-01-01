@@ -311,6 +311,32 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "bias", what: "A number added to the weighted sum. It shifts the output and is set like a weight; it plays the part of the threshold of the perceptron.", prod: "An offset in a Grade: it shifts every value by the same amount." },
     },
   },
+  {
+    id: 'gradient',
+    color: 'orange',
+    api: "np.mean(-2 * errors * features)",
+    texts: {
+      fr: { term: "gradient", what: "Pour un réglage, le sens et l'ampleur du changement de la loss quand ce réglage augmente un peu. Négatif : augmenter le réglage fait baisser la loss. Un modèle a un gradient par réglage.", prod: "Une pente : de combien une valeur monte quand on avance d'un cran, comme l'écart entre deux pixels voisins dans une rampe." },
+      en: { term: "gradient", what: "For one setting, the direction and the size of the change of the loss when this setting goes up a little. Negative: raising the setting lowers the loss. A model has one gradient per setting.", prod: "A slope: by how much a value goes up when moving one notch, like the gap between two neighbouring pixels in a ramp." },
+    },
+  },
+  {
+    id: 'gradient-descent',
+    color: 'orange',
+    api: "weight = weight - learning_rate * gradient_weight",
+    texts: {
+      fr: { term: "descente de gradient", what: "La méthode qui règle un modèle : calculer le gradient de chaque réglage, déplacer chaque réglage d'un petit pas dans le sens opposé, recommencer. En anglais : gradient descent.", prod: "Le solve d'un tracking caméra : des corrections répétées, tant que l'erreur de reprojection baisse." },
+      en: { term: "gradient descent", what: "The method that sets a model: compute the gradient of each setting, move each setting by a small step the opposite way, start again.", prod: "The solve of a camera track: repeated corrections, as long as the reprojection error goes down." },
+    },
+  },
+  {
+    id: 'learning-rate',
+    api: "learning_rate = 0.5",
+    texts: {
+      fr: { term: "learning rate", what: "Le nombre qui fixe la taille de chaque pas de la descente de gradient. Trop petit, l'entraînement est lent ; trop grand, la loss monte. Il est choisi avant l'entraînement, pas appris. En français : taux d'apprentissage.", prod: "Le pas d'un réglage qu'on affine par essais : trop fin, on n'avance pas ; trop gros, on dépasse la valeur cherchée." },
+      en: { term: "learning rate", what: "The number that sets the size of each step of gradient descent. Too small, training is slow; too large, the loss goes up. It is chosen before training, not learned.", prod: "The increment of a setting refined by trial: too fine, no progress; too coarse, the value sought is overshot." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {
