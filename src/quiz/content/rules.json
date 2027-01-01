@@ -10,102 +10,48 @@
       "texts": {
         "fr": {
           "prompts": [
-            "Laquelle de ces affirmations sur l'IA symbolique est vraie ?",
-            "Une seule de ces phrases décrit l'IA symbolique. Laquelle ?"
+            "Dans l'IA symbolique, d'où viennent les règles que le programme applique ?",
+            "D'où une IA symbolique tire-t-elle ses règles ?"
           ],
           "answers": [
-            "Un humain écrit les règles que le programme applique.",
-            "Le programme peut répondre sans avoir vu d'exemples.",
-            "Le savoir du programme vient de l'auteur des règles.",
-            "On peut retrouver les règles qui ont mené à une réponse."
+            "D'un humain qui les écrit"
           ],
           "decoys": [
-            "Le programme écrit ses règles en regardant des exemples.",
-            "Le programme corrige ses règles après chaque erreur.",
-            "Les règles sont tirées au hasard puis triées par la machine.",
-            "Le programme a besoin de milliers d'images pour démarrer.",
-            "La machine choisit les règles et l'humain les applique.",
-            "Le programme devine les règles à partir des réponses."
+            "D'exemples montrés au programme",
+            "D'un autre programme",
+            "Du hasard au démarrage",
+            "Des erreurs que fait le programme",
+            "De photos étiquetées",
+            "Du moteur d'inférence"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations sur l'IA symbolique est fausse ?"
-            ],
-            "truths": [
-              "Un humain écrit les règles que le programme applique.",
-              "Le programme peut répondre sans avoir vu d'exemples.",
-              "Le savoir du programme vient de l'auteur des règles.",
-              "On peut retrouver les règles qui ont mené à une réponse."
-            ],
-            "falsehoods": [
-              "Le programme écrit ses règles en regardant des exemples.",
-              "Le programme corrige ses règles après chaque erreur.",
-              "Les règles sont tirées au hasard puis triées par la machine.",
-              "Le programme a besoin de milliers d'images pour démarrer.",
-              "La machine choisit les règles et l'humain les applique.",
-              "Le programme devine les règles à partir des réponses."
-            ]
-          },
-          "why": {
-            "prompt": "Pourquoi peut-on expliquer chaque réponse d'un tel programme ?",
-            "answer": "Chaque conclusion vient d'une règle que l'on peut relire.",
-            "decoys": [
-              "Le programme demande à son auteur de valider sa réponse.",
-              "Chaque image est comparée à toutes celles déjà reconnues.",
-              "Le programme garde la moyenne des réponses précédentes.",
-              "La machine rédige une nouvelle règle à chaque réponse."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "Dans l'IA symbolique, un humain écrit les règles et la machine les applique.",
           "explanation": "Dans l'IA symbolique, tout le savoir du programme vient des règles qu'un humain a écrites. La machine les applique telles quelles : elle n'en ajoute pas, n'en corrige pas, et n'a pas besoin d'exemples pour démarrer. C'est ce qui permet d'expliquer une réponse, en relisant les règles appliquées."
         },
         "en": {
           "prompts": [
-            "Which of these statements about symbolic AI is true?",
-            "Only one of these sentences describes symbolic AI. Which one?"
+            "In symbolic AI, where do the rules applied by the program come from?",
+            "Where does a symbolic AI get its rules from?"
           ],
           "answers": [
-            "A human writes the rules that the program applies.",
-            "The program can answer without having seen examples.",
-            "The knowledge of the program comes from the rule author.",
-            "One can trace the rules that led to an answer."
+            "From a human who writes them"
           ],
           "decoys": [
-            "The program writes its rules by looking at examples.",
-            "The program corrects its rules after each error.",
-            "The rules are drawn at random then sorted by the machine.",
-            "The program needs thousands of images to get started.",
-            "The machine picks the rules and the human then applies them.",
-            "The program guesses the rules from the answers."
+            "From examples shown to the program",
+            "From another program",
+            "From chance at start-up",
+            "From the errors that the program makes",
+            "From labelled photos",
+            "From the inference engine"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements about symbolic AI is false?"
-            ],
-            "truths": [
-              "A human writes the rules that the program applies.",
-              "The program can answer without having seen examples.",
-              "The knowledge of the program comes from the rule author.",
-              "One can trace the rules that led to an answer."
-            ],
-            "falsehoods": [
-              "The program writes its rules by looking at examples.",
-              "The program corrects its rules after each error.",
-              "The rules are drawn at random then sorted by the machine.",
-              "The program needs thousands of images to get started.",
-              "The machine picks the rules and the human then applies them.",
-              "The program guesses the rules from the answers."
-            ]
-          },
-          "why": {
-            "prompt": "Why can each answer of such a program be explained?",
-            "answer": "Each conclusion comes from a rule that can be read again.",
-            "decoys": [
-              "The program asks its author to approve the answer.",
-              "Each image is compared with all those already recognized.",
-              "The program keeps the average of the previous answers.",
-              "The machine writes a new rule for each of its answers."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "In symbolic AI, a human writes the rules and the machine applies them.",
           "explanation": "In symbolic AI, all the knowledge of the program comes from the rules a human wrote. The machine applies them as they are: it adds none, corrects none, and needs no examples to get started. This is what makes an answer explainable, by reading the applied rules again."
@@ -120,82 +66,48 @@
       "texts": {
         "fr": {
           "prompts": [
-            "Laquelle de ces affirmations sur une règle est vraie ?",
-            "Une seule de ces phrases décrit correctement une règle. Laquelle ?"
+            "Que fait une règle SI… ALORS ?",
+            "Dans un programme à règles, à quoi sert une règle ?"
           ],
           "answers": [
-            "Une règle associe des conditions à une conclusion.",
-            "Une règle attend que toutes ses conditions soient remplies.",
-            "Une règle peut avoir une seule condition.",
-            "La conclusion d'une règle peut servir à une autre règle."
+            "Elle associe des conditions à une conclusion."
           ],
           "decoys": [
-            "Une règle s'applique dès que l'une de ses conditions est remplie.",
-            "Une règle associe une image à une autre image.",
-            "Une règle doit lire tous les pixels de l'image avant de conclure.",
-            "Une règle disparaît une fois qu'elle est appliquée.",
-            "La conclusion d'une règle efface ses conditions.",
-            "Une règle change ses conditions quand sa réponse est mauvaise."
+            "Elle associe une image à un nom d'objet.",
+            "Elle compare deux images pixel par pixel.",
+            "Elle choisit l'ordre des autres règles.",
+            "Elle apprend une conclusion à partir d'exemples.",
+            "Elle efface les faits qui ont déjà servi.",
+            "Elle compte les erreurs du programme sur une image."
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations sur une règle est fausse ?"
-            ],
-            "truths": [
-              "Une règle associe des conditions à une conclusion.",
-              "Une règle attend que toutes ses conditions soient remplies.",
-              "Une règle peut avoir une seule condition.",
-              "La conclusion d'une règle peut servir à une autre règle."
-            ],
-            "falsehoods": [
-              "Une règle s'applique dès que l'une de ses conditions est remplie.",
-              "Une règle associe une image à une autre image.",
-              "Une règle doit lire tous les pixels de l'image avant de conclure.",
-              "Une règle disparaît une fois qu'elle est appliquée.",
-              "La conclusion d'une règle efface ses conditions.",
-              "Une règle change ses conditions quand sa réponse est mauvaise."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "Une règle associe des conditions à une conclusion : SI… ALORS.",
           "explanation": "Une règle dit : SI ces conditions sont remplies, ALORS cette conclusion est vraie. Il faut que toutes les conditions soient remplies pour qu'elle s'applique. Sa conclusion s'ajoute à ce que le programme sait déjà, sans rien effacer, et peut remplir la condition d'une autre règle."
         },
         "en": {
           "prompts": [
-            "Which of these statements about a rule is true?",
-            "Only one of these sentences describes a rule correctly. Which one?"
+            "What does an IF… THEN rule do?",
+            "In a rule-based program, what is a rule for?"
           ],
           "answers": [
-            "A rule links conditions to a conclusion.",
-            "A rule waits for all its conditions to be met.",
-            "A rule can have a single condition.",
-            "The conclusion of a rule can be used by another rule."
+            "It links conditions to a conclusion."
           ],
           "decoys": [
-            "A rule applies as soon as one of its conditions is met.",
-            "A rule links an image to another image.",
-            "A rule has to read all the pixels of the image.",
-            "A rule disappears once applied.",
-            "The conclusion of a rule erases its conditions.",
-            "A rule changes its conditions when its answer is wrong."
+            "It links an image to an object name.",
+            "It compares two images pixel by pixel.",
+            "It picks the order of the other rules.",
+            "It learns a conclusion from examples.",
+            "It erases the facts already used.",
+            "It counts the program's errors."
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements about a rule is false?"
-            ],
-            "truths": [
-              "A rule links conditions to a conclusion.",
-              "A rule waits for all its conditions to be met.",
-              "A rule can have a single condition.",
-              "The conclusion of a rule can be used by another rule."
-            ],
-            "falsehoods": [
-              "A rule applies as soon as one of its conditions is met.",
-              "A rule links an image to another image.",
-              "A rule has to read all the pixels of the image.",
-              "A rule disappears once applied.",
-              "The conclusion of a rule erases its conditions.",
-              "A rule changes its conditions when its answer is wrong."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "A rule links conditions to a conclusion: IF… THEN.",
           "explanation": "A rule says: IF these conditions are met, THEN this conclusion is true. All the conditions have to be met for it to apply. Its conclusion is added to what the program already knows, without erasing anything, and can meet the condition of another rule."
@@ -210,102 +122,50 @@
       "texts": {
         "fr": {
           "prompts": [
-            "Laquelle de ces affirmations sur les faits est vraie ?",
-            "Une seule de ces phrases sur les faits est correcte. Laquelle ?"
+            "Dans un programme à règles, qu'est-ce qu'un fait ?",
+            "Que désigne le mot « fait » dans un programme à règles ?"
           ],
           "answers": [
-            "Un fait est une chose que le programme tient pour vraie.",
-            "Un fait peut être lu dans l'image.",
-            "Un fait peut être ajouté par une règle.",
-            "Un nouveau fait peut remplir la condition d'une règle."
+            "Ce que le programme tient pour vrai"
           ],
           "decoys": [
-            "Un fait est une règle dont la conclusion a changé.",
-            "Un fait est forcément écrit à la main par un humain.",
-            "Un fait est supprimé dès qu'une règle l'a utilisé.",
-            "Un fait est une image rangée dans la mémoire.",
-            "Un fait est une erreur du programme.",
-            "Un fait est la valeur du seuil."
+            "Une règle écrite par un humain",
+            "Un exemple gardé en mémoire",
+            "Une condition pas encore remplie",
+            "Le nom d'un objet à reconnaître",
+            "Une erreur relevée dans l'image",
+            "Le programme qui applique les règles",
+            "Une image que le programme a déjà vue"
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations sur les faits est fausse ?"
-            ],
-            "truths": [
-              "Un fait est une chose que le programme tient pour vraie.",
-              "Un fait peut être lu dans l'image.",
-              "Un fait peut être ajouté par une règle.",
-              "Un nouveau fait peut remplir la condition d'une règle."
-            ],
-            "falsehoods": [
-              "Un fait est une règle dont la conclusion a changé.",
-              "Un fait est forcément écrit à la main par un humain.",
-              "Un fait est supprimé dès qu'une règle l'a utilisé.",
-              "Un fait est une image rangée dans la mémoire.",
-              "Un fait est une erreur du programme.",
-              "Un fait est la valeur du seuil."
-            ]
-          },
-          "why": {
-            "prompt": "Pourquoi le moteur d'inférence relit-il les règles après un nouveau fait ?",
-            "answer": "Ce fait peut remplir la condition d'une autre règle.",
-            "decoys": [
-              "Ce fait peut changer la valeur des pixels de l'image.",
-              "Ce fait peut effacer les règles déjà appliquées.",
-              "Ce fait peut contenir une erreur que la règle corrige.",
-              "Ce fait peut remplacer le seuil choisi par l'auteur."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "Un fait est ce que le programme sait à un moment donné : lu dans l'image ou conclu par une règle.",
           "explanation": "Les premiers faits sont lus dans l'image, comme « centre clair ». Les règles en ajoutent d'autres, comme « objet ». Un fait reste disponible une fois utilisé, et chaque nouveau fait peut remplir la condition d'une autre règle : c'est ainsi que les règles s'enchaînent."
         },
         "en": {
           "prompts": [
-            "Which of these statements about facts is true?",
-            "Only one of these sentences about facts is correct. Which one?"
+            "In a rule-based program, what is a fact?",
+            "What does the word “fact” refer to in a rule-based program?"
           ],
           "answers": [
-            "A fact is a thing that the program holds as true.",
-            "A fact can be read in the image.",
-            "A fact can be added by a rule.",
-            "A new fact can meet a condition."
+            "What the program holds to be true"
           ],
           "decoys": [
-            "A fact is a rule whose conclusion has changed.",
-            "A fact has to be written by hand by a human.",
-            "A fact is removed as soon as a rule has used it.",
-            "A fact is an image kept in memory.",
-            "A fact is a program error.",
-            "A fact is the threshold of a rule."
+            "A rule written by a human",
+            "An example kept in memory",
+            "A condition not yet met",
+            "The name of an object to recognize",
+            "An error found in the image",
+            "The program that applies the rules",
+            "An image the program has already seen"
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements about facts is false?"
-            ],
-            "truths": [
-              "A fact is a thing that the program holds as true.",
-              "A fact can be read in the image.",
-              "A fact can be added by a rule.",
-              "A new fact can meet a condition."
-            ],
-            "falsehoods": [
-              "A fact is a rule whose conclusion has changed.",
-              "A fact has to be written by hand by a human.",
-              "A fact is removed as soon as a rule has used it.",
-              "A fact is an image kept in memory.",
-              "A fact is a program error.",
-              "A fact is the threshold of a rule."
-            ]
-          },
-          "why": {
-            "prompt": "Why does the inference engine read the rules again after a new fact?",
-            "answer": "This fact can meet the condition of another rule.",
-            "decoys": [
-              "This fact can change the value of the image pixels.",
-              "This fact can erase the rules already applied.",
-              "This fact can hold an error that the rule corrects.",
-              "This fact can replace the threshold set by the author."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "A fact is what the program knows at a given moment: read in the image or concluded by a rule.",
           "explanation": "The first facts are read in the image, such as “center is light”. The rules add others, such as “object”. A fact stays available once used, and each new fact can meet the condition of another rule: this is how rules chain."
@@ -314,93 +174,809 @@
     },
     {
       "id": "rules-logiciel",
-      "level": 1,
+      "level": 2,
       "source": "concept",
       "figure": "software",
       "texts": {
         "fr": {
-          "context": "Un contrôle de nommage avant un publish et un système expert médical appliquent tous les deux des règles écrites par des humains.",
+          "context": "Un contrôle de nommage de fichiers et le système expert MYCIN appliquent tous les deux des règles écrites par des humains.",
           "prompts": [
-            "Laquelle de ces affirmations sur les deux programmes est vraie ?",
-            "Une seule de ces affirmations les compare correctement. Laquelle ?"
+            "Pourquoi parle-t-on d'IA pour MYCIN, et pas pour le contrôle de nommage ?",
+            "Qu'est-ce qui fait ranger MYCIN dans l'IA, et pas le contrôle de nommage ?"
           ],
           "answers": [
-            "Le système expert vise une tâche de spécialiste.",
-            "Le système expert range ses règles à part du moteur.",
-            "Le contrôle de nommage reste un logiciel classique.",
-            "Un programme à règles n'est pas forcément une IA."
+            "Sa tâche demandait un spécialiste."
           ],
           "decoys": [
-            "Le contrôle de nommage est une IA puisqu'il a des règles.",
-            "Le système expert est une IA puisqu'il écrit ses règles.",
-            "Le contrôle de nommage apprend les noms déjà publiés.",
-            "Le système expert fonctionne sans aucune règle.",
-            "Un logiciel devient une IA à partir de cent règles.",
-            "Le moteur d'inférence invente les règles qui manquent."
+            "Il applique beaucoup plus de règles.",
+            "Il apprend à partir d'exemples.",
+            "Il est écrit dans un autre langage.",
+            "Il répond plus vite qu'un humain.",
+            "Il comprend les questions du médecin.",
+            "Il se corrige après chaque erreur."
           ],
           "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations sur les deux programmes est fausse ?"
-            ],
-            "truths": [
-              "Le système expert vise une tâche de spécialiste.",
-              "Le système expert range ses règles à part du moteur.",
-              "Le contrôle de nommage reste un logiciel classique.",
-              "Un programme à règles n'est pas forcément une IA."
-            ],
-            "falsehoods": [
-              "Le contrôle de nommage est une IA puisqu'il a des règles.",
-              "Le système expert est une IA puisqu'il écrit ses règles.",
-              "Le contrôle de nommage apprend les noms déjà publiés.",
-              "Le système expert fonctionne sans aucune règle.",
-              "Un logiciel devient une IA à partir de cent règles.",
-              "Le moteur d'inférence invente les règles qui manquent."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "Le mot IA désigne surtout la tâche visée : elle semble demander l'intelligence d'un humain.",
           "explanation": "Aucune frontière technique nette ne sépare les deux : presque tous les logiciels appliquent des règles. On parle d'IA symbolique quand la tâche semble demander l'intelligence d'un humain, comme un diagnostic. La forme aide aussi à la reconnaître : les règles sont rangées à part, et un moteur d'inférence choisit lesquelles appliquer d'après les faits connus."
         },
         "en": {
-          "context": "A naming check before a publish and a medical expert system both apply rules written by humans.",
+          "context": "A file naming check and the expert system MYCIN both apply rules written by humans.",
           "prompts": [
-            "Which of these statements about the two programs is true?",
-            "Only one of these statements compares them correctly. Which one?"
+            "Why do we speak of AI for MYCIN, and not for the naming check?",
+            "What puts MYCIN under AI, and not the naming check?"
           ],
           "answers": [
-            "The expert system aims at the task of a specialist.",
-            "The expert system keeps its rules apart from the engine.",
-            "The naming check remains ordinary software.",
-            "A program can apply rules without being AI."
+            "Its task required a specialist."
           ],
           "decoys": [
-            "The naming check is AI because it has rules.",
-            "The expert system is AI because it writes its own rules.",
-            "The naming check learns the names already published.",
-            "The expert system works without any rule.",
-            "Software becomes AI once it has one hundred rules.",
-            "The inference engine makes up the rules that are missing."
+            "It applies many more rules.",
+            "It learns from examples.",
+            "It is written in another language.",
+            "It answers faster than a human.",
+            "It understands the physician's questions.",
+            "It corrects itself after each error."
           ],
           "reverse": {
-            "prompts": [
-              "Which of these statements about the two programs is false?"
-            ],
-            "truths": [
-              "The expert system aims at the task of a specialist.",
-              "The expert system keeps its rules apart from the engine.",
-              "The naming check remains ordinary software.",
-              "A program can apply rules without being AI."
-            ],
-            "falsehoods": [
-              "The naming check is AI because it has rules.",
-              "The expert system is AI because it writes its own rules.",
-              "The naming check learns the names already published.",
-              "The expert system works without any rule.",
-              "Software becomes AI once it has one hundred rules.",
-              "The inference engine makes up the rules that are missing."
-            ]
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
           },
           "card": "The word AI is mostly about the task: it seems to require human intelligence.",
           "explanation": "No sharp technical boundary separates the two: almost all software applies rules. We speak of symbolic AI when the task seems to require human intelligence, like a diagnosis. The form also helps to recognize it: the rules are kept apart, and an inference engine picks which ones to apply from the known facts."
+        }
+      }
+    },
+    {
+      "id": "rules-moteur",
+      "level": 2,
+      "source": "concept",
+      "figure": "software",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans un système expert, que fait le moteur d'inférence ?",
+            "Quel est le rôle du moteur d'inférence dans un système expert ?"
+          ],
+          "answers": [
+            "Il applique les règles aux faits connus."
+          ],
+          "decoys": [
+            "Il écrit les règles à la place du spécialiste.",
+            "Il apprend de nouvelles règles par l'exemple.",
+            "Il range les règles par ordre d'importance.",
+            "Il traduit les questions du médecin.",
+            "Il corrige les règles qui se trompent.",
+            "Il retient les images déjà vues."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le moteur d'inférence : le programme qui applique les règles aux faits, sans connaître aucun sujet.",
+          "explanation": "Le moteur d'inférence est le programme qui applique les règles aux faits. Il ne connaît aucun sujet : il cherche les règles dont toutes les conditions sont des faits connus, ajoute leurs conclusions aux faits, et recommence. Les règles, elles, sont écrites par un humain."
+        },
+        "en": {
+          "prompts": [
+            "In an expert system, what does the inference engine do?",
+            "What is the role of the inference engine in an expert system?"
+          ],
+          "answers": [
+            "It applies the rules to the known facts."
+          ],
+          "decoys": [
+            "It writes the rules in place of the specialist.",
+            "It learns new rules from examples given to it.",
+            "It sorts the rules by order of importance.",
+            "It translates the physician's questions.",
+            "It corrects the rules that are wrong.",
+            "It retains the images already seen."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The inference engine: the program that applies the rules to the facts, without knowing any subject.",
+          "explanation": "The inference engine is the program that applies the rules to the facts. It knows no subject: it looks for the rules whose conditions are all known facts, adds their conclusions to the facts, and starts again. The rules themselves are written by a human."
+        }
+      }
+    },
+    {
+      "id": "rules-mycin",
+      "level": 1,
+      "source": "history",
+      "figure": "software",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "À quoi sert MYCIN, écrit à Stanford dans les années 1970 ?",
+            "Quelle tâche le système expert MYCIN accomplit-il ?"
+          ],
+          "answers": [
+            "À proposer un antibiotique contre une infection"
+          ],
+          "decoys": [
+            "À configurer des ordinateurs sur commande",
+            "À prouver des théorèmes de logique",
+            "À jouer aux échecs contre un champion",
+            "À calculer la résistance d'une structure",
+            "À vérifier les noms des fichiers d'un projet entier",
+            "À reconnaître des objets sur de vraies photographies",
+            "À tenir à jour les règles d'un autre programme"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "MYCIN, années 1970 : un système expert qui propose un antibiotique, avec 600 règles environ écrites avec des spécialistes.",
+          "explanation": "MYCIN interroge le médecin sur une infection grave, puis propose les bactéries probables et un antibiotique. Son savoir tient en 600 règles SI… ALORS environ, écrites avec des spécialistes. R1 configure des ordinateurs, la Logic Theory Machine cherche des preuves, Deep Blue joue aux échecs."
+        },
+        "en": {
+          "prompts": [
+            "What is MYCIN, written at Stanford in the 1970s, for?",
+            "Which task does the expert system MYCIN carry out?"
+          ],
+          "answers": [
+            "To propose an antibiotic against an infection"
+          ],
+          "decoys": [
+            "To configure computers to order",
+            "To prove theorems of formal logic",
+            "To play chess against a champion",
+            "To compute the strength of a structure",
+            "To check the names of the files of a whole project",
+            "To recognize objects in real-world photographs",
+            "To keep the rules of another program up to date"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "MYCIN, 1970s: an expert system that proposes an antibiotic, with about 600 rules written with specialists.",
+          "explanation": "MYCIN questions the physician about a serious infection, then proposes the likely bacteria and an antibiotic. Its knowledge fits in about 600 IF… THEN rules, written with specialists. R1 configures computers, the Logic Theory Machine looks for proofs, Deep Blue plays chess."
+        }
+      }
+    },
+    {
+      "id": "rules-tesler",
+      "level": 2,
+      "source": "history",
+      "figure": "software",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Douglas Hofstadter rapporte une idée de Larry Tesler. Selon elle, qu'appelle-t-on « IA » ?",
+            "D'après l'idée de Larry Tesler, à quoi donne-t-on le nom d'IA ?"
+          ],
+          "answers": [
+            "Ce que les machines ne savent pas encore faire"
+          ],
+          "decoys": [
+            "Ce que les machines font mieux que les humains",
+            "Ce que les machines apprennent sans exemples",
+            "Tout programme qui applique des règles",
+            "Tout logiciel écrit par un spécialiste",
+            "Ce que les machines savent faire depuis longtemps",
+            "Ce que seuls les médecins savaient faire jusque-là"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Idée de Larry Tesler : on appelle IA ce que les machines ne savent pas encore faire.",
+          "explanation": "Dans « Gödel, Escher, Bach », Douglas Hofstadter rapporte cette idée de Larry Tesler : on appelle IA ce que les machines ne savent pas encore faire. Une fois la tâche programmée, elle passe pour un logiciel ordinaire : la frontière bouge."
+        },
+        "en": {
+          "prompts": [
+            "Douglas Hofstadter reports an idea of Larry Tesler. According to it, what do we call “AI”?",
+            "Following Larry Tesler's idea, what gets the name AI?"
+          ],
+          "answers": [
+            "What machines do not yet know how to do"
+          ],
+          "decoys": [
+            "What machines do better than humans",
+            "What machines learn without examples",
+            "Any program that applies rules",
+            "Any software written by a specialist",
+            "What machines have long been able to do",
+            "What physicians alone could do until then"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Larry Tesler's idea: we call AI what machines do not yet know how to do.",
+          "explanation": "In “Gödel, Escher, Bach”, Douglas Hofstadter reports this idea of Larry Tesler: we call AI what machines do not yet know how to do. Once the task is programmed, it passes for ordinary software: the boundary moves."
+        }
+      }
+    },
+    {
+      "id": "rules-emycin",
+      "level": 2,
+      "source": "history",
+      "figure": "software",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "EMYCIN reprend MYCIN sans ses règles de médecine. Que garde-t-il ?",
+            "Quelle partie de MYCIN retrouve-t-on dans EMYCIN ?"
+          ],
+          "answers": [
+            "Le moteur d'inférence"
+          ],
+          "decoys": [
+            "La liste des règles",
+            "Les réponses du médecin",
+            "Les noms des bactéries",
+            "Le choix de l'antibiotique",
+            "Les cas déjà traités",
+            "Les faits lus dans l'image"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "EMYCIN : le moteur de MYCIN sans ses règles de médecine. Avec d'autres règles, il donne un autre système expert.",
+          "explanation": "EMYCIN est la partie de MYCIN qui ne dépend pas de la médecine : le moteur d'inférence, le programme qui applique les règles sans connaître aucun sujet. Avec une autre liste de règles, il donne SACON, un système expert en calcul de structures."
+        },
+        "en": {
+          "prompts": [
+            "EMYCIN takes MYCIN without its medical rules. What does it keep?",
+            "Which part of MYCIN is found again in EMYCIN?"
+          ],
+          "answers": [
+            "The inference engine"
+          ],
+          "decoys": [
+            "The list of rules",
+            "The physician's answers",
+            "The names of the bacteria",
+            "The choice of antibiotic",
+            "The cases already handled",
+            "The facts read in the image"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "EMYCIN: the engine of MYCIN without its medical rules. With other rules, it gives another expert system.",
+          "explanation": "EMYCIN is the part of MYCIN that does not depend on medicine: the inference engine, the program that applies the rules without knowing any subject. With another list of rules, it gives SACON, an expert system for structural analysis."
+        }
+      }
+    },
+    {
+      "id": "rules-hiver",
+      "level": 2,
+      "source": "history",
+      "figure": "software",
+      "texts": {
+        "fr": {
+          "context": "En 1987, le système expert XCON compte 6 200 règles, dont la moitié change chaque année.",
+          "prompts": [
+            "Quelle difficulté des systèmes experts ce chiffre montre-t-il ?",
+            "Que révèle ce chiffre sur les systèmes experts ?"
+          ],
+          "answers": [
+            "Ils coûtent cher à tenir à jour."
+          ],
+          "decoys": [
+            "Ils apprennent trop lentement.",
+            "Ils manquent encore de règles.",
+            "Ils répondent trop lentement.",
+            "Ils se trompent une fois sur deux.",
+            "Ils oublient leurs règles d'une année à l'autre.",
+            "Ils refusent les règles nouvelles."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Les systèmes experts déclinent : coûteux à tenir à jour, incapables d'apprendre, fragiles devant l'imprévu.",
+          "explanation": "XCON a fait économiser beaucoup d'argent à DEC, mais chaque règle est écrite et corrigée par un humain. À plusieurs milliers de règles, l'entretien devient très lourd, et le programme reste fragile devant un cas que personne n'a prévu. À la fin des années 1980, les financements reculent : c'est un « hiver de l'IA »."
+        },
+        "en": {
+          "context": "In 1987, the expert system XCON has 6,200 rules, half of which change every year.",
+          "prompts": [
+            "Which difficulty of expert systems does this figure show?",
+            "What does this figure reveal about expert systems?"
+          ],
+          "answers": [
+            "They are costly to keep up to date."
+          ],
+          "decoys": [
+            "They learn too slowly.",
+            "They do not have enough rules.",
+            "They answer too slowly.",
+            "They are wrong one time out of two.",
+            "They forget their rules from one year to the next.",
+            "They refuse new rules."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Expert systems decline: costly to keep up to date, unable to learn, brittle when facing the unforeseen.",
+          "explanation": "XCON saved DEC a lot of money, but every rule is written and corrected by a human. With several thousand rules, maintenance becomes very heavy, and the program stays brittle in front of a case nobody foresaw. In the late 1980s, funding recedes: it is an “AI winter”."
+        }
+      }
+    },
+    {
+      "id": "rules-ajouter",
+      "level": 3,
+      "source": "history",
+      "figure": "unforeseen",
+      "texts": {
+        "fr": {
+          "context": "Une équipe veut reconnaître Ball et Crate sur de vraies photos avec des règles écrites à la main. À chaque photo ratée, quelqu'un ajoute une règle.",
+          "prompts": [
+            "Qu'est-ce qui limite cette méthode ?",
+            "Pourquoi cette méthode ne suffit-elle pas sur de vraies photos ?"
+          ],
+          "answers": [
+            "Chaque situation nouvelle demande un travail humain."
+          ],
+          "decoys": [
+            "Le programme oublie ses règles les plus anciennes.",
+            "Les règles s'écrivent seules après quelques photos.",
+            "Une règle ne peut avoir qu'une seule condition.",
+            "Le programme ne lit que des images en noir et blanc.",
+            "L'ordinateur manque de mémoire pour garder les règles.",
+            "Le programme apprend trop vite de ses erreurs."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Les règles écrites à la main ne s'améliorent que par le travail de leur auteur.",
+          "explanation": "Un programme à base de règles n'apprend pas de ses erreurs : un humain doit comprendre ce qui a échoué, le formuler, et vérifier que la nouvelle règle ne contredit pas les anciennes. Sur de vraies photos, les situations sont trop variées pour être toutes prévues."
+        },
+        "en": {
+          "context": "A team wants to recognize Ball and Crate in real photos with rules written by hand. For each missed photo, someone adds a rule.",
+          "prompts": [
+            "What limits this method?",
+            "Why is this method not enough on real photos?"
+          ],
+          "answers": [
+            "Each new situation requires human work."
+          ],
+          "decoys": [
+            "The program forgets old rules.",
+            "Rules end up writing themselves.",
+            "A rule can have a single condition at most.",
+            "The program reads black and white images alone.",
+            "The computer lacks memory to keep the rules.",
+            "The program learns too fast from its errors."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Rules written by hand only improve through the work of their author.",
+          "explanation": "A rule-based program does not learn from its errors: a human has to understand what failed, state it, and check that the new rule does not contradict the older ones. In real photos, the situations are too varied to be all foreseen."
+        }
+      }
+    },
+    {
+      "id": "rules-seuil",
+      "level": 1,
+      "source": "practice",
+      "figure": "rule",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Comment le programme lit-il un fait comme « centre clair » dans l'image ?",
+            "D'où vient un fait comme « coin sombre », lu dans l'image ?"
+          ],
+          "answers": [
+            "Il compare un pixel au seuil."
+          ],
+          "decoys": [
+            "Il reconnaît la forme du carré.",
+            "Il compte les pixels.",
+            "Il compare l'image à un exemple.",
+            "Il demande à un humain.",
+            "Il additionne deux pixels.",
+            "Il cherche le contour de l'objet."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le programme ne voit ni disque ni carré : il compare deux pixels au seuil.",
+          "explanation": "Chaque pixel va de 0 (noir) à 9 (blanc). Le programme ne voit ni disque ni carré : il compare deux de ces nombres au seuil. Un pixel au-dessus du seuil donne un fait comme « centre clair », sinon « centre sombre »."
+        },
+        "en": {
+          "prompts": [
+            "How does the program read a fact such as “center is light” in the image?",
+            "Where does a fact such as “corner is dark”, read in the image, come from?"
+          ],
+          "answers": [
+            "It compares a pixel with the threshold."
+          ],
+          "decoys": [
+            "It recognizes the shape of the whole square.",
+            "It counts the white pixels.",
+            "It compares the image with an example.",
+            "It asks a human for the name.",
+            "It adds the two pixels together.",
+            "It looks for the outline of the object."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The program sees neither a disc nor a square: it compares two pixels with the threshold.",
+          "explanation": "Each pixel goes from 0 (black) to 9 (white). The program sees neither a disc nor a square: it compares two of these numbers with the threshold. A pixel above the threshold gives a fact such as “center is light”, otherwise “center is dark”."
+        }
+      }
+    },
+    {
+      "id": "rules-boucle",
+      "level": 2,
+      "source": "practice",
+      "figure": "rule",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Le moteur d'inférence parcourt la liste des règles, puis recommence. Quand s'arrête-t-il ?",
+            "À quel moment le moteur d'inférence cesse-t-il de relire les règles ?"
+          ],
+          "answers": [
+            "Quand un passage n'ajoute plus de fait"
+          ],
+          "decoys": [
+            "Quand la première règle s'est appliquée",
+            "Quand chaque règle a servi une fois",
+            "Quand la liste a été lue une fois",
+            "Quand un humain valide la réponse",
+            "Quand deux règles se contredisent",
+            "Quand la moitié des règles a servi",
+            "Quand l'image a été lue une deuxième fois"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le moteur relit la liste des règles tant qu'un fait nouveau apparaît.",
+          "explanation": "Le moteur d'inférence parcourt la liste, applique chaque règle dont toutes les conditions sont des faits connus, et recommence tant qu'un fait nouveau apparaît. Il s'arrête quand un passage entier n'ajoute plus aucun fait."
+        },
+        "en": {
+          "prompts": [
+            "The inference engine goes through the list of rules, then starts again. When does it stop?",
+            "At which point does the inference engine stop reading the rules again?"
+          ],
+          "answers": [
+            "When a full pass adds no more facts"
+          ],
+          "decoys": [
+            "When the first rule has applied",
+            "When each rule has been used once",
+            "When the list has been read once",
+            "When a human approves the answer",
+            "When two rules contradict each other",
+            "When half of the rules have been used",
+            "When the image has been read a second time"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The engine reads the list of rules again as long as a new fact appears.",
+          "explanation": "The inference engine goes through the list, applies each rule whose conditions are all known facts, and starts again as long as a new fact appears. It stops when a full pass adds no more facts."
+        }
+      }
+    },
+    {
+      "id": "rules-decalee",
+      "level": 2,
+      "code": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\nshifted = np.roll(crate, (1, 1), axis=(0, 1))\ncorner, center = shifted[1, 1], shifted[4, 4]",
+      "explanationCode": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\nshifted = np.roll(crate, (1, 1), axis=(0, 1))\ncorner, center = shifted[1, 1], shifted[4, 4]\nprint(corner > 4, center > 4)  # False True",
+      "source": "practice",
+      "figure": "unforeseen",
+      "texts": {
+        "fr": {
+          "context": "Le {{or:seuil}} vaut 4. Les règles de la leçon reçoivent `shifted`, l'image de Crate décalée d'un pixel vers la droite et vers le bas.",
+          "prompts": [
+            "Que répond le programme ?",
+            "Que fait le programme devant cette image ?"
+          ],
+          "answers": [
+            "Il répond Ball."
+          ],
+          "decoys": [
+            "Il répond Crate.",
+            "Il répond Croix.",
+            "Il répond Cadre.",
+            "Il hésite.",
+            "Il se tait.",
+            "Il répond les deux noms."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Les règles lisent des {{ciel:pixels}} à une adresse fixe : un objet décalé d'un pixel change leur réponse.",
+          "explanation": "Après le décalage, le {{ciel:pixel}} du coin tombe sur le fond noir et vaut 0, tandis que celui du centre vaut encore 9. Le programme conclut « objet », puis « Ball », puisque le coin est sombre. Ses règles lisent toujours les deux mêmes adresses, sans suivre l'objet."
+        },
+        "en": {
+          "context": "The {{or:threshold}} is 4. The rules of the lesson receive `shifted`, the image of Crate shifted by one pixel right and down.",
+          "prompts": [
+            "What does the program answer?",
+            "What does the program do with this image?"
+          ],
+          "answers": [
+            "It answers Ball."
+          ],
+          "decoys": [
+            "It answers Crate.",
+            "It answers Cross.",
+            "It answers Frame.",
+            "It hesitates.",
+            "It stays silent.",
+            "It answers both names."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The rules read {{ciel:pixels}} at a fixed address: an object shifted by one pixel changes their answer.",
+          "explanation": "After the shift, the corner {{ciel:pixel}} falls on the black background and is 0, while the center one is still 9. The program concludes “object”, then “Ball”, since the corner is dark. Its rules always read the same two addresses, without following the object."
+        }
+      }
+    },
+    {
+      "id": "rules-inversee",
+      "level": 3,
+      "code": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\ninverted = 9 - crate\ncorner, center = inverted[1, 1], inverted[4, 4]",
+      "explanationCode": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\ninverted = 9 - crate\ncorner, center = inverted[1, 1], inverted[4, 4]\nprint(corner > 4, center > 4)  # False False",
+      "source": "practice",
+      "figure": "unforeseen",
+      "texts": {
+        "fr": {
+          "context": "Les règles de la leçon reçoivent `inverted`, avec un {{or:seuil}} de 4. Le programme ne donne aucune réponse, alors que le carré est bien visible.",
+          "prompts": [
+            "Quelle supposition de l'auteur des règles l'explique ?",
+            "Qu'avait supposé l'auteur des règles, à tort ici ?"
+          ],
+          "answers": [
+            "Un objet clair sur un fond sombre"
+          ],
+          "decoys": [
+            "Un objet sombre sur un fond clair",
+            "Un objet placé au centre de l'image",
+            "Un seuil plus haut que neuf",
+            "Une image bien plus grande",
+            "Un carré plus petit que le disque",
+            "Un fond de la même teinte que l'objet"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Une règle porte les suppositions de son auteur : ici, un objet clair sur un fond sombre.",
+          "explanation": "Dans l'image inversée, le carré est noir : le {{ciel:pixel}} du centre vaut 0, donc il est lu comme sombre. La première règle demande « centre clair » et ne s'applique pas. Sans le fait « objet », ni la règle de Ball ni celle de Crate ne peuvent conclure."
+        },
+        "en": {
+          "context": "The rules of the lesson receive `inverted`, with a {{or:threshold}} of 4. The program gives no answer, although the square is clearly visible.",
+          "prompts": [
+            "Which assumption of the author of the rules explains it?",
+            "What had the author of the rules assumed, wrongly here?"
+          ],
+          "answers": [
+            "A light object on a dark background"
+          ],
+          "decoys": [
+            "A dark object on a light background",
+            "An object placed at the center of the image",
+            "A threshold higher than nine",
+            "An image that is much larger",
+            "A square smaller than the disc",
+            "A background of the same shade as the object"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A rule carries the assumptions of its author: here, a light object on a dark background.",
+          "explanation": "In the inverted image, the square is black: the center {{ciel:pixel}} is 0, so it is read as dark. The first rule asks for “center is light” and does not apply. Without the “object” fact, neither the rule for Ball nor the one for Crate can conclude."
+        }
+      }
+    },
+    {
+      "id": "rules-exemples",
+      "level": 2,
+      "source": "practice",
+      "figure": "examples",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Comment le programme à exemples choisit-il sa réponse ?",
+            "Le programme à exemples n'a aucune règle. Comment nomme-t-il une image ?"
+          ],
+          "answers": [
+            "Il prend le nom de l'exemple le plus proche."
+          ],
+          "decoys": [
+            "Il prend le nom de l'exemple le plus éloigné.",
+            "Il applique la règle écrite pour cet objet.",
+            "Il compare deux pixels au seuil.",
+            "Il prend le nom du premier exemple reçu.",
+            "Il demande à un humain d'écrire une règle.",
+            "Il fait la moyenne des deux exemples.",
+            "Il garde le nom qui compte le plus de pixels différents."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le programme à exemples donne le nom de l'exemple qui a le moins de pixels différents.",
+          "explanation": "Ce programme n'a aucune règle. Il compte les pixels qui diffèrent de chaque exemple, puis prend le nom du plus proche, même si l'image n'est identique à aucun exemple. À égalité entre deux noms, rien ne les départage et il hésite."
+        },
+        "en": {
+          "prompts": [
+            "How does the program with examples choose its answer?",
+            "The program with examples has no rule. How does it name an image?"
+          ],
+          "answers": [
+            "It takes the name of the closest example."
+          ],
+          "decoys": [
+            "It takes the name of the farthest example.",
+            "It applies the rule written for this object.",
+            "It compares two pixels with the threshold.",
+            "It takes the name of the first example received.",
+            "It asks a human to write a rule.",
+            "It averages the two examples.",
+            "It keeps the name with the most differing pixels."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The program with examples gives the name of the example with the fewest different pixels.",
+          "explanation": "This program has no rule. It counts the pixels that differ from each example, then takes the name of the closest one, even though the image is identical to no example. When two names are tied, nothing separates them and it hesitates."
+        }
+      }
+    },
+    {
+      "id": "rules-nouvelle",
+      "level": 3,
+      "source": "practice",
+      "figure": "examples",
+      "texts": {
+        "fr": {
+          "context": "Deux objets nouveaux, Croix et Cadre. Le programme à règles n'a que ses règles pour Ball et Crate ; le programme à exemples reçoit une image de chaque objet.",
+          "prompts": [
+            "Que faut-il au programme à règles pour reconnaître ces deux objets ?",
+            "De quoi le programme à règles a-t-il besoin pour nommer Croix et Cadre ?"
+          ],
+          "answers": [
+            "Qu'un humain écrive de nouvelles règles"
+          ],
+          "decoys": [
+            "Qu'on lui montre une image de chaque objet",
+            "Qu'on baisse son seuil de moitié",
+            "Qu'on relance le moteur d'inférence",
+            "Qu'on lui laisse le temps d'apprendre",
+            "Qu'on inverse les deux images",
+            "Qu'on lui donne beaucoup plus d'exemples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Devant une tâche nouvelle, le programme à règles attend son auteur ; le programme à exemples s'adapte.",
+          "explanation": "Les règles ne parlent que de Ball et Crate : montrer d'autres images au programme ne change rien, un humain doit écrire de nouvelles règles. Le programme à exemples n'a aucune règle : il garde une image de chaque objet et répond par le nom de la plus proche. Deux exemples lui suffisent ici."
+        },
+        "en": {
+          "context": "Two new objects, Cross and Frame. The program with rules only has its rules for Ball and Crate; the program with examples gets one image of each object.",
+          "prompts": [
+            "What does the program with rules need in order to recognize these two objects?",
+            "What does the program with rules require to name Cross and Frame?"
+          ],
+          "answers": [
+            "To get new rules written by a human"
+          ],
+          "decoys": [
+            "To be shown one image of each object",
+            "To have its threshold halved",
+            "To have the inference engine restarted",
+            "To be given time to learn",
+            "To have the two images inverted",
+            "To be given many more examples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Facing a new task, the program with rules waits for its author; the program with examples adapts.",
+          "explanation": "The rules only speak of Ball and Crate: showing the program other images changes nothing, a human has to write new rules. The program with examples has no rule: it keeps one image of each object and answers with the name of the closest one. Two examples are enough here."
+        }
+      }
+    },
+    {
+      "id": "rules-donnees",
+      "level": 2,
+      "source": "code",
+      "figure": "rule",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script de la leçon, les règles sont des données, séparées du moteur. Que modifie-t-on pour ajouter une règle ?",
+            "Dans le script de la leçon, que faut-il changer pour ajouter une règle ?"
+          ],
+          "answers": [
+            "La liste des règles et rien d'autre"
+          ],
+          "decoys": [
+            "Le moteur qui applique les règles",
+            "La fonction qui lit les pixels",
+            "Le seuil et la liste des règles",
+            "Le moteur et la liste des règles",
+            "Les faits lus dans chaque image",
+            "Le moteur puis la fonction qui lit les pixels",
+            "Le seuil puis le moteur qui applique les règles"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Les règles sont des données, séparées du code qui les applique : en ajouter une ne change pas le moteur.",
+          "explanation": "Dans le script, `RULES` contient les règles et `infer` est le moteur d'inférence qui les enchaîne. Les règles sont des données, séparées du code qui les applique : pour en ajouter une, on complète la liste, sans toucher à `infer`."
+        },
+        "en": {
+          "prompts": [
+            "In the script of the lesson, the rules are data, kept apart from the engine. What is changed to add a rule?",
+            "In the script of the lesson, what has to change to add a rule?"
+          ],
+          "answers": [
+            "The list of rules and nothing else"
+          ],
+          "decoys": [
+            "The engine that applies the rules",
+            "The function that reads the pixels",
+            "The threshold and the list of rules",
+            "The engine and the list of rules",
+            "The facts read in each image",
+            "The engine then the function that reads the pixels",
+            "The threshold then the engine that applies the rules"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The rules are data, kept apart from the code that applies them: adding one does not change the engine.",
+          "explanation": "In the script, `RULES` holds the rules and `infer` is the inference engine that chains them. The rules are data, kept apart from the code that applies them: to add one, we extend the list, without touching `infer`."
         }
       }
     },
@@ -566,194 +1142,6 @@
       }
     },
     {
-      "id": "rules-decalee",
-      "level": 2,
-      "code": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\nshifted = np.roll(crate, (1, 1), axis=(0, 1))\ncorner, center = shifted[1, 1], shifted[4, 4]",
-      "explanationCode": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\nshifted = np.roll(crate, (1, 1), axis=(0, 1))\ncorner, center = shifted[1, 1], shifted[4, 4]\nprint(corner > 4, center > 4)  # False True",
-      "source": "practice",
-      "figure": "unforeseen",
-      "texts": {
-        "fr": {
-          "context": "Le {{or:seuil}} vaut 4. Les règles de la leçon reçoivent `shifted`, l'image de Crate décalée d'un pixel vers la droite et vers le bas.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations décrit ce qui se passe. Laquelle ?"
-          ],
-          "answers": [
-            "Le programme répond Ball.",
-            "Le pixel du coin est lu comme sombre.",
-            "Le pixel du centre est lu comme clair.",
-            "Le programme conclut qu'il y a un objet."
-          ],
-          "decoys": [
-            "Le programme répond Crate.",
-            "Le pixel du coin est lu comme clair.",
-            "Le pixel du centre est lu comme sombre.",
-            "Le programme ne trouve aucun objet.",
-            "Le programme suit le carré dans l'image.",
-            "Le programme ne donne pas de réponse."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Le programme répond Ball.",
-              "Le pixel du coin est lu comme sombre.",
-              "Le pixel du centre est lu comme clair.",
-              "Le programme conclut qu'il y a un objet."
-            ],
-            "falsehoods": [
-              "Le programme répond Crate.",
-              "Le pixel du coin est lu comme clair.",
-              "Le pixel du centre est lu comme sombre.",
-              "Le programme ne trouve aucun objet.",
-              "Le programme suit le carré dans l'image.",
-              "Le programme ne donne pas de réponse."
-            ]
-          },
-          "card": "Les règles lisent des {{ciel:pixels}} à une adresse fixe : un objet décalé d'un pixel change leur réponse.",
-          "explanation": "Après le décalage, le {{ciel:pixel}} du coin tombe sur le fond noir et vaut 0, tandis que celui du centre vaut encore 9. Le programme conclut « objet », puis « Ball », puisque le coin est sombre. Ses règles lisent toujours les deux mêmes adresses, sans suivre l'objet."
-        },
-        "en": {
-          "context": "The {{or:threshold}} is 4. The rules of the lesson receive `shifted`, the image of Crate shifted by one pixel right and down.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements describes what happens. Which one?"
-          ],
-          "answers": [
-            "The program answers Ball.",
-            "The corner pixel is read as dark.",
-            "The center pixel is read as light.",
-            "The program concludes that there is an object."
-          ],
-          "decoys": [
-            "The program says Crate.",
-            "The corner pixel is read as light.",
-            "The center pixel is read as dark.",
-            "The program sees no object.",
-            "The program follows the square in the image.",
-            "The program is silent."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "The program answers Ball.",
-              "The corner pixel is read as dark.",
-              "The center pixel is read as light.",
-              "The program concludes that there is an object."
-            ],
-            "falsehoods": [
-              "The program says Crate.",
-              "The corner pixel is read as light.",
-              "The center pixel is read as dark.",
-              "The program sees no object.",
-              "The program follows the square in the image.",
-              "The program is silent."
-            ]
-          },
-          "card": "The rules read {{ciel:pixels}} at a fixed address: an object shifted by one pixel changes their answer.",
-          "explanation": "After the shift, the corner {{ciel:pixel}} falls on the black background and is 0, while the center one is still 9. The program concludes “object”, then “Ball”, since the corner is dark. Its rules always read the same two addresses, without following the object."
-        }
-      }
-    },
-    {
-      "id": "rules-inversee",
-      "level": 3,
-      "code": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\ninverted = 9 - crate\ncorner, center = inverted[1, 1], inverted[4, 4]",
-      "explanationCode": "import numpy as np\n\ncrate = np.zeros((8, 8), dtype=int)\ncrate[1:7, 1:7] = 9\ninverted = 9 - crate\ncorner, center = inverted[1, 1], inverted[4, 4]\nprint(corner > 4, center > 4)  # False False",
-      "source": "practice",
-      "figure": "unforeseen",
-      "texts": {
-        "fr": {
-          "context": "Les règles de la leçon reçoivent `inverted`, avec un {{or:seuil}} de 4. Le programme ne donne aucune réponse, alors que le carré est bien visible.",
-          "prompts": [
-            "Laquelle de ces affirmations l'explique ?",
-            "Une seule de ces affirmations sur ce résultat est vraie. Laquelle ?"
-          ],
-          "answers": [
-            "Le centre est lu comme sombre et la règle « objet » ne s'applique pas.",
-            "Le fait « objet » manque aux règles qui concluent Ball ou Crate.",
-            "L'auteur des règles a supposé un objet clair sur un fond sombre.",
-            "Les deux pixels lus par les règles sont noirs."
-          ],
-          "decoys": [
-            "Le centre est lu comme clair et la règle « objet » s'applique deux fois.",
-            "Le fond blanc est pris pour un second objet et les règles s'annulent entre elles.",
-            "Le coin est lu comme clair et la règle de Crate s'applique à tort.",
-            "Le carré est trop petit pour que le programme puisse le lire.",
-            "Le programme a remarqué que l'image était inversée.",
-            "Le fait « objet » est ajouté une fois le coin lu."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations sur ce résultat est fausse ?"
-            ],
-            "truths": [
-              "Le centre est lu comme sombre et la règle « objet » ne s'applique pas.",
-              "Le fait « objet » manque aux règles qui concluent Ball ou Crate.",
-              "L'auteur des règles a supposé un objet clair sur un fond sombre.",
-              "Les deux pixels lus par les règles sont noirs."
-            ],
-            "falsehoods": [
-              "Le centre est lu comme clair et la règle « objet » s'applique deux fois.",
-              "Le fond blanc est pris pour un second objet et les règles s'annulent entre elles.",
-              "Le coin est lu comme clair et la règle de Crate s'applique à tort.",
-              "Le carré est trop petit pour que le programme puisse le lire.",
-              "Le programme a remarqué que l'image était inversée.",
-              "Le fait « objet » est ajouté une fois le coin lu."
-            ]
-          },
-          "card": "Une règle porte les suppositions de son auteur : ici, un objet clair sur un fond sombre.",
-          "explanation": "Dans l'image inversée, le carré est noir : le {{ciel:pixel}} du centre vaut 0, donc il est lu comme sombre. La première règle demande « centre clair » et ne s'applique pas. Sans le fait « objet », ni la règle de Ball ni celle de Crate ne peuvent conclure."
-        },
-        "en": {
-          "context": "The rules of the lesson receive `inverted`, with a {{or:threshold}} of 4. The program gives no answer, although the square is clearly visible.",
-          "prompts": [
-            "Which of these statements explains it?",
-            "Only one of these statements about this result is true. Which one?"
-          ],
-          "answers": [
-            "The center is read as dark and the “object” rule does not apply.",
-            "The “object” fact is missing for the rules that conclude Ball or Crate.",
-            "The author of the rules assumed a light object on a dark background.",
-            "Both pixels read by the rules are black."
-          ],
-          "decoys": [
-            "The center is read as light and the “object” rule applies two times over.",
-            "The white background is taken for a second object and the rules cancel out.",
-            "The corner is read as light and the rule for Crate is wrong.",
-            "The square is too small for the program to read it.",
-            "The program noticed that the image was inverted.",
-            "The “object” fact is added once the corner is read."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements about this result is false?"
-            ],
-            "truths": [
-              "The center is read as dark and the “object” rule does not apply.",
-              "The “object” fact is missing for the rules that conclude Ball or Crate.",
-              "The author of the rules assumed a light object on a dark background.",
-              "Both pixels read by the rules are black."
-            ],
-            "falsehoods": [
-              "The center is read as light and the “object” rule applies two times over.",
-              "The white background is taken for a second object and the rules cancel out.",
-              "The corner is read as light and the rule for Crate is wrong.",
-              "The square is too small for the program to read it.",
-              "The program noticed that the image was inverted.",
-              "The “object” fact is added once the corner is read."
-            ]
-          },
-          "card": "A rule carries the assumptions of its author: here, a light object on a dark background.",
-          "explanation": "In the inverted image, the square is black: the center {{ciel:pixel}} is 0, so it is read as dark. The first rule asks for “center is light” and does not apply. Without the “object” fact, neither the rule for Ball nor the one for Crate can conclude."
-        }
-      }
-    },
-    {
       "id": "rules-un-passage",
       "level": 3,
       "code": "RULES = [\n    ({\"object\", \"corner is dark\"}, \"ball\"),\n    ({\"center is light\"}, \"object\"),\n]\nfacts = [\"corner is dark\", \"center is light\"]\nfor conditions, conclusion in RULES:\n    if conditions <= set(facts):\n        facts.append(conclusion)\nprint(len(facts))",
@@ -831,374 +1219,6 @@
           },
           "card": "The inference engine reads the rules again until no new fact appears: their order no longer matters.",
           "explanation": "The rule for Ball is read first, before “object” is a fact: it does not apply. The second rule adds “object”, but the loop is over: three facts, and no answer. In the lesson, `infer` reads all the rules again as long as a new fact appears, and finds Ball whatever the order."
-        }
-      }
-    },
-    {
-      "id": "rules-ajouter",
-      "level": 3,
-      "source": "history",
-      "figure": "unforeseen",
-      "texts": {
-        "fr": {
-          "context": "Une équipe veut reconnaître Ball et Crate sur de vraies photos avec des règles écrites à la main. À chaque photo ratée, quelqu'un ajoute une règle.",
-          "prompts": [
-            "Laquelle de ces affirmations sur cette méthode est vraie ?",
-            "Une seule de ces affirmations sur cette équipe est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Chaque nouvelle situation demande un travail humain.",
-            "Une nouvelle règle peut en contredire une autre.",
-            "Le programme peut rater la prochaine photo imprévue.",
-            "L'équipe doit savoir formuler ce qui distingue les objets."
-          ],
-          "decoys": [
-            "Le programme finit par écrire les règles qui lui manquent encore.",
-            "Une règle de plus améliore chaque réponse du programme.",
-            "Le programme retient les photos ratées et s'y adapte.",
-            "Une photo demande moins de règles qu'un dessin.",
-            "L'équipe peut ajouter une règle sans savoir la formuler avec des mots.",
-            "Le moteur d'inférence corrige les règles qui se trompent."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations sur cette méthode est fausse ?"
-            ],
-            "truths": [
-              "Chaque nouvelle situation demande un travail humain.",
-              "Une nouvelle règle peut en contredire une autre.",
-              "Le programme peut rater la prochaine photo imprévue.",
-              "L'équipe doit savoir formuler ce qui distingue les objets."
-            ],
-            "falsehoods": [
-              "Le programme finit par écrire les règles qui lui manquent encore.",
-              "Une règle de plus améliore chaque réponse du programme.",
-              "Le programme retient les photos ratées et s'y adapte.",
-              "Une photo demande moins de règles qu'un dessin.",
-              "L'équipe peut ajouter une règle sans savoir la formuler avec des mots.",
-              "Le moteur d'inférence corrige les règles qui se trompent."
-            ]
-          },
-          "card": "Les règles écrites à la main ne s'améliorent que par le travail de leur auteur.",
-          "explanation": "Un programme à base de règles n'apprend pas de ses erreurs : un humain doit comprendre ce qui a échoué, le formuler, et vérifier que la nouvelle règle ne contredit pas les anciennes. Sur de vraies photos, les situations sont trop variées pour être toutes prévues."
-        },
-        "en": {
-          "context": "A team wants to recognize Ball and Crate in real photos with rules written by hand. For each missed photo, someone adds a rule.",
-          "prompts": [
-            "Which of these statements about this method is true?",
-            "Only one of these statements about this team is right. Which one?"
-          ],
-          "answers": [
-            "Each new situation requires human work.",
-            "A new rule can contradict an older rule.",
-            "The program can miss the next unforeseen photo.",
-            "The team has to be able to state what separates the objects."
-          ],
-          "decoys": [
-            "The program ends up writing the rules it lacks.",
-            "One more rule improves each answer.",
-            "The program remembers missed photos and adapts.",
-            "A photo needs fewer rules than a drawing.",
-            "The team can add a rule without being able to state it at all.",
-            "The inference engine corrects the rules that gave a wrong answer."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements about this method is false?"
-            ],
-            "truths": [
-              "Each new situation requires human work.",
-              "A new rule can contradict an older rule.",
-              "The program can miss the next unforeseen photo.",
-              "The team has to be able to state what separates the objects."
-            ],
-            "falsehoods": [
-              "The program ends up writing the rules it lacks.",
-              "One more rule improves each answer.",
-              "The program remembers missed photos and adapts.",
-              "A photo needs fewer rules than a drawing.",
-              "The team can add a rule without being able to state it at all.",
-              "The inference engine corrects the rules that gave a wrong answer."
-            ]
-          },
-          "card": "Rules written by hand only improve through the work of their author.",
-          "explanation": "A rule-based program does not learn from its errors: a human has to understand what failed, state it, and check that the new rule does not contradict the older ones. In real photos, the situations are too varied to be all foreseen."
-        }
-      }
-    },
-    {
-      "id": "rules-exemples",
-      "level": 2,
-      "source": "practice",
-      "figure": "examples",
-      "texts": {
-        "fr": {
-          "context": "Le programme à exemples garde une image de Croix et une de Cadre. Une nouvelle image diffère de Croix par 12 pixels, et de Cadre par 28.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Il donne le nom Croix à cette image.",
-            "Croix est l'exemple le plus proche.",
-            "Il répond sans que l'image soit identique à un exemple.",
-            "Avec 12 pixels des deux côtés, il hésiterait."
-          ],
-          "decoys": [
-            "Il donne le nom Cadre à cette image.",
-            "Cadre est l'exemple le plus proche.",
-            "Il attend une image identique à un exemple pour répondre.",
-            "Avec 12 pixels des deux côtés, il répondrait Croix.",
-            "Il donne le nom Ball à cette image.",
-            "Il additionne les 12 et les 28 pixels avant de choisir un nom."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Il donne le nom Croix à cette image.",
-              "Croix est l'exemple le plus proche.",
-              "Il répond sans que l'image soit identique à un exemple.",
-              "Avec 12 pixels des deux côtés, il hésiterait."
-            ],
-            "falsehoods": [
-              "Il donne le nom Cadre à cette image.",
-              "Cadre est l'exemple le plus proche.",
-              "Il attend une image identique à un exemple pour répondre.",
-              "Avec 12 pixels des deux côtés, il répondrait Croix.",
-              "Il donne le nom Ball à cette image.",
-              "Il additionne les 12 et les 28 pixels avant de choisir un nom."
-            ]
-          },
-          "card": "Le programme à exemples donne le nom de l'exemple qui a le moins de pixels différents.",
-          "explanation": "Ce programme compte les pixels qui diffèrent de chaque exemple, puis prend le nom du plus proche. Ici, 12 est plus petit que 28 : il répond Croix, même si l'image n'est identique à aucun exemple. À égalité entre deux noms, rien ne les départage et il hésite."
-        },
-        "en": {
-          "context": "The program with examples keeps one image of Cross and one of Frame. A new image differs from Cross by 12 pixels, and from Frame by 28.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "It gives the name Cross to this image.",
-            "Cross is the closest example.",
-            "It answers although the image matches no example.",
-            "With 12 pixels on both sides, it would hesitate."
-          ],
-          "decoys": [
-            "It gives the name Frame to this image.",
-            "Frame is the closest example.",
-            "It waits for an image that matches an example.",
-            "With 12 pixels on both sides, it would answer Cross.",
-            "It gives the name Ball to this image.",
-            "It adds up the 12 and the 28 pixels before it picks a name."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "It gives the name Cross to this image.",
-              "Cross is the closest example.",
-              "It answers although the image matches no example.",
-              "With 12 pixels on both sides, it would hesitate."
-            ],
-            "falsehoods": [
-              "It gives the name Frame to this image.",
-              "Frame is the closest example.",
-              "It waits for an image that matches an example.",
-              "With 12 pixels on both sides, it would answer Cross.",
-              "It gives the name Ball to this image.",
-              "It adds up the 12 and the 28 pixels before it picks a name."
-            ]
-          },
-          "card": "The program with examples gives the name of the example with the fewest different pixels.",
-          "explanation": "This program counts the pixels that differ from each example, then takes the name of the closest one. Here, 12 is smaller than 28: it answers Cross, even though the image is identical to no example. When two names are tied, nothing separates them and it hesitates."
-        }
-      }
-    },
-    {
-      "id": "rules-hiver",
-      "level": 2,
-      "source": "history",
-      "figure": "software",
-      "texts": {
-        "fr": {
-          "context": "En 1987, le système expert XCON compte 6 200 règles, dont la moitié change chaque année.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Tenir ses règles à jour coûte très cher.",
-            "Il ne sait pas apprendre par lui-même.",
-            "Un cas inhabituel peut le faire échouer.",
-            "Les financements de l'IA reculent ensuite."
-          ],
-          "decoys": [
-            "Ses règles se corrigent d'elles-mêmes.",
-            "Il apprend des commandes qu'il traite.",
-            "Plus il a de règles, plus il est simple à tenir.",
-            "Les financements de l'IA doublent ensuite.",
-            "Il est resté un essai de laboratoire.",
-            "Son moteur d'inférence écrit les règles."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Tenir ses règles à jour coûte très cher.",
-              "Il ne sait pas apprendre par lui-même.",
-              "Un cas inhabituel peut le faire échouer.",
-              "Les financements de l'IA reculent ensuite."
-            ],
-            "falsehoods": [
-              "Ses règles se corrigent d'elles-mêmes.",
-              "Il apprend des commandes qu'il traite.",
-              "Plus il a de règles, plus il est simple à tenir.",
-              "Les financements de l'IA doublent ensuite.",
-              "Il est resté un essai de laboratoire.",
-              "Son moteur d'inférence écrit les règles."
-            ]
-          },
-          "card": "Les systèmes experts déclinent : coûteux à tenir à jour, incapables d'apprendre, fragiles devant l'imprévu.",
-          "explanation": "XCON a fait économiser beaucoup d'argent à DEC, mais chaque règle est écrite et corrigée par un humain. À plusieurs milliers de règles, l'entretien devient très lourd, et le programme reste fragile devant un cas que personne n'a prévu. À la fin des années 1980, les financements reculent : c'est un « hiver de l'IA »."
-        },
-        "en": {
-          "context": "In 1987, the expert system XCON has 6,200 rules, half of which change every year.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "Keeping its rules up to date is costly.",
-            "It is unable to learn by itself.",
-            "An unusual case can make it fail.",
-            "AI funding recedes afterwards."
-          ],
-          "decoys": [
-            "Its rules get corrected all by themselves.",
-            "It learns from the orders that it processes.",
-            "More rules make it easier to maintain.",
-            "AI funding doubles afterwards.",
-            "It stayed a laboratory experiment.",
-            "Its inference engine writes the rules."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "Keeping its rules up to date is costly.",
-              "It is unable to learn by itself.",
-              "An unusual case can make it fail.",
-              "AI funding recedes afterwards."
-            ],
-            "falsehoods": [
-              "Its rules get corrected all by themselves.",
-              "It learns from the orders that it processes.",
-              "More rules make it easier to maintain.",
-              "AI funding doubles afterwards.",
-              "It stayed a laboratory experiment.",
-              "Its inference engine writes the rules."
-            ]
-          },
-          "card": "Expert systems decline: costly to keep up to date, unable to learn, brittle when facing the unforeseen.",
-          "explanation": "XCON saved DEC a lot of money, but every rule is written and corrected by a human. With several thousand rules, maintenance becomes very heavy, and the program stays brittle in front of a case nobody foresaw. In the late 1980s, funding recedes: it is an “AI winter”."
-        }
-      }
-    },
-    {
-      "id": "rules-nouvelle",
-      "level": 3,
-      "source": "practice",
-      "figure": "examples",
-      "texts": {
-        "fr": {
-          "context": "Deux objets nouveaux, Croix et Cadre. Le programme à règles n'a que ses règles pour Ball et Crate ; le programme à exemples reçoit une image de chaque objet.",
-          "prompts": [
-            "Laquelle de ces affirmations est vraie ?",
-            "Une seule de ces affirmations est juste. Laquelle ?"
-          ],
-          "answers": [
-            "Le programme à règles ne reconnaît ni Croix ni Cadre.",
-            "Le programme à exemples s'est adapté à la tâche.",
-            "Deux exemples ont suffi au programme à exemples.",
-            "Le premier attend qu'un humain écrive d'autres règles."
-          ],
-          "decoys": [
-            "Le programme à règles apprend Croix en la voyant.",
-            "Le programme à exemples a reçu de nouvelles règles.",
-            "Les deux programmes reconnaissent Croix et Cadre.",
-            "Le programme à exemples échoue sans règle écrite.",
-            "Le programme à règles s'adapte après quelques essais.",
-            "Il a fallu des milliers d'exemples au second."
-          ],
-          "reverse": {
-            "prompts": [
-              "Laquelle de ces affirmations est fausse ?"
-            ],
-            "truths": [
-              "Le programme à règles ne reconnaît ni Croix ni Cadre.",
-              "Le programme à exemples s'est adapté à la tâche.",
-              "Deux exemples ont suffi au programme à exemples.",
-              "Le premier attend qu'un humain écrive d'autres règles."
-            ],
-            "falsehoods": [
-              "Le programme à règles apprend Croix en la voyant.",
-              "Le programme à exemples a reçu de nouvelles règles.",
-              "Les deux programmes reconnaissent Croix et Cadre.",
-              "Le programme à exemples échoue sans règle écrite.",
-              "Le programme à règles s'adapte après quelques essais.",
-              "Il a fallu des milliers d'exemples au second."
-            ]
-          },
-          "card": "Devant une tâche nouvelle, le programme à règles attend son auteur ; le programme à exemples s'adapte.",
-          "explanation": "Les règles ne parlent que de Ball et Crate : montrer d'autres images au programme ne change rien, un humain doit écrire de nouvelles règles. Le programme à exemples n'a aucune règle : il garde une image de chaque objet et répond par le nom de la plus proche. Deux exemples lui suffisent ici."
-        },
-        "en": {
-          "context": "Two new objects, Cross and Frame. The program with rules only has its rules for Ball and Crate; the program with examples gets one image of each object.",
-          "prompts": [
-            "Which of these statements is true?",
-            "Only one of these statements is right. Which one?"
-          ],
-          "answers": [
-            "The program with rules recognizes neither of them.",
-            "The program with examples adapted to the task.",
-            "Two examples were enough for the second one.",
-            "The first one waits for a human to write new rules."
-          ],
-          "decoys": [
-            "The program with rules learns Cross by seeing it.",
-            "The program with examples was given new rules.",
-            "Both programs recognize Cross and Frame.",
-            "The program with examples fails without a rule.",
-            "The program with rules adapts after a few tries.",
-            "The second one needed thousands of examples."
-          ],
-          "reverse": {
-            "prompts": [
-              "Which of these statements is false?"
-            ],
-            "truths": [
-              "The program with rules recognizes neither of them.",
-              "The program with examples adapted to the task.",
-              "Two examples were enough for the second one.",
-              "The first one waits for a human to write new rules."
-            ],
-            "falsehoods": [
-              "The program with rules learns Cross by seeing it.",
-              "The program with examples was given new rules.",
-              "Both programs recognize Cross and Frame.",
-              "The program with examples fails without a rule.",
-              "The program with rules adapts after a few tries.",
-              "The second one needed thousands of examples."
-            ]
-          },
-          "card": "Facing a new task, the program with rules waits for its author; the program with examples adapts.",
-          "explanation": "The rules only speak of Ball and Crate: showing the program other images changes nothing, a human has to write new rules. The program with examples has no rule: it keeps one image of each object and answers with the name of the closest one. Two examples are enough here."
         }
       }
     }
