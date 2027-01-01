@@ -1,4 +1,4 @@
-"""Quiz du complément de la leçon 0, « Autres regards sur l'intelligence » : civilisations antiques, animaux, groupes.
+"""Quiz du complément de la leçon 0, « Autres regards sur l'intelligence » : autres civilisations, animaux, intelligence collective.
 
 Niveau 1 : reconnaître un repère (l'oreille en Mésopotamie, le cœur en Égypte, l'outil du chimpanzé, le bœuf de Galton, l'essaim d'abeilles).
 Niveau 2 : appliquer ce qu'il montre (le char de la Katha Upanishad, les pousses de Mencius, un autre groupe).
