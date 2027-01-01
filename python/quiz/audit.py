@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = ROOT / "src" / "quiz" / "content"
 LOCALES = ("fr", "en")
 
-MIN_QUESTIONS, MAX_QUESTIONS = 8, 15
+MIN_QUESTIONS, MAX_QUESTIONS = 8, 20
 MIN_PER_LEVEL = 2
 #: Le mot que l'interface met en rouge dans une formulation à l'envers (src/app/quiz/reverse.ts).
 REVERSE_WORD = {"fr": "fausse", "en": "false"}

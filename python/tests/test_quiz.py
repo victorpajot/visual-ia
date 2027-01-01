@@ -114,13 +114,13 @@ def test_les_questions_d_une_lecon_passent_l_audit(path):
     assert errors == []
 
 
-def test_une_lecon_a_de_8_a_15_questions_sur_trois_niveaux(exemple):
+def test_une_lecon_a_de_8_a_20_questions_sur_trois_niveaux(exemple):
     errors, _ = audit.audit_lesson(exemple)
-    assert_flagged(errors, "3 questions", "de 8 à 15")
+    assert_flagged(errors, "3 questions", "de 8 à 20")
     quiz = copy.deepcopy(exemple)
     quiz["questions"] = [dict(q, id=f"{q['id']}-{k}", level=1) for k in range(3) for q in quiz["questions"]]
     errors, _ = audit.audit_lesson(quiz)
-    assert not any("de 8 à 15" in e for e in errors)
+    assert not any("de 8 à 20" in e for e in errors)
     assert_flagged(errors, "niveau 2")
 
 

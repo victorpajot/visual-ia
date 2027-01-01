@@ -110,7 +110,7 @@ passé avant la date du rappel, il ne change rien.
 Écrire une question : un énoncé avec son contexte, au moins deux formulations à l'endroit et une à
 l'envers (« laquelle est fausse ? »), au moins six leurres plausibles tirés des erreurs fréquentes, de
 même longueur et de même forme que la bonne réponse, une fiche d'une phrase et une explication longue.
-De 8 à 15 questions par leçon, sur trois niveaux : reconnaître, prédire, diagnostiquer.
+De 8 à 20 questions par leçon, sur trois niveaux : reconnaître, prédire, diagnostiquer.
 
 Une question directe (`direct()` dans `model.py`, quiz de la leçon 0) se passe de la forme à l'envers :
 l'énoncé pose une vraie question et nomme son sujet (« Pour Aristote, qu'est-ce qui permet d'atteindre le
