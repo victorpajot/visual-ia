@@ -231,6 +231,28 @@ export const lexicon: LexiconEntry[] = [
       en: { term: "training", what: "Setting the weights from examples: the program goes over the examples again and corrects itself at each error, until it makes no more mistakes.", prod: "No exact equivalent: the program sets its own values, not an operator." },
     },
   },
+  {
+    id: 'decision-boundary',
+    texts: {
+      fr: { term: "frontière de décision", what: "La limite entre les entrées pour lesquelles un modèle répond oui et celles pour lesquelles il répond non. Pour un perceptron, elle est droite : c'est là où la somme pondérée vaut exactement le seuil.", prod: "Le seuil d'un luma key : la limite entre les pixels gardés et les pixels coupés." },
+      en: { term: "decision boundary", what: "The limit between the inputs for which a model answers yes and those for which it answers no. For a perceptron, it is straight: it is where the weighted sum is exactly the threshold.", prod: "The threshold of a luma key: the limit between the pixels kept and the pixels cut." },
+    },
+  },
+  {
+    id: 'linearly-separable',
+    texts: {
+      fr: { term: "linéairement séparable", what: "Se dit d'un problème dont les exemples peuvent tous être rangés du bon côté d'une seule frontière droite. Un perceptron n'apprend que ces problèmes-là.", prod: "Ce qu'un luma key à un seul seuil sait isoler : les hautes lumières, oui ; les seules valeurs moyennes, non." },
+      en: { term: "linearly separable", what: "Said of a problem whose examples can all be put on the right side of a single straight boundary. A perceptron learns only such problems.", prod: "What a luma key with a single threshold can isolate: the highlights, yes; the middle values alone, no." },
+    },
+  },
+  {
+    id: 'xor',
+    api: "pair[0] != pair[1]",
+    texts: {
+      fr: { term: "OU exclusif", what: "La fonction logique qui répond 1 quand une seule de ses deux entrées vaut 1. En anglais : XOR. C'est le problème le plus simple qu'un perceptron ne peut pas apprendre.", prod: "Un Merge en mode difference entre deux mattes noir et blanc : blanc là où un seul des deux est blanc." },
+      en: { term: "XOR", what: "The logical function that answers 1 when exactly one of its two inputs is 1. Short for exclusive OR. It is the simplest problem that a perceptron cannot learn.", prod: "A Merge in difference mode between two black-and-white mattes: white where just one of the two is white." },
+    },
+  },
 ];
 
 export function findEntry(id: string): LexiconEntry | undefined {

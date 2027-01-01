@@ -8,6 +8,7 @@ import type { Locale, ParamValues } from '../../lessons/types';
 import CapacitiesDemo from './CapacitiesDemo.svelte';
 import ExamplesDemo from './ExamplesDemo.svelte';
 import JuryDemo from './JuryDemo.svelte';
+import LimitDemo from './LimitDemo.svelte';
 import NeuronDemo from './NeuronDemo.svelte';
 import PerceptronDemo from './PerceptronDemo.svelte';
 import RulesDemo from './RulesDemo.svelte';
@@ -20,6 +21,7 @@ export const DEMOS: Record<string, Demo> = {
   rules: ExamplesDemo,
   neuron: NeuronDemo,
   perceptron: PerceptronDemo,
+  limit: LimitDemo,
 };
 
 export const CASE_DEMOS: Record<string, Demo> = {
