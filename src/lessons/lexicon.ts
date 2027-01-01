@@ -219,8 +219,8 @@ export const lexicon: LexiconEntry[] = [
     color: 'rouge',
     api: "error = label - neuron(inputs, weights, threshold)",
     texts: {
-      fr: { term: "erreur", what: "La différence entre le label et la sortie : 0 quand la réponse est juste, +1 quand le perceptron a dit non à tort, −1 quand il a dit oui à tort.", prod: "L'écart entre un rendu et sa référence, réduit ici à trois valeurs." },
-      en: { term: "error", what: "The difference between the label and the output: 0 when the answer is right, +1 when the perceptron wrongly said no, −1 when it wrongly said yes.", prod: "The gap between a render and its reference, reduced here to three values." },
+      fr: { term: "erreur", what: "La différence entre le label et la sortie. Pour le perceptron, elle vaut 0 quand la réponse est juste, +1 quand il a dit non à tort, −1 quand il a dit oui à tort. Quand la sortie est un nombre quelconque, elle dit de combien la sortie manque le label.", prod: "L'écart entre un rendu et sa référence, pour un pixel." },
+      en: { term: "error", what: "The difference between the label and the output. For the perceptron, it is 0 when the answer is right, +1 when it wrongly said no, −1 when it wrongly said yes. When the output is any number, it says by how much the output misses the label.", prod: "The gap between a render and its reference, for one pixel." },
     },
   },
   {
@@ -275,6 +275,40 @@ export const lexicon: LexiconEntry[] = [
     texts: {
       fr: { term: "feature engineering", what: "Le travail de trouver à la main une représentation qui rend un problème simple pour le modèle. La représentation ne répond qu'aux difficultés que son auteur a prévues.", prod: "Choisir dans quel espace tirer une clé : HSV pour une teinte, la luminance pour les hautes lumières." },
       en: { term: "feature engineering", what: "The work of finding by hand a representation that makes a problem simple for the model. The representation answers only the difficulties its author foresaw.", prod: "Choosing in which space to pull a key: HSV for a hue, luminance for the highlights." },
+    },
+  },
+  {
+    id: 'machine-learning',
+    texts: {
+      fr: { term: "machine learning", what: "Les méthodes par lesquelles un programme règle lui-même ses nombres à partir d'exemples, au lieu de suivre des règles écrites à la main. Le mot vient d'un article d'Arthur Samuel, en 1959. En français : apprentissage automatique.", prod: "Pas d'équivalent exact : en production, un réglage est posé par un opérateur ou par une règle écrite." },
+      en: { term: "machine learning", what: "The methods by which a program sets its own numbers from examples, instead of following rules written by hand. The words come from a paper by Arthur Samuel, in 1959.", prod: "No exact equivalent: in production, a setting is made by an operator or by a written rule." },
+    },
+  },
+  {
+    id: 'loss',
+    color: 'rouge',
+    api: "loss(weight, bias)",
+    texts: {
+      fr: { term: "loss", what: "Un seul nombre qui dit à quel point les sorties d'un modèle s'écartent des labels, sur tous les exemples. Plus il est bas, mieux le modèle est réglé. En français : perte, ou fonction de coût.", prod: "L'écart moyen entre un rendu et sa référence, résumé en un nombre." },
+      en: { term: "loss", what: "A single number that says how far the outputs of a model are from the labels, over all the examples. The lower it is, the better the model is set. Also called cost function.", prod: "The mean gap between a render and its reference, summed up in one number." },
+    },
+  },
+  {
+    id: 'mse',
+    color: 'rouge',
+    api: "np.mean(errors ** 2)",
+    texts: {
+      fr: { term: "MSE", what: "Une loss : la moyenne des carrés des erreurs. Le carré retire le signe et fait compter les grands écarts plus que les petits. En anglais : mean squared error.", prod: "La mesure qui compare deux images pixel par pixel : la moyenne des écarts au carré." },
+      en: { term: "MSE", what: "A loss: the mean of the squared errors. The square removes the sign and makes large gaps count more than small ones. Short for mean squared error.", prod: "The measure that compares two images pixel by pixel: the mean of the squared gaps." },
+    },
+  },
+  {
+    id: 'bias',
+    color: 'or',
+    api: "weight * features + bias",
+    texts: {
+      fr: { term: "biais", what: "Un nombre ajouté à la somme pondérée. Il décale la sortie et se règle comme un poids ; il tient le rôle du seuil du perceptron. En anglais : bias.", prod: "Un offset dans un Grade : il décale toutes les valeurs du même montant." },
+      en: { term: "bias", what: "A number added to the weighted sum. It shifts the output and is set like a weight; it plays the part of the threshold of the perceptron.", prod: "An offset in a Grade: it shifts every value by the same amount." },
     },
   },
 ];
