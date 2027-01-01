@@ -755,10 +755,10 @@
       "figure": "improve",
       "texts": {
         "fr": {
-          "context": "Une lampe ne s'allume plus. À la panne suivante, une personne regarde d'abord l'ampoule et trouve la cause plus vite.",
+          "context": "Une personne tape sur un clavier depuis un mois. Elle fait bien moins de fautes de frappe qu'au début.",
           "prompts": [
-            "Quelle capacité explique qu'elle aille plus vite ?",
-            "Aller plus vite la deuxième fois : de quelle capacité s'agit-il ?"
+            "Quelle capacité explique ce progrès ?",
+            "Faire mieux après un mois de pratique : de quelle capacité s'agit-il ?"
           ],
           "answers": [
             "Apprendre"
@@ -777,13 +777,13 @@
             "falsehoods": []
           },
           "card": "Apprendre : faire mieux grâce à l'expérience.",
-          "explanation": "Apprendre, c'est faire mieux grâce à l'expérience : à la panne suivante, on regarde d'abord l'ampoule, et on trouve la cause plus vite. Ce qui est appris reste disponible la fois d'après."
+          "explanation": "Apprendre, c'est faire mieux grâce à l'expérience : après un mois de pratique, les fautes de frappe sont plus rares. La tâche n'a pas changé, c'est la personne qui a progressé."
         },
         "en": {
-          "context": "A lamp no longer lights up. At the next failure, someone looks at the bulb first and finds the cause faster.",
+          "context": "Someone has been typing on a keyboard for a month. They make far fewer typos than at first.",
           "prompts": [
-            "Which ability explains that this person goes faster?",
-            "Going faster the second time: which ability is this?"
+            "Which ability explains this progress?",
+            "Doing better after a month of practice: which ability is this?"
           ],
           "answers": [
             "Learning"
@@ -802,7 +802,7 @@
             "falsehoods": []
           },
           "card": "Learning: doing better thanks to experience.",
-          "explanation": "Learning means doing better thanks to experience: at the next failure, we look at the bulb first and find the cause faster. What is learned stays available the next time."
+          "explanation": "Learning means doing better thanks to experience: after a month of practice, typos are rarer. The task has not changed, the person has improved."
         }
       }
     },
@@ -813,21 +813,21 @@
       "figure": "reason",
       "texts": {
         "fr": {
-          "context": "Une lampe ne s'allume plus, mais les autres lampes de la pièce s'allument.",
+          "context": "Tous les magasins d'une rue ferment le dimanche. Un dimanche, une personne pense à la boulangerie de cette rue.",
           "prompts": [
-            "Que peut-on en déduire, sans rien essayer ?",
-            "Quelle conclusion tirer de ces deux faits ?"
+            "Que peut-elle en déduire sur la boulangerie, sans se déplacer ?",
+            "Quelle conclusion ces deux faits donnent-ils sur la boulangerie ?"
           ],
           "answers": [
-            "La panne vient de cette lampe."
+            "Elle est fermée ce jour-là."
           ],
           "decoys": [
-            "Le courant est coupé dans la pièce.",
-            "La panne vient du compteur.",
-            "La panne touche toute la maison.",
-            "Il faut essayer chaque ampoule.",
-            "Les autres lampes sont en panne aussi.",
-            "Le courant n'arrive plus."
+            "Elle est ouverte ce jour-là.",
+            "Elle ferme le lundi.",
+            "Elle est la seule ouverte.",
+            "Elle ouvre plus tard le dimanche.",
+            "Elle n'existe plus.",
+            "Il faut aller voir pour le savoir."
           ],
           "reverse": {
             "prompts": [],
@@ -835,24 +835,24 @@
             "falsehoods": []
           },
           "card": "Raisonner : tirer une conclusion de ce que l'on sait déjà.",
-          "explanation": "Raisonner, c'est tirer une conclusion de ce que l'on sait déjà. Les autres lampes s'allument, donc le courant arrive : la panne vient de cette lampe. Pas besoin de tout essayer."
+          "explanation": "Raisonner, c'est tirer une conclusion de ce que l'on sait déjà. Les magasins de la rue ferment le dimanche, et la boulangerie est un magasin de cette rue : elle est donc fermée ce jour-là. Pas besoin d'aller voir."
         },
         "en": {
-          "context": "A lamp no longer lights up, but the other lamps in the room light up.",
+          "context": "Every shop in a street closes on Sundays. One Sunday, someone thinks of the bakery in that street.",
           "prompts": [
-            "What can be deduced from this, without trying anything?",
-            "Which conclusion follows from these two facts?"
+            "What can this person deduce about the bakery, without going there?",
+            "Which conclusion do these two facts give about the bakery?"
           ],
           "answers": [
-            "The fault comes from this lamp."
+            "It is closed that day."
           ],
           "decoys": [
-            "The power is off in the room.",
-            "The fault is in the meter.",
-            "The fault affects the whole house.",
-            "Each bulb has to be tried.",
-            "The other lamps are faulty too.",
-            "The power no longer comes in."
+            "It is open that day.",
+            "It closes on Mondays.",
+            "It alone is open.",
+            "It opens later on Sundays.",
+            "It no longer exists.",
+            "One has to go and see to know."
           ],
           "reverse": {
             "prompts": [],
@@ -860,7 +860,7 @@
             "falsehoods": []
           },
           "card": "Reasoning: drawing a conclusion from what we already know.",
-          "explanation": "Reasoning means drawing a conclusion from what we already know. The other lamps light up, so the power is on: the fault is in this lamp. No need to try everything."
+          "explanation": "Reasoning means drawing a conclusion from what we already know. The shops in the street close on Sundays, and the bakery is a shop in that street: so it is closed that day. No need to go and see."
         }
       }
     },
@@ -871,21 +871,21 @@
       "figure": "adapt",
       "texts": {
         "fr": {
-          "context": "Une ampoule est grillée, et il ne reste aucune ampoule de rechange.",
+          "context": "Une personne veut imprimer son billet de train, mais son imprimante n'a plus d'encre.",
           "prompts": [
             "Que fait une personne qui s'adapte ?",
             "Laquelle de ces réactions montre de l'adaptation ?"
           ],
           "answers": [
-            "Elle prend l'ampoule d'une lampe inutilisée."
+            "Elle montre le billet sur son téléphone."
           ],
           "decoys": [
-            "Elle cherche encore dans le même tiroir.",
-            "Elle attend que la lampe se rallume.",
-            "Elle appuie plus fort sur le même interrupteur.",
-            "Elle remet l'ampoule grillée en place.",
-            "Elle renonce à avoir de la lumière.",
-            "Elle recommence les mêmes gestes que d'habitude."
+            "Elle relance la même impression.",
+            "Elle attend que l'encre revienne.",
+            "Elle appuie plus fort sur le bouton de l'imprimante.",
+            "Elle renonce à prendre le train.",
+            "Elle éteint et rallume la même imprimante.",
+            "Elle relit la notice de l'imprimante."
           ],
           "reverse": {
             "prompts": [],
@@ -893,24 +893,24 @@
             "falsehoods": []
           },
           "card": "S'adapter : atteindre le même but par un autre chemin, quand la réponse habituelle ne vaut plus.",
-          "explanation": "Il ne reste aucune ampoule de rechange : la réponse habituelle ne vaut plus. S'adapter, c'est atteindre le même but par un autre chemin, par exemple en prenant l'ampoule d'une lampe dont on ne se sert pas."
+          "explanation": "L'imprimante n'a plus d'encre : la réponse habituelle ne vaut plus. S'adapter, c'est atteindre le même but par un autre chemin, ici présenter le billet sur son téléphone. Refaire le même geste ou renoncer au train, ce n'est pas s'adapter."
         },
         "en": {
-          "context": "A bulb has blown, and there is no spare bulb left.",
+          "context": "Someone wants to print their train ticket, but their printer has run out of ink.",
           "prompts": [
             "What does someone who adapts do?",
             "Which of these reactions shows adaptation?"
           ],
           "answers": [
-            "They take the bulb from an unused lamp."
+            "They show the ticket on their phone."
           ],
           "decoys": [
-            "They search the same drawer again.",
-            "They wait for the lamp to come back on.",
-            "They press harder on the very same switch.",
-            "They put the blown bulb back in.",
-            "They give up on having light.",
-            "They repeat the same gestures as usual."
+            "They start the same print job again.",
+            "They wait for the ink to come back.",
+            "They press harder on the printer's button.",
+            "They give up on taking the train.",
+            "They switch the same printer off and on.",
+            "They read the printer's manual again."
           ],
           "reverse": {
             "prompts": [],
@@ -918,7 +918,7 @@
             "falsehoods": []
           },
           "card": "Adapting: reaching the same goal by another path, when the usual response no longer holds.",
-          "explanation": "There is no spare bulb left: the usual response no longer holds. Adapting means reaching the same goal by another path, for example by taking the bulb from a lamp that is not in use."
+          "explanation": "The printer has run out of ink: the usual response no longer holds. Adapting means reaching the same goal by another path, here showing the ticket on a phone. Repeating the same gesture or giving up on the train is not adapting."
         }
       }
     },
@@ -1041,7 +1041,7 @@
       "figure": "comprehend",
       "texts": {
         "fr": {
-          "context": "Une lampe ne s'allume plus. Une personne est sûre que l'ampoule est grillée, mais elle l'essaie quand même sur une autre lampe.",
+          "context": "Une personne est sûre que son gâteau est cuit, mais elle y plante quand même la pointe d'un couteau pour vérifier.",
           "prompts": [
             "Quel mot décrit ce que montre cette personne ?",
             "De ces mots, lequel convient à ce que montre cette personne ?"
@@ -1064,10 +1064,10 @@
             "falsehoods": []
           },
           "card": "La rationalité : se fier aux faits, même quand on croit savoir.",
-          "explanation": "La rationalité consiste à se fier aux faits : essayer l'ampoule sur une autre lampe, même si l'on croit savoir. Ce n'est pas de l'érudition, qui est ce que l'on sait déjà, ni de la sagesse, qui porte sur le choix du but."
+          "explanation": "La rationalité consiste à se fier aux faits, même quand on croit savoir : ici, vérifier la cuisson au lieu de s'en tenir à son impression. Ce n'est pas de l'érudition, qui est ce que l'on sait déjà, ni de la sagesse, qui porte sur le choix du but."
         },
         "en": {
-          "context": "A lamp no longer lights up. Someone is sure that the bulb has blown, but still tries it in another lamp.",
+          "context": "Someone is sure that their cake is baked, but still pushes the tip of a knife into it to check.",
           "prompts": [
             "Which word describes what this person shows?",
             "Of these words, which one fits what this person shows?"
@@ -1090,7 +1090,7 @@
             "falsehoods": []
           },
           "card": "Rationality: trusting the facts, even when we think we know.",
-          "explanation": "Rationality means trusting the facts: trying the bulb in another lamp, even if we think we know. It is not erudition, which is what we already know, nor wisdom, which is about choosing the goal."
+          "explanation": "Rationality means trusting the facts, even when we think we know: here, checking the baking instead of relying on an impression. It is not erudition, which is what we already know, nor wisdom, which is about choosing the goal."
         }
       }
     },
@@ -1101,7 +1101,7 @@
       "figure": "comprehend",
       "texts": {
         "fr": {
-          "context": "Une lampe ne s'allume plus. Avant de la réparer, une personne se demande s'il faut de la lumière à cet endroit.",
+          "context": "Avant de chercher le trajet le plus rapide vers une réunion, une personne se demande si elle a besoin d'y aller.",
           "prompts": [
             "Quel mot décrit ce que montre cette personne ?",
             "De ces mots, lequel convient à ce que montre cette personne ?"
@@ -1124,10 +1124,10 @@
             "falsehoods": []
           },
           "card": "La sagesse : se demander si le but est le bon.",
-          "explanation": "La sagesse porte sur le but lui-même : faut-il de la lumière à cet endroit ? L'intelligence sert à atteindre le but, l'érudition est ce que l'on sait déjà, la rationalité consiste à se fier aux faits."
+          "explanation": "La sagesse porte sur le but lui-même : faut-il aller à cette réunion ? L'intelligence sert à atteindre le but, ici trouver le trajet. L'érudition est ce que l'on sait déjà, la rationalité consiste à se fier aux faits."
         },
         "en": {
-          "context": "A lamp no longer lights up. Before repairing it, someone asks whether light is needed there.",
+          "context": "Before looking for the fastest route to a meeting, someone asks whether they need to go at all.",
           "prompts": [
             "Which word describes what this person shows?",
             "Of these words, which one fits what this person shows?"
@@ -1150,7 +1150,7 @@
             "falsehoods": []
           },
           "card": "Wisdom: asking whether the goal is the right one.",
-          "explanation": "Wisdom is about the goal itself: is light needed there? Intelligence serves to reach the goal, erudition is what we already know, rationality means trusting the facts."
+          "explanation": "Wisdom is about the goal itself: is going to this meeting needed? Intelligence serves to reach the goal, here finding the route. Erudition is what we already know, rationality means trusting the facts."
         }
       }
     }
