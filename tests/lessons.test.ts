@@ -7,7 +7,7 @@ vi.hoisted(() => { (globalThis as { location?: unknown }).location ??= { hash: '
 import { CASE_DEMOS, DEMOS } from '../src/app/demos';
 import { DRAWINGS } from '../src/app/figures/drawings';
 import { plainText } from '../src/app/proseText';
-import { FIRST_TAB, tabsOf } from '../src/app/tabs';
+import { FIRST_TAB, historySteps, sourceTab, stepEntries, tabFromHash, tabsOf } from '../src/app/tabs';
 import { envOf } from '../src/lessons/blocks';
 import { findEntry, lexicon } from '../src/lessons/lexicon';
 import { neighbours, numberOf, path, planEntries } from '../src/lessons/plan';
@@ -23,11 +23,40 @@ test('le titre d’une leçon est celui du sommaire', () => {
   for (const { lesson, title } of planEntries) for (const locale of LOCALES) if (lesson) expect(lesson.texts[locale].title).toBe(title[locale]);
 });
 
-test('chaque leçon s’ouvre sur l’Histoire, puis l’Idée ; un complément n’a que l’Histoire et son quiz', () => {
+test('chaque leçon s’ouvre sur l’Histoire, puis l’Idée ; un complément n’a que l’Histoire, en une ou plusieurs étapes, et son quiz', () => {
   for (const lesson of lessons) {
-    if (lesson.complementOf) expect(tabsOf(lesson)).toEqual([FIRST_TAB, 'quiz']);
+    const steps = historySteps(lesson).map((_, k) => `history-${k}`);
+    if (lesson.complementOf) expect(tabsOf(lesson)).toEqual([...(steps.length ? steps : [FIRST_TAB]), 'quiz']);
     else expect(tabsOf(lesson).slice(0, 2)).toEqual([FIRST_TAB, 'concept']);
   }
+});
+
+test('une Histoire découpée en étapes : une étape par période, écrite dans les deux langues, et chaque repère dans une étape', () => {
+  for (const lesson of lessons) {
+    const steps = historySteps(lesson);
+    if (!steps.length) continue;
+    expect(steps.length).toBe(lesson.history.filter((h) => h.period).length);
+    expect(lesson.history[0].period).toBeDefined();
+    expect(steps.flatMap((_, k) => stepEntries(lesson, k))).toEqual(lesson.history);
+    for (const locale of LOCALES) {
+      expect(historySteps(lesson, locale).length).toBe(steps.length);
+      for (const step of historySteps(lesson, locale)) for (const text of [step.label, step.title, step.intro]) expect(text.trim()).not.toBe('');
+    }
+  }
+});
+
+test('le renvoi d’une question de quiz ouvre l’étape de son repère', () => {
+  const lesson = lessons.find((l) => l.id === 'animals-groups')!;
+  expect(sourceTab(lesson, 'history', 'ear')).toBe('history-0');
+  expect(sourceTab(lesson, 'history', 'mirror')).toBe('history-1');
+  expect(sourceTab(lesson, 'history', 'vote')).toBe('history-2');
+  expect(sourceTab(lesson, 'history', 'inconnu')).toBe('history-0');
+  const plain = lessons.find((l) => l.id === 'rules')!;
+  expect(sourceTab(plain, 'history', 'symbolic')).toBe('history');
+  expect(sourceTab(plain, 'practice')).toBe('practice');
+  expect(tabFromHash('#tab-history-2')).toBe('history-2');
+  expect(tabFromHash('#tab-quiz')).toBe('quiz');
+  expect(tabFromHash('#tab-autre')).toBeUndefined();
 });
 
 test('un complément est hors numérotation : le parcours passe de sa leçon à la suivante, et il y ramène', () => {

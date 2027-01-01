@@ -1,5 +1,5 @@
 /** Les textes de l'accueil et de la page méthode, crédits compris. Ceux des parties sont dans src/lessons/plan.ts. */
-import type { Locale, Tab } from '../lessons/types';
+import type { FixedTab, Locale } from '../lessons/types';
 
 const REPO_NAME = 'github.com/victorpajot/visual-ia';
 const REPO = `[${REPO_NAME}](https://${REPO_NAME})`;
@@ -16,7 +16,7 @@ export interface HomeText {
   /** La tuile du quiz : ce qu'il fait, et l'unité de son compte. */
   quiz: string;
   quizzes: string;
-  method: { lead: string; tabs: [Tab, string][]; formula: string; example: string; settingsTitle: string; settings: string; colorsTitle: string; colors: string; colorList: string[] };
+  method: { lead: string; tabs: [FixedTab, string][]; formula: string; example: string; settingsTitle: string; settings: string; colorsTitle: string; colors: string; colorList: string[] };
   /** Les crédits, en fiche : un intitulé, puis ses lignes. */
   credits: { title: string; rows: [string, string[]][] };
 }
