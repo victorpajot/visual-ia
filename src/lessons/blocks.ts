@@ -32,6 +32,8 @@ export interface Picture {
   mark?: [number, number][];
   /** Écrit la valeur de chaque pixel, ou seulement celle des pixels entourés. */
   numbers?: 'all' | 'marked';
+  /** Des poids, pas des pixels : or au-dessus de zéro, gris-bleu en dessous, valeurs non nulles écrites avec leur signe. */
+  signed?: boolean;
 }
 
 /** Une case d'un enchaînement, reliée à la suivante par une flèche. */
@@ -49,7 +51,7 @@ export type Block =
   | { kind: 'pictures'; items: Picture[]; /** Une grande image seule. */ large?: boolean }
   | { kind: 'rows'; rows: Row[]; title?: string }
   | { kind: 'flow'; steps: FlowStep[]; vertical?: boolean }
-  | { kind: 'stepper'; id: string; label: string; min: number; max: number; step?: number }
+  | { kind: 'stepper'; id: string; label: string; min: number; max: number; step?: number; /** La couleur de la notion réglée ; rose par défaut. */ tone?: Tone }
   | { kind: 'choice'; id: string; label: string; options: { value: string; label: string }[] }
   | { kind: 'drawing'; /** Un dessin de src/app/figures/drawings/index.ts. */ name: string; /** Ce que montre le dessin, pour les lecteurs d'écran. */ alt: string }
   | { kind: 'text'; text: string };

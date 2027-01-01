@@ -10,8 +10,9 @@
     alt,
     mark = [],
     numbers,
+    signed = false,
     onpaint,
-  }: { image: Image; alt: string; /** Les pixels entourés : [ligne, colonne]. */ mark?: [number, number][]; numbers?: 'all' | 'marked'; /** `start` : premier pixel d'un trait. */ onpaint?: (row: number, column: number, start: boolean) => void } = $props();
+  }: { image: Image; alt: string; /** Des poids, pas des pixels : or au-dessus de zéro, gris-bleu en dessous, et les valeurs non nulles écrites avec leur signe. */ signed?: boolean; /** Les pixels entourés : [ligne, colonne]. */ mark?: [number, number][]; numbers?: 'all' | 'marked'; /** `start` : premier pixel d'un trait. */ onpaint?: (row: number, column: number, start: boolean) => void } = $props();
 
   const CELL = 10;
   const rows = $derived(image.length);
@@ -21,6 +22,14 @@
     const level = Math.round((v / WHITE) * 255);
     return `rgb(${level} ${level} ${level})`;
   };
+  /** Le plus grand poids, en valeur absolue : il donne la teinte la plus franche. */
+  const top = $derived(Math.max(1, ...image.flat().map(Math.abs)));
+  const strength = (v: number) => Math.abs(v) / top;
+  const tint = (v: number) => (v === 0 ? 'var(--encre)' : `color-mix(in srgb, var(${v > 0 ? '--or' : '--sourd'}) ${Math.round(30 + 70 * strength(v))}%, var(--encre))`);
+  const fill = (v: number) => (signed ? tint(v) : gray(v));
+  const ink = (v: number) => ((signed ? strength(v) > 0.55 : v > WHITE / 2) ? '#0e1020' : 'var(--texte)');
+  const shown = (v: number) => (signed ? `${v > 0 ? '+' : '−'}${Math.abs(v)}` : String(v));
+  const written = (r: number, c: number, v: number) => (signed && v === 0 ? false : numbers === 'all' || (numbers === 'marked' && marked(r, c)));
 
   let svg = $state<SVGSVGElement>()!;
   let painting = false;
@@ -59,9 +68,9 @@
 {#snippet cells()}
   {#each image as row, r (r)}
     {#each row as v, c (c)}
-      <rect x={c * CELL} y={r * CELL} width={CELL} height={CELL} fill={gray(v)} stroke="var(--trait)" stroke-width="0.35" />
-      {#if numbers === 'all' || (numbers === 'marked' && marked(r, c))}
-        <text x={(c + 0.5) * CELL} y={(r + 0.5) * CELL} fill={v > WHITE / 2 ? '#0e1020' : 'var(--texte)'}>{v}</text>
+      <rect x={c * CELL} y={r * CELL} width={CELL} height={CELL} fill={fill(v)} stroke="var(--trait)" stroke-width="0.35" />
+      {#if written(r, c, v)}
+        <text class={{ small: signed && Math.abs(v) > 9 }} x={(c + 0.5) * CELL} y={(r + 0.5) * CELL} fill={ink(v)}>{shown(v)}</text>
       {/if}
     {/each}
   {/each}
@@ -84,6 +93,7 @@
 <style>
   svg { display: block; width: 100%; height: auto; }
   text { font: 600 5.6px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+  text.small { font-size: 4.3px; }
   /* Un liseré sombre sous le cadre : il reste lisible sur un pixel blanc. */
   .edge { fill: none; stroke: var(--encre); stroke-width: 2.8; }
   .mark { fill: none; stroke: var(--ciel); stroke-width: 1.6; }
