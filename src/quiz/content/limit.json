@@ -1,0 +1,1134 @@
+{
+  "format": 1,
+  "lesson": "limit",
+  "questions": [
+    {
+      "id": "limit-promesse",
+      "level": 1,
+      "source": "history",
+      "figure": "promise",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "En 1958, que dit le New York Times de ce que le perceptron saura faire ?",
+            "Qu'attend la Navy du perceptron, selon le New York Times de 1958 ?"
+          ],
+          "answers": [
+            "Marcher et parler un jour"
+          ],
+          "decoys": [
+            "Ranger des images en deux groupes",
+            "Apprendre seul le OU exclusif",
+            "Compter les erreurs",
+            "Jouer aux échecs",
+            "Traduire du russe",
+            "Piloter un navire"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "New York Times, 8 juillet 1958 : la Navy attend du perceptron qu'il sache un jour marcher, parler, voir, écrire, se reproduire et avoir conscience de son existence.",
+          "explanation": "L'article décrit le perceptron comme l'embryon d'un ordinateur dont la Navy attend qu'il sache marcher, parler, voir, écrire, se reproduire et avoir conscience de son existence. En 1958, la machine range des exemples en deux groupes."
+        },
+        "en": {
+          "prompts": [
+            "In 1958, what does the New York Times say the perceptron will be able to do?",
+            "What does the Navy expect of the perceptron, according to the 1958 New York Times?"
+          ],
+          "answers": [
+            "Walk and talk one day"
+          ],
+          "decoys": [
+            "Sort images into two groups",
+            "Learn the XOR all by itself",
+            "Count the errors",
+            "Play chess well",
+            "Translate Russian",
+            "Steer a ship alone"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "New York Times, July 8, 1958: the Navy expects the perceptron to be able one day to walk, talk, see, write, reproduce itself and be conscious of its existence.",
+          "explanation": "The article describes the perceptron as the embryo of a computer that the Navy expects will be able to walk, talk, see, write, reproduce itself and be conscious of its existence. In 1958, the machine sorts examples into two groups."
+        }
+      }
+    },
+    {
+      "id": "limit-livre",
+      "level": 1,
+      "source": "history",
+      "figure": "book",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que démontrent Minsky et Papert dans « Perceptrons », en 1969 ?",
+            "Quel résultat le livre « Perceptrons » de 1969 établit-il ?"
+          ],
+          "answers": [
+            "Un perceptron à une couche ne peut pas apprendre le OU exclusif."
+          ],
+          "decoys": [
+            "Un réseau à plusieurs couches ne peut pas apprendre le OU exclusif.",
+            "Un perceptron à une couche finit par classer n'importe quels exemples.",
+            "Un perceptron apprend plus vite qu'un humain.",
+            "Un neurone seul ne peut pas calculer le OU.",
+            "Une machine saura bientôt parler et voir.",
+            "Les poids d'un perceptron restent à zéro."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "« Perceptrons », 1969 : un perceptron à une seule couche ne peut pas apprendre certaines fonctions, dont le OU exclusif.",
+          "explanation": "Minsky et Papert démontrent qu'un perceptron à une seule couche ne peut pas apprendre certaines fonctions, dont le OU exclusif. Ils ne disent pas la même chose des réseaux à plusieurs couches, qui peuvent calculer cette fonction."
+        },
+        "en": {
+          "prompts": [
+            "What do Minsky and Papert prove in “Perceptrons”, in 1969?",
+            "Which result does the 1969 book “Perceptrons” establish?"
+          ],
+          "answers": [
+            "A single-layer perceptron cannot learn the XOR."
+          ],
+          "decoys": [
+            "A network with several layers cannot learn the XOR.",
+            "A single-layer perceptron ends up classifying any examples.",
+            "A perceptron learns faster than a human.",
+            "A neuron cannot compute the OR.",
+            "A machine will soon talk and see.",
+            "The weights of a perceptron stay at zero."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "“Perceptrons”, 1969: a single-layer perceptron cannot learn some functions, among them the XOR.",
+          "explanation": "Minsky and Papert prove that a single-layer perceptron cannot learn some functions, among them the XOR. They do not say the same of networks with several layers, which can compute this function."
+        }
+      }
+    },
+    {
+      "id": "limit-couches",
+      "level": 2,
+      "source": "history",
+      "figure": "book",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "En 1969, que sait-on d'un réseau à plusieurs couches devant le OU exclusif ?",
+            "Face au OU exclusif, où en est un réseau à plusieurs couches en 1969 ?"
+          ],
+          "answers": [
+            "Il peut le calculer, mais on ne sait pas l'entraîner."
+          ],
+          "decoys": [
+            "Il ne peut pas le calculer, et cela vient d'être démontré.",
+            "Il peut le calculer, et il l'apprend sans le moindre exemple.",
+            "Il l'apprend seul, en quelques passages.",
+            "Il se trompe encore une fois sur deux.",
+            "Il lui faut un seuil pour chaque exemple.",
+            "Il reste à l'imaginer, puis à le construire."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "En 1969, un réseau à plusieurs couches peut calculer le OU exclusif, mais personne ne sait comment l'entraîner.",
+          "explanation": "Un réseau à plusieurs couches peut calculer le OU exclusif, et Minsky et Papert le savent. Mais la règle de correction du perceptron ne règle qu'une couche : en 1969, personne ne sait comment entraîner un réseau à plusieurs couches."
+        },
+        "en": {
+          "prompts": [
+            "In 1969, what is known of a network with several layers faced with the XOR?",
+            "Faced with the XOR, where does a network with several layers stand in 1969?"
+          ],
+          "answers": [
+            "It can compute it, but nobody can train it."
+          ],
+          "decoys": [
+            "It cannot compute it, and this has just been proved.",
+            "It can compute it, and learns it with no example.",
+            "It learns it alone, in a few passes.",
+            "It is still wrong one time in two.",
+            "It needs one threshold for each example.",
+            "It has yet to be imagined, then built."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "In 1969, a network with several layers can compute the XOR, but nobody knows how to train it.",
+          "explanation": "A network with several layers can compute the XOR, and Minsky and Papert know it. But the correction rule of the perceptron sets just one layer: in 1969, nobody knows how to train a network with several layers."
+        }
+      }
+    },
+    {
+      "id": "limit-apres",
+      "level": 1,
+      "source": "history",
+      "figure": "after",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Que devient la recherche sur les réseaux de neurones pendant les années 1970 ?",
+            "Comment se porte la recherche sur les réseaux de neurones dans les années 1970 ?"
+          ],
+          "answers": [
+            "Elle trouve difficilement des financements."
+          ],
+          "decoys": [
+            "Elle reçoit l'essentiel des budgets de l'IA.",
+            "Elle produit les premiers réseaux profonds.",
+            "Elle remplace l'IA symbolique.",
+            "Elle passe des images au texte.",
+            "Elle construit le Mark I Perceptron.",
+            "Elle s'arrête pour de bon."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Pendant les années 1970 et le début des années 1980, les projets de réseaux de neurones trouvent difficilement des financements importants.",
+          "explanation": "Après le livre de 1969, l'intérêt pour les réseaux de neurones retombe. Pendant les années 1970 et le début des années 1980, ces projets trouvent difficilement des financements importants. La recherche ne s'arrête pas : l'intérêt revient au milieu des années 1980."
+        },
+        "en": {
+          "prompts": [
+            "What happens to research on neural networks during the 1970s?",
+            "How is research on neural networks doing in the 1970s?"
+          ],
+          "answers": [
+            "It finds it hard to get funding."
+          ],
+          "decoys": [
+            "It receives most of the AI budgets.",
+            "It produces the first deep networks.",
+            "It replaces symbolic AI.",
+            "It moves from images to text.",
+            "It builds the Mark I Perceptron.",
+            "It comes to a complete stop."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "During the 1970s and the early 1980s, neural network projects find it hard to get major funding.",
+          "explanation": "After the 1969 book, interest in neural networks drops. During the 1970s and the early 1980s, these projects find it hard to get major funding. Research does not stop: interest comes back in the mid-1980s."
+        }
+      }
+    },
+    {
+      "id": "limit-retour",
+      "level": 1,
+      "source": "history",
+      "figure": "after",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'est-ce qui fait revenir l'intérêt pour les réseaux de neurones, au milieu des années 1980 ?",
+            "Au milieu des années 1980, pourquoi l'intérêt pour les réseaux de neurones revient-il ?"
+          ],
+          "answers": [
+            "On sait entraîner des réseaux à plusieurs couches."
+          ],
+          "decoys": [
+            "On sait enfin construire des perceptrons à une couche.",
+            "On vient de publier une nouvelle garantie de convergence.",
+            "Le New York Times publie un nouvel article.",
+            "Le livre « Perceptrons » vient de paraître.",
+            "Des experts écrivent plus de règles.",
+            "Les images deviennent plus nettes."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "L'intérêt revient au milieu des années 1980, quand des chercheurs montrent comment entraîner des réseaux à plusieurs couches.",
+          "explanation": "En 1969, un réseau à plusieurs couches pouvait calculer le OU exclusif, mais personne ne savait l'entraîner. L'intérêt revient au milieu des années 1980, quand des chercheurs montrent comment entraîner de tels réseaux."
+        },
+        "en": {
+          "prompts": [
+            "What brings back interest in neural networks, in the mid-1980s?",
+            "In the mid-1980s, why does interest in neural networks come back?"
+          ],
+          "answers": [
+            "Networks with several layers can now be trained."
+          ],
+          "decoys": [
+            "Single-layer perceptrons can at last be built by hand.",
+            "A new convergence guarantee has just been published.",
+            "The New York Times publishes a new article.",
+            "The book “Perceptrons” has just come out.",
+            "Experts write many more rules.",
+            "The images become much sharper."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Interest comes back in the mid-1980s, when researchers show how to train networks with several layers.",
+          "explanation": "In 1969, a network with several layers could compute the XOR, but nobody knew how to train it. Interest comes back in the mid-1980s, when researchers show how to train such networks."
+        }
+      }
+    },
+    {
+      "id": "limit-frontiere",
+      "level": 1,
+      "source": "concept",
+      "figure": "lineor",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Qu'est-ce que la frontière de décision d'un perceptron ?",
+            "Que désigne la frontière de décision d'un perceptron ?"
+          ],
+          "answers": [
+            "La limite entre ses réponses oui et ses réponses non"
+          ],
+          "decoys": [
+            "La différence entre le label attendu et la sortie obtenue",
+            "Le nombre de passages sur les exemples que demande son entraînement",
+            "La liste des exemples qu'il a vus",
+            "La valeur du plus grand de ses poids",
+            "La somme pondérée de ses entrées",
+            "Le label du dernier exemple montré"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "La frontière de décision est la limite entre les entrées où le perceptron répond oui et celles où il répond non.",
+          "explanation": "Un perceptron répond oui quand la somme pondérée atteint le seuil, non sinon. La frontière de décision est la limite entre ces deux groupes d'entrées : l'endroit où la somme pondérée vaut exactement le seuil. Pour un perceptron, elle est droite."
+        },
+        "en": {
+          "prompts": [
+            "What is the decision boundary of a perceptron?",
+            "What does the decision boundary of a perceptron refer to?"
+          ],
+          "answers": [
+            "The limit between its yes answers and its no answers"
+          ],
+          "decoys": [
+            "The difference between the expected label and the output",
+            "The number of passes that its training requires of it",
+            "The list of the examples it has seen",
+            "The value of the largest of its weights",
+            "The weighted sum of its two inputs",
+            "The label of the last example shown"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The decision boundary is the limit between the inputs where the perceptron answers yes and those where it answers no.",
+          "explanation": "A perceptron answers yes when the weighted sum reaches the threshold, no otherwise. The decision boundary is the limit between these two groups of inputs: where the weighted sum is exactly the threshold. For a perceptron, it is straight."
+        }
+      }
+    },
+    {
+      "id": "limit-seuil-decale",
+      "level": 2,
+      "source": "concept",
+      "figure": "linemove",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "On monte le seuil d'un perceptron sans toucher à ses poids. Que devient sa frontière ?",
+            "Que fait la frontière d'un perceptron quand on change son seuil, et pas ses poids ?"
+          ],
+          "answers": [
+            "Elle se décale sans tourner."
+          ],
+          "decoys": [
+            "Elle tourne sans se décaler.",
+            "Elle se referme pour former un cercle.",
+            "Elle devient courbe.",
+            "Elle ne bouge pas.",
+            "Elle se dédouble.",
+            "Elle s'efface peu à peu."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Le seuil décale la frontière ; les poids l'orientent.",
+          "explanation": "Les poids donnent l'orientation de la frontière, le seuil sa position. Monter le seuil sans toucher aux poids la décale donc, sans la faire tourner. C'est ce qui sépare le OU du ET dans la leçon 3 : les mêmes poids, un seuil plus haut."
+        },
+        "en": {
+          "prompts": [
+            "The threshold of a perceptron is raised without touching its weights. What happens to its boundary?",
+            "What does the boundary of a perceptron do when its threshold is changed, and not its weights?"
+          ],
+          "answers": [
+            "It shifts without turning."
+          ],
+          "decoys": [
+            "It turns without shifting.",
+            "It closes up to form a circle.",
+            "It becomes curved.",
+            "It does not move.",
+            "It splits in two.",
+            "It fades bit by bit."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "The threshold shifts the boundary; the weights turn it.",
+          "explanation": "The weights give the direction of the boundary, the threshold its position. So raising the threshold without touching the weights shifts it, without turning it. This is what separates the OR from the AND in lesson 3: the same weights, a higher threshold."
+        }
+      }
+    },
+    {
+      "id": "limit-separable",
+      "level": 1,
+      "source": "concept",
+      "figure": "linexor",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Quand dit-on qu'un problème est linéairement séparable ?",
+            "Qu'est-ce qu'un problème linéairement séparable ?"
+          ],
+          "answers": [
+            "Quand une frontière droite range ses exemples"
+          ],
+          "decoys": [
+            "Quand il faut deux frontières pour ranger ses exemples",
+            "Quand l'entraînement du perceptron ne s'arrête pas",
+            "Quand ses exemples portent le même label",
+            "Quand il a plus de deux entrées",
+            "Quand ses poids restent à zéro",
+            "Quand il se résout sans exemple"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Un problème est linéairement séparable quand une seule frontière droite range tous ses exemples du bon côté.",
+          "explanation": "Un problème est linéairement séparable quand une seule frontière droite met chaque exemple du bon côté. Le OU et le ET le sont. Le OU exclusif ne l'est pas : ses deux exemples de label 1 sont sur une diagonale, ses deux exemples de label 0 sur l'autre."
+        },
+        "en": {
+          "prompts": [
+            "When is a problem said to be linearly separable?",
+            "What is a linearly separable problem?"
+          ],
+          "answers": [
+            "When a straight boundary sorts its examples"
+          ],
+          "decoys": [
+            "When two boundaries are needed to sort its examples",
+            "When the training of the perceptron does not stop",
+            "When its examples bear the same label",
+            "When it has more than two inputs",
+            "When its weights stay at zero",
+            "When it is solved with no example"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A problem is linearly separable when a single straight boundary puts each of its examples on the right side.",
+          "explanation": "A problem is linearly separable when a single straight boundary puts each example on the right side. The OR and the AND are. The XOR is not: its two examples of label 1 are on one diagonal, its two examples of label 0 on the other."
+        }
+      }
+    },
+    {
+      "id": "limit-va-et-vient",
+      "level": 2,
+      "source": "concept",
+      "figure": "linexor",
+      "texts": {
+        "fr": {
+          "context": "Dans un couloir, deux interrupteurs commandent la même lampe : elle est allumée quand un seul des deux est levé.",
+          "prompts": [
+            "Un perceptron à deux entrées peut-il apprendre quand la lampe est allumée ?",
+            "Un perceptron qui reçoit l'état des deux interrupteurs peut-il apprendre quand la lampe est allumée ?"
+          ],
+          "answers": [
+            "Non : c'est un OU exclusif."
+          ],
+          "decoys": [
+            "Non : il lui faut trois entrées.",
+            "Oui, avec beaucoup plus d'exemples.",
+            "Oui, avec plus de passages.",
+            "Oui : c'est un OU.",
+            "Oui : c'est un ET.",
+            "Non : il n'a pas de seuil."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Une lampe allumée quand un seul de deux interrupteurs est levé : c'est un OU exclusif, qu'un perceptron ne peut pas apprendre.",
+          "explanation": "La lampe est allumée quand un seul des deux interrupteurs est levé : c'est exactement le OU exclusif. Aucune frontière droite ne sépare ces quatre cas, donc aucun réglage des deux poids et du seuil ne convient, quel que soit le nombre d'exemples ou de passages."
+        },
+        "en": {
+          "context": "In a corridor, two switches control the same lamp: it is lit when exactly one of the two is up.",
+          "prompts": [
+            "Can a perceptron with two inputs learn when the lamp is lit?",
+            "Can a perceptron that receives the state of the two switches learn when the lamp is lit?"
+          ],
+          "answers": [
+            "No: it is an XOR problem."
+          ],
+          "decoys": [
+            "No: it needs three inputs.",
+            "Yes, with many more examples.",
+            "Yes, with more passes.",
+            "Yes: it is an OR.",
+            "Yes: it is an AND.",
+            "No: it has no threshold."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "A lamp lit when exactly one of two switches is up: this is an XOR, which a perceptron cannot learn.",
+          "explanation": "The lamp is lit when exactly one of the two switches is up: this is exactly the XOR. No straight boundary separates these four cases, so no setting of the two weights and the threshold works, whatever the number of examples or passes."
+        }
+      }
+    },
+    {
+      "id": "limit-thermostat",
+      "level": 3,
+      "source": "concept",
+      "figure": "linexor",
+      "texts": {
+        "fr": {
+          "context": "Un perceptron reçoit une seule entrée : la température d'une pièce. Il doit répondre oui quand elle est confortable, ni trop froide ni trop chaude.",
+          "prompts": [
+            "Pourquoi n'y arrive-t-il pas ?",
+            "Qu'est-ce qui l'empêche d'y arriver ?"
+          ],
+          "answers": [
+            "Un seul seuil ne garde pas les seules valeurs moyennes."
+          ],
+          "decoys": [
+            "Une seule entrée ne suffit pas à calculer une somme pondérée.",
+            "Il lui faudrait beaucoup plus d'exemples de pièces confortables.",
+            "Son entraînement demande plus de cent passages.",
+            "La température n'est pas un nombre entier.",
+            "Un poids ne peut pas être négatif.",
+            "Le label change à chaque exemple."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Avec un seul seuil, un perceptron garde ce qui est d'un côté du seuil : il ne peut pas garder les seules valeurs moyennes.",
+          "explanation": "Avec une entrée, la frontière du perceptron est un seul seuil de température : il répond oui au-dessus, ou oui en dessous. Répondre oui entre deux températures demande deux limites. C'est la limite d'un luma key à un seul seuil, qui ne garde pas les seules valeurs moyennes."
+        },
+        "en": {
+          "context": "A perceptron receives a single input: the temperature of a room. It has to answer yes when it is comfortable, neither too cold nor too hot.",
+          "prompts": [
+            "Why does it fail?",
+            "What prevents it from succeeding?"
+          ],
+          "answers": [
+            "A single threshold cannot keep the middle values alone."
+          ],
+          "decoys": [
+            "A single input is not enough to compute a weighted sum.",
+            "It would need a great many more examples of comfortable rooms.",
+            "Its training takes more than a hundred passes.",
+            "The temperature is not a whole number.",
+            "A weight cannot take a negative value.",
+            "The label changes at each example."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "With a single threshold, a perceptron keeps what is on one side of the threshold: it cannot keep the middle values alone.",
+          "explanation": "With one input, the boundary of the perceptron is a single temperature threshold: it answers yes above, or yes below. Answering yes between two temperatures takes two limits. This is the limit of a luma key with a single threshold, which cannot keep the middle values alone."
+        }
+      }
+    },
+    {
+      "id": "limit-cause",
+      "level": 3,
+      "source": "concept",
+      "figure": "cause",
+      "texts": {
+        "fr": {
+          "context": "Un perceptron n'arrive pas à classer ses exemples, et aucune frontière droite ne les sépare.",
+          "prompts": [
+            "Qu'est-ce qui peut débloquer la situation ?",
+            "Que faut-il changer pour qu'il y arrive ?"
+          ],
+          "answers": [
+            "Décrire autrement les entrées du perceptron"
+          ],
+          "decoys": [
+            "Faire davantage de passages sur les mêmes exemples",
+            "Ajouter beaucoup d'autres exemples du même problème",
+            "Partir d'autres poids que zéro",
+            "Changer l'ordre des exemples",
+            "Monter le seuil de quelques crans",
+            "Retirer les labels de quelques exemples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Quand aucune frontière droite ne sépare les exemples, il faut changer la description des entrées, ou le calcul.",
+          "explanation": "Quand aucune frontière droite ne sépare les exemples, aucun réglage des poids ne convient : ajouter des exemples ou des passages n'y change rien. Il faut changer la description des entrées, ce que fait la leçon suivante, ou changer le calcul lui-même."
+        },
+        "en": {
+          "context": "A perceptron fails to classify its examples, and no straight boundary separates them.",
+          "prompts": [
+            "What can unblock the situation?",
+            "What has to change for it to succeed?"
+          ],
+          "answers": [
+            "Describing the inputs of the perceptron differently"
+          ],
+          "decoys": [
+            "Making more passes over the very same set of examples",
+            "Adding a great many other examples of the same problem",
+            "Starting from weights other than zero",
+            "Changing the order of the examples",
+            "Raising the threshold a few notches",
+            "Removing the labels of a few examples"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "When no straight boundary separates the examples, the description of the inputs has to change, or the computation.",
+          "explanation": "When no straight boundary separates the examples, no setting of the weights works: adding examples or passes changes nothing. The description of the inputs has to change, which the next lesson does, or the computation itself."
+        }
+      }
+    },
+    {
+      "id": "limit-plus-exemples",
+      "level": 2,
+      "source": "concept",
+      "figure": "cause",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Un problème n'est pas linéairement séparable. Que change l'ajout d'exemples à l'entraînement d'un perceptron ?",
+            "On ajoute des exemples à un perceptron, pour un problème qui n'est pas linéairement séparable. Que se passe-t-il ?"
+          ],
+          "answers": [
+            "Il ne trouve pas de réglage."
+          ],
+          "decoys": [
+            "Il finit par trouver une frontière courbe.",
+            "Son seuil finit par convenir aux exemples.",
+            "Il s'arrête plus tôt.",
+            "Ses poids deviennent justes.",
+            "Il se trompe une seule fois.",
+            "Il apprend deux frontières."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Pour un problème qui n'est pas linéairement séparable, ajouter des exemples ne change rien : le perceptron ne trouve pas de réglage.",
+          "explanation": "Ajouter des exemples aide quand les exemples ne montraient pas un cas. Ici, la limite vient du calcul : une seule somme pondérée, comparée à un seul seuil, ne trace qu'une frontière droite. Aucun réglage ne convient, et l'entraînement ne s'arrête pas."
+        },
+        "en": {
+          "prompts": [
+            "A problem is not linearly separable. What does adding examples change to the training of a perceptron?",
+            "Examples are added to a perceptron, for a problem that is not linearly separable. What happens?"
+          ],
+          "answers": [
+            "It still finds no setting."
+          ],
+          "decoys": [
+            "It ends up finding a curved boundary.",
+            "Its threshold ends up fitting them.",
+            "It stops earlier.",
+            "Its weights become right.",
+            "It is wrong just once.",
+            "It learns two boundaries."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "For a problem that is not linearly separable, adding examples changes nothing: the perceptron finds no setting.",
+          "explanation": "Adding examples helps when the examples did not show a case. Here, the limit comes from the computation: a single weighted sum, compared with a single threshold, draws just one straight boundary. No setting works, and training does not stop."
+        }
+      }
+    },
+    {
+      "id": "limit-boucle",
+      "level": 2,
+      "source": "practice",
+      "figure": "linexor",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le premier cas pratique, que fait l'entraînement sur les quatre exemples du OU exclusif ?",
+            "Que devient l'entraînement du perceptron sur les exemples du OU exclusif ?"
+          ],
+          "answers": [
+            "Il refait sans fin les mêmes corrections."
+          ],
+          "decoys": [
+            "Il s'arrête après quatre passages sur les exemples.",
+            "Il ne fait pas la moindre correction de ses poids.",
+            "Il classe les quatre exemples.",
+            "Il s'arrête à la première erreur.",
+            "Il trouve les poids du OU.",
+            "Il garde ses poids à zéro."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Sur le OU exclusif, chaque passage fait quatre corrections qui ramènent au réglage de départ : l'entraînement ne s'arrête pas.",
+          "explanation": "Chaque correction rend un exemple juste et en dérègle un autre. Après les quatre corrections d'un passage, les poids et le seuil sont revenus à leurs valeurs du début du passage. Le passage suivant refait donc les mêmes corrections, sans fin."
+        },
+        "en": {
+          "prompts": [
+            "In the first worked example, what does training do on the four examples of the XOR?",
+            "What happens to the training of the perceptron on the examples of the XOR?"
+          ],
+          "answers": [
+            "It repeats the same corrections without end."
+          ],
+          "decoys": [
+            "It stops after four passes over the examples.",
+            "It does not make a single correction to its weights.",
+            "It classifies the four examples.",
+            "It stops at the first error.",
+            "It finds the weights of the OR.",
+            "It keeps its weights at zero."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "On the XOR, each pass makes four corrections that lead back to the starting setting: training does not stop.",
+          "explanation": "Each correction makes one example right and puts another one wrong. After the four corrections of a pass, the weights and the threshold are back at their values from the start of the pass. So the next pass makes the same corrections again, without end."
+        }
+      }
+    },
+    {
+      "id": "limit-trois-sur-quatre",
+      "level": 2,
+      "source": "practice",
+      "figure": "linexor",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Combien d'exemples du OU exclusif une frontière droite classe-t-elle au mieux ?",
+            "Au mieux, combien des quatre exemples du OU exclusif un perceptron classe-t-il correctement ?"
+          ],
+          "answers": [
+            "3 sur 4"
+          ],
+          "decoys": [
+            "4 sur 4",
+            "2 sur 4",
+            "1 sur 4",
+            "0 sur 4",
+            "1 sur 2",
+            "2 sur 3"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Sur le OU exclusif, une frontière droite classe au mieux trois exemples sur quatre.",
+          "explanation": "Une frontière droite peut mettre trois des quatre exemples du bon côté, par exemple avec le réglage du OU, qui ne se trompe que sur l'exemple 1 et 1. Le script essaie 343 réglages un par un : le meilleur classe trois exemples sur quatre."
+        },
+        "en": {
+          "prompts": [
+            "How many examples of the XOR does a straight boundary classify at best?",
+            "At best, how many of the four examples of the XOR does a perceptron classify correctly?"
+          ],
+          "answers": [
+            "3 out of 4"
+          ],
+          "decoys": [
+            "4 out of 4",
+            "2 out of 4",
+            "1 out of 4",
+            "0 out of 4",
+            "1 out of 2",
+            "2 out of 3"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "On the XOR, a straight boundary classifies at best three examples out of four.",
+          "explanation": "A straight boundary can put three of the four examples on the right side, for instance with the setting of the OR, which is wrong just on the example 1 and 1. The script tries 343 settings one by one: the best one classifies three examples out of four."
+        }
+      }
+    },
+    {
+      "id": "limit-inverse",
+      "level": 3,
+      "source": "practice",
+      "figure": "cause",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le second cas pratique, pourquoi aucun réglage ne classe-t-il Ball, Crate et leurs images inversées ?",
+            "Pourquoi le perceptron échoue-t-il sur Ball, Crate et leurs images inversées ?"
+          ],
+          "answers": [
+            "Un pixel clair n'y veut plus dire la même chose."
+          ],
+          "decoys": [
+            "Quatre exemples ne suffisent pas à entraîner un perceptron.",
+            "Les deux images inversées n'ont pas reçu de label.",
+            "Les poids ne peuvent pas être négatifs.",
+            "Ball et Crate ont la même forme.",
+            "Le seuil reste bloqué à zéro.",
+            "Le perceptron ignore le noir."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Dans une image et son inverse, un même pixel clair indique une fois Crate, une fois Ball : un poids fixe par pixel ne peut pas servir les deux.",
+          "explanation": "Dans Crate, les coins du carré sont clairs ; dans Crate inversée, ils sont sombres. Un poids fixe par pixel ne peut pas servir les deux images : ce qui pousse vers Crate dans l'une pousse vers Ball dans l'autre. Les quatre corrections d'un passage s'annulent."
+        },
+        "en": {
+          "prompts": [
+            "In the second worked example, why does no setting classify Ball, Crate and their inverted images?",
+            "Why does the perceptron fail on Ball, Crate and their inverted images?"
+          ],
+          "answers": [
+            "A light pixel no longer means the same thing there."
+          ],
+          "decoys": [
+            "Four examples are too few to train a perceptron properly.",
+            "The two inverted images were not given a label of their own.",
+            "The weights are not allowed to be negative.",
+            "Ball and Crate have the same shape.",
+            "The threshold stays stuck at zero.",
+            "The perceptron ignores black pixels."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "In an image and its inverse, the same light pixel points once to Crate, once to Ball: one fixed weight per pixel cannot serve both.",
+          "explanation": "In Crate, the corners of the square are light; in inverted Crate, they are dark. One fixed weight per pixel cannot serve both images: what pushes towards Crate in one pushes towards Ball in the other. The four corrections of a pass cancel out."
+        }
+      }
+    },
+    {
+      "id": "limit-contradiction",
+      "level": 3,
+      "source": "practice",
+      "figure": "linexor",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Pourquoi aucun réglage de deux poids et d'un seuil ne donne-t-il le OU exclusif ?",
+            "Qu'est-ce qui empêche deux poids et un seuil de donner le OU exclusif ?"
+          ],
+          "answers": [
+            "Ses quatre exemples demandent des choses contraires."
+          ],
+          "decoys": [
+            "Ses quatre exemples portent exactement le même label.",
+            "Ses quatre labels changent entre un passage et le suivant.",
+            "Ses entrées sont trop nombreuses.",
+            "Ses poids doivent rester entiers.",
+            "Son seuil doit rester égal à zéro.",
+            "Ses exemples n'ont pas de label."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Trois exemples du OU exclusif demandent que la somme des deux poids dépasse le seuil ; le quatrième demande le contraire.",
+          "explanation": "L'exemple 0 et 0 demande un seuil au-dessus de zéro. Les exemples 0 et 1, puis 1 et 0, demandent que chaque poids atteigne le seuil : leur somme dépasse donc le seuil. L'exemple 1 et 1 demande que cette même somme reste sous le seuil. C'est contradictoire."
+        },
+        "en": {
+          "prompts": [
+            "Why does no setting of two weights and a threshold give the XOR?",
+            "What prevents two weights and a threshold from giving the XOR?"
+          ],
+          "answers": [
+            "Its four examples ask for opposite things."
+          ],
+          "decoys": [
+            "Its four examples bear exactly the same label.",
+            "Its four labels change from one pass to the next.",
+            "Its inputs are far too many.",
+            "Its weights have to stay whole.",
+            "Its threshold has to stay at zero.",
+            "Its examples have no label."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Three examples of the XOR ask for the sum of the two weights to be above the threshold; the fourth asks for the opposite.",
+          "explanation": "The example 0 and 0 asks for a threshold above zero. The examples 0 and 1, then 1 and 0, ask for each weight to reach the threshold: so their sum is above the threshold. The example 1 and 1 asks for this same sum to stay below the threshold. This is contradictory."
+        }
+      }
+    },
+    {
+      "id": "limit-et",
+      "level": 2,
+      "source": "practice",
+      "figure": "lineor",
+      "texts": {
+        "fr": {
+          "context": "Une alarme doit sonner quand la porte est ouverte et que la nuit est tombée. Un perceptron reçoit ces deux entrées.",
+          "prompts": [
+            "Peut-il apprendre quand l'alarme doit sonner ?",
+            "Un réglage de ses deux poids et de son seuil convient-il ?"
+          ],
+          "answers": [
+            "Oui : une droite isole ce seul cas."
+          ],
+          "decoys": [
+            "Non : les quatre cas se contredisent.",
+            "Oui : à condition de tracer une courbe.",
+            "Non : c'est un OU exclusif.",
+            "Non : il faut deux frontières.",
+            "Non : il manque une entrée.",
+            "Oui : mais sans seuil."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "« Porte ouverte et nuit tombée » est un ET : une frontière droite isole le seul cas où les deux entrées sont actives.",
+          "explanation": "L'alarme sonne dans un seul des quatre cas, celui où les deux entrées sont actives : c'est un ET. Une frontière droite isole ce cas des trois autres, par exemple avec deux poids de 1 et un seuil de 2. Le problème est linéairement séparable."
+        },
+        "en": {
+          "context": "An alarm has to ring when the door is open and night has fallen. A perceptron receives these two inputs.",
+          "prompts": [
+            "Can it learn when the alarm has to ring?",
+            "Does some setting of its two weights and its threshold work?"
+          ],
+          "answers": [
+            "Yes: a straight line isolates this case."
+          ],
+          "decoys": [
+            "No: the four cases contradict one another.",
+            "Yes: provided that a curve is drawn instead.",
+            "No: this is an XOR problem.",
+            "No: two boundaries are needed.",
+            "No: one input is missing.",
+            "Yes: but with no threshold."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "“Door open and night fallen” is an AND: a straight boundary isolates the one case where both inputs are active.",
+          "explanation": "The alarm rings in just one of the four cases, the one where both inputs are active: this is an AND. A straight boundary isolates this case from the three others, for instance with two weights of 1 and a threshold of 2. The problem is linearly separable."
+        }
+      }
+    },
+    {
+      "id": "limit-max-passes",
+      "level": 1,
+      "source": "code",
+      "figure": "cause",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, à quoi sert `max_passes` dans `train` ?",
+            "Pourquoi la fonction `train` du script reçoit-elle `max_passes` ?"
+          ],
+          "answers": [
+            "À arrêter un entraînement qui ne finirait pas"
+          ],
+          "decoys": [
+            "À compter les erreurs faites pendant chaque passage",
+            "À fixer le nombre de poids de chacun des neurones",
+            "À essayer chaque réglage entier",
+            "À choisir l'ordre des exemples",
+            "À inverser les images d'exemple",
+            "À remettre le seuil à sa valeur de départ"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`max_passes` arrête l'entraînement après un nombre donné de passages : sur le OU exclusif, il ne s'arrêterait pas.",
+          "explanation": "La boucle de la leçon précédente s'arrêtait après un passage sans erreur. Sur le OU exclusif ou sur les images inversées, ce passage n'arrive pas : sans limite, le script tournerait sans fin. `max_passes` arrête la boucle après un nombre donné de passages."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what is `max_passes` for in `train`?",
+            "Why does the function `train` of the script receive `max_passes`?"
+          ],
+          "answers": [
+            "To stop a training that would not finish"
+          ],
+          "decoys": [
+            "To count the errors made during each of the passes",
+            "To set the number of weights of each of the neurons",
+            "To try each whole setting",
+            "To choose the order of the examples",
+            "To invert the example images",
+            "To set the threshold back to its starting value"
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`max_passes` stops training after a given number of passes: on the XOR, it would not stop.",
+          "explanation": "The loop of the previous lesson stopped after a pass without error. On the XOR or on the inverted images, this pass does not come: without a limit, the script would run without end. `max_passes` stops the loop after a given number of passes."
+        }
+      }
+    },
+    {
+      "id": "limit-tous-reglages",
+      "level": 2,
+      "source": "code",
+      "figure": "linexor",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "La partie 5 du script essaie un par un 343 réglages sur le OU exclusif. Que trouve-t-elle ?",
+            "Le script essaie 343 réglages de deux poids et d'un seuil sur le OU exclusif. Quel est le résultat ?"
+          ],
+          "answers": [
+            "Le meilleur classe trois exemples sur quatre."
+          ],
+          "decoys": [
+            "Un seul des réglages classe les quatre exemples.",
+            "Le meilleur ne classe que deux exemples sur quatre.",
+            "Le meilleur classe les quatre exemples.",
+            "La moitié des réglages conviennent.",
+            "Les réglages ont le même score.",
+            "Le script ne s'arrête pas de chercher."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Sur 343 réglages à poids et seuil entiers de −3 à 3, le meilleur classe trois exemples du OU exclusif sur quatre.",
+          "explanation": "`itertools.product(range(-3, 4), repeat=3)` donne les 343 réglages de deux poids et d'un seuil entiers de −3 à 3. Pour le OU, le meilleur classe les quatre exemples. Pour le OU exclusif, le meilleur en classe trois : aucun ne classe les quatre."
+        },
+        "en": {
+          "prompts": [
+            "Part 5 of the script tries 343 settings one by one on the XOR. What does it find?",
+            "The script tries 343 settings of two weights and a threshold on the XOR. What is the result?"
+          ],
+          "answers": [
+            "The best one classifies three examples out of four."
+          ],
+          "decoys": [
+            "Just one of the settings classifies the four examples.",
+            "The best one classifies just two examples out of four.",
+            "The best one classifies the four examples.",
+            "Half of the settings work equally well.",
+            "The settings have the same score.",
+            "The script does not stop searching."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "Out of 343 settings with whole weights and threshold from −3 to 3, the best one classifies three examples of the XOR out of four.",
+          "explanation": "`itertools.product(range(-3, 4), repeat=3)` gives the 343 settings of two weights and a threshold that are whole numbers from −3 to 3. For the OR, the best one classifies the four examples. For the XOR, the best one classifies three: none classifies the four."
+        }
+      }
+    },
+    {
+      "id": "limit-invert",
+      "level": 1,
+      "source": "code",
+      "figure": "cause",
+      "texts": {
+        "fr": {
+          "prompts": [
+            "Dans le script, que fait `invert(image)`, qui rend `9 - image` ?",
+            "Que rend la fonction `invert(image)` du script, avec `9 - image` ?"
+          ],
+          "answers": [
+            "Elle échange le clair et le sombre."
+          ],
+          "decoys": [
+            "Elle retourne l'image de gauche à droite.",
+            "Elle divise la valeur de chaque pixel par deux.",
+            "Elle décale l'image d'un pixel.",
+            "Elle met chaque pixel à neuf.",
+            "Elle compte les pixels clairs.",
+            "Elle donne le label de l'image."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`9 - image` : un pixel blanc, qui vaut 9, devient 0, et un pixel noir devient 9. L'image est inversée.",
+          "explanation": "Les pixels vont de 0, le noir, à 9, le blanc. `9 - image` fait ce calcul pour chaque pixel : un pixel à 9 devient 0, un pixel à 0 devient 9, un pixel à 5 devient 4. Le clair et le sombre sont échangés, comme avec un node Invert."
+        },
+        "en": {
+          "prompts": [
+            "In the script, what does `invert(image)` do, which returns `9 - image`?",
+            "What does the function `invert(image)` of the script return, with `9 - image`?"
+          ],
+          "answers": [
+            "It swaps the light and the dark."
+          ],
+          "decoys": [
+            "It flips the image from left to right.",
+            "It divides the value of each pixel by two.",
+            "It shifts the image by one pixel.",
+            "It sets each pixel to nine.",
+            "It counts the light pixels.",
+            "It gives the label of the image."
+          ],
+          "reverse": {
+            "prompts": [],
+            "truths": [],
+            "falsehoods": []
+          },
+          "card": "`9 - image`: a white pixel, which is 9, becomes 0, and a black pixel becomes 9. The image is inverted.",
+          "explanation": "Pixels go from 0, black, to 9, white. `9 - image` does this computation for each pixel: a pixel at 9 becomes 0, a pixel at 0 becomes 9, a pixel at 5 becomes 4. Light and dark are swapped, as with an Invert node."
+        }
+      }
+    }
+  ]
+}
