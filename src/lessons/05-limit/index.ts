@@ -309,7 +309,7 @@ export const lesson: LessonModule = {
       code: "`train` est la fonction de la leçon précédente, avec une limite, `max_passes` : sur certains exemples, elle ne s'arrêterait jamais. Elle rend le nombre d'{{rouge:erreurs}} de chaque passage.\n\nSur le OU, les erreurs tombent à 0. Sur le OU exclusif et sur les images inversées, elles ne baissent pas. La partie 5 essaie un par un tous les réglages à poids et seuil entiers de −3 à 3 : aucun ne classe les quatre exemples du OU exclusif.",
       demo: { title: 'À toi : chercher la frontière', text: "Choisis ce que le neurone doit apprendre, puis règle ses deux {{or:poids}} et son {{or:seuil}}. La zone verte est celle où il répond 1. Cherche un réglage qui met les quatre exemples du bon côté : pour le OU, pour le ET, puis pour le OU exclusif." },
       history: {
-        problem: "Le perceptron apprend à partir d'exemples, et la garantie de 1962 dit qu'il réussit quand un bon réglage de ses poids existe. Personne n'a encore établi pour quels problèmes un tel réglage existe.",
+        problem: "Le perceptron corrige ses poids à chaque erreur. En 1962, il est démontré qu'il finit par classer tous ses exemples sans erreur, à une condition : que des poids capables de le faire existent. Pour certains problèmes, ces poids n'existent pas. Lesquels ?",
         open: "Un perceptron à une seule couche n'apprend que ce qu'une frontière droite peut séparer. Deux pistes restent ouvertes : décrire autrement les entrées, ou relier plusieurs couches de neurones, ce que personne ne sait entraîner avant les années 1980. Les chapitres suivants les prennent l'une après l'autre.\n\n**L'étape suivante, l'Idée, montre ce qu'est cette frontière droite, et ce qu'elle ne peut pas séparer.**",
       },
       params: {},
@@ -329,7 +329,7 @@ export const lesson: LessonModule = {
       code: '`train` is the function of the previous lesson, with a limit, `max_passes`: on some examples, it would never stop. It returns the number of {{rouge:errors}} of each pass.\n\nOn the OR, the errors drop to 0. On the XOR and on the inverted images, they do not go down. Part 5 tries one by one every setting with whole weights and threshold from −3 to 3: none classifies the four examples of the XOR.',
       demo: { title: 'Your turn: look for the boundary', text: 'Choose what the neuron has to learn, then set its two {{or:weights}} and its {{or:threshold}}. The green area is where it answers 1. Look for a setting that puts the four examples on the right side: for the OR, for the AND, then for the XOR.' },
       history: {
-        problem: 'The perceptron learns from examples, and the 1962 guarantee says that it succeeds when a good setting of its weights exists. Nobody has yet established for which problems such a setting exists.',
+        problem: 'The perceptron corrects its weights at each error. In 1962, it is proved that it ends up classifying all its examples without error, on one condition: that weights able to do so exist. For some problems, no such weights exist. Which ones?',
         open: 'A single-layer perceptron learns only what a straight boundary can separate. Two paths remain open: describing the inputs differently, or linking several layers of neurons, which nobody knows how to train before the 1980s. The next chapters take them one after the other.\n\n**The next step, the Idea, shows what this straight boundary is, and what it cannot separate.**',
       },
       params: {},
