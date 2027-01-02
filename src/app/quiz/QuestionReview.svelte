@@ -117,7 +117,7 @@
 
 <style>
   .review { display: flex; flex-direction: column; gap: 14px; }
-  .context { color: var(--sourd); }
+  .context { color: var(--text); }
   .context :global(p), .prompt :global(p), .explanation :global(p:last-child) { margin: 0; }
   .prompt :global(p) { font: 700 1.08rem/1.35 var(--font-display); }
   .prompt.why :global(p) { font-size: 1rem; }

@@ -71,7 +71,7 @@
   .kicker { margin: 0; color: var(--or); font: 700 0.8rem/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
   .kicker.reverse { color: var(--rouge); margin-bottom: -8px; }
   .prompt :global(.k.rouge) { text-decoration: underline; text-underline-offset: 4px; }
-  .context { color: var(--sourd); }
+  .context { color: var(--text); }
   .context :global(p), .prompt :global(p) { margin: 0; }
   .prompt :global(p) { font: 700 1.15rem/1.35 var(--font-display); }
   .choices { display: flex; flex-direction: column; gap: 10px; }
