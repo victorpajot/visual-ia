@@ -50,3 +50,12 @@ function weightsWith(center: number, corners: number): Weights {
 export const BALL_NEURON: Neuron = { weights: weightsWith(1, -1), threshold: 5 };
 /** « Est-ce Crate ? » : le même calcul, d'autres poids. Les quatre coins clairs suffisent. */
 export const CRATE_NEURON: Neuron = { weights: weightsWith(0, 1), threshold: 18 };
+
+/**
+ * Un ventilateur qui s'allume ou non : le même calcul, sur une entrée (la température, en °C), puis sur deux
+ * (la température et l'humidité, en %). Ces neurones servent aux graphiques du premier cas pratique.
+ */
+export const FAN = { weight: 2, threshold: 50, temperature: 30 };
+export const FAN_PAIR = { weights: [2, 1], threshold: 100, humidity: 60 };
+/** L'entrée à partir de laquelle un neurone à une entrée répond 1 : là où la somme pondérée atteint le seuil. */
+export const stepAt = (weight: number, threshold: number): number => threshold / weight;

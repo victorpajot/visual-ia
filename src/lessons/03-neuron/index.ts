@@ -1,11 +1,11 @@
 /**
  * Leçon 3 : le neurone artificiel. Un calcul : multiplier chaque entrée par son poids, additionner, comparer
- * la somme à un seuil. Deux entrées d'abord (ET, OU), puis les 64 pixels de Ball et Crate. Les poids sont
+ * la somme à un seuil. Un graphique d'abord (une entrée, puis deux), puis ET et OU, puis les 64 pixels de Ball et Crate. Les poids sont
  * encore choisis par un humain : la leçon 4 les fait régler par le programme, à partir d'exemples.
  */
 import source from '../../../python/lecons/03_neuron.py?raw';
 import { BALL, CRATE, EMPTY, type Image } from '../../engine/images';
-import { AND_THRESHOLD, answers, BALL_NEURON, CENTER, CORNERS, CRATE_NEURON, fires, gate, GATE_WEIGHTS, imageSum, OR_THRESHOLD, PAIRS, weightedSum, type Neuron } from '../../engine/neuron';
+import { AND_THRESHOLD, answers, BALL_NEURON, CENTER, CORNERS, CRATE_NEURON, FAN, FAN_PAIR, fires, gate, GATE_WEIGHTS, imageSum, OR_THRESHOLD, PAIRS, stepAt, weightedSum, type Neuron } from '../../engine/neuron';
 import type { Block, Env, Picture, Row } from '../blocks';
 import type { LessonModule } from '../types';
 
@@ -43,11 +43,32 @@ function products(t: T, image: Image): Row[] {
   return [row(t('centre', 'center'), CENTER), ...CORNERS.map((at, k) => row(`${t('coin', 'corner')} ${places[k]}`, at)), { left: t('les 59 autres pixels × {{or:0}}', 'the 59 other pixels × {{or:0}}'), right: '0', dim: true }];
 }
 
+/** Les deux graphiques du ventilateur : une entrée, puis deux. */
+const fanStep = (t: T): Block => ({
+  kind: 'drawing',
+  name: 'fanstep',
+  alt: t(
+    'Un graphique : la température vers la droite, la somme pondérée vers le haut. La somme est une droite qui monte, le seuil une ligne horizontale. Dessous, la sortie vaut 0 puis passe à 1 à la température où la droite atteint le seuil.',
+    'A graph: the temperature to the right, the weighted sum upwards. The sum is a rising straight line, the threshold a horizontal line. Below, the output is 0 and then becomes 1 at the temperature where the line reaches the threshold.',
+  ),
+});
+const fanPlane = (t: T): Block => ({
+  kind: 'drawing',
+  name: 'fanplane',
+  alt: t(
+    'Un graphique vu de dessus : la température vers la droite, l’humidité vers le haut. Une droite le coupe en deux zones : sortie 0 en bas à gauche, sortie 1 en haut à droite.',
+    'A graph seen from above: the temperature to the right, the humidity upwards. A straight line cuts it into two zones: output 0 at the bottom left, output 1 at the top right.',
+  ),
+});
+const degrees = (n: number) => `${n} °C`;
+const percent = (n: number) => `${n} %`;
+const shown = (t: T, n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace('.', t(',', '.')));
+
 export const lesson: LessonModule = {
   id: 'neuron',
   order: 3,
   params: [],
-  controls: { a: '1', b: '0', gate: AND_THRESHOLD, see: 'ball', ask: 'crate' },
+  controls: { temp: FAN.temperature, slope: FAN.weight, bar: FAN.threshold, humid: FAN_PAIR.humidity, a: '1', b: '0', gate: AND_THRESHOLD, see: 'ball', ask: 'crate' },
 
   ideaFigures: ['unit', 'weights', 'sum', 'hand'],
   formulaFigure: 'formula',
@@ -108,12 +129,87 @@ export const lesson: LessonModule = {
         rows: [...products(t, BALL), { left: t('somme pondérée', 'weighted sum'), right: num(imageSum(BALL, BALL_NEURON.weights)), on: true }, { left: compared(t, imageSum(BALL, BALL_NEURON.weights), BALL_NEURON.threshold), right: t('sortie {{vert:1}}', 'output {{vert:1}}') }],
       },
     ],
+    fanline: ({ t }) => [fanStep(t)],
+    fanplane: ({ t }) => [fanPlane(t)],
     cell: ({ t }) => [{ kind: 'drawing', name: 'cell', alt: t('Un neurone du cerveau : des dendrites à gauche, le corps de la cellule au milieu, un axone à droite. Le signal va des dendrites vers l’axone.', 'A neuron of the brain: dendrites on the left, the cell body in the middle, an axon on the right. The signal goes from the dendrites to the axon.') }],
     formal: ({ t }) => [{ kind: 'drawing', name: 'formal', alt: t('Le neurone de McCulloch et Pitts : trois entrées qui valent 1, 1 et 0, un seuil de 2. Deux entrées sont actives, le seuil est atteint, la sortie vaut 1.', 'The McCulloch and Pitts neuron: three inputs worth 1, 1 and 0, a threshold of 2. Two inputs are active, the threshold is reached, the output is 1.') }],
     gates: ({ t }) => [{ kind: 'drawing', name: 'gates', alt: t('Trois neurones : avec un seuil de 2, un ET ; avec un seuil de 1, un OU ; avec une entrée inhibitrice, un NON.', 'Three neurons: with a threshold of 2, an AND; with a threshold of 1, an OR; with an inhibitory input, a NOT.') }],
   },
 
   worked: {
+    fan: ({ t, ui }) => {
+      const temperature = Number(ui.temp);
+      const weight = Number(ui.slope);
+      const threshold = Number(ui.bar);
+      const humidity = Number(ui.humid);
+      const total = weightedSum([temperature], [weight]);
+      const out = fires(total, threshold);
+      const cross = stepAt(weight, threshold);
+      const [w1, w2] = FAN_PAIR.weights;
+      const pairTotal = weightedSum([temperature, humidity], FAN_PAIR.weights);
+      const pairOut = fires(pairTotal, FAN_PAIR.threshold);
+      const state = (on: number) => (on ? t('le ventilateur s’allume', 'the fan turns on') : t('le ventilateur reste éteint', 'the fan stays off'));
+      return [
+        { name: t('Une entrée : la température', 'One input: the temperature'), value: `{{ciel:${degrees(temperature)}}}`, blocks: [{ kind: 'stepper', id: 'temp', label: t('Température', 'Temperature'), min: 5, max: 40, step: 5, tone: 'ciel' }] },
+        {
+          name: t('Le poids et le seuil', 'The weight and the threshold'),
+          value: `{{or:${weight}}} ${t('et', 'and')} {{or:${threshold}}}`,
+          blocks: [
+            { kind: 'stepper', id: 'slope', label: t('Poids', 'Weight'), min: 1, max: 4, tone: 'or' },
+            { kind: 'stepper', id: 'bar', label: t('Seuil', 'Threshold'), min: 20, max: 80, step: 10, tone: 'or' },
+          ],
+        },
+        {
+          name: t('La sortie, avec une entrée', 'The output, with one input'),
+          value: `{{ciel:${temperature}}} × {{or:${weight}}} = ${compared(t, total, threshold)} → {{vert:${out}}}`,
+          note:
+            cross <= 40
+              ? t(
+                  `La somme pondérée est une droite : le poids règle sa pente. La sortie est une marche : 0, puis 1 à partir de ${shown(t, cross)} °C. Ici, ${state(out)}.`,
+                  `The weighted sum is a straight line: the weight sets its slope. The output is a step: 0, then 1 from ${shown(t, cross)} °C. Here, ${state(out)}.`,
+                )
+              : t(
+                  `La somme pondérée est une droite : le poids règle sa pente. Avec ces réglages, elle n'atteint le seuil qu'à ${shown(t, cross)} °C, hors du graphique : la sortie reste à 0.`,
+                  `The weighted sum is a straight line: the weight sets its slope. With these settings, it reaches the threshold only at ${shown(t, cross)} °C, outside the graph: the output stays at 0.`,
+                ),
+          blocks: [fanStep(t)],
+        },
+        {
+          name: t('Une deuxième entrée : l’humidité', 'A second input: the humidity'),
+          value: `{{ciel:${percent(humidity)}}}`,
+          note: t(
+            `Ce neurone a deux poids, {{or:${w1}}} pour la température et {{or:${w2}}} pour l'humidité, et un seuil de {{or:${FAN_PAIR.threshold}}}.`,
+            `This neuron has two weights, {{or:${w1}}} for the temperature and {{or:${w2}}} for the humidity, and a threshold of {{or:${FAN_PAIR.threshold}}}.`,
+          ),
+          blocks: [{ kind: 'stepper', id: 'humid', label: t('Humidité', 'Humidity'), min: 20, max: 80, step: 10, tone: 'ciel' }],
+        },
+        {
+          name: t('La sortie, avec deux entrées', 'The output, with two inputs'),
+          value: `{{ciel:${temperature}}} × {{or:${w1}}} + {{ciel:${humidity}}} × {{or:${w2}}} = ${compared(t, pairTotal, FAN_PAIR.threshold)} → {{vert:${pairOut}}}`,
+          note: t(
+            `Deux entrées prennent deux axes, et il en faudrait un troisième pour la sortie. Le graphique est donc vu de dessus : la zone où se trouve le point donne la sortie. Ici, ${state(pairOut)}.`,
+            `Two inputs take two axes, and a third one would be needed for the output. So the graph is seen from above: the zone where the point lies gives the output. Here, ${state(pairOut)}.`,
+          ),
+          blocks: [fanPlane(t)],
+        },
+        {
+          name: t('Avec 64 entrées', 'With 64 inputs'),
+          value: t('64 axes', '64 axes'),
+          note: t('Une entrée de plus, c’est un axe de plus. Le calcul, lui, ne change pas : multiplier, additionner, comparer.', 'One more input is one more axis. The computation does not change: multiply, add up, compare.'),
+          blocks: [
+            {
+              kind: 'rows',
+              rows: [
+                { left: t('1 entrée', '1 input'), right: t('1 axe, plus la sortie', '1 axis, plus the output') },
+                { left: t('2 entrées', '2 inputs'), right: t('2 axes, sortie en couleur', '2 axes, output as a colour') },
+                { left: t('64 entrées', '64 inputs'), right: t('64 axes, aucun dessin', '64 axes, no drawing'), on: true },
+              ],
+            },
+          ],
+        },
+      ];
+    },
+
     gate: ({ t, ui }) => {
       const pair: [number, number] = [Number(ui.a), Number(ui.b)];
       const threshold = Number(ui.gate);
@@ -263,6 +359,7 @@ export const lesson: LessonModule = {
         ],
       },
       cases: [
+        { title: 'Une entrée, puis deux, puis 64', text: "Un ventilateur s'allume ou reste éteint. Un neurone en décide à partir d'une seule {{ciel:entrée}}, la température, puis de deux. Change les entrées, le {{or:poids}} et le {{or:seuil}} : les graphiques suivent.", worked: 'fan' },
         { title: 'Deux entrées, un seuil', text: 'Chaque {{ciel:entrée}} vaut 0 ou 1, et chaque {{or:poids}} vaut 1. Change les entrées, puis le {{or:seuil}} : le même neurone calcule un ET ou un OU.', worked: 'gate' },
         { title: 'Est-ce Ball ?', text: "Les {{ciel:entrées}} sont les 64 pixels de l'image, de 0 (noir) à 9 (blanc). Le neurone a donc 64 {{or:poids}}, que l'on range comme l'image : un poids sous chaque pixel.", worked: 'image' },
         { title: 'Autres poids, autre question', text: 'Pour demander « est-ce Crate ? », on garde le calcul et on change les {{or:poids}} et le {{or:seuil}}.', worked: 'question' },
@@ -295,6 +392,7 @@ export const lesson: LessonModule = {
         ],
       },
       cases: [
+        { title: 'One input, then two, then 64', text: 'A fan turns on or stays off. A neuron decides from a single {{ciel:input}}, the temperature, then from two. Change the inputs, the {{or:weight}} and the {{or:threshold}}: the graphs follow.', worked: 'fan' },
         { title: 'Two inputs, one threshold', text: 'Each {{ciel:input}} is 0 or 1, and each {{or:weight}} is 1. Change the inputs, then the {{or:threshold}}: the same neuron computes an AND or an OR.', worked: 'gate' },
         { title: 'Is it Ball?', text: 'The {{ciel:inputs}} are the 64 pixels of the image, from 0 (black) to 9 (white). So the neuron has 64 {{or:weights}}, laid out like the image: one weight under each pixel.', worked: 'image' },
         { title: 'Other weights, another question', text: 'To ask “is it Crate?”, we keep the computation and change the {{or:weights}} and the {{or:threshold}}.', worked: 'question' },

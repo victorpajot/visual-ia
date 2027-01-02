@@ -621,60 +621,60 @@
       }
     },
     {
-      "id": "neuron-ou",
+      "id": "neuron-marche",
       "level": 2,
       "source": "practice",
-      "figure": "gates",
+      "figure": "fanline",
       "texts": {
         "fr": {
-          "context": "Une alarme a deux entrées, « porte ouverte » et « fenêtre ouverte », qui valent zéro ou un. Leurs deux poids valent un, et le seuil vaut un.",
+          "context": "Le neurone d'un store a une seule entrée, la lumière mesurée dehors, de zéro à cent. Son poids vaut deux et son seuil vaut quarante. Quand sa sortie vaut un, le store se baisse.",
           "prompts": [
-            "Quand cette alarme sonne-t-elle ?",
-            "Dans quel cas la sortie de cette alarme vaut-elle un ?"
+            "À partir de quelle lumière ce store se baisse-t-il ?",
+            "À partir de quelle lumière la sortie de ce neurone vaut-elle un ?"
           ],
           "answers": [
-            "Dès qu'une des deux est ouverte"
+            "À partir d'une lumière de vingt"
           ],
           "decoys": [
-            "Quand les deux sont ouvertes à la fois",
-            "Quand les deux sont fermées",
-            "Quand la porte est ouverte, pas la fenêtre",
-            "Quand la fenêtre est ouverte, pas la porte",
-            "Quoi que fassent les deux",
-            "Quand l'une s'ouvre après l'autre"
+            "À partir d'une lumière de quarante",
+            "À partir d'une lumière de quatre-vingts",
+            "À partir d'une lumière de deux",
+            "À partir d'une lumière de dix",
+            "À partir d'une lumière de quarante-deux",
+            "À partir d'une lumière de trente-huit"
           ],
           "reverse": {
             "prompts": [],
             "truths": [],
             "falsehoods": []
           },
-          "card": "Deux entrées de poids un et un seuil de un : la sortie vaut un dès qu'une entrée vaut un. C'est un OU.",
-          "explanation": "Avec deux poids de un, la somme pondérée compte les entrées actives. Un seuil de un est atteint dès qu'une entrée vaut un : porte, fenêtre, ou les deux. Le neurone calcule un OU. Pour exiger les deux à la fois, il faudrait un seuil de deux."
+          "card": "Avec une seule entrée, la sortie d'un neurone est une marche : zéro, puis un à partir de l'entrée où la somme pondérée atteint le seuil.",
+          "explanation": "La somme pondérée vaut la lumière multipliée par deux. Elle atteint le seuil de quarante quand la lumière vaut vingt. En dessous, la sortie vaut zéro ; à partir de vingt, elle vaut un. Sur un graphique, la sortie dessine une marche."
         },
         "en": {
-          "context": "An alarm has two inputs, “door open” and “window open”, worth zero or one. Their two weights are one, and the threshold is one.",
+          "context": "The neuron of a blind has a single input, the light measured outside, from zero to one hundred. Its weight is two and its threshold is forty. When its output is one, the blind goes down.",
           "prompts": [
-            "When does this alarm ring?",
-            "In which case is the output of this alarm one?"
+            "From which light does this blind go down?",
+            "From which light is the output of this neuron one?"
           ],
           "answers": [
-            "As soon as one of the two is open"
+            "From a light of twenty"
           ],
           "decoys": [
-            "When the two are open at once",
-            "When the two are closed",
-            "When the door is open, not the window",
-            "When the window is open, not the door",
-            "Whatever the two of them do",
-            "When one opens after the other"
+            "From a light of forty",
+            "From a light of eighty",
+            "From a light of two",
+            "From a light of ten",
+            "From a light of forty-two",
+            "From a light of thirty-eight"
           ],
           "reverse": {
             "prompts": [],
             "truths": [],
             "falsehoods": []
           },
-          "card": "Two inputs of weight one and a threshold of one: the output is one as soon as an input is one. It is an OR.",
-          "explanation": "With two weights of one, the weighted sum counts the active inputs. A threshold of one is reached as soon as an input is one: door, window, or both. The neuron computes an OR. To require both at once, a threshold of two would be needed."
+          "card": "With a single input, the output of a neuron is a step: zero, then one from the input where the weighted sum reaches the threshold.",
+          "explanation": "The weighted sum is the light multiplied by two. It reaches the threshold of forty when the light is twenty. Below that, the output is zero; from twenty, it is one. On a graph, the output draws a step."
         }
       }
     },
@@ -1021,58 +1021,58 @@
       }
     },
     {
-      "id": "neuron-compare",
+      "id": "neuron-axes",
       "level": 1,
-      "source": "code",
-      "figure": "sum",
+      "source": "practice",
+      "figure": "fanplane",
       "texts": {
         "fr": {
           "prompts": [
-            "Dans le script, `return 1 if total >= threshold else 0` rend 1 dans quel cas ?",
-            "Quand la ligne `return 1 if total >= threshold else 0` rend-elle 1 ?"
+            "Vu de dessus, le graphique d'un neurone à deux entrées a deux axes. Que faut-il lui ajouter pour une troisième entrée ?",
+            "Un neurone passe de deux entrées à trois. Que faut-il ajouter au graphique de ses entrées, qui avait deux axes ?"
           ],
           "answers": [
-            "Quand la somme atteint le seuil"
+            "Un troisième axe"
           ],
           "decoys": [
-            "Quand la somme dépasse zéro",
-            "Quand le seuil dépasse la somme",
-            "Quand les poids sont positifs",
-            "Quand une entrée vaut un",
-            "Quand l'image est claire",
-            "Quand la somme est un nombre pair"
+            "Un troisième seuil",
+            "Une troisième sortie",
+            "Une troisième somme",
+            "Une deuxième sortie",
+            "Un deuxième axe",
+            "Une deuxième somme"
           ],
           "reverse": {
             "prompts": [],
             "truths": [],
             "falsehoods": []
           },
-          "card": "`total >= threshold` : la fonction rend 1 quand la somme pondérée vaut au moins le seuil, sinon 0.",
-          "explanation": "`total` est la somme pondérée et `threshold` le seuil. `>=` veut dire « supérieur ou égal » : la fonction rend 1 quand la somme vaut au moins le seuil, et 0 dans les autres cas. Une somme égale au seuil donne donc 1."
+          "card": "Chaque entrée d'un neurone prend un axe sur le graphique : une entrée de plus, un axe de plus.",
+          "explanation": "Sur le graphique, chaque entrée a son axe. Avec deux entrées, il y a deux axes. Une troisième entrée demande un troisième axe, et une image de soixante-quatre pixels en demanderait soixante-quatre : on ne peut plus la dessiner, mais le calcul reste le même."
         },
         "en": {
           "prompts": [
-            "In the script, `return 1 if total >= threshold else 0` returns 1 in which case?",
-            "When does the line `return 1 if total >= threshold else 0` return 1?"
+            "Seen from above, the graph of a neuron with two inputs has two axes. What has to be added to it for a third input?",
+            "A neuron goes from two inputs to three. What has to be added to the graph of its inputs, which had two axes?"
           ],
           "answers": [
-            "When the sum reaches the threshold"
+            "A third axis"
           ],
           "decoys": [
-            "When the sum is above zero",
-            "When the threshold is above the sum",
-            "When the weights are positive",
-            "When one input is worth one",
-            "When the image is light",
-            "When the sum is an even whole number"
+            "A third threshold",
+            "A third output",
+            "A third sum",
+            "A second output",
+            "A second axis",
+            "A second sum"
           ],
           "reverse": {
             "prompts": [],
             "truths": [],
             "falsehoods": []
           },
-          "card": "`total >= threshold`: the function returns 1 when the weighted sum is at least the threshold, otherwise 0.",
-          "explanation": "`total` is the weighted sum and `threshold` the threshold. `>=` means “greater than or equal”: the function returns 1 when the sum is at least the threshold, and 0 in the other cases. So a sum equal to the threshold gives 1."
+          "card": "Each input of a neuron takes one axis on the graph: one more input, one more axis.",
+          "explanation": "On the graph, each input has its axis. With two inputs, there are two axes. A third input needs a third axis, and an image of sixty-four pixels would need sixty-four: it can no longer be drawn, but the computation stays the same."
         }
       }
     },
